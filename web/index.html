@@ -114,6 +114,18 @@ textarea{min-height:64px;resize:vertical}
 .ms-r>span:nth-child(2){display:block}.ms-r>span:nth-child(2)::first-letter{text-transform:uppercase}
 .ms-v{font-family:var(--f-cond);font-weight:700;font-size:18px}
 .ms-r.ok .ms-v{color:var(--accent-strong)}
+.onb-dots{display:flex;gap:6px;justify-content:center;margin:2px 0}
+.onb-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
+.onb-dots i.on{width:22px;border-radius:9px;background:var(--accent)}
+.onb-dots i.done{background:var(--accent-strong)}
+.onb-nav{gap:8px;position:sticky;bottom:0;padding:10px 0 12px;background:var(--bg);box-shadow:0 -10px 12px -6px var(--bg)}
+.onb-l{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:14px}
+.onb-l li::marker{font-weight:700;color:var(--accent-strong)}
+.onb-t{display:flex;flex-direction:column;gap:12px}
+.onb-r{display:flex;gap:12px;align-items:flex-start}
+.onb-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent-strong);display:flex;align-items:center;justify-content:center}
+.onb-ic svg{width:22px;height:22px}
+.onb-done{text-align:center;padding:30px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .tapc{cursor:pointer}
 .tapc:active{transform:scale(.995)}
 .pe{box-shadow:var(--shadow),inset 0 0 0 2px var(--accent)}
@@ -892,6 +904,7 @@ function gearBtn(on){return `<button class="gear" data-act="settings" aria-press
 function langSw(){return `<div class="lsw" role="group" aria-label="${t("Kalba")}">${LANGS.map(([k,l])=>`<button data-act="lang" data-v="${k}" aria-pressed="${LANG===k}" aria-label="${l}">${k.toUpperCase()}</button>`).join("")}</div>`;}
 function render(){
   const app=$("#app");
+  if(S.onb!=null&&!S.rules&&S.ed){document.body.classList.add("no-nav");app.innerHTML=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${S.ed==="pro"?"Pro":t("Nemokama")}</h1></div><div class="top-r">${langSw()}</div></header>`+viewOnb();$("#nav").innerHTML="";const cr=$("#coach-root");if(cr)cr.innerHTML="";return;}
   if(S.rules){document.body.classList.add("no-nav");app.innerHTML=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${t("Taisyklės")}</h1></div><div class="top-r">${langSw()}</div></header>`+viewRules();$("#nav").innerHTML="";const cr=$("#coach-root");if(cr)cr.innerHTML="";return;}
   document.body.classList.toggle("no-nav",S.ed!=="pro");
   if(S.ed!=="pro"){
@@ -1377,6 +1390,38 @@ function viewRules(){
   return h;
 }
 function scoreLeg(k){const m={T:'<circle cx="8" cy="8" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>',O:'<circle cx="8" cy="8" r="6" fill="var(--ink-2)"/>',S:'<circle cx="8" cy="8" r="6" fill="var(--accent)" stroke="var(--accent-strong)" stroke-width="2"/>',G:'<circle cx="8" cy="8" r="6" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>'};return `<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;margin-right:5px" aria-hidden="true">${m[k]}</svg>`;}
+
+/* ----- Onboarding ----- */
+const PAD_SVG='<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">'+[["↖",0,0],["↑",1,0],["↗",2,0],["←",0,1],["",1,1],["→",2,1],["↙",0,2],["↓",1,2],["↘",2,2]].map(([a,x,y])=>`<rect x="${x*32+2}" y="${y*32+2}" width="28" height="28" rx="7" fill="${a?"var(--surface-2)":"var(--accent-soft)"}" stroke="var(--line-2)"/>${a?`<text x="${x*32+16}" y="${y*32+22}" text-anchor="middle" font-size="16" fill="var(--ink)">${a}</text>`:`<circle cx="48" cy="48" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`}`).join("")+'</svg>';
+function onbSteps(){return isFree()?["look","shot","free","done"]:["look","shot","tour","done"];}
+function viewOnb(){
+  const st=onbSteps(),i=Math.min(S.onb||0,st.length-1),k=st[i];
+  let b="";
+  if(k==="look")b=`<h2>${t("Sveiki! Pritaikykite programėlę sau")}</h2><p class="ink2">${t("Pasirinkite spalvas ir teksto dydį. Visa tai vėliau galėsite pakeisti nustatymuose (krumpliaratis viršuje).")}</p>${themeCard()}
+    <div class="card onb-prev"><span class="label">${t("Taip atrodys rezultatai")}</span><div class="row" style="gap:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</div><p class="small ink2">${t("Tekstas turi būti lengvai įskaitomas – jei reikia, padidinkite.")}</p></div>`;
+  else if(k==="shot")b=`<h2>${t("Kaip žymėti metimą")}</h2>
+    <div class="card"><ol class="onb-l">
+     <li><b>${t("Programėlė pati veda eilės tvarka")}</b><br><span class="small ink2">${t("Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Paspaudus langelį galima pataisyti bet kurį metimą.")}</span></li>
+     <li><b>${t("Paspauskite rezultatą: 5, 3, 1 arba 0")}</b><br><span class="row" style="gap:6px;margin-top:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</span></li>
+     <li><b>${t("Pataikius – pažymėkite, kaip pataikėte")}</b><br><span class="small ink2">${t("Tiesiai ar prieš rutulį, ir į kurią rutulio vietą.")}</span></li>
+     <li><b>${t("Nepataikius – kur nukrito rutulys")}</b><div class="row" style="gap:12px;align-items:center;margin-top:6px">${PAD_SVG}<span class="small ink2">${t("Viršus – per toli, apačia – per trumpai. Centras – „Arti“ (iki 10 cm).")}</span></div></li>
+    </ol></div>${rulesBtn("block")}`;
+  else if(k==="tour")b=`<h2>${t("Kas kur yra")}</h2><div class="card"><div class="onb-t">
+     ${[["rec",t("Treniruotė"),t("Žymite metimus. Galite treniruotis keliese ir keistis po metimo, rungties ar linijos.")],
+       ["stats",t("Statistika"),t("Progresas, silpniausios vietos, klaidų kryptys, tikslas ir savaitės ataskaita.")],
+       ["note",t("Užrašai"),t("Raktiniai žodžiai, ritualas, planas „jei nesiseka“ ir įrašai po treniruočių.")],
+       ["hist",t("Istorija"),t("Visos treniruotės ir varžybos – galite peržiūrėti, tęsti ar ištrinti.")],
+       ["players",t("Žaidėjai"),t("Iki 4 žaidėjų viename telefone.")]].map(([ic,n,d])=>`<div class="onb-r"><span class="onb-ic">${IC[ic]}</span><div><b>${n}</b><br><span class="small ink2">${d}</span></div></div>`).join("")}
+     <div class="onb-r"><span class="onb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg></span><div><b>${t("Treneris Karo")}</b><br><span class="small ink2">${t("Burbuliukas apačioje dešinėje – paklauskite, kas nesiseka ir ką treniruoti.")}</span></div></div>
+    </div></div><div class="banner"><span>${t("Duomenys saugomi tik šiame telefone – kartais pasidarykite atsarginę kopiją nustatymuose.")}</span></div>`;
+  else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
+     <li>${t("Žymite vienas varžybų serijas po 20 metimų.")}</li><li>${t("Pabaigoje matote statistiką: kur prarandate taškus ir kur krenta klaidos.")}</li><li>${t("Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo.")}</li></ul>
+     <p class="small ink2">${t("Pro versijoje – keli žaidėjai, istorija, progreso grafikai, užrašai ir treneris Karo. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;
+  else b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspauskite „Pradėti varžybas“ ir žymėkite pirmą metimą."):t("Įrašykite žaidėjo vardą ir pradėkite pirmą treniruotę. Sėkmės ruošiantis!")}</p></div>`;
+  return `<div class="onb-dots" aria-label="${t("Žingsnis {n} iš {m}",{n:i+1,m:st.length})}">${st.map((_,j)=>`<i class="${j===i?"on":j<i?"done":""}"></i>`).join("")}</div>${b}
+   <div class="row onb-nav">${i>0?`<button class="btn ghost" data-act="onb" data-v="${i-1}">← ${t("Atgal")}</button>`:`<button class="btn ghost" data-act="onb-skip">${t("Praleisti")}</button>`}
+   <button class="btn" data-act="${i<st.length-1?"onb":"onb-skip"}" data-v="${i+1}" style="flex:1">${i<st.length-1?t("Toliau")+" →":t("Pradėti")}</button></div>`;
+}
 
 /* ----- Edition picker and free version ----- */
 const ED_FREE=["Vienas žaidėjas","Varžybų serija 5×4: taškai pagal FIPJP taisykles","Klaidų kryptys ir pataikymo būdas","Statistika varžybų pabaigoje","Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo"];
@@ -2331,6 +2376,7 @@ function viewSettings(){
    <div class="row"><button class="btn sm ghost" data-act="exp-json">${t("Atsarginė kopija (JSON)")}</button><button class="btn sm ghost" data-act="exp-csv">${t("Visi metimai (CSV)")}</button><button class="btn sm ghost" data-act="imp">${t("Įkelti iš kopijos")}</button></div>
    ${S.msg?`<p class="small">${esc(S.msg)}</p>`:""}
   </div>`;
+  h+=`<div class="card"><h2>${t("Pristatymas")}</h2><p class="small ink2">${t("Trumpai apie tai, kaip naudotis programėle.")}</p><button class="btn ghost" data-act="onb-show">${t("Peržiūrėti pristatymą")}</button></div>`;
   h+=`<div class="card"><h2>${t("Taisyklės")}</h2><p class="small ink2">${t("Kaip išdėstomos rungtys ir kaip skaičiuojami taškai – su paveikslėliais.")}</p><button class="btn ghost" data-act="rules">${t("Taisyklės ir taškų skaičiavimas")}</button></div>`;
   return h;
 }
@@ -2436,7 +2482,7 @@ document.addEventListener("click",e=>{
     case"g-save":saveGoal(v);break;
     case"g-del":{const p=S.players.find(x=>x.id===v);if(p){delete p.goal;S.goalEdit=null;savePlayer(p);render();}break;}
     case"g-drill":{if(active()){toast(t("Pirmiausia baikite dabartinę treniruotę"));S.view="rec";lsSet("tdp-view","rec");render();break;}S.nf.pids=[v];S.nf.mode="drill";S.nf.kind="train";S.nf.preCur={a:+b.dataset.a,d:+b.dataset.d};S.view="rec";lsSet("tdp-view","rec");render();window.scrollTo(0,0);toast(t("Pratimas paruoštas – {a} rungtis, {d} m. Paspauskite „Pradėti“.",{a:b.dataset.a,d:b.dataset.d}));break;}
-    case"ed-pick":S.ed=v;lsSet("tdp-edition",v);S.pending=null;S.editing=false;S.coachOpen=false;
+    case"ed-pick":if(!lsGet("tdp-onb-done",false)&&!S.players.length&&!S.sessions.length)S.onb=0;S.ed=v;lsSet("tdp-edition",v);S.pending=null;S.editing=false;S.coachOpen=false;
       if(v==="pro"&&S.activeId){const a=S.sessions.find(x=>x.id===S.activeId);if(a&&a.mode==="full"){S.cur=nextEmpty(a,curSeries(a),null)||{a:1,d:6};}}
       if(v==="free"&&S.fs&&!S.fs.done){S.cur=nextEmpty(S.fs,curSeries(S.fs),null)||{a:1,d:6};}
       render();window.scrollTo(0,0);break;
@@ -2496,6 +2542,9 @@ document.addEventListener("click",e=>{
     case"pl-del":S.confirmPl=v;render();break;
     case"pl-del-no":S.confirmPl=null;render();break;
     case"pl-del-yes":{const nm=playerName(v);S.confirmPl=null;deletePlayer(v).then(()=>{toast(t("Ištrinta: {n}",{n:nm}));render();});break;}
+    case"onb":S.onb=+v;render();window.scrollTo(0,0);break;
+    case"onb-skip":S.onb=null;lsSet("tdp-onb-done",true);render();window.scrollTo(0,0);break;
+    case"onb-show":S.onb=0;render();window.scrollTo(0,0);break;
     case"rules":S.rules=!S.rules;render();window.scrollTo(0,0);break;
     case"settings":if(isFree()){S.freeSet=!S.freeSet;}else{if(S.view==="settings"){S.view=S.prevView||"rec";}else{S.prevView=S.view;S.view="settings";}lsSet("tdp-view",S.view);}render();window.scrollTo(0,0);break;
     case"exp-json":doExport("json");break;
