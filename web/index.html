@@ -114,6 +114,9 @@ textarea{min-height:64px;resize:vertical}
 .ms-r>span:nth-child(2){display:block}.ms-r>span:nth-child(2)::first-letter{text-transform:uppercase}
 .ms-v{font-family:var(--f-cond);font-weight:700;font-size:18px}
 .ms-r.ok .ms-v{color:var(--accent-strong)}
+.tapc{cursor:pointer}
+.tapc:active{transform:scale(.995)}
+.pe{box-shadow:var(--shadow),inset 0 0 0 2px var(--accent)}
 .gsel{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px}
 .gsel .chip{min-height:28px;padding:3px 10px;font-size:12px}
 .banner.rec{background:linear-gradient(90deg,var(--accent-soft),var(--surface-2))}
@@ -898,7 +901,7 @@ function render(){
     app.innerHTML=h;$("#nav").innerHTML="";tickTimer();renderCoach();return;
   }
   let h="";
-  h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Knygelė"),players:t("Žaidėjai"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:6px">${langSw()}${gearBtn(S.view==="settings")}</div><div class="row" style="gap:6px">${edBadge()}${S.store==="pending"?`<span class="status"><span class="dot"></span>${t("Jungiamasi…")}</span>`:statusHtml()}</div></div></header>`;
+  h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Žaidėjai"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:6px">${langSw()}${gearBtn(S.view==="settings")}</div><div class="row" style="gap:6px">${edBadge()}${S.store==="pending"?`<span class="status"><span class="dot"></span>${t("Jungiamasi…")}</span>`:statusHtml()}</div></div></header>`;
   if(S.store!=="pending"&&S.view!=="players"&&S.view!=="settings"&&S.view!=="note"&&!(S.view==="rec"&&active()))h+=backupBanner();
   if(S.store==="pending"){h+=`<div class="card"><p class="muted">${t("Kraunami duomenys…")}</p></div>`;}
   else if(S.view==="rec")h+=viewRec();
@@ -914,7 +917,7 @@ function render(){
   renderCoach();
 }
 function renderNav(){
-  const items=[["rec",t("Treniruotė")],["stats",t("Statistika")],["note",t("Knygelė")],["hist",t("Istorija")],["players",t("Žaidėjai")]];
+  const items=[["rec",t("Treniruotė")],["stats",t("Statistika")],["note",t("Užrašai")],["hist",t("Istorija")],["players",t("Žaidėjai")]];
   $("#nav").innerHTML=items.map(([k,l])=>`<button data-act="nav" data-v="${k}" ${S.view===k?'aria-current="page"':""}>${IC[k]}<span>${l}</span></button>`).join("");
 }
 function chip(act,val,label,on,extra){return `<button class="chip" data-act="${act}" data-v="${esc(val)}" aria-pressed="${on?"true":"false"}"${extra||""}>${esc(label)}</button>`;}
@@ -1377,7 +1380,7 @@ function scoreLeg(k){const m={T:'<circle cx="8" cy="8" r="6" fill="var(--surface
 
 /* ----- Edition picker and free version ----- */
 const ED_FREE=["Vienas žaidėjas","Varžybų serija 5×4: taškai pagal FIPJP taisykles","Klaidų kryptys ir pataikymo būdas","Statistika varžybų pabaigoje","Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo"];
-const ED_PRO=["Iki 4 žaidėjų, keitimasis po metimo ar rungties","Treniruotės, pratimai ir varžybos","Visa istorija ir progreso grafikai","Pastebėjimai: silpniausios vietos ir klaidų dėsningumai","Varžybų užrašų knygelė ir pasiruošimas","Virtualus treneris Karo","Rekordai, savaitės tikslas ir atsarginės kopijos"];
+const ED_PRO=["Iki 4 žaidėjų, keitimasis po metimo ar rungties","Treniruotės, pratimai ir varžybos","Visa istorija ir progreso grafikai","Pastebėjimai: silpniausios vietos ir klaidų dėsningumai","Varžybų užrašai ir pasiruošimas","Virtualus treneris Karo","Rekordai, savaitės tikslas ir atsarginės kopijos"];
 function edCard(k,title,price,items,cta){
   return `<section class="card edc ${k}"><div class="row between"><h2>${title}</h2><span class="edp">${price}</span></div>
    <ul class="edl">${items.map(i=>`<li>${t(i)}</li>`).join("")}</ul>
@@ -1679,7 +1682,7 @@ function viewNote(){
   let h=`<div class="seg" role="tablist">${[["plan",t("Mano planas")],["log",t("Įrašai")],["pre",t("Prieš varžybas")]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="nt-tab" data-v="${k}">${l}</button>`).join("")}</div>`;
   const pl=activePlayers();
   if(pl.length>1)h+=`<div class="chips">${pl.map(x=>chip("nt-p",x.id,x.name,x.id===p.id)).join("")}</div>`;
-  if(tab==="plan")h+=S.planEdit?planEditor(p):planView(p);
+  if(tab==="plan")h+=planView(p);
   else if(tab==="log")h+=logView(p);
   else h+=preView(p);
   return h;
@@ -1687,33 +1690,36 @@ function viewNote(){
 function planView(p){
   const pl=planOf(p);let h="";
   if(!planHas(p))h+=`<div class="banner"><span>${t("Čia susirašykite, kas jums padeda susikaupti ir ką daryti, kai nesiseka. Prieš varžybas viską matysite viename ekrane.")}</span></div>`;
-  h+=`<div class="card"><div class="row between"><h2>${t("Raktiniai žodžiai")}</h2><button class="btn sm ghost" data-act="pl-edit">${t("Redaguoti")}</button></div>
+  const ed=(sec,has)=>`<button class="btn sm ghost" data-act="pl-sec" data-v="${sec}">${has?t("Keisti"):t("Rašyti")}</button>`;
+  const sec=S.planSec&&S.planEdit?S.planSec:null;
+  if(sec==="cues")h+=edCues(S.planEdit);else
+  h+=`<div class="card tapc" data-act="pl-sec" data-v="cues" role="button" tabindex="0"><div class="row between"><h2>${t("Raktiniai žodžiai")}</h2>${ed("cues",pl.cues.length)}</div>
    ${pl.cues.length?`<div class="cues">${pl.cues.map(c=>`<span class="cue">${esc(c)}</span>`).join("")}</div>`:`<p class="muted small">${t("Dar nėra. Pvz.: „Ranka arti kūno“, „Žiūriu į taikinio viršų“.")}</p>`}
    <p class="small muted">${t("3–5 trumpos frazės. Daugiau nebepadeda.")}</p></div>`;
-  h+=`<div class="card"><div class="row between"><h2>${t("Ritualas prieš metimą")}</h2><span class="small muted">${t("≈ 15 s")}</span></div>
+  if(sec==="rit")h+=edRit(S.planEdit);else
+  h+=`<div class="card tapc" data-act="pl-sec" data-v="rit" role="button" tabindex="0"><div class="row between"><h2>${t("Ritualas prieš metimą")}</h2>${ed("rit",pl.ritual.length)}</div>
    ${pl.ritual.length?`<ol class="ritual">${pl.ritual.map((r,i)=>`<li><span class="rn">${i+1}</span><span>${esc(r)}</span></li>`).join("")}</ol>`:`<p class="muted small">${t("Dar nėra. Pvz.: pėdos apskritime, du ramūs įkvėpimai, žvilgsnis į taikinį, metimas.")}</p>`}
-   <p class="small muted">${t("Toks pat kiekvieną kartą – treniruotėje ir varžybose.")}</p></div>`;
-  h+=`<div class="card"><h2>${t("Jei nesiseka")}</h2>
+   <p class="small muted">${t("Toks pat kiekvieną kartą – treniruotėje ir varžybose.")} ${t("≈ 15 s")}</p></div>`;
+  if(sec==="ifs")h+=edIfs(S.planEdit);else
+  h+=`<div class="card tapc" data-act="pl-sec" data-v="ifs" role="button" tabindex="0"><div class="row between"><h2>${t("Jei nesiseka")}</h2>${ed("ifs",pl.ifs.length)}</div>
    ${pl.ifs.length?`<div class="ifs">${pl.ifs.map(x=>`<div class="ifrow"><div class="row between" style="gap:8px"><span class="label">${esc(x.w)}</span>${x.src==="stat"?`<span class="tag stat">${t("Iš statistikos")}</span>`:""}</div><span>${esc(x.t)}</span></div>`).join("")}</div>`:`<p class="muted small">${t("Dar nėra. Pvz.: „2 nepataikymai iš eilės → žingsnis atgal, iškvepiu, ritualas iš naujo“.")}</p>`}</div>`;
   const sug=planSuggestions(p);
   if(sug.length)h+=`<div class="card"><h3>${t("Pasiūlymai pagal jūsų statistiką")}</h3><p class="small ink2">${t("Pagal paskutinių 90 dienų klaidas. Pridėkite, jei tinka.")}</p>
    ${sug.map((s,i)=>`<div class="row between ifrow"><div class="stack" style="gap:2px"><span class="label">${esc(s.w)}</span><span>${esc(s.t)}</span></div><button class="btn sm ghost" data-act="sug-add" data-v="${i}">${t("Pridėti")}</button></div>`).join("")}</div>`;
   return h;
 }
-function planEditor(p){
-  const d=S.planEdit;
+function edCues(d){
   const cues=d.cues.length<5?d.cues.concat(Array(Math.max(1,3-d.cues.length)).fill("")).slice(0,5):d.cues;
-  return `<div class="card"><h2>${t("Raktiniai žodžiai")}</h2>
+  return `<div class="card pe"><h2>${t("Raktiniai žodžiai")}</h2>
    ${cues.map((c,i)=>`<input type="text" id="pe-cue-${i}" value="${esc(c)}" placeholder="${t("Raktinė frazė")}" maxlength="40">`).join("")}
-   ${cues.length<5?`<button class="btn sm ghost" data-act="pl-addrow" data-k="cue">${t("+ Pridėti frazę")}</button>`:""}</div>
-   <div class="card"><h2>${t("Ritualas prieš metimą")}</h2>
-   ${d.ritual.map((r,i)=>`<div class="row" style="gap:6px;flex-wrap:nowrap"><span class="rn">${i+1}</span><input type="text" id="pe-rit-${i}" value="${esc(r)}" placeholder="${t("Žingsnis")}" maxlength="60" style="flex:1;min-width:0"><button class="btn sm ghost" data-act="pl-delrow" data-k="rit" data-i="${i}" aria-label="${t("Pašalinti")}">✕</button></div>`).join("")}
-   ${d.ritual.length<6?`<button class="btn sm ghost" data-act="pl-addrow" data-k="rit">${t("+ Pridėti žingsnį")}</button>`:""}</div>
-   <div class="card"><h2>${t("Jei nesiseka")}</h2>
-   ${d.ifs.map((x,i)=>`<div class="ifrow stack"><input type="text" id="pe-ifw-${i}" value="${esc(x.w)}" placeholder="${t("Kai… (pvz. 2 nepataikymai iš eilės)")}" maxlength="60"><input type="text" id="pe-ift-${i}" value="${esc(x.t)}" placeholder="${t("Tada… (ką darau)")}" maxlength="90"><button class="btn sm ghost" data-act="pl-delrow" data-k="if" data-i="${i}">${t("Pašalinti")}</button></div>`).join("")}
-   ${d.ifs.length<6?`<button class="btn sm ghost" data-act="pl-addrow" data-k="if">${t("+ Pridėti situaciją")}</button>`:""}</div>
-   <div class="row"><button class="btn" data-act="pl-save" style="flex:2">${t("Išsaugoti")}</button><button class="btn ghost" data-act="pl-cancel" style="flex:1">${t("Atšaukti")}</button></div>`;
+   ${cues.length<5?`<button class="btn sm ghost" data-act="pl-addrow" data-k="cue">${t("+ Pridėti frazę")}</button>`:""}<p class="small muted">${t("3–5 trumpos frazės. Daugiau nebepadeda.")}</p><div class="row"><button class="btn" data-act="pl-save" style="flex:2">${t("Išsaugoti")}</button><button class="btn ghost" data-act="pl-cancel" style="flex:1">${t("Atšaukti")}</button></div></div>`;
 }
+function edRit(d){return `<div class="card pe"><h2>${t("Ritualas prieš metimą")}</h2>
+   ${d.ritual.map((r,i)=>`<div class="row" style="gap:6px;flex-wrap:nowrap"><span class="rn">${i+1}</span><input type="text" id="pe-rit-${i}" value="${esc(r)}" placeholder="${t("Žingsnis")}" maxlength="60" style="flex:1;min-width:0"><button class="btn sm ghost" data-act="pl-delrow" data-k="rit" data-i="${i}" aria-label="${t("Pašalinti")}">✕</button></div>`).join("")}
+   ${d.ritual.length<6?`<button class="btn sm ghost" data-act="pl-addrow" data-k="rit">${t("+ Pridėti žingsnį")}</button>`:""}<div class="row"><button class="btn" data-act="pl-save" style="flex:2">${t("Išsaugoti")}</button><button class="btn ghost" data-act="pl-cancel" style="flex:1">${t("Atšaukti")}</button></div></div>`;}
+function edIfs(d){return `<div class="card pe"><h2>${t("Jei nesiseka")}</h2>
+   ${d.ifs.map((x,i)=>`<div class="ifrow stack"><input type="text" id="pe-ifw-${i}" value="${esc(x.w)}" placeholder="${t("Kai… (pvz. 2 nepataikymai iš eilės)")}" maxlength="60"><input type="text" id="pe-ift-${i}" value="${esc(x.t)}" placeholder="${t("Tada… (ką darau)")}" maxlength="90"><button class="btn sm ghost" data-act="pl-delrow" data-k="if" data-i="${i}">${t("Pašalinti")}</button></div>`).join("")}
+   ${d.ifs.length<6?`<button class="btn sm ghost" data-act="pl-addrow" data-k="if">${t("+ Pridėti situaciją")}</button>`:""}<div class="row"><button class="btn" data-act="pl-save" style="flex:2">${t("Išsaugoti")}</button><button class="btn ghost" data-act="pl-cancel" style="flex:1">${t("Atšaukti")}</button></div></div>`;}
 function collectPlan(){
   const d=S.planEdit;if(!d)return;
   d.cues=d.cues.length<5?d.cues.concat(Array(Math.max(1,3-d.cues.length)).fill("")).slice(0,5):d.cues;
@@ -1721,10 +1727,11 @@ function collectPlan(){
   d.ritual=d.ritual.map((r,i)=>{const el=$("#pe-rit-"+i);return el?el.value:r;});
   d.ifs=d.ifs.map((x,i)=>{const a=$("#pe-ifw-"+i),b=$("#pe-ift-"+i);return{w:a?a.value:x.w,t:b?b.value:x.t,src:x.src};});
 }
+function savePlanQuiet(p){const d=S.planEdit;if(!d)return;p.plan={cues:d.cues.map(x=>x.trim()).filter(Boolean).slice(0,5),ritual:d.ritual.map(x=>x.trim()).filter(Boolean),ifs:d.ifs.map(x=>({w:x.w.trim(),t:x.t.trim(),src:x.src||""})).filter(x=>x.w||x.t)};savePlayer(p);}
 function savePlan(){
   collectPlan();const p=notePlayer();if(!p||!S.planEdit)return;const d=S.planEdit;
   p.plan={cues:d.cues.map(x=>x.trim()).filter(Boolean).slice(0,5),ritual:d.ritual.map(x=>x.trim()).filter(Boolean),ifs:d.ifs.map(x=>({w:x.w.trim(),t:x.t.trim(),src:x.src||""})).filter(x=>x.w||x.t)};
-  S.planEdit=null;savePlayer(p);toast(t("Planas išsaugotas"));render();
+  S.planEdit=null;S.planSec=null;savePlayer(p);toast(t("Išsaugota"));render();
 }
 /* reflection */
 function scoreInfo(s){
@@ -1896,7 +1903,7 @@ function renderCoach(){
   document.body.classList.toggle("cp-lock",!!S.coachOpen);
   if(!S.coachOpen){root.innerHTML=hideFab?"":`<button class="fab" data-act="co-open" aria-label="${t("Virtualus treneris")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg></button>`;return;}
   const p=coachPlayer();const busy=p&&S.coachBusy===p.id;const chat=p?chatOf(p.id):[];
-  let body=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Labas! Aš Karo, tavo DI treneris. Pažiūriu į tavo statistiką ir knygelę ir padedu suprasti, kas nesiseka ir ką treniruoti. Kuo galiu padėti?")}<p class="cp-note">${t("Atsakymus kuria dirbtinis intelektas – vertink juos kritiškai. Tavo metimų jis nemato.")}</p></div></div>`;
+  let body=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Labas! Aš Karo, tavo DI treneris. Pažiūriu į tavo statistiką ir užrašus ir padedu suprasti, kas nesiseka ir ką treniruoti. Kuo galiu padėti?")}<p class="cp-note">${t("Atsakymus kuria dirbtinis intelektas – vertink juos kritiškai. Tavo metimų jis nemato.")}</p></div></div>`;
   if(!p)body+=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Pirmiausia pridėk žaidėją skiltyje „Treniruotė“ – tada galėsiu pažiūrėti į tavo rezultatus.")}</div></div>`;
   body+=chat.map(m=>m.r==="u"?`<div class="cm me"><div class="msg me">${esc(m.c).replace(/\n/g,"<br>")}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${fmtCoach(m.c)}</div></div>`).join("");
   if(busy)body+=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co typing"><span></span><span></span><span></span><span class="sr">${t("Treneris rašo…")}</span></div></div>`;
@@ -2385,8 +2392,11 @@ document.addEventListener("click",e=>{
     case"nav":S.view=v;lsSet("tdp-view",v);S.msg="";S.reflectId=null;S.reflectQ=[];S.rd=null;S.preFromStart=false;S.planEdit=null;render();window.scrollTo(0,0);break;
     case"nt-tab":{const ci=$("#co-in");if(ci)S.coachDraft=ci.value;}S.coachErr="";S.noteTab=v;S.planEdit=null;S.preFromStart=false;render();window.scrollTo(0,0);break;
     case"nt-p":{const ci=$("#co-in");if(ci)S.coachDraft=ci.value;}S.coachErr="";S.noteP=v;S.planEdit=null;render();break;
-    case"pl-edit":{const p=notePlayer();if(p){S.planEdit=clone(planOf(p));render();}break;}
-    case"pl-cancel":S.planEdit=null;render();break;
+    case"pl-edit":
+    case"pl-sec":{const p=notePlayer();if(!p)break;if(S.planSec&&S.planEdit){collectPlan();savePlanQuiet(p);}S.planEdit=clone(planOf(p));S.planSec=v||"cues";
+      const pd=S.planEdit;if(S.planSec==="rit"&&!pd.ritual.length)pd.ritual.push("","","");if(S.planSec==="ifs"&&!pd.ifs.length)pd.ifs.push({w:"",t:"",src:""});
+      render();setTimeout(()=>{const ins=[...document.querySelectorAll(".pe input")];const f=ins.find(x=>!x.value)||ins[0];if(f){f.focus();f.scrollIntoView({block:"center",behavior:"smooth"});}},30);break;}
+    case"pl-cancel":S.planEdit=null;S.planSec=null;render();break;
     case"pl-save":savePlan();break;
     case"pl-addrow":{collectPlan();const d=S.planEdit;if(!d)break;const k=b.dataset.k;if(k==="cue"&&d.cues.length<5)d.cues.push("");else if(k==="rit")d.ritual.push("");else if(k==="if")d.ifs.push({w:"",t:"",src:""});render();break;}
     case"pl-delrow":{collectPlan();const d=S.planEdit;if(!d)break;const i=+b.dataset.i;if(b.dataset.k==="rit")d.ritual.splice(i,1);else d.ifs.splice(i,1);render();break;}
