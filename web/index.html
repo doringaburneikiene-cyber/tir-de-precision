@@ -114,6 +114,7 @@ textarea{min-height:64px;resize:vertical}
 .ms-r>span:nth-child(2){display:block}.ms-r>span:nth-child(2)::first-letter{text-transform:uppercase}
 .ms-v{font-family:var(--f-cond);font-weight:700;font-size:18px}
 .ms-r.ok .ms-v{color:var(--accent-strong)}
+.av-img{overflow:hidden;background:var(--surface-2)}.av-img img{width:100%;height:100%;object-fit:cover;display:block}
 .av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;flex:none;font-weight:700;font-family:var(--f-cond);line-height:1}
 .avb{border:0;background:none;padding:0;border-radius:50%;cursor:pointer}
 .avb[aria-pressed="true"] .av{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--accent-strong)}
@@ -1403,8 +1404,6 @@ function scoreLeg(k){const m={T:'<circle cx="8" cy="8" r="6" fill="var(--surface
 
 /* ----- Avatars ----- */
 const AV_IC={
- beret:'<path d="M3.2 8.6c.4-2.9 4-4.9 8.6-4.9 4.4 0 7.9 1.7 8 4 .1 1.1-.7 1.7-2 1.8L5 9.9c-1.3 0-1.9-.5-1.8-1.3z" fill="currentColor"/><path d="M12.6 3.8l.9-1.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.9 10.6v2.6a6.1 6.1 0 0 0 12.2 0v-2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="9.5" cy="12.9" r="1.05" fill="currentColor"/><circle cx="14.5" cy="12.9" r="1.05" fill="currentColor"/><path d="M12 16.1c-1.2-1.2-3.6-1.4-5 .2 1.2 1.3 3.5 1.2 5-.2zm0 0c1.2-1.2 3.6-1.4 5 .2-1.2 1.3-3.5 1.2-5-.2z" fill="currentColor"/>',
- pinup:'<path d="M3.8 13.2c-.5-5.3 3-9.2 8.2-9.2s8.7 3.9 8.2 9.2c-.3 2.7-1.6 4.6-2.8 5.6H6.6c-1.2-1-2.5-2.9-2.8-5.6z" fill="#000" fill-opacity=".32"/><ellipse cx="12" cy="13.6" rx="5" ry="5.9" fill="currentColor"/><path d="M7 11.2c.7-2 2.7-3 5-3s4.3 1 5 3c-1.3-.7-2.8-1-5-1s-3.7.3-5 1z" fill="#000" fill-opacity=".45"/><path d="M5 9.4C5.6 5.8 8.4 3.9 12 3.9s6.4 1.9 7 5.5C16.9 8.5 14.5 8.1 12 8.1S7.1 8.5 5 9.4z" fill="currentColor"/><circle cx="8.6" cy="7.1" r=".62" fill="#D3263F"/><circle cx="11.2" cy="5.6" r=".62" fill="#D3263F"/><circle cx="14.2" cy="6.1" r=".62" fill="#D3263F"/><circle cx="16.4" cy="7.6" r=".58" fill="#D3263F"/><circle cx="12.4" cy="7.4" r=".52" fill="#D3263F"/><path d="M12 4.1L8.3 1.2 7.8 5.3zM12 4.1l3.7-2.9.5 4.1z" fill="currentColor"/><circle cx="12" cy="4.1" r="1.1" fill="currentColor"/><path d="M9 13.3c.6.6 1.5.6 2.1 0M12.9 13.3c.6.6 1.5.6 2.1 0" stroke="#000" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M10.5 16.3c1 .45 2 .45 3 0-.4 1.2-2.6 1.2-3 0z" fill="#D3263F"/><circle cx="14.8" cy="15.3" r=".38" fill="#000" fill-opacity=".7"/>',
  boule:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9.5c4.5 1.8 9.5 1.8 14 0M5 14.5c4.5-1.8 9.5-1.8 14 0" fill="none" stroke="currentColor" stroke-width="1.6"/>',
  trio:'<circle cx="12" cy="8.2" r="3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="7.6" cy="15.6" r="3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16.4" cy="15.6" r="3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="20.6" r="1.4" fill="currentColor"/>',
  jack:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.5"/><circle cx="12" cy="12" r="4.2" fill="currentColor"/>',
@@ -1418,18 +1417,20 @@ const AV_IC={
  bolt:'<path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z" fill="currentColor"/>',
  crown:'<path d="M4 8l4 3.5L12 5l4 6.5L20 8l-1.6 9H5.6z" fill="currentColor"/><path d="M6 20h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
 };
-const AV_BIG={beret:.86,pinup:.88,trio:.74,cicada:.72,pastis:.7,measure:.72};
+const AV_BIG={trio:.74,cicada:.72,pastis:.7,measure:.72};
+const AV_IMG={mec:"av/mec.webp",pana:"av/pana.webp",love:"av/love.webp",burst:"av/burst.svg"};
 const AV_COL=["#12A6A1","#C2577F","#4F8A6B","#D49A12","#3B6FD8","#7A5AC8","#D2603A","#5B6773"];
 function avApply(o,b){const c=b.dataset.c,i=b.dataset.i;
-  if(c!=null&&c!==undefined&&c!==""){o.av=o.av?{i:o.av.i,c:+c}:{i:"boule",c:+c};return;}
+  if(c!=null&&c!==undefined&&c!==""){o.av=o.av&&!AV_IMG[o.av.i]?{i:o.av.i,c:+c}:{i:"boule",c:+c};return;}
   if(i==="")o.av=null;else o.av={i,c:o.av&&o.av.c!=null?o.av.c:0};}
 function initials(n){return String(n||"?").trim().split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase()||"?";}
-function avatarHtml(p,sz){sz=sz||32;const a=p&&p.av;const col=a?AV_COL[a.c%AV_COL.length]:"var(--line-2)";
+function avatarHtml(p,sz){sz=sz||32;const a=p&&p.av;
+  if(a&&AV_IMG[a.i])return `<span class="av av-img" style="width:${sz}px;height:${sz}px" aria-hidden="true"><img src="${AV_IMG[a.i]}" alt="" width="${sz}" height="${sz}" loading="lazy" decoding="async"></span>`;const col=a?AV_COL[a.c%AV_COL.length]:"var(--line-2)";
   const inner=a&&a.i&&AV_IC[a.i]?`<svg viewBox="0 0 24 24" width="${Math.round(sz*(AV_BIG[a.i]||.62))}" height="${Math.round(sz*(AV_BIG[a.i]||.62))}" aria-hidden="true">${AV_IC[a.i]}</svg>`:`<span style="font-size:${Math.round(sz*.4)}px">${esc(initials(p&&p.name))}</span>`;
   return `<span class="av" style="width:${sz}px;height:${sz}px;background:${col};color:${a?"#fff":"var(--ink-2)"}" aria-hidden="true">${inner}</span>`;}
 function avPicker(cur,act,id){cur=cur||{};const c=cur.c==null?0:cur.c;
-  return `<div class="avp"><div class="avp-ic">${chipAv(act,id,{name:"",av:null},!cur.i,"")}${Object.keys(AV_IC).map(k=>chipAv(act,id,{av:{i:k,c}},cur.i===k,k)).join("")}</div>
-   <div class="avp-col">${AV_COL.map((x,i)=>`<button class="avc" data-act="${act}" data-v="${id}" data-c="${i}" aria-pressed="${c===i}" aria-label="${t("Spalva")} ${i+1}" style="background:${x}"></button>`).join("")}</div></div>`;}
+  return `<div class="avp"><div class="avp-ic">${chipAv(act,id,{name:"",av:null},!cur.i,"")}${[...Object.keys(AV_IMG),...Object.keys(AV_IC)].map(k=>chipAv(act,id,{av:{i:k,c}},cur.i===k,k)).join("")}</div>
+   ${AV_IMG[cur.i]?"":`<div class="avp-col">${AV_COL.map((x,i)=>`<button class="avc" data-act="${act}" data-v="${id}" data-c="${i}" aria-pressed="${c===i}" aria-label="${t("Spalva")} ${i+1}" style="background:${x}"></button>`).join("")}</div>`}</div>`;}
 function chipAv(act,id,p,on,k){return `<button class="avb" data-act="${act}" data-v="${id}" data-i="${k}" aria-pressed="${on}" aria-label="${k||t("Raidės")}">${k?avatarHtml(p,40):`<span class="av" style="width:40px;height:40px;background:var(--line-2);color:var(--ink-2)"><span style="font-size:14px">Aa</span></span>`}</button>`;}
 
 /* ----- Onboarding ----- */
