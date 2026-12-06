@@ -2,6 +2,17 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Spalva": "Colour",
+  "Raidės": "Initials",
+  "Kas treniruosis?": "Who will be training?",
+  "Vardas": "Name",
+  "Pvz. Almantas": "e.g. Alex",
+  "Kategorija (neprivaloma)": "Category (optional)",
+  "Pagal ją programėlė palygins jūsų rezultatus su vyrų ar moterų rekordais.": "The app uses it to compare your results with men's or women's records.",
+  "Avataras (neprivaloma)": "Avatar (optional)",
+  "Daugiau žaidėjų galėsite pridėti vėliau skiltyje „Žaidėjai“.": "You can add more players later under \"Players\".",
+  "Keisti avatarą": "Change avatar",
+  "Sėkmės ruošiantis!": "Good luck with your preparation!",
   "Sveiki! Pritaikykite programėlę sau": "Welcome! Make the app yours",
   "Pasirinkite spalvas ir teksto dydį. Visa tai vėliau galėsite pakeisti nustatymuose (krumpliaratis viršuje).": "Choose colours and text size. You can change all of this later in Settings (gear icon at the top).",
   "Taip atrodys rezultatai": "This is how results will look",
@@ -834,6 +845,17 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Spalva": "Couleur",
+  "Raidės": "Initiales",
+  "Kas treniruosis?": "Qui va s'entraîner ?",
+  "Vardas": "Prénom",
+  "Pvz. Almantas": "ex. Alex",
+  "Kategorija (neprivaloma)": "Catégorie (facultatif)",
+  "Pagal ją programėlė palygins jūsų rezultatus su vyrų ar moterų rekordais.": "L'application l'utilise pour comparer vos résultats aux records masculins ou féminins.",
+  "Avataras (neprivaloma)": "Avatar (facultatif)",
+  "Daugiau žaidėjų galėsite pridėti vėliau skiltyje „Žaidėjai“.": "Vous pourrez ajouter d'autres joueurs plus tard dans « Joueurs ».",
+  "Keisti avatarą": "Changer d'avatar",
+  "Sėkmės ruošiantis!": "Bonne préparation !",
   "Sveiki! Pritaikykite programėlę sau": "Bienvenue ! Personnalisez l'application",
   "Pasirinkite spalvas ir teksto dydį. Visa tai vėliau galėsite pakeisti nustatymuose (krumpliaratis viršuje).": "Choisissez les couleurs et la taille du texte. Vous pourrez tout changer plus tard dans les Réglages (roue dentée en haut).",
   "Taip atrodys rezultatai": "Voici à quoi ressembleront les résultats",
