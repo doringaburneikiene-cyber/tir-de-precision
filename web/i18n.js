@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Apie programėlę": "About the app",
+  "Tir de précision – petankės tikslaus šaudymo treniruočių programėlė.": "Tir de précision – a training app for pétanque precision shooting.",
+  "Sukūrė": "Made by",
   "Pro planas": "Pro plan",
   "Jūsų užrašyti duomenys niekur nedingsta – įsigijus planą viską vėl matysite.": "Your recorded data is not lost – once you get the plan you will see everything again.",
   "Pro funkcijoms reikia Pro plano.": "Pro features require the Pro plan.",
@@ -938,6 +941,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Apie programėlę": "À propos",
+  "Tir de précision – petankės tikslaus šaudymo treniruočių programėlė.": "Tir de précision – application d'entraînement au tir de précision à la pétanque.",
+  "Sukūrė": "Créé par",
   "Pro planas": "Formule Pro",
   "Jūsų užrašyti duomenys niekur nedingsta – įsigijus planą viską vėl matysite.": "Vos données ne sont pas perdues – avec la formule, vous retrouverez tout.",
   "Pro funkcijoms reikia Pro plano.": "Les fonctions Pro nécessitent la formule Pro.",

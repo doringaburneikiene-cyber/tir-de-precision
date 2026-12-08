@@ -136,6 +136,8 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
 .banner.warn{background:#FFF4D6;color:#5A4200}.offers{display:flex;flex-direction:column;gap:10px}.offer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}.offer .btn{flex:none}.linkb{border:0;background:none;padding:6px 0;color:var(--accent-strong);font-weight:600;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;text-align:left}
 .plan-on{display:flex;flex-direction:column;gap:4px}.lic-key{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.03em}.sr{position:absolute;left:-9999px}
+.about-by{display:flex;align-items:center;gap:12px}.maker-logo{height:auto;width:170px;max-width:60%}.about-by.foot{justify-content:center;margin-top:6px;opacity:.85}.about-by.foot .maker-logo{width:110px}
+:root[data-theme="dark"] .maker-logo{filter:invert(1)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .maker-logo{filter:invert(1)}}
 .onb-dots{display:flex;gap:6px;justify-content:center;margin:2px 0}
 .onb-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
 .onb-dots i.on{width:22px;border-radius:9px;background:var(--accent)}
@@ -1535,7 +1537,8 @@ function viewEdition(){
    ${edCard("free",t("Nemokama"),"0 €",ED_FREE,t("Pradėti nemokamai"))}
    ${edCard("pro",firstPlan()&&licCfg().paywall?esc(firstPlan().name):"Pro",licCfg().paywall?esc((firstPlan()||{}).price||""):`${t("testuojant – 0 €")}`,ED_PRO,t("Naudoti Pro"))}
    ${rulesBtn("block")}
-   <p class="small muted">${licCfg().paywall?esc(licCfg().howToBuy||""):t("Kol programėlė testuojama, abi versijos nemokamos.")}</p>`;
+   <p class="small muted">${licCfg().paywall?esc(licCfg().howToBuy||""):t("Kol programėlė testuojama, abi versijos nemokamos.")}</p>
+   <div class="about-by foot"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="120" height="55"></div>`;
 }
 function freeReset(){S.fs=null;lsSet("tdp-free-cur",null);S.pending=null;S.editing=false;S.ff={a:0,d:0};S.freeConfirm=false;render();window.scrollTo(0,0);}
 function freeStart(){
@@ -2479,6 +2482,9 @@ function viewHist(){
 const PALETTES=[["steel","Plienas",["#E7EBEE","#13202C","#12B5B0","#2A78D6"]],["rose","Rožė",["#ECE8EA","#2A1F26","#D0668F","#B84F7A"]],["sailor","Jūrininkas",["#FBF4E2","#2B3990","#E3C766","#E0322B"]]];
 function curPalette(){return document.documentElement.getAttribute("data-palette")||"steel";}
 function setPalette(v){lsSet("tdp-palette",v);if(v==="steel")document.documentElement.removeAttribute("data-palette");else document.documentElement.setAttribute("data-palette",v);render();}
+function aboutCard(){return `<div class="card about"><h2>${t("Apie programėlę")}</h2>
+  <p class="small ink2">${t("Tir de précision – petankės tikslaus šaudymo treniruočių programėlė.")}</p>
+  <div class="about-by"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="200" height="92"></div></div>`;}
 function themeCard(){
   const cur=curPalette();
   return `<div class="card"><h2>${t("Spalvos")}</h2><div class="pals">${PALETTES.map(([k,l,c])=>`<button class="pal" data-act="pal" data-v="${k}" aria-pressed="${cur===k}"><span class="sw" aria-hidden="true">${c.map(x=>`<i style="background:${x}"></i>`).join("")}</span>${t(l)}</button>`).join("")}</div>
@@ -2503,7 +2509,7 @@ function viewPlayers(){
 }
 function viewSettings(){
   let h=langCard()+themeCard();
-  if(isFree())return h;
+  if(isFree())return h+aboutCard();
   h+=planCard();
   h+=`<div class="card"><h2>${t("Duomenys")}</h2>
    <p class="small ink2">${S.store==="db"?t("Duomenys saugomi šios programėlės bendroje duomenų bazėje – juos mato ir gali pildyti visi, kuriems pasidalinta programėle (su „Contributor“ ar aukštesne teise)."):t("Duomenys saugomi tik šiame telefone. Kartą per savaitę ar po svarbios treniruotės pasidarykite atsarginę kopiją (JSON) ir išsisaugokite ją, pvz., el. pašte ar debesyje. Tą patį failą galite įkelti kitame telefone.")}</p>
@@ -2513,7 +2519,7 @@ function viewSettings(){
   </div>`;
   h+=`<div class="card"><h2>${t("Pristatymas")}</h2><p class="small ink2">${t("Trumpai apie tai, kaip naudotis programėle.")}</p><button class="btn ghost" data-act="onb-show">${t("Peržiūrėti pristatymą")}</button></div>`;
   h+=`<div class="card"><h2>${t("Taisyklės")}</h2><p class="small ink2">${t("Kaip išdėstomos rungtys ir kaip skaičiuojami taškai – su paveikslėliais.")}</p><button class="btn ghost" data-act="rules">${t("Taisyklės ir taškų skaičiavimas")}</button></div>`;
-  return h;
+  return h+aboutCard();
 }
 /* ---- planai ir licencijos ---- */
 let PRO_MAX=4;
