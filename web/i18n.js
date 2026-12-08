@@ -2,6 +2,17 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Profilis": "Profile",
+  "Žaidėjo vardas": "Player's name",
+  "Kas meta?": "Who's throwing?",
+  "Jūsų vardas, avataras ir paskyra. Kitus žaidėjus pridėsite pradėdami treniruotę.": "Your name, avatar and account. Add other players when you start a session.",
+  "Lytis": "Gender",
+  "Pakeisti vardą": "Change name",
+  "Paskyra ir nustatymai": "Account and settings",
+  "Kiti žaidėjai šiame telefone": "Other players on this phone",
+  "Tie, kurie treniravosi su jumis. Naujus pridėsite pradėdami treniruotę.": "Those who trained with you. Add new ones when you start a session.",
+  "tik šiai treniruotei": "this session only",
+  "Daugiau": "More",
   "treniruočių: {n}, šiame telefone: {m}": "sessions: {n}, on this phone: {m}",
   "žaidėjas dar neišsaugotas debesyje": "the player is not saved in the cloud yet",
   "Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.": "Your data is stored on your phone and in the cloud – sign in on another phone with the same e-mail to see everything.",
@@ -1063,6 +1074,17 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Profilis": "Profil",
+  "Žaidėjo vardas": "Prénom du joueur",
+  "Kas meta?": "Qui tire ?",
+  "Jūsų vardas, avataras ir paskyra. Kitus žaidėjus pridėsite pradėdami treniruotę.": "Votre prénom, avatar et compte. Ajoutez d'autres joueurs en commençant une séance.",
+  "Lytis": "Sexe",
+  "Pakeisti vardą": "Modifier le prénom",
+  "Paskyra ir nustatymai": "Compte et réglages",
+  "Kiti žaidėjai šiame telefone": "Autres joueurs sur ce téléphone",
+  "Tie, kurie treniravosi su jumis. Naujus pridėsite pradėdami treniruotę.": "Ceux qui se sont entraînés avec vous. Ajoutez-en en commençant une séance.",
+  "tik šiai treniruotei": "cette séance seulement",
+  "Daugiau": "Plus",
   "treniruočių: {n}, šiame telefone: {m}": "séances : {n}, sur ce téléphone : {m}",
   "žaidėjas dar neišsaugotas debesyje": "le joueur n'est pas encore enregistré dans le cloud",
   "Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.": "Vos données sont stockées sur le téléphone et dans le cloud – connectez-vous sur un autre téléphone avec le même e-mail pour tout retrouver.",
