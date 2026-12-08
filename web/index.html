@@ -125,6 +125,9 @@ textarea{min-height:64px;resize:vertical}
 .avc[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink)}
 .avedit{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:var(--surface-2);margin:4px 0}
 .pd-col .av{margin-bottom:4px}
+.qn{display:flex;flex-direction:column;gap:10px;margin-top:10px}.qn textarea{width:100%;min-height:72px}
+.nrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ntx{white-space:pre-wrap;overflow-wrap:anywhere}
+.remind{border:2px solid var(--accent-strong)}.rm-blk{display:flex;flex-direction:column;gap:6px}.rm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .onb-dots{display:flex;gap:6px;justify-content:center;margin:2px 0}
 .onb-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
 .onb-dots i.on{width:22px;border-radius:9px;background:var(--accent)}
@@ -1022,8 +1025,9 @@ function viewActive(s){
   const k=curSeries(s);
   if(s.mode==="full"&&!S.editing&&S.pending==null&&findShot(s,k,S.cur.a,S.cur.d)>=0){const n=nextEmpty(s,k,S.cur);if(n)S.cur=n;}
   let h=isFree()?"":switcherHtml(s);
+  if(!isFree()&&S.remind)h+=remindHtml();
   h+=`<div class="card"><div class="row between"><div><span class="small muted">${dateLt(s.date)} · ${KIND[s.kind]||""}</span></div>
-     <div class="row" style="gap:6px"><button class="btn sm ghost" data-act="undo" ${groupSessions().some(x=>x.shots.length)?"":"disabled"}>${t("Atšaukti")}</button><button class="btn sm ghost" data-act="end">${t("Baigti")}</button></div></div>`;
+     <div class="row" style="gap:6px">${isFree()?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}<button class="btn sm ghost" data-act="undo" ${groupSessions().some(x=>x.shots.length)?"":"disabled"}>${t("Atšaukti")}</button><button class="btn sm ghost" data-act="end">${t("Baigti")}</button></div></div>${S.qn&&S.qn.where==="rec"?qnForm():""}`;
   if(s.mode==="full"){
     const sh=seriesShots(s,k);const sum=sh.reduce((x,y)=>x+y.p,0);
     h+=`<div class="score-head"><div><span class="label">${isFree()?"":esc(playerName(s.playerId))+" · "}${t("serija {n}",{n:k+1})}</span><div class="bigscore num">${sum}<small> / 100</small></div></div>
@@ -1183,7 +1187,8 @@ function startSession(){
   const made=nf.pids.map(pid=>newSessionFor(pid,base));
   made.forEach(x=>{S.sessions.push(x);persistSession(x);});
   S.group.ids=made.map(x=>x.id);S.group.blk=nf.mode==="drill"?(nf.blk||0):0;S.group.blkStart=Date.now();S.group.lineDone=[];saveGroup();S.curs={};
-  setActive(made[0].id);S.cur=nf.preCur||{a:1,d:6};nf.preCur=null;S.editing=false;nf.note="";
+  setActive(made[0].id);S.cur=nf.preCur||{a:1,d:6};nf.preCur=null;S.editing=false;nf.note="";S.qn=null;
+  {const ids=remindOn()?nf.pids.filter(pid=>remindItems(S.players.find(x=>x.id===pid)).length):[];S.remind=ids.length?ids:null;}
   if(nf.kind==="comp"){const pp=S.players.find(x=>x.id===nf.pids[0]);if(pp&&planHas(pp)){S.view="note";S.noteTab="pre";S.noteP=pp.id;S.preFromStart=true;S.planEdit=null;}}
   render();window.scrollTo(0,0);
 }
@@ -1274,7 +1279,7 @@ function endSession(){
   const g=groupSessions();const cur=active();if(cur&&!g.includes(cur))g.push(cur);
   let focus=null;
   g.forEach(s=>{if(!s.shots.length){deleteSession(s.id);}else{s.done=true;persistSession(s);if(!focus||s.id===S.activeId)focus=s;}});
-  S.group.ids=[];saveGroup();S.curs={};S.adding=false;
+  S.group.ids=[];saveGroup();S.curs={};S.adding=false;S.remind=null;if(S.qn&&S.qn.where==="rec"){keepQn();if(S.qn.text.trim())addNote(S.qn.pid,S.qn.text,S.qn.remind,S.qn.sid);S.qn=null;}
   {const L=podiumList(g);if(L.length>=2){CEL.push({podium:L});if(!celOpen)nextCel();}}
   [...new Set(g.filter(x=>x.shots.length).map(x=>x.playerId))].forEach(pid=>{checkWeek(pid);checkBadges(pid);});
   setActive(null);S.view=focus?"stats":"rec";lsSet("tdp-view",S.view);
@@ -1771,7 +1776,7 @@ function viewNote(){
   const p=notePlayer();
   if(!p)return `<div class="card"><p class="empty">${t("Pirmiausia pridėkite žaidėją skiltyje „Treniruotė“.")}</p></div>`;
   const tab=S.noteTab||"plan";
-  let h=`<div class="seg" role="tablist">${[["plan",t("Mano planas")],["log",t("Įrašai")],["pre",t("Prieš varžybas")]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="nt-tab" data-v="${k}">${l}</button>`).join("")}</div>`;
+  let h=`<div class="seg" role="tablist">${[["plan",t("Mano planas")],["log",t("Pastabos")],["pre",t("Prieš varžybas")]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="nt-tab" data-v="${k}">${l}</button>`).join("")}</div>`;
   const pl=activePlayers();
   if(pl.length>1)h+=`<div class="chips">${pl.map(x=>chip("nt-p",x.id,x.name,x.id===p.id)).join("")}</div>`;
   if(tab==="plan")h+=planView(p);
@@ -1836,6 +1841,38 @@ function scoreHtml(s){const i=scoreInfo(s);
   return `${fmt1(i.a)}<small> ${t("t./met.")}</small><span class="sc-sub">${i.hit==null?"":t("pataikė {p} %",{p:i.hit})}</span>`;}
 function scoreTxt(s){const i=scoreInfo(s);return i.pts?`${Number.isInteger(i.v)?i.v:fmt1(i.v)}/100`:`${fmt1(i.a)} ${t("t./met.")} · ${i.hit==null?"–":i.hit} %`;}
 function rfScore(s){const tots=seriesTotals(s).filter(tt=>tt.n===20);return tots.length?avg(tots.map(tt=>tt.sum)):sessScore(s);}
+/* quick notes */
+function notesOf(p){return p&&Array.isArray(p.notes)?p.notes:[];}
+function remindOn(){return lsGet("tdp-remind",true);}
+function addNote(pid,text,remind,sid){const p=S.players.find(x=>x.id===pid);text=(text||"").trim();if(!p||!text)return false;
+  p.notes=[{id:uid("n"),at:Date.now(),date:today(),text:text.slice(0,400),remind:!!remind,sid:sid||null}].concat(notesOf(p));savePlayer(p);return true;}
+function remindItems(p){if(!p)return[];
+  const it=notesOf(p).filter(n=>n.remind&&!(n.sid&&S.group.ids.includes(n.sid))).map(n=>({k:"n",id:n.id,text:n.text,date:n.date}));
+  const last=reflected(p.id).find(s=>!S.group.ids.includes(s.id)&&hasRf(s.reflect));
+  if(last&&last.reflect.next&&!last.reflect.nextDone)it.unshift({k:"r",id:last.id,text:last.reflect.next,date:last.date});
+  return it;}
+function qnForm(){const q=S.qn;return `<div class="qn"><textarea id="qn-t" maxlength="400" rows="3" placeholder="${t("pvz. 9 m dešinėje – per daug sukuosi, laikyti alkūnę prie kūno")}">${esc(q.text||"")}</textarea>
+  <div class="row between small" style="gap:8px"><span class="ink2">${t("Priminti kitos treniruotės pradžioje")}</span><div class="chips">${chip("qn-rem","1",t("Taip"),q.remind)}${chip("qn-rem","0",t("Ne"),!q.remind)}</div></div>
+  <div class="row"><button class="btn" data-act="qn-save" style="flex:2">${t("Išsaugoti pastabą")}</button><button class="btn ghost" data-act="qn-cancel" style="flex:1">${t("Atšaukti")}</button></div></div>`;}
+function keepQn(){const el=$("#qn-t");if(el&&S.qn)S.qn.text=el.value;}
+function remindHtml(){
+  const blocks=(S.remind||[]).map(pid=>{const p=S.players.find(x=>x.id===pid);const it=remindItems(p);if(!it.length)return"";
+    return `<div class="rm-blk">${S.remind.length>1?`<div class="row" style="gap:8px;align-items:center">${avatarHtml(p,24)}<b>${esc(p.name)}</b></div>`:""}
+     ${it.map(x=>`<div class="rm-row"><div class="stack" style="gap:2px"><span class="small muted">${x.k==="r"?t("Praeitą kartą nusprendėte ({d}):",{d:dateLt(x.date).slice(0,5)}):dateLt(x.date).slice(0,5)}</span><span>${esc(x.text)}</span></div>
+       <button class="btn sm ghost" data-act="rm-done" data-v="${p.id}" data-k="${x.k}" data-id="${x.id}">${t("Nebereikia")}</button></div>`).join("")}</div>`;}).join("");
+  if(!blocks){S.remind=null;return"";}
+  return `<div class="card remind"><div class="row between"><h2>${t("Prisiminkite")}</h2><span class="small muted">${t("iš ankstesnių pastabų")}</span></div>${blocks}
+   <button class="btn block" data-act="rm-hide">${t("Supratau, pradedam")}</button></div>`;
+}
+function notesCard(p){const ns=notesOf(p);const on=remindOn();const shown=S.notesAll?ns:ns.slice(0,5);
+  return `<div class="card"><div class="row between"><h2>${t("Pastabos")}</h2>${S.qn&&S.qn.where==="note"?"":`<button class="btn sm" data-act="qn-open" data-v="note">+ ${t("Nauja pastaba")}</button>`}</div>
+   <p class="small ink2">${t("Užsirašykite bet kada – per treniruotę (mygtukas „Pastaba“) ar tarp jų. Pažymėtas „Priminti“ parodysime kitos treniruotės pradžioje.")}</p>
+   ${S.qn&&S.qn.where==="note"?qnForm():""}
+   ${shown.map(n=>`<div class="nrow"><div class="stack" style="gap:2px;min-width:0"><span class="small muted">${dateLt(n.date)}${n.sid?" · "+t("per treniruotę"):""}</span><span class="ntx">${esc(n.text)}</span></div>
+     <div class="row" style="gap:6px;flex-wrap:nowrap">${chip("nt-rem",n.id,t("Priminti"),n.remind)}<button class="btn sm ghost danger" data-act="nt-del" data-v="${n.id}" aria-label="${t("Ištrinti")}">✕</button></div></div>`).join("")}
+   ${ns.length>5?`<button class="btn ghost block sm" data-act="notes-all">${S.notesAll?t("Rodyti tik paskutines 5"):t("Rodyti visas pastabas ({n})",{n:ns.length})}</button>`:""}
+   <div class="row between small" style="gap:8px;margin-top:6px"><span class="ink2">${t("Rodyti priminimus treniruotės pradžioje")}</span><div class="chips">${chip("rm-on","1",t("Taip"),on)}${chip("rm-on","0",t("Ne"),!on)}</div></div></div>`;
+}
 function openReflect(ids){S.reflectQ=ids.slice();S.reflectId=S.reflectQ.shift()||null;S.rd=null;S.view="note";lsSet("tdp-view","note");}
 function viewReflect(){
   const s=S.sessions.find(x=>x.id===S.reflectId);if(!s){S.reflectId=null;return viewNote();}
@@ -1885,7 +1922,7 @@ function logInsights(pid){
 function hasRf(r){return !!(r&&(r.f||r.n||r.e||(r.tags&&r.tags.length)||(r.good&&r.good.trim())||(r.bad&&r.bad.trim())||(r.next&&r.next.trim())));}
 function logView(p){
   const rs=reflected(p.id).filter(s=>hasRf(s.reflect));const off=lsGet("tdp-reflect-off",false);
-  let h=`<div class="card"><div class="row between"><h2>${t("Įrašai po treniruočių")}</h2><span class="small muted">${t("{n} įrašai",{n:rs.length})}</span></div>
+  let h=notesCard(p)+`<div class="card"><div class="row between"><h2>${t("Įrašai po treniruočių")}</h2><span class="small muted">${t("{n} įrašai",{n:rs.length})}</span></div>
     <div class="row between small"><span class="ink2">${t("Klausti baigus treniruotę")}</span><div class="chips">${chip("rf-ask","1",t("Taip"),!off)}${chip("rf-ask","0",t("Ne"),off)}</div></div></div>`;
   const ins=logInsights(p.id);
   if(ins.length)h+=`<div class="card"><h3>${t("Ką rodo jūsų įrašai")}</h3><ul class="insight">${ins.map(i=>`<li>${i}</li>`).join("")}</ul></div>`;
@@ -1972,6 +2009,7 @@ function buildCoachContext(p){
   if(pl.ifs.length)L.push("If-it-goes-wrong plan: "+pl.ifs.map(x=>`${x.w} -> ${x.t}`).join(" | "));
   const rs=reflected(p.id).slice(0,5);
   if(rs.length)L.push("Recent self-reflections: "+rs.map(s=>{const r=s.reflect;return `${s.date} score ${fmt0(rfScore(s))}: focus ${r.f||"-"}/5, nerves ${r.n||"-"}/5, energy ${r.e||"-"}/5${(r.tags||[]).length?", tags "+r.tags.join(","):""}${r.good?`, went well: "${r.good}"`:""}${r.bad?`, got in the way: "${r.bad}"`:""}${r.next?`, next time: "${r.next}"`:""}`;}).join(" || "));
+  {const ns=notesOf(p).slice(0,8);if(ns.length)L.push("Player's own notes (newest first): "+ns.map(n=>`${n.date}: ${n.text.slice(0,160)}`).join(" | "));}
   return L.join("\n").slice(0,7800);
 }
 function fmtCoach(txt){
@@ -2481,6 +2519,7 @@ async function doImport(file){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-act]");if(!b)return;
   const act=b.dataset.act,v=b.dataset.v;
+  if(S.qn)keepQn();
   switch(act){
     case"nav":S.view=v;lsSet("tdp-view",v);S.msg="";S.reflectId=null;S.reflectQ=[];S.rd=null;S.preFromStart=false;S.planEdit=null;render();window.scrollTo(0,0);break;
     case"nt-tab":{const ci=$("#co-in");if(ci)S.coachDraft=ci.value;}S.coachErr="";S.noteTab=v;S.planEdit=null;S.preFromStart=false;render();window.scrollTo(0,0);break;
@@ -2500,6 +2539,22 @@ document.addEventListener("click",e=>{
     case"rf-skip":nextReflect();break;
     case"log-all":S.logAll=!S.logAll;render();break;
     case"log-empty":S.logEmpty=!S.logEmpty;render();break;
+    case"qn-open":{if(S.qn&&S.qn.where===v){keepQn();if(!S.qn.text.trim()){S.qn=null;render();break;}}
+      if(v==="rec"){const a=active();if(!a)break;S.qn={where:"rec",pid:a.playerId,sid:a.id,text:"",remind:true};}else{const p=notePlayer();if(!p)break;S.qn={where:"note",pid:p.id,sid:null,text:"",remind:true};}
+      render();setTimeout(()=>{const el=$("#qn-t");if(el)el.focus();},30);break;}
+    case"qn-rem":keepQn();if(S.qn)S.qn.remind=v==="1";render();break;
+    case"qn-cancel":S.qn=null;render();break;
+    case"qn-save":{keepQn();const q=S.qn;if(!q)break;if(q.where==="rec"){const a=active();if(a){q.pid=a.playerId;q.sid=a.id;}}
+      if(addNote(q.pid,q.text,q.remind,q.sid)){S.qn=null;toast(t("Pastaba išsaugota"));}render();break;}
+    case"nt-rem":{const p=notePlayer();const n=notesOf(p).find(x=>x.id===v);if(n){n.remind=!n.remind;savePlayer(p);}render();break;}
+    case"nt-del":{const p=notePlayer();if(!p)break;p.notes=notesOf(p).filter(x=>x.id!==v);savePlayer(p);render();break;}
+    case"notes-all":S.notesAll=!S.notesAll;render();break;
+    case"rm-on":lsSet("tdp-remind",v==="1");render();break;
+    case"rm-hide":S.remind=null;render();window.scrollTo(0,0);break;
+    case"rm-done":{const k=b.dataset.k,id=b.dataset.id;const p=S.players.find(x=>x.id===v);
+      if(k==="n"){const n=notesOf(p).find(x=>x.id===id);if(n){n.remind=false;savePlayer(p);}}
+      else{const s=S.sessions.find(x=>x.id===id);if(s&&s.reflect){s.reflect.nextDone=true;persistSession(s);}}
+      render();break;}
     case"rf-open":S.reflectBack="note";openReflect([v]);render();window.scrollTo(0,0);break;
     case"rf-ask":lsSet("tdp-reflect-off",v==="0");render();break;
     case"pre-start":{const p=notePlayer();if(S.preFromStart||active()){S.preFromStart=false;S.view="rec";}else{S.nf.kind="comp";if(p)S.nf.pids=[p.id];S.view="rec";}lsSet("tdp-view",S.view);render();window.scrollTo(0,0);break;}
