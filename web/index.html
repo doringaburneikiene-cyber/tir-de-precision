@@ -2939,8 +2939,15 @@ async function doImport(file){
     const norm=t=>String(t||"").trim().toLocaleLowerCase(LANG);const map={};let nm=0;
     for(const p of P){if(!p.id)continue;
       const same=S.players.find(x=>x.id===p.id)||S.players.find(x=>norm(x.name)===norm(p.name));
-      if(same){map[p.id]=same.id;if(same.id!==p.id)nm++;continue;}
-      const q={id:p.id,name:String(p.name||t("Be vardo")),createdAt:p.createdAt||Date.now(),archived:!!p.archived};if(p.g)q.g=p.g;if(p.av)q.av=p.av;S.players.push(q);map[p.id]=q.id;await savePlayer(q);np++;}
+      /* perkeliama viskas: užrašai, planas, tikslai, avataras… (sutampančiam žaidėjui papildoma tai, ko trūksta) */
+      const SKIP=new Set(["id","name","createdAt","archived","isMe","link","temp","updatedAt"]);
+      if(same){map[p.id]=same.id;if(same.id!==p.id)nm++;let ch=false;
+        for(const k of Object.keys(p)){if(SKIP.has(k)||p[k]==null)continue;
+          if(same[k]==null||same[k]===""){same[k]=clone(p[k]);ch=true;}
+          else if(Array.isArray(same[k])&&Array.isArray(p[k])){const seen=new Set(same[k].map(x=>x&&x.id||JSON.stringify(x)));p[k].forEach(x=>{const key=x&&x.id||JSON.stringify(x);if(!seen.has(key)){same[k].push(clone(x));ch=true;}});}}
+        if(ch)await savePlayer(same);continue;}
+      const q=clone(p);SKIP.forEach(k=>{if(k!=="id"&&k!=="name"&&k!=="createdAt"&&k!=="archived")delete q[k];});q.name=String(p.name||t("Be vardo"));q.createdAt=p.createdAt||Date.now();q.archived=!!p.archived;
+      S.players.push(q);map[p.id]=q.id;await savePlayer(q);np++;}
     for(const s of SS){if(!s.id||!Array.isArray(s.shots)||S.sessions.some(x=>x.id===s.id))continue;const q=clone(s);q.playerId=map[q.playerId]||q.playerId;q.updatedAt=Date.now();S.sessions.push(q);
       if(S.store==="db"){try{const b=clone(q);delete b.id;await DB.collection("sessions").doc(q.id).set(b);}catch(e){}}ns++;}
     if(S.store!=="db")saveLocalAll();
