@@ -266,12 +266,12 @@ body.no-nav .nav{display:none}
 
 .sw{padding:10px;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
 .sw-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.pl-chip{flex:1 0 auto;min-width:96px;border:0;border-radius:12px;padding:8px 12px;min-height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
-.pl-chip b{font-size:16px;line-height:1.1;white-space:nowrap}
-.pl-chip span{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.pl-chip{flex:1 0 auto;min-width:96px;padding-left:10px!important;padding-right:10px!important;border:0;border-radius:12px;padding:8px 12px;min-height:54px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);text-align:left}
+.pl-chip b{font-size:18px;font-weight:800;line-height:1.1;white-space:nowrap;letter-spacing:.005em}
+.pl-chip .num{font-size:12.5px;color:var(--ink-2);white-space:nowrap;font-weight:600}.pl-chip>.row{color:inherit;max-width:100%;min-width:0}.sw-row.fit{flex-wrap:wrap;overflow:visible}.sw-row.fit .pl-chip.add{flex:1 1 100%;min-height:38px;flex-direction:row;justify-content:center;gap:6px;padding:6px!important}.sw-row.fit .pl-chip.add b{font-size:17px}.sw-row.fit .pl-chip:not(.add){flex:1 1 auto;min-width:0}
 .pl-chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);box-shadow:inset 0 -4px 0 var(--accent)}
-.pl-chip[aria-pressed="true"] span{color:inherit;opacity:.8}
-.pl-chip.add{flex:0 0 auto;min-width:64px;align-items:center}
+.pl-chip[aria-pressed="true"] .num{color:inherit;opacity:.85}
+.pl-chip.add{flex:0 0 auto;min-width:44px;align-items:center;padding:8px 6px!important}
 .pl-chip.add b{font-size:20px}
 .rotrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:-4px}
 .rotrow .chip{min-height:32px;padding:5px 11px;font-size:13px}
@@ -1042,7 +1042,7 @@ function swScore(s){
 }
 function switcherHtml(s){
   const g=groupSessions();
-  let h=`<div class="card sw"><div class="sw-row">${g.map(x=>`<button class="pl-chip" data-act="sw" data-v="${x.id}" aria-pressed="${x.id===s.id}"><span class="row" style="gap:6px;flex-wrap:nowrap;align-items:center">${avatarHtml(S.players.find(y=>y.id===x.playerId),22)}<b>${esc(playerName(x.playerId))}</b></span><span class="num">${swScore(x)}</span></button>`).join("")}<button class="pl-chip add" data-act="sw-add" aria-pressed="${S.adding?"true":"false"}" aria-label="${t("Pridėti žaidėją")}"><b>+</b><span>${t("Žaidėjas")}</span></button></div>`;
+  let h=`<div class="card sw"><div class="sw-row${g.length<=2?" fit":""}">${g.map(x=>`<button class="pl-chip" data-act="sw" data-v="${x.id}" aria-pressed="${x.id===s.id}"><span class="row" style="gap:7px;flex-wrap:nowrap;align-items:center">${avatarHtml(S.players.find(y=>y.id===x.playerId),36)}<span class="stack" style="gap:1px;min-width:0"><b>${esc(playerName(x.playerId))}</b><span class="num">${swScore(x)}</span></span></span></button>`).join("")}<button class="pl-chip add" data-act="sw-add" aria-pressed="${S.adding?"true":"false"}" aria-label="${t("Pridėti žaidėją")}"><b>+</b><span class="num">${t("Žaidėjas")}</span></button></div>`;
   if(S.adding){
     const others=activePlayers().filter(p=>!g.some(x=>x.playerId===p.id));
     h+=`<div class="stack"><span class="label">${t("Įtraukti į šią treniruotę")}</span>${others.length?`<div class="chips">${others.map(p=>chip("sw-join",p.id,p.name,false)).join("")}</div>`:""}${newPlayerRow("sw-newpl",t("Pridėti ir įtraukti"))}</div>`;
