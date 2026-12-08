@@ -623,7 +623,7 @@ AT.forEach(a=>{a.name=t(a.name);a.desc=t(a.desc);});
 [AT[0].outs,OUTS_24,OUTS_3,AT[4].outs].forEach(list=>list.forEach(o=>{o.l=t(o.l);o.s=t(o.s);}));
 DIRS.forEach(d=>{d[1]=t(d[1]);});
 Object.keys(OUT_LABEL).forEach(k=>{OUT_LABEL[k]=t(OUT_LABEL[k]);});
-const DIR_LABEL=Object.fromEntries(DIRS);DIR_LABEL.OB=t("Pirma kliūtis");DIR_LABEL.XS=t("Nedametė iki apskritimo");DIR_LABEL.XL=t("Permetė apskritimą");DIR_LABEL.NM=t("Palietė, nepajudino");
+const DIR_LABEL=Object.fromEntries(DIRS);DIR_LABEL.OB=t("Pirma kliūtis");DIR_LABEL.XS=t("Nepasiekė apskritimo");DIR_LABEL.XL=t("Permetė apskritimą");DIR_LABEL.NM=t("Palietė, nepajudino");
 const CONTACT={F:t("Tiesiai į rutulį"),B:t("Prieš rutulį")};
 const SIDE={L:t("Kairė"),C:t("Centras"),R:t("Dešinė")};
 const KIND={train:t("Treniruotė"),comp:t("Varžybos")};
@@ -1103,7 +1103,7 @@ function shotPanel(s){
       h+=`<div class="stack"><span class="label">${a.n===5?t("Kur nuėjo jūsų rutulys?"):t("Kur nuėjo rutulys?")}</span>
        ${chip("det","XL","⇈ "+t("Permetė apskritimą"),shot.m==="XL",' data-f="m" style="width:100%"')}
        <div class="pad">${DIRS.map(([c,l])=>c==="C"?`<button class="ctr" data-act="close-open" aria-pressed="${shot.m==="C"}" aria-haspopup="dialog" aria-label="${t("Arti (iki 10 cm)")}${shot.m==="C"&&shot.cd?": "+esc(DIR_LABEL[shot.cd]):""}">${diagram(a.n,40)}<span>${t("Arti")}${shot.m==="C"&&shot.cd?" "+DIR_ARROW[shot.cd]:""}</span><small>${t("iki 10 cm")}</small></button>`:`<button data-act="det" data-f="m" data-v="${c}" aria-pressed="${shot.m===c}">${l}</button>`).join("")}</div>
-       ${chip("det","XS","⇊ "+t("Nedametė iki apskritimo"),shot.m==="XS",' data-f="m" style="width:100%"')}
+       ${chip("det","XS","⇊ "+t("Nepasiekė apskritimo"),shot.m==="XS",' data-f="m" style="width:100%"')}
        <p class="dir-note">${t("↑ metimo kryptis (jūs stovite apačioje)")}</p>
        ${a.n>=2&&a.n<=4?`<div class="chips" style="justify-content:center">${chip("det","OB",t("Pirma kliūtis"),shot.m==="OB",' data-f="m"')}</div>`:""}
       </div>${S.closePop?closePopHtml(a,shot):""}`;
@@ -2284,7 +2284,7 @@ function missHtml(shots,f){
    ${bar(M.short,M.long,t("Per trumpai"),t("Per toli"))}
    ${bar(M.left,M.right,t("Kairėn"),t("Dešinėn"))}
    ${M.close?`<div class="close-box"><p class="small"><b>${t("Arti (iki 10 cm): {n}",{n:M.close})}</b> · ${t("{p} % nepataikymų",{p:pct(M.close,tot)})}</p>${M.closeDir?`<p class="small ink2">${[[M.cShort,"trumpai"],[M.cLong,"toli"],[M.cLeft,"kairėn"],[M.cRight,"dešinėn"]].filter(x=>x[0]).map(([n,k])=>t({trumpai:"trumpai {n}",toli:"toli {n}",kairėn:"kairėn {n}",dešinėn:"dešinėn {n}"}[k],{n:`<b>${n}</b>`})).join(" · ")}${M.close>M.closeDir?" · "+t("be krypties {n}",{n:M.close-M.closeDir}):""}</p>`:""}</div>`:""}
-   ${(M.c.XS||M.c.XL)?`<p class="small ink2">${t("Visai nepataikė į apskritimą: nedametė <b>{a}</b>, permetė <b>{b}</b> (įskaičiuota į „Per trumpai“ / „Per toli“).",{a:M.c.XS||0,b:M.c.XL||0})}</p>`:""}
+   ${(M.c.XS||M.c.XL)?`<p class="small ink2">${t("Visai nepataikė į apskritimą: nepasiekė <b>{a}</b>, permetė <b>{b}</b> (įskaičiuota į „Per trumpai“ / „Per toli“).",{a:M.c.XS||0,b:M.c.XL||0})}</p>`:""}
    ${(M.c.OB||M.c.NM)?`<p class="small ink2">${M.c.OB?t("Pirma kliūtis: <b>{n}</b>. ",{n:M.c.OB}):""}${M.c.NM?t("Palietė taikinuką, bet nepajudino: <b>{n}</b>.",{n:M.c.NM}):""}</p>`:""}
   </div>`;
 }
