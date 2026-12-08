@@ -2,6 +2,11 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Užsiregistruokite": "Create your account",
+  "Jūsų el. paštas bus susietas su jūsų vardu: rezultatai nedings pakeitus telefoną, o vėliau galėsite jais dalintis su treneriu ir draugais.": "Your e-mail will be linked to your name: your results won't be lost if you change phones, and later you can share them with your coach and friends.",
+  "Registruotis su Google": "Sign up with Google",
+  "Registruodamiesi sutinkate su": "By signing up you accept the",
+  "Vėliau": "Later",
   "Išsaugota debesyje": "Saved to cloud",
   "Kai kurių įrašų nepavyko išsaugoti debesyje: {n}.": "Some records could not be saved to the cloud: {n}.",
   "Nėra interneto ryšio – sinchronizuosime vėliau.": "No internet connection – we'll sync later.",
@@ -1006,6 +1011,11 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Užsiregistruokite": "Créez votre compte",
+  "Jūsų el. paštas bus susietas su jūsų vardu: rezultatai nedings pakeitus telefoną, o vėliau galėsite jais dalintis su treneriu ir draugais.": "Votre e-mail sera associé à votre prénom : vos résultats ne seront pas perdus si vous changez de téléphone, et vous pourrez ensuite les partager avec votre entraîneur et vos amis.",
+  "Registruotis su Google": "S'inscrire avec Google",
+  "Registruodamiesi sutinkate su": "En vous inscrivant, vous acceptez la",
+  "Vėliau": "Plus tard",
   "Išsaugota debesyje": "Enregistré dans le cloud",
   "Kai kurių įrašų nepavyko išsaugoti debesyje: {n}.": "Certains éléments n'ont pas pu être enregistrés dans le cloud : {n}.",
   "Nėra interneto ryšio – sinchronizuosime vėliau.": "Pas de connexion internet – synchronisation plus tard.",
