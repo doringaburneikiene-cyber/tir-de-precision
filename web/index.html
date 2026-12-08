@@ -2253,7 +2253,7 @@ function viewStats(){
    <div class="field"><span class="label">${t("Rungtis")}</span><div class="chips">${chip("f-a",0,t("Visos"),!f.a)}${AT.map(a=>chip("f-a",a.n,String(a.n),f.a===a.n,` aria-label="${esc(a.name)}"`)).join("")}</div></div>
    <div class="field"><span class="label">${t("Atstumas")}</span><div class="chips">${chip("f-d",0,t("Visi"),!f.d)}${DIST.map(d=>chip("f-d",d,d+" m",f.d===d)).join("")}</div></div>
   </div>`;
-  if(!isDemo()&&f.player){const pp=S.players.find(x=>x.id===f.player);h+=goalCard(pp)+weekReportCard(pp);S._bdg=pp;}else S._bdg=null;
+  if(!isDemo()&&f.player){const pp=S.players.find(x=>x.id===f.player);h+=goalCard(pp)+weekReportCard(pp);S._bdg=isMe(pp.id)?null:pp;}else S._bdg=null; /* savininko pasiekimai – Profilyje */
   const ss=filteredSessions(f);const shots=flatShots(ss,f);
   if(!shots.length){return h+`<div class="card"><p class="empty">${t("Pagal pasirinktus filtrus metimų nėra. Pabandykite ilgesnį laikotarpį arba kitą žaidėją.")}</p></div>`;}
   const m=metrics(shots);
@@ -2576,6 +2576,16 @@ function plActions(p,n){
   return `${S.renaming===p.id?`<div class="row"><input type="text" id="rn-${p.id}" value="${esc(p.name)}" style="flex:1;min-width:0"><button class="btn sm" data-act="pl-rename-save" data-v="${p.id}">${t("Išsaugoti")}</button></div>`:""}
    ${linkForm(p.id)}${S.avEdit===p.id?`<div class="avedit">${avPicker(p.av,"pl-av",p.id)}<button class="btn sm ghost" data-act="pl-av" data-v="${p.id}" data-open="1">${t("Uždaryti")}</button></div>`:""}
    ${S.confirmPl===p.id?`<div class="confirm"><span>${t("Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes ({n})? Viskas – treniruotės, įrašai, pokalbiai su treneriu – bus ištrinta visam laikui. Jei duomenis norite išsaugoti, pirma pasidarykite atsarginę kopiją.",{name:esc(p.name),n})}</span><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-act="exp-json">${t("Pirma pasidaryti kopiją")}</button><button class="btn warn sm" data-act="pl-del-yes" data-v="${p.id}">${t("Taip, ištrinti viską")}</button><button class="btn ghost sm" data-act="pl-del-no">${t("Ne")}</button></div></div>`:""}`;}
+/* asmeniniai rekordai profilyje */
+function recordsCard(p){
+  const ss=S.sessions.filter(s=>s.playerId===p.id&&s.shots.length);if(!ss.length)return "";
+  let best=null,bestC=null;ss.filter(s=>s.mode==="full").forEach(s=>seriesTotals(s).filter(x=>x.n===20).forEach(x=>{if(!best||x.sum>best.sum)best={sum:x.sum,d:s.date};if(s.kind==="comp"&&(!bestC||x.sum>bestC.sum))bestC={sum:x.sum,d:s.date};}));
+  const thr=ss.reduce((a,s)=>a+s.shots.length,0),days=new Set(ss.map(s=>s.date)).size;
+  const k=(l,v,sub)=>`<div class="kpi"><span class="label">${l}</span><span class="v num">${v}</span>${sub?`<span class="delta flat">${sub}</span>`:""}</div>`;
+  return `<div class="card"><h2>${t("Mano rekordai")}</h2><div class="kpis in">
+    ${k(t("Geriausia serija"),best?best.sum:"–",best?dateLt(best.d):t("dar nėra pilnos serijos"))}
+    ${k(t("Geriausia varžybose"),bestC?bestC.sum:"–",bestC?dateLt(bestC.d):t("dar nebuvo varžybų"))}
+    ${k(t("Iš viso metimų"),thr,t("treniruočių dienų: {n}",{n:days}))}</div></div>`;}
 function viewPlayers(){
   const me=mePlayer();
   if(!me)return `<div class="card"><p class="muted">${t("Žaidėjų dar nėra.")}</p></div>`;
@@ -2587,6 +2597,7 @@ function viewPlayers(){
    <div class="field"><span class="label">${t("Lytis")}</span><div class="chips">${chip("pl-g",me.id+"|m",t("Vyras"),me.g==="m")}${chip("pl-g",me.id+"|f",t("Moteris"),me.g==="f")}</div></div>
    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1" aria-expanded="${S.avEdit===me.id}">${me.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${me.id}">${t("Pakeisti vardą")}</button><button class="btn sm ghost" data-act="settings">${t("Paskyra ir nustatymai")}</button></div>
    ${plActions(me,n)}</div>`;
+  h+=recordsCard(me)+badgesCard(me);
   const others=activePlayers().filter(p=>p.id!==me.id);
   if(others.length){
     h+=`<div class="card"><h2>${t("Kiti žaidėjai šiame telefone")}</h2><p class="small muted">${t("Tie, kurie treniravosi su jumis. Naujus pridėsite pradėdami treniruotę.")}</p>`;

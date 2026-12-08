@@ -2,6 +2,12 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Mano rekordai": "My records",
+  "dar nėra pilnos serijos": "no full series yet",
+  "Geriausia varžybose": "Best in competition",
+  "dar nebuvo varžybų": "no competitions yet",
+  "Iš viso metimų": "Total throws",
+  "treniruočių dienų: {n}": "training days: {n}",
   "Profilis": "Profile",
   "Žaidėjo vardas": "Player's name",
   "Kas meta?": "Who's throwing?",
@@ -1074,6 +1080,12 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Mano rekordai": "Mes records",
+  "dar nėra pilnos serijos": "pas encore de série complète",
+  "Geriausia varžybose": "Meilleure en compétition",
+  "dar nebuvo varžybų": "pas encore de compétition",
+  "Iš viso metimų": "Total des tirs",
+  "treniruočių dienų: {n}": "jours d'entraînement : {n}",
   "Profilis": "Profil",
   "Žaidėjo vardas": "Prénom du joueur",
   "Kas meta?": "Qui tire ?",
