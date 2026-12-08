@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Nedametė iki apskritimo": "Short of the circle",
+  "Permetė apskritimą": "Past the circle",
+  "Nepataikė į apskritimą:": "Missed the circle:",
+  "Visai nepataikė į apskritimą: nedametė <b>{a}</b>, permetė <b>{b}</b> (įskaičiuota į „Per trumpai“ / „Per toli“).": "Missed the circle entirely: short <b>{a}</b>, long <b>{b}</b> (included in \"Too short\" / \"Too long\").",
   "Pauzė": "Pause",
   "Pauzė – laikas sustabdytas": "Paused – clock stopped",
   "Liko laiko · {n}×15 min": "Time left · {n}×15 min",
@@ -871,6 +875,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Nedametė iki apskritimo": "Avant le cercle",
+  "Permetė apskritimą": "Au-delà du cercle",
+  "Nepataikė į apskritimą:": "Hors du cercle :",
+  "Visai nepataikė į apskritimą: nedametė <b>{a}</b>, permetė <b>{b}</b> (įskaičiuota į „Per trumpai“ / „Per toli“).": "Hors du cercle : trop court <b>{a}</b>, trop long <b>{b}</b> (inclus dans « Trop court » / « Trop long »).",
   "Pauzė": "Pause",
   "Pauzė – laikas sustabdytas": "En pause – chrono arrêté",
   "Liko laiko · {n}×15 min": "Temps restant · {n}×15 min",
