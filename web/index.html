@@ -999,7 +999,7 @@ function viewNew(){
   const pl=activePlayers();
   if(!pl.length){
     return `<div class="card"><h2>${t("Pirmiausia pridėkite žaidėją")}</h2><p class="ink2">${t("Kiekvienas žaidėjas turi atskirą statistiką. Treniruotėje galima dalyvauti keliems žaidėjams ir keistis po kiekvieno metimo ar rungties.")}</p>
-    <div class="field"><label class="label" for="pl-new-rec">${t("Vardas")}</label><input type="text" id="pl-new-rec" placeholder="${t("pvz. Almantas")}" autocomplete="off"></div>
+    <div class="field"><label class="label" for="pl-new-rec">${t("Vardas")}</label><input type="text" id="pl-new-rec" placeholder="${t("pvz. Jonas")}" autocomplete="off"></div>
     <button class="btn block" data-act="pl-add" data-src="pl-new-rec">${t("Pridėti žaidėją")}</button></div>
     ${isDemo()?`<div class="banner"><span>${t("Skiltyse „Statistika“ ir „Istorija“ kol kas rodomi <b>pavyzdiniai duomenys</b>, kad matytumėte, kaip atrodys analizė. Pridėjus pirmą žaidėją jie dings.")}</span></div>`:""}
     ${langCard()}`;
@@ -1519,7 +1519,7 @@ function viewOnb(){
      <p class="small ink2">${t("Pro versijoje – keli žaidėjai, istorija, progreso grafikai, užrašai ir treneris Karo. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;
   else if(isFree()||S.players.length)b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspauskite „Pradėti varžybas“ ir žymėkite pirmą metimą."):t("Sėkmės ruošiantis!")}</p></div>`;
   else{const o=S.onbNew=S.onbNew||{name:"",g:null,av:null};
-    b=`<h2>${t("Kas treniruosis?")}</h2><div class="card"><div class="row" style="gap:12px;align-items:center">${avatarHtml({name:o.name||"?",av:o.av},56)}<div class="field" style="flex:1;min-width:0"><label class="label" for="onb-name">${t("Vardas")}</label><input type="text" id="onb-name" value="${esc(o.name)}" maxlength="30" autocomplete="off" placeholder="${t("Pvz. Almantas")}"></div></div>
+    b=`<h2>${t("Kas treniruosis?")}</h2><div class="card"><div class="row" style="gap:12px;align-items:center">${avatarHtml({name:o.name||"?",av:o.av},56)}<div class="field" style="flex:1;min-width:0"><label class="label" for="onb-name">${t("Vardas")}</label><input type="text" id="onb-name" value="${esc(o.name)}" maxlength="30" autocomplete="off" placeholder="${t("Pvz. Jonas")}"></div></div>
      <div class="field"><span class="label">${t("Kategorija (neprivaloma)")}</span><div class="chips">${chip("onb-g","m",t("Vyras"),o.g==="m")}${chip("onb-g","f",t("Moteris"),o.g==="f")}</div><p class="small muted">${t("Pagal ją programėlė palygins jūsų rezultatus su vyrų ar moterų rekordais.")}</p></div>
      <div class="field"><span class="label">${t("Avataras (neprivaloma)")}</span>${avPicker(o.av,"onb-av","new")}</div>
      <p class="small muted">${t("Daugiau žaidėjų galėsite pridėti vėliau skiltyje „Žaidėjai“.")}</p></div>`;}
