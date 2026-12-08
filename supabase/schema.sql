@@ -238,3 +238,47 @@ create index if not exists players_upd on public.players(owner, updated_at);
 
 -- El. paštas profilyje: lentelėje „profiles“ matosi, kuris el. paštas yra kuris žaidėjas (pildo programėlė)
 alter table public.profiles add column if not exists email text check (char_length(email) <= 200);
+
+-- ---------- Susiejimas: kitas žaidėjas (Almantas) žymi mano (Doringos) rezultatus savo telefone ----------
+-- Almantas randa Doringą pagal tikslų el. paštą ir siunčia prašymą; susiejama tik Doringai patvirtinus.
+alter table public.players add column if not exists link_pending uuid references auth.users(id) on delete set null;
+
+create or replace function public.find_user(p_email text) returns table(id uuid, display_name text, gender text, avatar jsonb)
+language sql stable security definer set search_path = public, auth as $$
+  select u.id, coalesce(p.display_name, ''), p.gender, p.avatar
+  from auth.users u left join public.profiles p on p.id = u.id
+  where auth.uid() is not null and lower(u.email) = lower(trim(p_email)) and u.id <> auth.uid()
+  limit 1;
+$$;
+
+create or replace function public.request_link(p_player text, p_target uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_target = auth.uid() then raise exception 'self'; end if;
+  if not exists(select 1 from players where id = p_player and owner = auth.uid()) then raise exception 'not_owner'; end if;
+  update players set link_pending = p_target where id = p_player and linked_user is distinct from p_target;
+end $$;
+
+create or replace function public.my_links() returns table(player_id text, player_name text, owner_name text, owner_email text, status text, sessions int)
+language sql stable security definer set search_path = public, auth as $$
+  select pl.id, pl.name, coalesce(pr.display_name, ''), u.email::text,
+         case when pl.linked_user = auth.uid() then 'accepted' else 'pending' end,
+         (select count(*)::int from sessions s where s.player_id = pl.id and not s.deleted)
+  from players pl join auth.users u on u.id = pl.owner left join profiles pr on pr.id = pl.owner
+  where (pl.link_pending = auth.uid() or pl.linked_user = auth.uid()) and not pl.deleted;
+$$;
+
+create or replace function public.answer_link(p_player text, p_accept boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_accept then update players set linked_user = auth.uid(), link_pending = null where id = p_player and link_pending = auth.uid();
+  else update players set link_pending = null where id = p_player and link_pending = auth.uid(); end if;
+end $$;
+
+create or replace function public.unlink_me(p_player text) returns void
+language sql security definer set search_path = public as $$
+  update players set linked_user = null where id = p_player and linked_user = auth.uid();
+$$;
+
+revoke execute on function public.find_user(text), public.request_link(text, uuid), public.my_links(), public.answer_link(text, boolean), public.unlink_me(text) from public, anon;
+grant execute on function public.find_user(text), public.request_link(text, uuid), public.my_links(), public.answer_link(text, boolean), public.unlink_me(text) to authenticated;

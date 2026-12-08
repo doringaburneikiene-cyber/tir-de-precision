@@ -719,6 +719,7 @@ async function savePlayer(p){
 async function deletePlayer(pid){
   if(groupSessions().some(x=>x.playerId===pid)){toast(t("Pirmiausia baikite dabartinę treniruotę"));return;}
   const ids=S.sessions.filter(s=>s.playerId===pid).map(s=>s.id);
+  {const pl=S.players.find(x=>x.id===pid);if(pl&&pl.link&&pl.link.status==="ok")lsSet("tdp-sb-forget",lsGet("tdp-sb-forget",[]).concat(ids));}
   for(const id of ids)await deleteSession(id);
   S.players=S.players.filter(p=>p.id!==pid);
   ["tdp-chat-","tdp-badges-"].forEach(k=>{try{localStorage.removeItem(k+pid);}catch(e){}});
@@ -727,6 +728,7 @@ async function deletePlayer(pid){
   if(S.store!=="db")saveLocalAll();else{try{await DB.collection("players").doc(pid).delete();}catch(e){setStatus("err");}}
 }
 async function deleteSession(id){
+  {const x=S.sessions.find(s=>s.id===id);if(x&&x.ext)lsSet("tdp-sb-hide",lsGet("tdp-sb-hide",[]).concat(id));}
   S.sessions=S.sessions.filter(s=>s.id!==id);saveQ.delete(id);
   if(S.activeId===id)setActive(null);
   if(S.store!=="db"){saveLocalAll();return;}
@@ -2570,10 +2572,10 @@ function viewPlayers(){
   if(!pl.length)h+=`<p class="muted">${t("Žaidėjų dar nėra.")}</p>`;
   h+=pl.map(p=>{const n=S.sessions.filter(s=>s.playerId===p.id).length;
     if(S.renaming===p.id)return `<div class="row"><input type="text" id="rn-${p.id}" value="${esc(p.name)}" style="flex:1;min-width:0"><button class="btn sm" data-act="pl-rename-save" data-v="${p.id}">${t("Išsaugoti")}</button></div>`;
-    return `<div class="row between plrow"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><button class="avb avb-ed" data-act="pl-av" data-v="${p.id}" data-open="1" aria-label="${t("Keisti avatarą")}">${avatarHtml(p,44)}<span class="av-pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="currentColor"/></svg></span></button><div><b>${esc(p.name)}</b>${isMe(p.id)&&same(p)?` <span class="small muted">(${t("jūs")})</span>`:""} <span class="gsel">${chip("pl-g",p.id+"|m",t("Vyras"),p.g==="m")}${chip("pl-g",p.id+"|f",t("Moteris"),p.g==="f")}</span><br><span class="small muted">${t("{n} treniruotės",{n})}</span></div></div><div class="row" style="gap:6px"><button class="btn sm ghost" data-act="pl-av" data-v="${p.id}" data-open="1" aria-expanded="${S.avEdit===p.id}">${p.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button>${isMe(p.id)?"":`<button class="btn sm ghost" data-act="pl-send" data-v="${p.id}">${t("Perkelti į savo telefoną")}</button>`}<button class="btn sm ghost" data-act="pl-rename" data-v="${p.id}">${t("Pervadinti")}</button><button class="btn sm ghost danger" data-act="pl-del" data-v="${p.id}">${t("Ištrinti")}</button></div></div>${S.avEdit===p.id?`<div class="avedit">${avPicker(p.av,"pl-av",p.id)}<button class="btn sm ghost" data-act="pl-av" data-v="${p.id}" data-open="1">${t("Uždaryti")}</button></div>`:""}${S.confirmPl===p.id?`<div class="confirm"><span>${t("Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes ({n})? Viskas – treniruotės, įrašai, pokalbiai su treneriu – bus ištrinta visam laikui. Jei duomenis norite išsaugoti, pirma pasidarykite atsarginę kopiją.",{name:esc(p.name),n})}</span><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-act="exp-json">${t("Pirma pasidaryti kopiją")}</button><button class="btn warn sm" data-act="pl-del-yes" data-v="${p.id}">${t("Taip, ištrinti viską")}</button><button class="btn ghost sm" data-act="pl-del-no">${t("Ne")}</button></div></div>`:""}`;}).join("");
+    return `<div class="row between plrow"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><button class="avb avb-ed" data-act="pl-av" data-v="${p.id}" data-open="1" aria-label="${t("Keisti avatarą")}">${avatarHtml(p,44)}<span class="av-pen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="currentColor"/></svg></span></button><div><b>${esc(p.name)}</b>${isMe(p.id)&&same(p)?` <span class="small muted">(${t("jūs")})</span>`:""} <span class="gsel">${chip("pl-g",p.id+"|m",t("Vyras"),p.g==="m")}${chip("pl-g",p.id+"|f",t("Moteris"),p.g==="f")}</span><br><span class="small muted">${t("{n} treniruotės",{n})}</span>${linkLine(p)?"<br>"+linkLine(p):""}</div></div><div class="row" style="gap:6px"><button class="btn sm ghost" data-act="pl-av" data-v="${p.id}" data-open="1" aria-expanded="${S.avEdit===p.id}">${p.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button>${isMe(p.id)?"":clOn()?(p.link&&p.link.status!=="no"?"":`<button class="btn sm ghost" data-act="lk-open" data-v="${p.id}">${t("Susieti su paskyra")}</button>`):`<button class="btn sm ghost" data-act="pl-send" data-v="${p.id}">${t("Perkelti į savo telefoną")}</button>`}<button class="btn sm ghost" data-act="pl-rename" data-v="${p.id}">${t("Pervadinti")}</button><button class="btn sm ghost danger" data-act="pl-del" data-v="${p.id}">${t("Ištrinti")}</button></div></div>${linkForm(p.id)}${S.avEdit===p.id?`<div class="avedit">${avPicker(p.av,"pl-av",p.id)}<button class="btn sm ghost" data-act="pl-av" data-v="${p.id}" data-open="1">${t("Uždaryti")}</button></div>`:""}${S.confirmPl===p.id?`<div class="confirm"><span>${t("Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes ({n})? Viskas – treniruotės, įrašai, pokalbiai su treneriu – bus ištrinta visam laikui. Jei duomenis norite išsaugoti, pirma pasidarykite atsarginę kopiją.",{name:esc(p.name),n})}</span><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-act="exp-json">${t("Pirma pasidaryti kopiją")}</button><button class="btn warn sm" data-act="pl-del-yes" data-v="${p.id}">${t("Taip, ištrinti viską")}</button><button class="btn ghost sm" data-act="pl-del-no">${t("Ne")}</button></div></div>`:""}`;}).join("");
   const act=activePlayers().length;
   h+=`<p class="small muted">${t("Žaidėjų: {a} iš {n}.",{a:act,n:PRO_MAX})}</p>`;
-  h+=plFull()?limitNote()+`</div>`:`<div class="row"><input type="text" id="pl-new" placeholder="${t("Naujo žaidėjo vardas")}" style="flex:1;min-width:0" autocomplete="off"><button class="btn" data-act="pl-add" data-src="pl-new">${t("Pridėti")}</button></div></div>`;
+  h+=plFull()?limitNote()+`</div>`:`<div class="row"><input type="text" id="pl-new" placeholder="${t("Naujo žaidėjo vardas")}" style="flex:1;min-width:0" autocomplete="off"><button class="btn" data-act="pl-add" data-src="pl-new">${t("Pridėti")}</button></div>${clOn()?(S.linkF&&S.linkF.pid===""?linkForm(""):`<button class="linkb" data-act="lk-open" data-v="">${t("arba rasti užsiregistravusį žaidėją pagal el. paštą")}</button>`):""}</div>`;
   h+=`<p class="small muted">${t("Kalba, spalvos, teksto dydis ir atsarginės kopijos – nustatymuose (krumpliaratis viršuje).")}</p>`;
   return h;
 }
@@ -2636,10 +2638,10 @@ async function clUpsert(table,rows){
     catch(e){if(e.status===401||!e.status)throw e;
       for(const row of part){try{await sbRest(table+"?on_conflict=id","POST",[row],"resolution=merge-duplicates,return=minimal");}catch(e2){if(e2.status===401||!e2.status)throw e2;bad.push(row.id);console.warn("sync",table,row.id,e2.message);}}}}
   return bad;}
-async function clPull(table,cur,uid){
+async function clPull(table,cur,uid,filter){
   const col=table==="players"?"owner":"recorded_by";const out=[];let since=cur||"1970-01-01T00:00:00Z";
   for(let n=0;n<40;n++){
-    const rows=await sbRest(`${table}?select=id,${table==="players"?"extra":"data"},deleted,updated_at&${col}=eq.${uid}&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc&limit=500`);
+    const rows=await sbRest(`${table}?select=id,${table==="players"?"extra,linked_user,link_pending":"data,player_id"},deleted,updated_at&${filter||col+"=eq."+uid}&updated_at=gt.${encodeURIComponent(since)}&order=updated_at.asc&limit=500`);
     out.push(...rows);if(rows.length<500)break;since=rows[rows.length-1].updated_at;}
   return out;}
 async function clSyncNow(){
@@ -2662,14 +2664,28 @@ async function clSyncNow(){
           byId.set(r.id,remote);mk[r.id]=hr;changed=true;}
         return [...byId.values()];};
       S.players=merge(S.players,rp,"extra",M.p);S.sessions=merge(S.sessions,rs,"data",M.s);
+      /* mano žaidėjų susiejimo būsena (ar žmogus patvirtino) */
+      rp.forEach(r=>{const p=S.players.find(x=>x.id===r.id);if(!p||!p.link)return;const st=r.linked_user?"ok":r.link_pending?"pending":"no";if(p.link.status!==st){p.link.status=st;changed=true;}});
+      /* treniruotės, kurias mano vardu pažymėjo kiti (susieti žaidėjai) – rodomos kaip mano, į debesį iš čia nesiunčiamos */
+      try{CL.links=await sbRest("rpc/my_links","POST",{});}catch(e){if(e.status===401||!e.status)throw e;CL.links=[];}
+      const me=meKnown()&&mePlayer();
+      if(me){const lk=await sbRest(`players?select=id,owner&linked_user=eq.${uid}`);
+        if(lk.length){const hide=new Set(lsGet("tdp-sb-hide",[]));const by=new Map((CL.links||[]).map(l=>[l.player_id,l.owner_name]));
+          const rx=await clPull("sessions",back(cur.x),uid,"player_id=in.("+lk.map(x=>encodeURIComponent('"'+x.id+'"')).join(",")+")");
+          const byId=new Map(S.sessions.map(x=>[x.id,x]));M.x=M.x||{};
+          for(const r of rx){if(hide.has(r.id))continue;
+            if(r.deleted){if(byId.has(r.id)){byId.delete(r.id);changed=true;}delete M.x[r.id];continue;}
+            const d=r.data;if(!d||typeof d!=="object")continue;const x=Object.assign({},d,{id:r.id,playerId:me.id,ext:{by:by.get(r.player_id)||"",pid:r.player_id}});
+            const hx=clHash(d);if(M.x[r.id]===hx&&byId.has(r.id))continue;byId.set(r.id,x);M.x[r.id]=hx;changed=true;}
+          S.sessions=[...byId.values()];if(rx.length)cur.x=rx[rx.length-1].updated_at;}}
       if(rp.length)cur.p=rp[rp.length-1].updated_at;if(rs.length)cur.s=rs[rs.length-1].updated_at;
       if(changed){CL.quiet=true;saveLocalAll();CL.quiet=false;}
       clMeFromCloud();
-      const tmp=new Set(S.players.filter(p=>p.temp).map(p=>p.id));
+      const tmp=new Set(S.players.filter(p=>p.temp&&!p.link).map(p=>p.id));
       /* 2) išsiunčiame tai, kas pasikeitė čia (žaidėjai pirmiau – treniruotės nuo jų priklauso) */
       /* laikini žaidėjai (tik šiai treniruotei) į debesį nekeliami */
-      const pP=S.players.filter(p=>!tmp.has(p.id)&&M.p[p.id]!==clHash(p)),pS=S.sessions.filter(s=>!tmp.has(s.playerId)&&M.s[s.id]!==clHash(s));
-      const liveP=new Set(S.players.filter(p=>!tmp.has(p.id)).map(p=>p.id)),liveS=new Set(S.sessions.filter(s=>!tmp.has(s.playerId)).map(s=>s.id));
+      const pP=S.players.filter(p=>!tmp.has(p.id)&&M.p[p.id]!==clHash(p)),pS=S.sessions.filter(s=>!s.ext&&!tmp.has(s.playerId)&&M.s[s.id]!==clHash(s));
+      const liveP=new Set(S.players.filter(p=>!tmp.has(p.id)).map(p=>p.id)),liveS=new Set(S.sessions.filter(s=>!s.ext&&!tmp.has(s.playerId)).map(s=>s.id));
       const gP=Object.keys(M.p).filter(id=>!liveP.has(id)),gS=Object.keys(M.s).filter(id=>!liveS.has(id));
       const badP=await clUpsert("players",pP.map(p=>plRow(p,uid)));
       pP.forEach(p=>{if(!badP.includes(p.id))M.p[p.id]=clHash(p);});
@@ -2677,9 +2693,10 @@ async function clSyncNow(){
       const sendS=pS.filter(s=>okPl.has(s.playerId));
       const badS=await clUpsert("sessions",sendS.map(s=>seRow(s,uid)));
       sendS.forEach(s=>{if(!badS.includes(s.id))M.s[s.id]=clHash(s);});
-      for(const id of gS){try{await sbRest("sessions?id=eq."+encodeURIComponent(id),"PATCH",{deleted:true},"return=minimal");delete M.s[id];}catch(e){if(e.status===401||!e.status)throw e;delete M.s[id];}}
+      const forget=new Set(lsGet("tdp-sb-forget",[]));
+      for(const id of gS){if(forget.has(id)){delete M.s[id];continue;} /* perduoti kitam – iš debesies netriname */try{await sbRest("sessions?id=eq."+encodeURIComponent(id),"PATCH",{deleted:true},"return=minimal");delete M.s[id];}catch(e){if(e.status===401||!e.status)throw e;delete M.s[id];}}
       for(const id of gP){try{await sbRest("players?id=eq."+encodeURIComponent(id),"PATCH",{deleted:true},"return=minimal");delete M.p[id];}catch(e){if(e.status===401||!e.status)throw e;delete M.p[id];}}
-      lsSet("tdp-sb-sent-"+uid,M);lsSet(curK,cur);
+      lsSet("tdp-sb-sent-"+uid,M);lsSet(curK,cur);if(forget.size)lsSet("tdp-sb-forget",[]);
       try{await clProfile();}catch(e){}
       CL.at=Date.now();lsSet("tdp-sb-at",CL.at);CL.err=badP.length+badS.length?t("Kai kurių įrašų nepavyko išsaugoti debesyje: {n}.",{n:badP.length+badS.length}):"";CL.st="ok";
       if(changed)scheduleRender();
@@ -2741,6 +2758,7 @@ function cloudCard(){
       <p class="small"><span class="dot ${CL.st==="err"||CL.st==="pro"?"err":CL.st==="sync"?"saving":"ok"}" style="display:inline-block;margin-right:6px"></span>${st}</p>
       ${CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:""}
       <p class="small muted">${t("Jūsų žaidėjai ir treniruotės saugomi ir debesyje (ES serveriuose). Prisijungę kitame telefone tuo pačiu el. paštu, matysite tuos pačius duomenis.")}</p>
+      ${(CL.links||[]).filter(l=>l.status==="accepted").length?`<div class="stack" style="gap:6px"><span class="label">${t("Jūsų rezultatus savo telefone žymi")}</span>${CL.links.filter(l=>l.status==="accepted").map(l=>`<div class="row between" style="flex-wrap:wrap;gap:6px"><span>${esc(l.owner_name||l.owner_email)} <span class="small muted">${esc(l.owner_email)}</span></span><button class="btn sm ghost" data-act="lk-unlink" data-v="${esc(l.player_id)}">${t("Atšaukti leidimą")}</button></div>`).join("")}</div>`:""}
       <div class="row" style="gap:8px"><button class="btn sm" data-act="cl-sync" ${CL.st==="sync"?"disabled":""}>${t("Sinchronizuoti dabar")}</button><button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button></div>`;
     return h+`</div>`;}
   h+=`<p class="small ink2">${t("Prisijunkite, ir treniruotės bus saugomos debesyje: nepradings pametus ar pakeitus telefoną. Netrukus – dalijimasis su treneriu ir draugais.")}</p>`;
@@ -2753,8 +2771,48 @@ function cloudCard(){
     h+=`<div class="row"><label for="cl-email" class="sr">${t("El. paštas")}</label><input type="email" id="cl-email" value="${esc(CL.email)}" autocomplete="email" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn" data-act="cl-send" ${CL.busy?"disabled":""}>${t("Gauti kodą")}</button></div>`;}
   h+=CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:"";
   return h+`<p class="small muted">${t("Prisijungdami sutinkate su")} <a href="privacy.html" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
+/* ---- susiejimas su kito žmogaus paskyra (pagal el. paštą, su jo sutikimu) ---- */
+function linkForm(pid){const F=S.linkF;if(!F||F.pid!==pid)return "";
+  let h=`<div class="linkf stack" style="gap:8px">`;
+  if(F.found)h+=`<div class="row" style="gap:10px;align-items:center">${avatarHtml({name:F.found.display_name||"?",av:F.found.avatar},40)}<div><b>${esc(F.found.display_name||F.email)}</b><br><span class="small muted">${esc(F.email)}</span></div></div>
+    <p class="small ink2">${t("{n} gaus prašymą. Kai patvirtins, tai, ką pažymėsite jam šiame telefone, atsiras jo programėlėje.",{n:esc(F.found.display_name||F.email)})}</p>
+    <div class="row" style="gap:8px"><button class="btn sm" data-act="lk-send" ${F.busy?"disabled":""}>${t("Siųsti prašymą")}</button><button class="btn sm ghost" data-act="lk-cancel">${t("Atšaukti")}</button></div>`;
+  else h+=`<label class="label" for="lk-email">${t("Žaidėjo el. paštas")}</label><div class="row"><input type="email" id="lk-email" value="${esc(F.email||"")}" autocomplete="off" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn sm" data-act="lk-find" ${F.busy?"disabled":""}>${t("Ieškoti")}</button></div>
+    <button class="linkb" data-act="lk-cancel">${t("Atšaukti")}</button>`;
+  if(F.err)h+=`<p class="small" style="color:var(--bad)">${esc(F.err)}</p>`;
+  return h+`</div>`;}
+function linkLine(p){if(!clOn()||isMe(p.id))return "";
+  if(p.link&&p.link.status==="ok")return `<span class="small" style="color:var(--good,inherit)">✓ ${t("Susieta su {e}",{e:esc(p.link.email)})}</span>`;
+  if(p.link&&p.link.status==="pending")return `<span class="small muted">${t("Laukiama patvirtinimo: {e}",{e:esc(p.link.email)})}</span>`;
+  if(p.link&&p.link.status==="no")return `<span class="small muted">${t("{e} prašymo nepatvirtino",{e:esc(p.link.email)})}</span>`;
+  return "";}
+async function lkFind(){const F=S.linkF;if(!F)return;const el=$("#lk-email");F.email=(el?el.value:F.email||"").trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(F.email)){F.err=t("Neteisingas el. pašto adresas.");render();return;}
+  if(CL.s&&F.email===String(CL.s.email).toLowerCase()){F.err=t("Tai jūsų pačių el. paštas.");render();return;}
+  F.busy=true;F.err="";render();
+  try{const r=await sbRest("rpc/find_user","POST",{p_email:F.email});if(r&&r.length)F.found=r[0];else F.err=t("Tokiu el. paštu niekas neužsiregistravęs. Paprašykite žaidėjo įsidiegti programėlę ir užsiregistruoti.");}
+  catch(e){F.err=!e.status?t("Nėra interneto ryšio."):t("Nepavyko ieškoti. Pabandykite vėliau.");}
+  F.busy=false;render();}
+async function lkSend(){const F=S.linkF;if(!F||!F.found)return;F.busy=true;F.err="";render();
+  let p=F.pid?S.players.find(x=>x.id===F.pid):null;
+  if(!p){if(plFull()){F.err=limitMsg();F.busy=false;render();return;}
+    p={id:uid("p"),name:String(F.found.display_name||F.email.split("@")[0]).slice(0,30),createdAt:Date.now(),archived:false};if(F.found.gender)p.g=F.found.gender;if(F.found.avatar)p.av=F.found.avatar;S.players.push(p);}
+  p.link={email:F.email,name:F.found.display_name||"",uid:F.found.id,status:"pending"};await savePlayer(p);
+  try{await clSyncNow();await sbRest("rpc/request_link","POST",{p_player:p.id,p_target:F.found.id});S.linkF=null;
+    toast(t("Prašymas išsiųstas: {n}",{n:F.found.display_name||F.email}));}
+  catch(e){F.err=t("Nepavyko išsiųsti prašymo. Pabandykite vėliau.");}
+  if(S.linkF)S.linkF.busy=false;render();}
+async function lkAnswer(pid,yes){try{await sbRest("rpc/answer_link","POST",{p_player:pid,p_accept:yes});toast(yes?t("Leista. Rezultatai atsiras jūsų programėlėje."):t("Prašymas atmestas."));
+    CL.links=(CL.links||[]).filter(l=>!(l.player_id===pid&&!yes));lsSet("tdp-sb-cur-"+CL.s.uid,Object.assign(lsGet("tdp-sb-cur-"+CL.s.uid,{}),{x:null}));}
+  catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}
+  render();clSyncNow();}
+async function lkUnlink(pid){try{await sbRest("rpc/unlink_me","POST",{p_player:pid});CL.links=(CL.links||[]).filter(l=>l.player_id!==pid);toast(t("Leidimas atšauktas."));}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();}
+function linkReqCards(){if(!clOn())return "";
+  return (CL.links||[]).filter(l=>l.status==="pending").map(l=>`<div class="card keep-card"><h2>${t("{n} nori žymėti jūsų rezultatus",{n:esc(l.owner_name||l.owner_email)})}</h2>
+    <p class="small ink2">${t("{n} ({e}) savo telefone pridėjo jus kaip žaidėją. Jei leisite, tai, ką jis pažymės, atsiras jūsų programėlėje{c}.",{n:esc(l.owner_name||""),e:esc(l.owner_email),c:l.sessions?" "+t("(jau yra treniruočių: {k})",{k:l.sessions}):""})}</p>
+    <div class="row" style="gap:8px"><button class="btn" data-act="lk-yes" data-v="${esc(l.player_id)}" style="flex:1">${t("Leisti")}</button><button class="btn ghost" data-act="lk-no" data-v="${esc(l.player_id)}" style="flex:1">${t("Atmesti")}</button></div></div>`).join("");}
 /* ---- kiti žaidėjai: išsaugoti ateičiai ar tik šiai treniruotei ---- */
-function keepCards(){if(S.view==="settings")return "";let h="";
+function keepCards(){if(S.view==="settings")return "";let h=linkReqCards();
   const ask=S.keepAsk&&S.players.find(p=>p.id===S.keepAsk);
   if(ask)h+=`<div class="card keep-card"><h2>${t("Išsaugoti žaidėją {n} ateičiai?",{n:esc(ask.name)})}</h2>
     <p class="small ink2">${t("Jei {n} dažnai treniruojasi su jumis šiuo telefonu – išsaugokite. Jei tik šį kartą – pabaigoje galėsite persiųsti jam rezultatus, o po to jie bus ištrinti.",{n:esc(ask.name)})}</p>
@@ -2762,8 +2820,11 @@ function keepCards(){if(S.view==="settings")return "";let h="";
   const busy=new Set(groupSessions().map(x=>x.playerId));
   S.players.filter(p=>p.temp&&!p.archived&&!busy.has(p.id)&&S.sessions.some(x=>x.playerId===p.id&&x.done)).forEach(p=>{
     h+=`<div class="card keep-card"><h2>${t("{n}: rezultatai neišsaugomi",{n:esc(p.name)})}</h2>
-    <p class="small ink2">${t("Persiųskite rezultatus žaidėjui – jis galės juos įkelti į savo programėlę. Po to ištrinkite iš šio telefono.")}</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="pl-send" data-v="${p.id}">${t("Persiųsti rezultatus")}</button><button class="btn sm ghost" data-act="keep-yes" data-v="${p.id}">${t("Vis dėlto išsaugoti")}</button><button class="btn sm ghost" data-act="temp-del" data-v="${p.id}">${t("Ištrinti")}</button></div></div>`;});
+    ${p.link&&p.link.status==="ok"?`<p class="small">✓ ${t("Rezultatai perduoti: {e}. Iš šio telefono galite ištrinti – pas jį jie liks.",{e:esc(p.link.email)})}</p>`
+     :p.link&&p.link.status==="pending"?`<p class="small ink2">${t("Laukiama, kol {e} patvirtins. Tada rezultatai atsiras jo programėlėje.",{e:esc(p.link.email)})}</p>`
+     :`<p class="small ink2">${clOn()?t("Jei žaidėjas turi programėlę, nusiųskite jam rezultatus pagal el. paštą. Jei neturi – tiesiog ištrinkite."):t("Rezultatai bus ištrinti iš šio telefono.")}</p>`}
+    ${linkForm(p.id)}
+    <div class="row" style="gap:8px;flex-wrap:wrap">${clOn()&&!p.link&&!(S.linkF&&S.linkF.pid===p.id)?`<button class="btn sm" data-act="lk-open" data-v="${p.id}">${t("Siųsti žaidėjui")}</button>`:""}<button class="btn sm ghost" data-act="keep-yes" data-v="${p.id}">${t("Vis dėlto išsaugoti")}</button>${p.link&&p.link.status==="pending"?"":`<button class="btn sm ghost" data-act="temp-del" data-v="${p.id}">${t("Ištrinti")}</button>`}</div></div>`;});
   return h;}
 /* ---- planai ir licencijos ---- */
 let PRO_MAX=4;
@@ -2977,6 +3038,13 @@ document.addEventListener("click",e=>{
     case"nf-kind":S.nf.kind=v;S.nf.timed=null;keepForm();render();break;
     case"nf-timed":S.nf.timed=v==="1";keepForm();render();break;
     case"lic-check":{const el=$("#lic-in");licCheck(el?el.value:"",true);break;}
+    case"lk-open":S.linkF={pid:v,email:"",found:null,err:"",busy:false};render();setTimeout(()=>{const e=$("#lk-email");if(e)e.focus();},50);break;
+    case"lk-cancel":S.linkF=null;render();break;
+    case"lk-find":lkFind();break;
+    case"lk-send":lkSend();break;
+    case"lk-yes":lkAnswer(v,true);break;
+    case"lk-no":lkAnswer(v,false);break;
+    case"lk-unlink":lkUnlink(v);break;
     case"keep-yes":{const p=S.players.find(x=>x.id===v);S.keepAsk=null;if(p){delete p.temp;savePlayer(p);}render();break;}
     case"keep-temp":{const p=S.players.find(x=>x.id===v);S.keepAsk=null;if(p){p.temp=true;savePlayer(p);toast(t("Žaidėjo {n} rezultatai nebus saugomi",{n:p.name}));}render();break;}
     case"temp-del":{const nm=playerName(v);deletePlayer(v).then(()=>{toast(t("Ištrinta: {n}",{n:nm}));render();});break;}
