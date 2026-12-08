@@ -1436,20 +1436,20 @@ function scoreSvg(a,k){
 function fieldSvg(){
   const W=340,H=150;let g="";
   g+=`<rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="var(--surface-2)"/>`;
-  g+=`<circle cx="40" cy="80" r="22" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="40" y="122" text-anchor="middle" font-size="11" fill="var(--ink-2)">${t("metimo ratas")}</text>`;
+  g+=`<circle cx="40" cy="80" r="22" fill="none" stroke="var(--ink)" stroke-width="2.5"/><text x="40" y="122" text-anchor="middle" font-size="11" fill="var(--ink-2)">${t("lankelis")}</text>`;
   g+=`<circle cx="292" cy="80" r="30" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="292" cy="80" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/><text x="292" y="130" text-anchor="middle" font-size="11" fill="var(--ink-2)">${t("apskritimas Ø 1 m")}</text>`;
   g+=`<line x1="62" y1="80" x2="262" y2="80" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
   g+=`<line x1="62" y1="40" x2="62" y2="66" stroke="var(--accent-strong)" stroke-width="1.5"/><line x1="262" y1="40" x2="262" y2="66" stroke="var(--accent-strong)" stroke-width="1.5"/><line x1="64" y1="46" x2="260" y2="46" stroke="var(--accent-strong)" stroke-width="1.5" marker-start="url(#fa)" marker-end="url(#fa)"/>`;
   g+=`<text x="162" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-strong)">6 · 7 · 8 · 9 m</text>`;
-  g+=`<text x="162" y="104" text-anchor="middle" font-size="10.5" fill="var(--muted)">${t("nuo rato priekio iki apskritimo krašto")}</text>`;
+  g+=`<text x="162" y="104" text-anchor="middle" font-size="10.5" fill="var(--muted)">${t("nuo lankelio priekio iki apskritimo krašto")}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="gchart" role="img" aria-label="${t("Aikštelės schema")}"><defs><marker id="fa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent-strong)"/></marker></defs>${g}</svg>`;
 }
 function viewRules(){
   let h=`<button class="btn ghost sm" data-act="rules" style="align-self:flex-start">← ${t("Atgal")}</button>`;
   h+=`<div class="card"><h2>${t("Kas yra precizinis išmušinėjimas")}</h2>
-   <p class="ink2">${t("Varžybose šaunama į 5 skirtingas rungtis, kiekvieną – iš 4 atstumų. Viena serija – 20 metimų, daugiausia 100 taškų.")}</p>
+   <p class="ink2">${t("Varžybose atliekamos 5 skirtingos rungtys iš 4 skirtingų atstumų. Vieną seriją sudaro 20 metimų, galima surinkti daugiausia 100 taškų.")}</p>
    ${fieldSvg()}
-   <ul class="insight"><li>${t("Serijai skiriama <b>15 minučių</b>.")}</li><li>${t("Kojos turi likti metimo rate, kol rutulys nukrenta.")}</li><li>${t("Rutuliui nukritus ant apskritimo linijos ar už jos – <b>0 taškų</b>, net jei paskui jis pataiko į taikinį.")}</li><li>${t("Esant lygiam rezultatui laimi tas, kuris turi daugiau 5 taškų metimų, po to – daugiau 3 taškų.")}</li></ul>
+   <ul class="insight"><li>${t("Serijai skiriama <b>15 minučių</b>.")}</li><li>${t("Kojos turi likti lankelyje, kol rutulys nukrenta.")}</li><li>${t("Rutuliui nukritus ant apskritimo linijos ar už jos – <b>0 taškų</b>, net jei paskui jis pataiko į taikinį.")}</li><li>${t("Esant lygiam rezultatui laimi tas, kuris turi daugiau 5 taškų metimų, po to – daugiau 3 taškų.")}</li></ul>
    <div class="legend"><span>${scoreLeg("T")}${t("taikinys")}</span><span>${scoreLeg("O")}${t("kliūtis")}</span><span>${scoreLeg("S")}${t("jūsų rutulys")}</span><span>${scoreLeg("G")}${t("buvusi vieta")}</span></div></div>`;
   AT.forEach(a=>{
     h+=`<div class="card"><div class="shot-title"><div class="diag">${diagram(a.n,84)}</div><div class="stack" style="gap:2px"><span class="label">${t("Rungtis")} ${a.n}</span><h2>${esc(a.name)}</h2><p class="small ink2">${esc(a.desc)}</p></div></div>
@@ -1850,7 +1850,7 @@ function planView(p){
    <p class="small muted">${t("3–5 trumpos frazės. Daugiau nebepadeda.")}</p></div>`;
   if(sec==="rit")h+=edRit(S.planEdit);else
   h+=`<div class="card tapc" data-act="pl-sec" data-v="rit" role="button" tabindex="0"><div class="row between"><h2>${t("Ritualas prieš metimą")}</h2>${ed("rit",pl.ritual.length)}</div>
-   ${pl.ritual.length?`<ol class="ritual">${pl.ritual.map((r,i)=>`<li><span class="rn">${i+1}</span><span>${esc(r)}</span></li>`).join("")}</ol>`:`<p class="muted small">${t("Dar nėra. Pvz.: pėdos apskritime, du ramūs įkvėpimai, žvilgsnis į taikinį, metimas.")}</p>`}
+   ${pl.ritual.length?`<ol class="ritual">${pl.ritual.map((r,i)=>`<li><span class="rn">${i+1}</span><span>${esc(r)}</span></li>`).join("")}</ol>`:`<p class="muted small">${t("Dar nėra. Pvz.: pėdos lankelyje, du ramūs įkvėpimai, žvilgsnis į taikinį, metimas.")}</p>`}
    <p class="small muted">${t("Toks pat kiekvieną kartą – treniruotėje ir varžybose.")} ${t("≈ 15 s")}</p></div>`;
   if(sec==="ifs")h+=edIfs(S.planEdit);else
   h+=`<div class="card tapc" data-act="pl-sec" data-v="ifs" role="button" tabindex="0"><div class="row between"><h2>${t("Jei nesiseka")}</h2>${ed("ifs",pl.ifs.length)}</div>
