@@ -1,0 +1,208 @@
+-- Tir de précision – debesies duomenų bazė (Supabase / Postgres)
+-- Principas: kiekvienas mato tik save; kitiems prieigą suteikia pats.
+--   * treneris (coach) – mato žaidėjo treniruotes ir statistiką (tik skaityti)
+--   * draugas (friend) – mato tik suvestinę (vidurkis, rekordas, progresas)
+--   * lentelė – suvestinė matoma visiems, tik jei žaidėjas pats įjungė
+-- Debesis veikia tik su galiojančiu Pro (lentelė entitlements, pildo serveris).
+-- Paleiskite visą failą Supabase → SQL Editor.
+
+create extension if not exists pgcrypto;
+
+-- ---------- Profiliai ----------
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  display_name text not null default '' check (char_length(display_name) <= 60),
+  gender text check (gender in ('m','f')),
+  avatar jsonb,
+  club text check (char_length(club) <= 80),
+  country text check (char_length(country) <= 2),
+  on_board boolean not null default false,          -- dalyvauja klubo / šalies lentelėje
+  friend_code text unique default upper(substr(encode(gen_random_bytes(6),'hex'),1,8)),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- ---------- Pro teisė (pildo tik serveris su service role raktu) ----------
+create table if not exists public.entitlements (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  plan text not null,
+  until date,                                        -- null = neribotai
+  license_key text,
+  updated_at timestamptz not null default now()
+);
+create or replace function public.has_pro(uid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from entitlements e where e.user_id = uid and (e.until is null or e.until >= current_date));
+$$;
+
+-- ---------- Prieigos (treneris / draugas) ----------
+create table if not exists public.grants (
+  owner uuid not null references auth.users(id) on delete cascade,   -- kieno duomenys
+  viewer uuid not null references auth.users(id) on delete cascade,  -- kas mato
+  role text not null check (role in ('coach','friend')),
+  status text not null default 'pending' check (status in ('pending','accepted')),
+  created_at timestamptz not null default now(),
+  primary key (owner, viewer, role),
+  check (owner <> viewer)
+);
+create or replace function public.can_coach(target uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from grants g where g.owner = target and g.viewer = auth.uid() and g.role = 'coach' and g.status = 'accepted');
+$$;
+create or replace function public.is_friend(target uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from grants g where g.role = 'friend' and g.status = 'accepted'
+                and ((g.owner = target and g.viewer = auth.uid()) or (g.viewer = target and g.owner = auth.uid())));
+$$;
+
+-- ---------- Žaidėjai ----------
+-- owner = kas sukūrė (pvz. Almanto telefone); linked_user = kas tas žaidėjas yra (Doringa, kai „pasiima“ save)
+create table if not exists public.players (
+  id text primary key,
+  owner uuid not null references auth.users(id) on delete cascade,
+  linked_user uuid references auth.users(id) on delete set null,
+  name text not null check (char_length(name) <= 60),
+  gender text check (gender in ('m','f')),
+  avatar jsonb,
+  extra jsonb,                                       -- užrašų planas, pastabos ir kt.
+  deleted boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+create index if not exists players_owner on public.players(owner);
+create index if not exists players_linked on public.players(linked_user);
+
+create or replace function public.player_access(pid text, write boolean default false) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from players p where p.id = pid and (
+      p.owner = auth.uid() or p.linked_user = auth.uid()
+      or (not write and p.linked_user is not null and can_coach(p.linked_user))));
+$$;
+
+-- ---------- Treniruotės ----------
+create table if not exists public.sessions (
+  id text primary key,
+  player_id text not null references public.players(id) on delete cascade,
+  recorded_by uuid not null references auth.users(id) on delete cascade,
+  date date not null,
+  kind text,
+  mode text,
+  data jsonb not null,                               -- visa sesija kaip programėlėje (metimai, refleksija…)
+  deleted boolean not null default false,
+  updated_at timestamptz not null default now()
+);
+create index if not exists sessions_player on public.sessions(player_id, updated_at);
+create index if not exists sessions_rec on public.sessions(recorded_by, updated_at);
+
+-- ---------- Pasiėmimo nuorodos (Almantas → Doringa: „tai tu“) ----------
+create table if not exists public.claims (
+  token text primary key default encode(gen_random_bytes(16),'hex'),
+  player_id text not null references public.players(id) on delete cascade,
+  created_by uuid not null references auth.users(id) on delete cascade,
+  expires_at timestamptz not null default now() + interval '14 days',
+  used_by uuid references auth.users(id)
+);
+-- Panaudoti nuorodą: žaidėjas susiejamas su prisijungusiu žmogumi
+create or replace function public.claim_player(p_token text) returns text
+language plpgsql security definer set search_path = public as $$
+declare c claims; begin
+  select * into c from claims where token = p_token for update;
+  if c is null or c.used_by is not null or c.expires_at < now() then raise exception 'claim_invalid'; end if;
+  update players set linked_user = auth.uid(), updated_at = now() where id = c.player_id and linked_user is null;
+  if not found then raise exception 'claim_taken'; end if;
+  update claims set used_by = auth.uid() where token = p_token;
+  return c.player_id;
+end $$;
+
+-- ---------- Suvestinė draugams ir lentelei (skaičiuoja programėlė) ----------
+create table if not exists public.summaries (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  avg30 numeric(5,1),            -- pilnų serijų vidurkis per 30 d. (/100)
+  avg90 numeric(5,1),
+  best int,                      -- geriausia serija
+  series_30 int,
+  trend numeric(5,1),            -- pokytis per 30 d.
+  updated_at timestamptz not null default now()
+);
+
+-- ---------- Prieigos taisyklės (RLS) ----------
+alter table public.profiles enable row level security;
+alter table public.entitlements enable row level security;
+alter table public.grants enable row level security;
+alter table public.players enable row level security;
+alter table public.sessions enable row level security;
+alter table public.claims enable row level security;
+alter table public.summaries enable row level security;
+
+-- profiliai: savo – viską; kitų – vardą/avatarą mato draugai, treneriai, lentelės dalyviai ir tie, su kuriais yra prieiga
+drop policy if exists prof_self on public.profiles;
+create policy prof_self on public.profiles for all using (id = auth.uid()) with check (id = auth.uid());
+drop policy if exists prof_others on public.profiles;
+create policy prof_others on public.profiles for select using (
+  on_board or is_friend(id) or can_coach(id)
+  or exists(select 1 from grants g where (g.owner = id and g.viewer = auth.uid()) or (g.viewer = id and g.owner = auth.uid())));
+
+drop policy if exists ent_self on public.entitlements;
+create policy ent_self on public.entitlements for select using (user_id = auth.uid());
+
+-- prieigos: matyti savo; prašyti gali tik žiūrintysis (viewer), patvirtinti – savininkas (owner); atšaukti – abu
+drop policy if exists gr_sel on public.grants;
+create policy gr_sel on public.grants for select using (owner = auth.uid() or viewer = auth.uid());
+drop policy if exists gr_ins on public.grants;
+create policy gr_ins on public.grants for insert with check (
+  (viewer = auth.uid() and status = 'pending') or (owner = auth.uid()));
+drop policy if exists gr_upd on public.grants;
+create policy gr_upd on public.grants for update using (owner = auth.uid()) with check (owner = auth.uid());
+drop policy if exists gr_del on public.grants;
+create policy gr_del on public.grants for delete using (owner = auth.uid() or viewer = auth.uid());
+
+-- žaidėjai
+drop policy if exists pl_sel on public.players;
+create policy pl_sel on public.players for select using (player_access(id));
+drop policy if exists pl_ins on public.players;
+create policy pl_ins on public.players for insert with check (owner = auth.uid() and has_pro(auth.uid()));
+drop policy if exists pl_upd on public.players;
+create policy pl_upd on public.players for update using (owner = auth.uid() or linked_user = auth.uid())
+  with check (owner = auth.uid() or linked_user = auth.uid());
+
+-- treniruotės: rašyti gali tas, kuris užrašė, ir žaidėjo savininkas/susietas žmogus (su Pro)
+drop policy if exists se_sel on public.sessions;
+create policy se_sel on public.sessions for select using (recorded_by = auth.uid() or player_access(player_id));
+drop policy if exists se_ins on public.sessions;
+create policy se_ins on public.sessions for insert with check (
+  recorded_by = auth.uid() and has_pro(auth.uid()) and player_access(player_id, true));
+drop policy if exists se_upd on public.sessions;
+create policy se_upd on public.sessions for update using (recorded_by = auth.uid() or player_access(player_id, true))
+  with check (has_pro(auth.uid()));
+
+-- pasiėmimo nuorodos: kurti gali žaidėjo savininkas; skaityti – tik kūrėjas (panaudojama per claim_player)
+drop policy if exists cl_ins on public.claims;
+create policy cl_ins on public.claims for insert with check (created_by = auth.uid() and exists(select 1 from players p where p.id = player_id and p.owner = auth.uid()));
+drop policy if exists cl_sel on public.claims;
+create policy cl_sel on public.claims for select using (created_by = auth.uid());
+
+-- suvestinės
+drop policy if exists su_self on public.summaries;
+create policy su_self on public.summaries for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+drop policy if exists su_read on public.summaries;
+create policy su_read on public.summaries for select using (
+  is_friend(user_id) or can_coach(user_id)
+  or exists(select 1 from profiles p where p.id = user_id and p.on_board));
+
+-- Draugo pridėjimas pagal kodą: sukuria prašymą, kurį kitas patvirtina
+create or replace function public.request_friend(p_code text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare target uuid; begin
+  select id into target from profiles where friend_code = upper(p_code);
+  if target is null then raise exception 'code_not_found'; end if;
+  if target = auth.uid() then raise exception 'self'; end if;
+  insert into grants(owner, viewer, role, status) values (target, auth.uid(), 'friend', 'pending')
+    on conflict do nothing;
+  return target;
+end $$;
+
+-- Naujas profilis po registracijos
+create or replace function public.on_new_user() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin insert into profiles(id, display_name) values (new.id, coalesce(new.raw_user_meta_data->>'name', '')) on conflict do nothing; return new; end $$;
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users for each row execute function public.on_new_user();
