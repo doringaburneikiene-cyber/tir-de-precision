@@ -134,6 +134,8 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .nrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ntx{white-space:pre-wrap;overflow-wrap:anywhere}
 .remind{border:2px solid var(--accent-strong)}.rm-blk{display:flex;flex-direction:column;gap:6px}.rm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.keep-card{border:2px solid var(--accent)}
 .reg-card{border:2px solid var(--accent,var(--ink))}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px}
 .banner.warn{background:#FFF4D6;color:#5A4200}.offers{display:flex;flex-direction:column;gap:10px}.offer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}.offer .btn{flex:none}.linkb{border:0;background:none;padding:6px 0;color:var(--accent-strong);font-weight:600;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;text-align:left}
@@ -974,6 +976,7 @@ function render(){
   let h="";
   h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Žaidėjai"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:6px">${langSw()}${gearBtn(S.view==="settings")}</div><div class="row" style="gap:6px">${edBadge()}${S.store==="pending"?`<span class="status"><span class="dot"></span>${t("Jungiamasi…")}</span>`:statusHtml()}</div></div></header>`;
   if(S.store!=="pending"&&S.view!=="players"&&S.view!=="settings"&&S.view!=="note"&&!(S.view==="rec"&&active()))h+=backupBanner();
+  if(S.store!=="pending"&&proOk())h+=keepCards();
   if(S.store==="pending"){h+=`<div class="card"><p class="muted">${t("Kraunami duomenys…")}</p></div>`;}
   else if(!proOk()&&S.view!=="settings")h+=viewLocked();
   else if(S.view==="rec")h+=viewRec();
@@ -1503,7 +1506,11 @@ function chipAv(act,id,p,on,k){return `<button class="avb" data-act="${act}" dat
 /* ----- Onboarding ----- */
 const PAD_SVG='<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">'+[["↖",0,0],["↑",1,0],["↗",2,0],["←",0,1],["",1,1],["→",2,1],["↙",0,2],["↓",1,2],["↘",2,2]].map(([a,x,y])=>`<rect x="${x*32+2}" y="${y*32+2}" width="28" height="28" rx="7" fill="${a?"var(--surface-2)":"var(--accent-soft)"}" stroke="var(--line-2)"/>${a?`<text x="${x*32+16}" y="${y*32+22}" text-anchor="middle" font-size="16" fill="var(--ink)">${a}</text>`:`<circle cx="48" cy="48" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`}`).join("")+'</svg>';
 const AIMS=["Pasiruošti varžyboms","Pagerinti vidurkį","Patekti į rinktinę","Treniruotis reguliariai","Pramogai"];
-function onbSteps(){if(S.onbOnlyMe)return["me"];return isFree()?["look","shot","free","done"]:["me","look","shot","tour","done"];}
+function meKnown(){const L=S.players.length?S.players:((lsGet("tdp-data",{})||{}).players||[]);const id=lsGet("tdp-me","");return lsGet("tdp-me-set",false)&&L.some(p=>p.id===id&&!p.archived);}
+const cloudable=()=>!window.claude;
+/* Pro: paskyra → instrukcija → „Sveiki atvykę“ (vardas privalomas). Jau prisijungusiam / jau žinomam savininkui tie žingsniai praleidžiami. */
+function onbStart(){S.onbSt=isFree()?["look","shot","free","done"]:[...(clOn()||!cloudable()?[]:["reg"]),"look","shot","tour",...(meKnown()?[]:["me"])];S.onb=0;S.onbNew=null;S.onbErr="";}
+function onbSteps(){return S.onbSt||(isFree()?["look","shot","free","done"]:["look","shot","tour","me"]);}
 function onbKeep(){const ce=$("#cl-email");if(ce)CL.email=ce.value;const o=S.onbNew;if(!o)return;const g=id=>{const e=$("#"+id);return e?e.value:null;};
   const n=g("onb-name");if(n!=null)o.name=n;const a=g("onb-aim");if(a!=null)o.aimText=a;
   const cn=g("onb-cname");if(cn!=null)o.cname=cn;const cd=g("onb-cdate");if(cd!=null)o.cdate=cd;const ct=g("onb-ctarget");if(ct!=null)o.ctarget=ct;}
@@ -1511,9 +1518,10 @@ function onbMe(){const o=S.onbNew=S.onbNew||{name:"",g:null,av:null,aims:[],aimT
   const pl=activePlayers();
   if(pl.length&&!o.pre){o.pre=1;const me=lsGet("tdp-me-set",false)&&mePlayer();if(me&&!o.name)onbLoad(o,me);}
   const newOne=!pl.length||o.pick==="new",editOne=newOne||(o.pick&&o.pick!=="new");
-  let h=`<h2>${pl.length?t("Sveiki sugrįžę!"):t("Sveiki atvykę!")}</h2><p class="ink2">${t("Papasakokite apie save – programėlė ir treneris Karo prisitaikys prie jūsų. Viską vėliau galėsite pakeisti.")}</p>`;
+  let h=`<h2>${t("Sveiki atvykę!")}</h2><p class="ink2">${t("Įveskite savo vardą. Avatarą ir tikslus galite pasirinkti dabar arba vėliau.")}</p>`;
   if(pl.length)h+=`<div class="card"><span class="label">${t("Kuris žaidėjas esate jūs?")}</span><div class="chips">${pl.map(p=>`<button class="chip" data-act="onb-pick" data-v="${p.id}" aria-pressed="${o.pick===p.id}" style="display:inline-flex;align-items:center;gap:8px">${avatarHtml(p,26)}${esc(p.name)}</button>`).join("")}${chip("onb-pick","new",t("+ Naujas"),o.pick==="new")}</div></div>`;
-  if(editOne)h+=`<div class="card"><div class="row" style="gap:12px;align-items:center">${avatarHtml({name:o.name||"?",av:o.av},56)}<div class="field" style="flex:1;min-width:0"><label class="label" for="onb-name">${t("Koks jūsų vardas?")}</label><input type="text" id="onb-name" value="${esc(o.name)}" maxlength="30" autocomplete="given-name" placeholder="${t("Pvz. Jonas")}"></div></div>
+  if(editOne)h+=`<div class="card"><div class="row" style="gap:12px;align-items:center">${avatarHtml({name:o.name||"?",av:o.av},56)}<div class="field" style="flex:1;min-width:0"><label class="label" for="onb-name">${t("Koks jūsų vardas?")}</label><input type="text" id="onb-name" value="${esc(o.name)}" maxlength="30" autocomplete="given-name" placeholder="${t("Pvz. Jonas")}" ${S.onbErr?'aria-invalid="true"':""}></div></div>
+     ${S.onbErr?`<p class="small" style="color:var(--bad)">${esc(S.onbErr)}</p>`:clOn()?`<p class="small muted">${t("Jūsų el. paštas {e} bus susietas su šiuo vardu.",{e:esc(CL.s.email||"")})}</p>`:""}
      <div class="field"><span class="label">${t("Lytis (neprivaloma)")}</span><div class="chips">${chip("onb-g","m",t("Vyras"),o.g==="m")}${chip("onb-g","f",t("Moteris"),o.g==="f")}</div><p class="small muted">${t("Pagal ją programėlė palygins jūsų rezultatus su vyrų ar moterų rekordais.")}</p></div>
      <div class="field"><span class="label">${t("Pasirinkite avatarą (neprivaloma)")}</span>${avPicker(o.av,"onb-av","new")}</div></div>`;
   h+=`<div class="card"><span class="label">${t("Kokių tikslų siekiate? (neprivaloma)")}</span><div class="chips">${AIMS.map(a=>chip("onb-aim",a,t(a),o.aims.includes(a))).join("")}</div>
@@ -1522,11 +1530,10 @@ function onbMe(){const o=S.onbNew=S.onbNew||{name:"",g:null,av:null,aims:[],aimT
       <div class="field"><label class="label" for="onb-cname">${t("Pavadinimas")}</label><input type="text" id="onb-cname" value="${esc(o.cname)}" maxlength="60" placeholder="${t("pvz. Lietuvos čempionatas")}"></div>
       <div class="row"><div class="field" style="flex:1"><label class="label" for="onb-cdate">${t("Data")}</label><input type="date" id="onb-cdate" value="${esc(o.cdate)}" min="${today()}"></div>
       <div class="field" style="flex:1"><label class="label" for="onb-ctarget">${t("Tikslas, taškai")}</label><input type="number" id="onb-ctarget" inputmode="numeric" min="1" max="100" value="${esc(o.ctarget)}" placeholder="50"></div></div></details></div>`;
-  if(!clOn()&&S.store==="local")h+=onbReg();
   return h;}
 function onbLoad(o,p){o.pick=p.id;o.name=p.name||"";o.g=p.g||null;o.av=p.av||null;const A=p.aims||{tags:[],text:""};o.aims=(A.tags||[]).slice();o.aimText=A.text||"";}
 /* registracija sveikinimo lange: el. paštas susiejamas su šiuo žaidėju (telefono savininku) */
-function onbReg(){let h=`<div class="card reg-card"><h2>${t("Užsiregistruokite")}</h2><p class="small ink2">${t("Jūsų el. paštas bus susietas su jūsų vardu: rezultatai nedings pakeitus telefoną, o vėliau galėsite jais dalintis su treneriu ir draugais.")}</p>`;
+function onbReg(){let h=`<div class="card reg-card">`;
   if(CL.step==="code")h+=`<p class="small">${t("Įveskite kodą, kurį išsiuntėme į {e}.",{e:esc(CL.email)})}</p>
     <div class="row"><label for="cl-code" class="sr">${t("Kodas")}</label><input type="text" id="cl-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="flex:1;min-width:0;letter-spacing:4px;font-size:20px"><button class="btn" data-act="cl-verify" ${CL.busy?"disabled":""}>${t("Patvirtinti")}</button></div>
     <div class="row" style="gap:14px"><button class="linkb" data-act="cl-send">${t("Siųsti kodą dar kartą")}</button><button class="linkb" data-act="cl-back">${t("Kitas el. paštas")}</button></div>`;
@@ -1542,11 +1549,14 @@ function onbFinish(){onbKeep();const o=S.onbNew;if(!o||isFree())return;
   S.onbNew=null;
   if(o.aims.length||o.aimText.trim())p.aims={tags:o.aims.slice(),text:o.aimText.trim().slice(0,140)};
   const tg=Math.round(+o.ctarget);if(o.cdate&&o.cdate>=today()&&tg>0&&tg<=100)p.goal={name:o.cname.trim()||t("Varžybos"),date:o.cdate,target:tg,set:today(),base:null};
+  S.players.forEach(x=>{if(x!==p&&x.isMe){delete x.isMe;savePlayer(x);}});p.isMe=true;
   savePlayer(p);lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);}
 function viewOnb(){
   const st=onbSteps(),i=Math.min(S.onb||0,st.length-1),k=st[i];
   let b="";
   if(k==="me")b=onbMe();
+  else if(k==="reg")b=clOn()?`<h2>${t("Paskyra sukurta")}</h2><div class="card"><p>✓ ${t("Prisijungta kaip")} <b>${esc(CL.s.email||"")}</b></p><p class="small ink2">${t("Toliau – trumpa instrukcija, kaip naudotis programėle.")}</p></div>`
+    :`<h2>${t("Susikurkite paskyrą")}</h2><p class="ink2">${t("Pro versijoje rezultatai saugomi debesyje: nedings pakeitus ar pametus telefoną.")}</p>`+onbReg();
   else if(k==="look")b=`<h2>${t("Pritaikykite programėlę sau")}</h2><p class="ink2">${t("Pasirinkite spalvas ir teksto dydį. Visa tai vėliau galėsite pakeisti nustatymuose (krumpliaratis viršuje).")}</p>${themeCard()}
     <div class="card onb-prev"><span class="label">${t("Taip atrodys rezultatai")}</span><div class="row" style="gap:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</div><p class="small ink2">${t("Tekstas turi būti lengvai įskaitomas – jei reikia, padidinkite.")}</p></div>`;
   else if(k==="shot")b=`<h2>${t("Kaip žymėti metimą")}</h2>
@@ -1569,8 +1579,8 @@ function viewOnb(){
      <p class="small ink2">${t("Pro versijoje – keli žaidėjai, istorija, progreso grafikai, užrašai ir treneris Karo. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;
   else b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspauskite „Pradėti varžybas“ ir žymėkite pirmą metimą."):t("Sėkmės ruošiantis!")}</p></div>`;
   return `<div class="onb-dots" aria-label="${t("Žingsnis {n} iš {m}",{n:i+1,m:st.length})}">${st.map((_,j)=>`<i class="${j===i?"on":j<i?"done":""}"></i>`).join("")}</div>${b}
-   <div class="row onb-nav">${i>0?`<button class="btn ghost" data-act="onb" data-v="${i-1}">← ${t("Atgal")}</button>`:`<button class="btn ghost" data-act="onb-skip">${S.onbOnlyMe?t("Vėliau"):t("Praleisti")}</button>`}
-   <button class="btn" data-act="${i<st.length-1?"onb":"onb-skip"}" data-v="${i+1}" style="flex:1">${i<st.length-1?t("Toliau")+" →":t("Pradėti")}</button></div>`;
+   <div class="row onb-nav">${i>0?`<button class="btn ghost" data-act="onb" data-v="${i-1}">← ${t("Atgal")}</button>`:k==="reg"?(lsGet("tdp-onb-done",false)?"":`<button class="btn ghost" data-act="onb-ed">← ${t("Atgal")}</button>`):`<button class="btn ghost" data-act="onb-skip">${t("Praleisti")}</button>`}
+   <button class="btn" data-act="${i<st.length-1?"onb":"onb-skip"}" data-v="${i+1}" style="flex:1" ${k==="reg"&&!clOn()?"disabled":""}>${i<st.length-1?t("Toliau")+" →":t("Pradėti")}</button></div>`;
 }
 
 /* ----- Edition picker and free version ----- */
@@ -2606,7 +2616,7 @@ async function sbRest(path,method,body,prefer){
 function clHash(o){const s=JSON.stringify(o);let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36)+s.length.toString(36);}
 function clMap(){return lsGet("tdp-sb-sent-"+CL.s.uid,{p:{},s:{}});}
 /* telefono savininko vardas, lytis ir avataras – į profilį (vėliau matys draugai ir treneris) */
-async function clProfile(){const me=mePlayer();if(!me)return;const row={display_name:String(me.name||"").slice(0,60),gender:me.g==="m"||me.g==="f"?me.g:null,avatar:me.av||null};
+async function clProfile(){const me=mePlayer();if(!me)return;const row={email:CL.s.email||null,display_name:String(me.name||"").slice(0,60),gender:me.g==="m"||me.g==="f"?me.g:null,avatar:me.av||null};
   const k=clHash(row);if(lsGet("tdp-sb-prof",null)===k)return;
   await sbRest("profiles?id=eq."+CL.s.uid,"PATCH",row,"return=minimal");lsSet("tdp-sb-prof",k);}
 async function clEnt(){
@@ -2654,9 +2664,12 @@ async function clSyncNow(){
       S.players=merge(S.players,rp,"extra",M.p);S.sessions=merge(S.sessions,rs,"data",M.s);
       if(rp.length)cur.p=rp[rp.length-1].updated_at;if(rs.length)cur.s=rs[rs.length-1].updated_at;
       if(changed){CL.quiet=true;saveLocalAll();CL.quiet=false;}
+      clMeFromCloud();
+      const tmp=new Set(S.players.filter(p=>p.temp).map(p=>p.id));
       /* 2) išsiunčiame tai, kas pasikeitė čia (žaidėjai pirmiau – treniruotės nuo jų priklauso) */
-      const pP=S.players.filter(p=>M.p[p.id]!==clHash(p)),pS=S.sessions.filter(s=>M.s[s.id]!==clHash(s));
-      const liveP=new Set(S.players.map(p=>p.id)),liveS=new Set(S.sessions.map(s=>s.id));
+      /* laikini žaidėjai (tik šiai treniruotei) į debesį nekeliami */
+      const pP=S.players.filter(p=>!tmp.has(p.id)&&M.p[p.id]!==clHash(p)),pS=S.sessions.filter(s=>!tmp.has(s.playerId)&&M.s[s.id]!==clHash(s));
+      const liveP=new Set(S.players.filter(p=>!tmp.has(p.id)).map(p=>p.id)),liveS=new Set(S.sessions.filter(s=>!tmp.has(s.playerId)).map(s=>s.id));
       const gP=Object.keys(M.p).filter(id=>!liveP.has(id)),gS=Object.keys(M.s).filter(id=>!liveS.has(id));
       const badP=await clUpsert("players",pP.map(p=>plRow(p,uid)));
       pP.forEach(p=>{if(!badP.includes(p.id))M.p[p.id]=clHash(p);});
@@ -2692,25 +2705,30 @@ async function clSendCode(){const el=$("#cl-email");const email=(el?el.value:CL.
 async function clVerify(){const el=$("#cl-code");const code=(el?el.value:"").replace(/\D/g,"");if(code.length<6){CL.err=t("Įveskite kodą iš laiško.");render();return;}
   CL.busy=true;CL.err="";render();
   try{const{r,d}=await sbAuth("verify",{type:"email",email:CL.email,token:code});
-    if(r.ok&&d.access_token){clSetSess(d);CL.step=null;CL.busy=false;onbAfterReg();toast(t("Prisijungėte"));render();clSyncNow();return;}
+    if(r.ok&&d.access_token){clSetSess(d);CL.step=null;CL.busy=false;toast(t("Prisijungėte"));render();if(S.onb!=null){await onbAfterReg();render();}else clSyncNow();return;}
     CL.err=t("Neteisingas arba nebegaliojantis kodas.");}
   catch(e){CL.err=t("Nėra interneto ryšio.");}
   CL.busy=false;render();}
 /* užsiregistravus sveikinimo lange: išsaugome profilį ir einame toliau (pirmą kartą – į likusį pristatymą) */
-function onbAfterReg(){if(S.onb==null)return;onbFinish();S.onbNew=null;
-  if(S.onbOnlyMe||lsGet("tdp-onb-done",false)){S.onb=null;S.onbOnlyMe=false;lsSet("tdp-onb-done",true);}else S.onb=1;window.scrollTo(0,0);}
+async function onbAfterReg(){if(S.onb==null)return;CL.busy=true;
+  try{await clSyncNow();}catch(e){}CL.busy=false;clMeFromCloud();
+  /* jau anksčiau registravęsis (kitame telefone) – vardo antrą kartą neklausiame */
+  if(S.onbSt&&meKnown())S.onbSt=S.onbSt.filter(x=>x!=="me");
+  const st=onbSteps(),i=S.onb||0;
+  if(i+1>=st.length){S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);}else S.onb=i+1;window.scrollTo(0,0);}
+function clMeFromCloud(){if(meKnown())return;const p=S.players.find(x=>x.isMe&&!x.archived);if(p){lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);}}
 function clGoogle(){const back=location.origin+location.pathname;lsSet("tdp-sb-back",S.view);
-  if(S.onb!=null){onbFinish();S.onbNew=null;if(!S.onbOnlyMe&&!lsGet("tdp-onb-done",false))lsSet("tdp-onb-resume",1);lsSet("tdp-onb-done",true);}
+  if(S.onb!=null)lsSet("tdp-onb-resume",{st:S.onbSt,i:S.onb});
   location.href=SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(back);}
 function clBoot(){
   try{const h=location.hash||"";
     if(/access_token=|error_description=/.test(h)){const q=new URLSearchParams(h.slice(1));history.replaceState(null,"",location.pathname+location.search);
       if(q.get("access_token")){clSetSess({access_token:q.get("access_token"),refresh_token:q.get("refresh_token"),expires_in:q.get("expires_in")});
-        if(lsGet("tdp-onb-resume",0)){try{localStorage.removeItem("tdp-onb-resume");}catch(e){}S.onb=1;}else S.view="settings";setTimeout(()=>toast(t("Prisijungėte")),300);}
+        const rs=lsGet("tdp-onb-resume",null);if(rs&&rs.st){try{localStorage.removeItem("tdp-onb-resume");}catch(e){}S.onbSt=rs.st;S.onb=rs.i||0;setTimeout(()=>onbAfterReg().then(render),0);}else S.view="settings";setTimeout(()=>toast(t("Prisijungėte")),300);}
       else CL.err=q.get("error_description")||t("Nepavyko prisijungti.");}}catch(e){}
   if(clOn())clSchedule(1500);
   /* kol neužsiregistravęs – atidarius pirmiausia rodomas sveikinimo langas */
-  else if(S.ed==="pro"&&S.onb==null&&lsGet("tdp-onb-done",false)&&!window.claude){S.onb=0;S.onbOnlyMe=true;}
+  else if(S.ed==="pro"&&S.onb==null&&lsGet("tdp-onb-done",false)&&cloudable()&&proOk()){S.onbSt=["reg",...(meKnown()?[]:["me"])];S.onb=0;}
   window.addEventListener("online",()=>clSchedule(1000));
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")clSchedule(1000);else if(CL.timer){clearTimeout(CL.timer);clSyncNow();}});}
 const G_ICON=`<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
@@ -2735,6 +2753,18 @@ function cloudCard(){
     h+=`<div class="row"><label for="cl-email" class="sr">${t("El. paštas")}</label><input type="email" id="cl-email" value="${esc(CL.email)}" autocomplete="email" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn" data-act="cl-send" ${CL.busy?"disabled":""}>${t("Gauti kodą")}</button></div>`;}
   h+=CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:"";
   return h+`<p class="small muted">${t("Prisijungdami sutinkate su")} <a href="privacy.html" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
+/* ---- kiti žaidėjai: išsaugoti ateičiai ar tik šiai treniruotei ---- */
+function keepCards(){if(S.view==="settings")return "";let h="";
+  const ask=S.keepAsk&&S.players.find(p=>p.id===S.keepAsk);
+  if(ask)h+=`<div class="card keep-card"><h2>${t("Išsaugoti žaidėją {n} ateičiai?",{n:esc(ask.name)})}</h2>
+    <p class="small ink2">${t("Jei {n} dažnai treniruojasi su jumis šiuo telefonu – išsaugokite. Jei tik šį kartą – pabaigoje galėsite persiųsti jam rezultatus, o po to jie bus ištrinti.",{n:esc(ask.name)})}</p>
+    <div class="row" style="gap:8px"><button class="btn" data-act="keep-yes" data-v="${ask.id}" style="flex:1">${t("Taip, išsaugoti")}</button><button class="btn ghost" data-act="keep-temp" data-v="${ask.id}" style="flex:1">${t("Tik šiai treniruotei")}</button></div></div>`;
+  const busy=new Set(groupSessions().map(x=>x.playerId));
+  S.players.filter(p=>p.temp&&!p.archived&&!busy.has(p.id)&&S.sessions.some(x=>x.playerId===p.id&&x.done)).forEach(p=>{
+    h+=`<div class="card keep-card"><h2>${t("{n}: rezultatai neišsaugomi",{n:esc(p.name)})}</h2>
+    <p class="small ink2">${t("Persiųskite rezultatus žaidėjui – jis galės juos įkelti į savo programėlę. Po to ištrinkite iš šio telefono.")}</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="pl-send" data-v="${p.id}">${t("Persiųsti rezultatus")}</button><button class="btn sm ghost" data-act="keep-yes" data-v="${p.id}">${t("Vis dėlto išsaugoti")}</button><button class="btn sm ghost" data-act="temp-del" data-v="${p.id}">${t("Ištrinti")}</button></div></div>`;});
+  return h;}
 /* ---- planai ir licencijos ---- */
 let PRO_MAX=4;
 function licCfg(){return S.cfg||(S.cfg=lsGet("tdp-cfg",{paywall:false,plans:{},howToBuy:""}));}
@@ -2747,7 +2777,7 @@ async function licFetchCfg(){try{const r=await fetch(api("/api/lic/config"),{cac
 async function licCheck(key,manual){
   key=String(key||"").trim().toUpperCase();if(!key)return;S.licBusy=true;S.licErr="";if(manual)render();
   try{const r=await fetch(api("/api/lic/check"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key})});let d={};try{d=await r.json();}catch(e){}
-    if(r.ok&&d.ok){S.lic={key,ok:true,plan:d.plan,planInfo:d.planInfo,until:d.until,name:d.name||"",chk:Date.now()};lsSet("tdp-lic",S.lic);if(manual)toast(t("Planas aktyvuotas: {p}",{p:d.planInfo.name}));}
+    if(r.ok&&d.ok){S.lic={key,ok:true,plan:d.plan,planInfo:d.planInfo,until:d.until,name:d.name||"",chk:Date.now()};lsSet("tdp-lic",S.lic);if(manual){licAfterPay();}if(manual)toast(t("Planas aktyvuotas: {p}",{p:d.planInfo.name}));}
     else if(r.status===404){const why=d.why||"nf";if(manual){S.licErr={nf:t("Toks raktas nerastas. Patikrinkite, ar teisingai įvedėte."),off:t("Šis raktas išjungtas."),exp:t("Rakto galiojimas baigėsi {d}.",{d:d.until||""}),plan:t("Šio rakto planas nebegalioja.")}[why]||t("Raktas negalioja.");}
       else if(S.lic){S.lic.ok=false;S.lic.why=why;S.lic.chk=Date.now();lsSet("tdp-lic",S.lic);}}
     else if(manual)S.licErr=t("Nepavyko patikrinti rakto. Pabandykite vėliau.");
@@ -2755,7 +2785,8 @@ async function licCheck(key,manual){
   S.licBusy=false;applyPlan();render();
 }
 async function licPost(path,body){const r=await fetch(api("/api/lic/"+path),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});let d={};try{d=await r.json();}catch(e){}return{r,d};}
-function licSave(d,stripeFlag){S.lic={key:d.key,ok:true,plan:d.plan,planInfo:d.planInfo,until:d.until,name:d.name||"",stripe:!!(d.stripe||stripeFlag),chk:Date.now()};lsSet("tdp-lic",S.lic);applyPlan();}
+function licSave(d,stripeFlag){S.lic={key:d.key,ok:true,plan:d.plan,planInfo:d.planInfo,until:d.until,name:d.name||"",stripe:!!(d.stripe||stripeFlag),chk:Date.now()};lsSet("tdp-lic",S.lic);applyPlan();licAfterPay();}
+function licAfterPay(){if(S.ed==="pro"&&S.onb==null&&!lsGet("tdp-onb-done",false))onbStart();if(CL.ent)CL.ent.chk=0;}
 async function licBuy(plan){S.licBusy=true;S.licErr="";render();
   try{const{r,d}=await licPost("buy",{plan,dev:devId(),lang:LANG});if(r.ok&&d.url){location.href=d.url;return;}S.licErr=t("Nepavyko pradėti apmokėjimo. Pabandykite vėliau.");}
   catch(e){S.licErr=t("Nėra interneto ryšio.");}S.licBusy=false;render();}
@@ -2809,7 +2840,7 @@ async function addPlayer(src){
   const inp=$("#"+src);const name=(inp&&inp.value||"").trim();if(!name){inp&&inp.focus();return;}
   if(plFull()){S.limitHit=true;toast(t("Pasiektas {n} žaidėjų limitas",{n:PRO_MAX}));render();return;}
   const p={id:uid("p"),name,createdAt:Date.now(),archived:false};
-  S.players.push(p);inp.value="";
+  S.players.push(p);inp.value="";if(meKnown())S.keepAsk=p.id;
   if(src==="sw-newpl"){addToGroup(p.id);}else{S.nf.pids=(S.nf.pids||[]).concat(p.id);keepForm();render();}
   await savePlayer(p);
 }
@@ -2926,7 +2957,7 @@ document.addEventListener("click",e=>{
     case"g-save":saveGoal(v);break;
     case"g-del":{const p=S.players.find(x=>x.id===v);if(p){delete p.goal;S.goalEdit=null;savePlayer(p);render();}break;}
     case"g-drill":{if(active()){toast(t("Pirmiausia baikite dabartinę treniruotę"));S.view="rec";lsSet("tdp-view","rec");render();break;}S.nf.pids=[v];S.nf.mode="drill";S.nf.kind="train";S.nf.preCur={a:+b.dataset.a,d:+b.dataset.d};S.view="rec";lsSet("tdp-view","rec");render();window.scrollTo(0,0);toast(t("Pratimas paruoštas – {a} rungtis, {d} m. Paspauskite „Pradėti“.",{a:b.dataset.a,d:b.dataset.d}));break;}
-    case"ed-pick":if(!lsGet("tdp-onb-done",false))S.onb=0;S.ed=v;lsSet("tdp-edition",v);S.pending=null;S.editing=false;S.coachOpen=false;
+    case"ed-pick":S.ed=v;lsSet("tdp-edition",v);if(!lsGet("tdp-onb-done",false)&&(v==="free"||proOk()))onbStart();S.pending=null;S.editing=false;S.coachOpen=false;
       if(v==="pro"&&S.activeId){const a=S.sessions.find(x=>x.id===S.activeId);if(a&&a.mode==="full"){S.cur=nextEmpty(a,curSeries(a),null)||{a:1,d:6};}}
       if(v==="free"&&S.fs&&!S.fs.done){S.cur=nextEmpty(S.fs,curSeries(S.fs),null)||{a:1,d:6};}
       render();window.scrollTo(0,0);break;
@@ -2946,7 +2977,10 @@ document.addEventListener("click",e=>{
     case"nf-kind":S.nf.kind=v;S.nf.timed=null;keepForm();render();break;
     case"nf-timed":S.nf.timed=v==="1";keepForm();render();break;
     case"lic-check":{const el=$("#lic-in");licCheck(el?el.value:"",true);break;}
-    case"pl-me":lsSet("tdp-me",v);lsSet("tdp-me-set",true);S.noteP=null;S.coachP=null;toast(t("Telefono savininkas: {n}",{n:playerName(v)}));render();break;
+    case"keep-yes":{const p=S.players.find(x=>x.id===v);S.keepAsk=null;if(p){delete p.temp;savePlayer(p);}render();break;}
+    case"keep-temp":{const p=S.players.find(x=>x.id===v);S.keepAsk=null;if(p){p.temp=true;savePlayer(p);toast(t("Žaidėjo {n} rezultatai nebus saugomi",{n:p.name}));}render();break;}
+    case"temp-del":{const nm=playerName(v);deletePlayer(v).then(()=>{toast(t("Ištrinta: {n}",{n:nm}));render();});break;}
+    case"pl-me":S.players.forEach(x=>{const m=x.id===v;if(!!x.isMe!==m){if(m)x.isMe=true;else delete x.isMe;savePlayer(x);}});lsSet("tdp-me",v);lsSet("tdp-me-set",true);S.noteP=null;S.coachP=null;toast(t("Telefono savininkas: {n}",{n:playerName(v)}));render();break;
     case"pl-send":sendPlayer(v);break;
     case"aim-edit":{const p=mePlayer();if(!p)break;const A=p.aims||{tags:[],text:""};S.aimEdit={tags:A.tags.slice(),text:A.text||""};render();break;}
     case"aim-t":{const e=S.aimEdit;if(!e)break;const x=$("#aim-txt");if(x)e.text=x.value;const i=e.tags.indexOf(v);if(i>=0)e.tags.splice(i,1);else e.tags.push(v);render();break;}
@@ -3008,14 +3042,17 @@ document.addEventListener("click",e=>{
     case"pl-del-no":S.confirmPl=null;render();break;
     case"pl-del-yes":{const nm=playerName(v);S.confirmPl=null;deletePlayer(v).then(()=>{toast(t("Ištrinta: {n}",{n:nm}));render();});break;}
     case"onb":onbKeep();S.onb=+v;render();window.scrollTo(0,0);break;
-    case"onb-skip":{onbFinish();
-      S.onbNew=null;S.onb=null;S.onbOnlyMe=false;lsSet("tdp-onb-done",true);render();window.scrollTo(0,0);break;}
+    case"onb-ed":S.onb=null;S.onbSt=null;S.ed=null;lsSet("tdp-edition",null);render();break;
+    case"onb-skip":{const st=onbSteps();
+      if(st[Math.min(S.onb||0,st.length-1)]==="me"){onbKeep();const o=S.onbNew;if(!o||!o.name.trim()){S.onbErr=t("Įveskite savo vardą – su juo bus susietas jūsų el. paštas.");render();const n=$("#onb-name");if(n){n.focus();n.scrollIntoView({block:"center"});}break;}}
+      S.onbErr="";onbFinish();
+      S.onbNew=null;S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);render();window.scrollTo(0,0);break;}
     case"onb-g":{onbKeep();const o=S.onbNew;if(!o)break;o.g=o.g===v?null:v;render();break;}
     case"onb-av":{onbKeep();const o=S.onbNew;if(!o)break;avApply(o,b);render();break;}
     case"onb-aim":{onbKeep();const o=S.onbNew;if(!o)break;const i=o.aims.indexOf(v);if(i>=0)o.aims.splice(i,1);else o.aims.push(v);render();break;}
     case"onb-pick":{onbKeep();const o=S.onbNew;if(!o)break;if(v==="new"){o.pick=o.pick==="new"?null:"new";o.name="";o.g=null;o.av=null;}else{const p=S.players.find(x=>x.id===v);if(o.pick===v)o.pick=null;else if(p)onbLoad(o,p);}render();break;}
     case"pl-av":{const p=S.players.find(x=>x.id===v);if(!p)break;if(b.dataset.open){S.avEdit=S.avEdit===v?null:v;render();break;}avApply(p,b);if(!p.av)delete p.av;savePlayer(p);render();break;}
-    case"onb-show":S.onb=0;render();window.scrollTo(0,0);break;
+    case"onb-show":onbStart();render();window.scrollTo(0,0);break;
     case"rules":S.rules=!S.rules;render();window.scrollTo(0,0);break;
     case"settings":if(isFree()){S.freeSet=!S.freeSet;}else{if(S.view==="settings"){S.view=S.prevView||"rec";}else{S.prevView=S.view;S.view="settings";}lsSet("tdp-view",S.view);}render();window.scrollTo(0,0);break;
     case"exp-json":doExport("json");break;

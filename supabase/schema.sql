@@ -235,3 +235,6 @@ create trigger profiles_touch before update on public.profiles for each row exec
 drop trigger if exists summaries_touch on public.summaries;
 create trigger summaries_touch before insert or update on public.summaries for each row execute function public.touch_updated();
 create index if not exists players_upd on public.players(owner, updated_at);
+
+-- El. paštas profilyje: lentelėje „profiles“ matosi, kuris el. paštas yra kuris žaidėjas (pildo programėlė)
+alter table public.profiles add column if not exists email text check (char_length(email) <= 200);
