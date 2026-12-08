@@ -2800,7 +2800,8 @@ async function lkSend(){const F=S.linkF;if(!F||!F.found)return;F.busy=true;F.err
   p.link={email:F.email,name:F.found.display_name||"",uid:F.found.id,status:"pending"};await savePlayer(p);
   try{await clSyncNow();await sbRest("rpc/request_link","POST",{p_player:p.id,p_target:F.found.id});S.linkF=null;
     toast(t("Prašymas išsiųstas: {n}",{n:F.found.display_name||F.email}));}
-  catch(e){F.err=t("Nepavyko išsiųsti prašymo. Pabandykite vėliau.");}
+  catch(e){console.warn("link",e);const m=String(e&&e.message||"");
+    F.err=t("Nepavyko išsiųsti prašymo. Pabandykite vėliau.")+(CL.st==="pro"?" "+t("Debesiui reikia Pro plano."):CL.st==="err"?" "+CL.err:"")+` (${/not_owner/.test(m)?t("žaidėjas dar neišsaugotas debesyje"):esc(m.slice(0,120))})`;}
   if(S.linkF)S.linkF.busy=false;render();}
 async function lkAnswer(pid,yes){try{await sbRest("rpc/answer_link","POST",{p_player:pid,p_accept:yes});toast(yes?t("Leista. Rezultatai atsiras jūsų programėlėje."):t("Prašymas atmestas."));
     CL.links=(CL.links||[]).filter(l=>!(l.player_id===pid&&!yes));lsSet("tdp-sb-cur-"+CL.s.uid,Object.assign(lsGet("tdp-sb-cur-"+CL.s.uid,{}),{x:null}));}
