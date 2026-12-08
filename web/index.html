@@ -1018,7 +1018,7 @@ function viewNew(){
      <p class="small muted">${nf.blk?(multi?t("Kiekvienas meta po {n} kartų iš to paties atstumo, tada atstumas pasikeičia: 6 → 7 → 8 → 9 m.",{n:nf.blk}):t("Po {n} metimų atstumas pasikeis automatiškai: 6 → 7 → 8 → 9 m.",{n:nf.blk})):t("Atstumą keisite patys eigoje.")}</p></div>`:""}
    ${multi?`<div class="field"><span class="label">${t("Kada keičiatės?")}</span><div class="chips">${rotChips(nf.mode,nf.mode==="drill"?nf.blk:0)}</div></div>`:""}
    <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("nf-kind","train",t("Treniruotė"),nf.kind==="train")}${chip("nf-kind","comp",t("Varžybos"),nf.kind==="comp")}</div></div>
-   ${nf.mode==="full"?`<div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("nf-timed","1",t("15 min serijai"),nfTimed())}${chip("nf-timed","0",t("Be laikmačio"),!nfTimed())}</div><p class="small muted">${t("Kiekvienai 20 metimų serijai – 15 minučių, kaip varžybose. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.")}</p></div>`:""}
+   ${nf.mode==="full"?`<div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("nf-timed","1",t("15 min žaidėjui"),nfTimed())}${chip("nf-timed","0",t("Be laikmačio"),!nfTimed())}</div><p class="small muted">${t("Kiekvienam žaidėjui – 15 minučių 20 metimų serijai, kaip varžybose: dviem žaidėjams bendras laikas 30 min., trims – 45 min. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.")}</p></div>`:""}
    <div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date)}"></div>
    <div class="field"><label class="label" for="nf-note">${t("Pastaba (nebūtina)")}</label><textarea id="nf-note" placeholder="${t("pvz. nauji rutuliai, po darbo, pavargęs")}">${esc(nf.note)}</textarea></div>
    <button class="btn block" data-act="start" ${nf.pids.length?"":"disabled"}>${nf.pids.length>1?t("Pradėti ({n} žaidėjai)",{n:nf.pids.length}):t("Pradėti")}</button>
@@ -1132,7 +1132,7 @@ function closeSet(dir){
 }
 function seriesSummary(s,k){
   const sh=seriesShots(s,k);const sum=sh.reduce((x,y)=>x+y.p,0);
-  const st0=s.timed&&cdStart(s,k);
+  const st0=s.timed&&cdStart(s,k);const LEN=cdLen(s,k);
   const dur=(Math.max(...sh.map(x=>x.t))-(st0||Math.min(...sh.map(x=>x.t))))/1000;
   const byA=AT.map(a=>sh.filter(x=>x.a===a.n).reduce((x,y)=>x+y.p,0));
   const byD=DIST.map(d=>sh.filter(x=>x.d===d).reduce((x,y)=>x+y.p,0));
@@ -1140,7 +1140,7 @@ function seriesSummary(s,k){
   const best=prev.length?Math.max(...prev):null;
   return `<div class="card"><span class="label">${t("Serija {n} baigta",{n:k+1})}</span>
    <div class="row between"><div class="bigscore num">${sum}<small> / 100</small></div><div class="meta"><span>${t("Trukmė")}<br><b>${Math.floor(dur/60)}:${pad2(Math.round(dur%60))}</b></span>${isFree()?"":`<span>${t("Asmeninis rekordas")}<br><b>${best==null?"—":best}</b></span>`}</div></div>
-   ${st0?(dur<=CD_LEN?`<p class="small"><span class="delta up">✓</span> ${t("Tilpote į 15 minučių – liko {m}:{s}.",{m:Math.floor((CD_LEN-dur)/60),s:pad2(Math.floor((CD_LEN-dur)%60))})}</p>`:`<p class="small"><span class="delta down">!</span> ${t("15 minučių viršyta {m}:{s}. Varžybose likę metimai būtų neužskaityti.",{m:Math.floor((dur-CD_LEN)/60),s:pad2(Math.floor((dur-CD_LEN)%60))})}</p>`):""}
+   ${st0?(dur<=LEN?`<p class="small"><span class="delta up">✓</span> ${t("Tilpote į {L} min. – liko {m}:{s}.",{L:LEN/60,m:Math.floor((LEN-dur)/60),s:pad2(Math.floor((LEN-dur)%60))})}</p>`:`<p class="small"><span class="delta down">!</span> ${t("{L} min. viršyta {m}:{s}. Varžybose likę metimai būtų neužskaityti.",{L:LEN/60,m:Math.floor((dur-LEN)/60),s:pad2(Math.floor((dur-LEN)%60))})}</p>`):""}
    ${recordNote(s.playerId,sum)}
    ${best!=null&&sum>best?`<div class="banner"><span>${t("<b>Naujas asmeninis rekordas!</b> Ankstesnis buvo {b}.",{b:best})}</span></div>`:""}
    <table class="tbl"><thead><tr><th>${t("Rungtis")}</th><th>${t("Taškai")}</th><th>${t("iš")}</th></tr></thead><tbody>${AT.map((a,i)=>`<tr><td>${a.n}. ${esc(a.name)}</td><td><b>${byA[i]}</b></td><td class="muted">20</td></tr>`).join("")}</tbody></table>
@@ -1156,31 +1156,41 @@ function groupBoard(){
 }
 const CD_LEN=15*60;
 function cdStart(s,k){return (s.tstart&&s.tstart[k])||null;}
-function cdHtml(s,k,n){const st=cdStart(s,k);
-  return `<div class="cd" id="cd" data-start="${st||""}" data-n="${n}" data-key="${s.id}:${k}"><div class="cd-row"><div><span class="label">${t("Liko laiko")}</span><div class="cd-t num" id="cd-t">15:00</div></div>
+/* shared clock: 15 min per player in the group */
+function cdGroup(s){if(isFree()||!S.group.ids.includes(s.id))return[s];const g=groupSessions().filter(x=>x.timed&&x.mode==="full");return g.includes(s)?g:[s];}
+function cdLen(s,k){return (s.tlen&&s.tlen[k])||CD_LEN*(S.group.ids.includes(s.id)?cdGroup(s).length:1);}
+function fmtLen(sec){return Math.floor(sec/60)+":"+pad2(Math.floor(sec%60));}
+function cdHtml(s,k,n){const g=cdGroup(s);
+  const sts=g.map(x=>cdStart(x,curSeries(x))).filter(Boolean);const st=sts.length?Math.min(...sts):null;
+  const len=cdLen(s,k);const done=g.reduce((a,x)=>a+seriesShots(x,curSeries(x)).length,0);const tot=20*g.length;
+  return `<div class="cd" id="cd" data-start="${st||""}" data-n="${done}" data-tot="${tot}" data-len="${len}" data-key="${g.map(x=>x.id).join("+")}:${k}"><div class="cd-row"><div><span class="label">${g.length>1?t("Liko laiko ({n} žaid. × 15 min)",{n:g.length}):t("Liko laiko")}</span><div class="cd-t num" id="cd-t">${fmtLen(len)}</div></div>
    ${st?`<div class="cd-pace" id="cd-pace"></div>`:`<button class="btn sm" data-act="cd-start" data-v="${s.id}">${t("Paleisti laiką")}</button>`}</div>
    <div class="cd-bar"><i id="cd-bar"></i></div></div>`;}
-function setCdStart(s,k,tm){if(!s||!s.timed)return;s.tstart=s.tstart||{};if(!s.tstart[k]){s.tstart[k]=tm||Date.now();}}
+function setCdStart(s,k,tm){if(!s||!s.timed)return;const g=cdGroup(s);
+  const sts=g.map(x=>cdStart(x,curSeries(x))).filter(Boolean);const st=sts.length?Math.min(...sts):(tm||Date.now());
+  g.forEach(x=>{const kx=x===s?k:curSeries(x);x.tstart=x.tstart||{};x.tlen=x.tlen||{};let ch=false;
+    if(!x.tstart[kx]){x.tstart[kx]=st;ch=true;}if(!x.tlen[kx]){x.tlen[kx]=CD_LEN*g.length;ch=true;}
+    if(ch&&x!==s)persistSession(x);});}
 const cdFired=new Set();
 function cdAlert(key,mark,msg){const id=key+"|"+mark;if(cdFired.has(id))return;cdFired.add(id);toast(msg);try{navigator.vibrate&&navigator.vibrate(mark===0?[300,150,300,150,300]:[200,100,200]);}catch(e){}}
 let timerInt=null;
 function tickTimer(){
   clearInterval(timerInt);
   const cd=$("#cd");
-  if(cd){const st=+cd.dataset.start,n=+cd.dataset.n,key=cd.dataset.key;
+  if(cd){const st=+cd.dataset.start,n=+cd.dataset.n,key=cd.dataset.key,LEN=+cd.dataset.len||CD_LEN,TOT=+cd.dataset.tot||20;
     const tEl=$("#cd-t"),bar=$("#cd-bar"),pace=$("#cd-pace");
     const f=()=>{if(!document.body.contains(cd)){clearInterval(timerInt);return;}
-      if(!st){tEl.textContent="15:00";bar.style.width="100%";return;}
-      const el=Math.floor((Date.now()-st)/1000),rem=CD_LEN-el,left=20-n;
+      if(!st){tEl.textContent=fmtLen(LEN);bar.style.width="100%";return;}
+      const el=Math.floor((Date.now()-st)/1000),rem=LEN-el,left=TOT-n;
       const a=Math.abs(rem);tEl.textContent=(rem<0?"−":"")+Math.floor(a/60)+":"+pad2(a%60);
-      bar.style.width=Math.max(0,Math.min(100,rem/CD_LEN*100))+"%";
+      bar.style.width=Math.max(0,Math.min(100,rem/LEN*100))+"%";
       const per=left?rem/left:rem;let cls="ok";
       if(rem<=0)cls="over";else if(per<35||rem<=60)cls="warn";
       cd.className="cd "+cls;
       if(pace)pace.innerHTML=rem<=0?`<b>${t("Laikas baigėsi")}</b>`:t("Liko {n} met. · ~{s} s metimui",{n:left,s:Math.max(0,Math.floor(per))});
       if(rem<=300&&rem>290)cdAlert(key,300,t("Liko 5 minutės"));
       if(rem<=60&&rem>50)cdAlert(key,60,t("Liko 1 minutė"));
-      if(rem<=0&&rem>-10)cdAlert(key,0,t("15 minučių laikas baigėsi"));};
+      if(rem<=0&&rem>-10)cdAlert(key,0,t("Laikas baigėsi"));};
     f();timerInt=setInterval(f,1000);return;}
   const el=$("#timer");if(!el)return;
   const f=()=>{const t0=+el.dataset.t0;if(!t0){el.textContent="0:00";return;}const s=Math.max(0,Math.floor((Date.now()-t0)/1000));el.textContent=Math.floor(s/60)+":"+pad2(s%60);};
@@ -1595,7 +1605,7 @@ function badgeStats(pid){
   let wks=0,wr=0,pw=null;goodW.forEach(w=>{wr=pw!=null&&w===pw+7?wr+1:1;wks=Math.max(wks,wr);pw=w;});
   let best=0,perf=0,timed=0;ss.filter(s=>s.mode==="full").forEach(s=>seriesTotals(s).forEach(tt=>{if(tt.n!==20)return;best=Math.max(best,tt.sum);
     const sh=seriesShots(s,tt.k);if(AT.some(a=>sh.filter(x=>x.a===a.n).reduce((q,y)=>q+y.p,0)===20))perf=1;
-    const st=s.timed&&s.tstart&&s.tstart[tt.k];if(st&&Math.max(...sh.map(x=>x.t))-st<=CD_LEN*1000)timed=1;}));
+    const st=s.timed&&s.tstart&&s.tstart[tt.k];if(st&&Math.max(...sh.map(x=>x.t))-st<=((s.tlen&&s.tlen[tt.k])||CD_LEN)*1000)timed=1;}));
   let rmax=0;ss.forEach(s=>{let r=0;s.shots.slice().sort((a,b)=>(a.t||0)-(b.t||0)).forEach(x=>{r=x.p===5?r+1:0;rmax=Math.max(rmax,r);});});
   const thr=ss.reduce((a,s)=>a+s.shots.length,0);const comp=ss.some(s=>s.kind==="comp")?1:0;
   const p=S.players.find(x=>x.id===pid);const gc=p&&goalCalc(p);const goal=gc&&gc.st==="reached"?1:0;

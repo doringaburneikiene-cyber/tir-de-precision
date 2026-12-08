@@ -2,6 +2,11 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Liko laiko ({n} žaid. × 15 min)": "Time left ({n} players × 15 min)",
+  "Tilpote į {L} min. – liko {m}:{s}.": "Within {L} min – {m}:{s} to spare.",
+  "{L} min. viršyta {m}:{s}. Varžybose likę metimai būtų neužskaityti.": "{L} min exceeded by {m}:{s}. In competition the remaining throws would not count.",
+  "15 min žaidėjui": "15 min per player",
+  "Kiekvienam žaidėjui – 15 minučių 20 metimų serijai, kaip varžybose: dviem žaidėjams bendras laikas 30 min., trims – 45 min. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.": "15 minutes per player for a 20-throw series, as in competition: two players share 30 min, three share 45 min. The clock starts when you press \"Start timer\" or after the first throw.",
   "Pasirinkti avatarą": "Choose avatar",
   "Pastabos": "Notes",
   "Pastaba": "Note",
@@ -864,6 +869,11 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Liko laiko ({n} žaid. × 15 min)": "Temps restant ({n} joueurs × 15 min)",
+  "Tilpote į {L} min. – liko {m}:{s}.": "Dans les {L} min – il restait {m}:{s}.",
+  "{L} min. viršyta {m}:{s}. Varžybose likę metimai būtų neužskaityti.": "{L} min dépassées de {m}:{s}. En compétition, les tirs restants ne compteraient pas.",
+  "15 min žaidėjui": "15 min par joueur",
+  "Kiekvienam žaidėjui – 15 minučių 20 metimų serijai, kaip varžybose: dviem žaidėjams bendras laikas 30 min., trims – 45 min. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.": "15 minutes par joueur pour une série de 20 tirs, comme en compétition : à deux, 30 min au total, à trois, 45 min. Le chrono démarre avec « Lancer le chrono » ou après le premier tir.",
   "Pasirinkti avatarą": "Choisir un avatar",
   "Pastabos": "Notes",
   "Pastaba": "Note",
