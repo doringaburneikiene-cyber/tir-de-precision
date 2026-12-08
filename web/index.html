@@ -86,6 +86,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .field{display:flex;flex-direction:column;gap:6px}
 input[type=text],input[type=date],textarea{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 textarea{min-height:64px;resize:vertical}
+input[type=date]{display:block;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;text-align:left;line-height:1.3}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{margin:0}
+.field{min-width:0}
 
 /* top */
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
@@ -174,7 +178,7 @@ body.no-nav .nav{display:none}
 .banner.backup{flex-direction:column;gap:10px}
 
 /* scoreboard */
-.score-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.score-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;row-gap:8px}.score-head .label{white-space:nowrap}
 .bigscore{font-family:var(--f-cond);font-weight:700;font-size:54px;line-height:.9;font-variant-numeric:tabular-nums}
 .bigscore small{font-size:22px;color:var(--muted);font-weight:600}
 .meta{display:flex;gap:14px;font-size:13px;color:var(--ink-2);flex-wrap:wrap}
@@ -550,7 +554,7 @@ body.cp-lock{overflow:hidden}
 :root[data-palette="sailor"] .seg{background:var(--edge);border:2px solid var(--edge)} :root[data-palette="sailor"] .seg button{color:#F6EFDF} :root[data-palette="sailor"] .seg button[aria-selected="true"]{background:#E3C766;color:#1A1A1A}
 :root[data-palette="sailor"] .nav{background:#2B3990;border-top:3px solid var(--edge)} :root[data-palette="sailor"] .nav button{color:#E6E9FF}
 :root[data-palette="sailor"] .nav button[aria-current="page"]{color:#E3C766} :root[data-palette="sailor"] .nav button[aria-current="page"] svg{color:#E3C766}
-:root[data-palette="sailor"] .av{border:2px solid var(--edge)}
+:root[data-palette="sailor"] .av{border:2px solid var(--edge)} :root[data-palette="sailor"]{--av-0:#E4D8BC}
 :root[data-palette="sailor"] .out.o5{background:var(--o5);color:var(--o5-t)} :root[data-palette="sailor"] .out.o3{background:var(--o3);color:var(--o3-t)} :root[data-palette="sailor"] .out.o1{background:var(--o1);color:var(--o1-t)}
 :root[data-palette="sailor"] .out.o5 .t span,:root[data-palette="sailor"] .out.o3 .t span,:root[data-palette="sailor"] .out.o1 .t span{color:inherit;opacity:.85}
 :root[data-palette="sailor"] .out[aria-pressed="true"]{outline:3px solid var(--edge);outline-offset:3px}
@@ -1455,13 +1459,13 @@ function avApply(o,b){const c=b.dataset.c,i=b.dataset.i;
   if(i==="")o.av=null;else o.av={i,c:o.av&&o.av.c!=null?o.av.c:0};}
 function initials(n){return String(n||"?").trim().split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase()||"?";}
 function avatarHtml(p,sz){sz=sz||32;const a=p&&p.av;
-  if(a&&AV_IMG[a.i])return `<span class="av av-img" style="width:${sz}px;height:${sz}px" aria-hidden="true"><img src="${AV_IMG[a.i]}" alt="" width="${sz}" height="${sz}" loading="lazy" decoding="async"></span>`;const col=a?AV_COL[a.c%AV_COL.length]:"var(--line-2)";
+  if(a&&AV_IMG[a.i])return `<span class="av av-img" style="width:${sz}px;height:${sz}px" aria-hidden="true"><img src="${AV_IMG[a.i]}" alt="" width="${sz}" height="${sz}" loading="lazy" decoding="async"></span>`;const col=a?AV_COL[a.c%AV_COL.length]:"var(--av-0,var(--line-2))";
   const inner=a&&a.i&&AV_IC[a.i]?`<svg viewBox="0 0 24 24" width="${Math.round(sz*(AV_BIG[a.i]||.62))}" height="${Math.round(sz*(AV_BIG[a.i]||.62))}" aria-hidden="true">${AV_IC[a.i]}</svg>`:`<span style="font-size:${Math.round(sz*.4)}px">${esc(initials(p&&p.name))}</span>`;
   return `<span class="av" style="width:${sz}px;height:${sz}px;background:${col};color:${a?"#fff":"var(--ink-2)"}" aria-hidden="true">${inner}</span>`;}
 function avPicker(cur,act,id){cur=cur||{};const c=cur.c==null?0:cur.c;
   return `<div class="avp"><div class="avp-ic">${chipAv(act,id,{name:"",av:null},!cur.i,"")}${[...Object.keys(AV_IMG),...Object.keys(AV_IC)].map(k=>chipAv(act,id,{av:{i:k,c}},cur.i===k,k)).join("")}</div>
    ${AV_IMG[cur.i]?"":`<div class="avp-col">${AV_COL.map((x,i)=>`<button class="avc" data-act="${act}" data-v="${id}" data-c="${i}" aria-pressed="${c===i}" aria-label="${t("Spalva")} ${i+1}" style="background:${x}"></button>`).join("")}</div>`}</div>`;}
-function chipAv(act,id,p,on,k){return `<button class="avb" data-act="${act}" data-v="${id}" data-i="${k}" aria-pressed="${on}" aria-label="${k||t("Raidės")}">${k?avatarHtml(p,40):`<span class="av" style="width:40px;height:40px;background:var(--line-2);color:var(--ink-2)"><span style="font-size:14px">Aa</span></span>`}</button>`;}
+function chipAv(act,id,p,on,k){return `<button class="avb" data-act="${act}" data-v="${id}" data-i="${k}" aria-pressed="${on}" aria-label="${k||t("Raidės")}">${k?avatarHtml(p,40):`<span class="av" style="width:40px;height:40px;background:var(--av-0,var(--line-2));color:var(--ink-2)"><span style="font-size:14px">Aa</span></span>`}</button>`;}
 
 /* ----- Onboarding ----- */
 const PAD_SVG='<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">'+[["↖",0,0],["↑",1,0],["↗",2,0],["←",0,1],["",1,1],["→",2,1],["↙",0,2],["↓",1,2],["↘",2,2]].map(([a,x,y])=>`<rect x="${x*32+2}" y="${y*32+2}" width="28" height="28" rx="7" fill="${a?"var(--surface-2)":"var(--accent-soft)"}" stroke="var(--line-2)"/>${a?`<text x="${x*32+16}" y="${y*32+22}" text-anchor="middle" font-size="16" fill="var(--ink)">${a}</text>`:`<circle cx="48" cy="48" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`}`).join("")+'</svg>';
