@@ -639,6 +639,10 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const pad2=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
 const today=()=>ymd(new Date());
+/* programėlė telefone (Capacitor) – serveris pasiekiamas pilnu adresu */
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const API_HOST="https://beautiful-kleicha-2b3367.netlify.app"; /* pakeisti į https://tir.burnart.lt, kai domenas veiks */
+const api=p=>(NATIVE?API_HOST:"")+p;
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clone=o=>JSON.parse(JSON.stringify(o));
 const fmt1=v=>{if(v==null||isNaN(v))return"—";const x=(Math.round(v*10)/10).toFixed(1);return LANG==="en"?x:x.replace(".",",");};
@@ -2122,7 +2126,7 @@ async function coachSend(text){
   let errMsg="";
   try{
     if(!navigator.onLine)throw{k:"offline"};
-    const r=await fetch("/api/coach",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:ctxOn?buildCoachContext(p):"",messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))})});
+    const r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:ctxOn?buildCoachContext(p):"",messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))})});
     let d={};try{d=await r.json();}catch(e){}
     if(r.ok&&d.text){const c2=chatOf(p.id);c2.push({r:"a",c:d.text,t:Date.now()});saveChat(p.id,c2);S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
@@ -2531,10 +2535,10 @@ function licValid(){const l=licCur();return !!(l&&l.ok&&(!l.until||l.until>=toda
 function proOk(){return !licCfg().paywall||licValid();}
 function applyPlan(){const l=licCur();PRO_MAX=licValid()&&l.planInfo&&l.planInfo.players?Math.max(1,+l.planInfo.players):4;}
 function firstPlan(){const p=licCfg().plans||{};const k=Object.keys(p)[0];return k?p[k]:null;}
-async function licFetchCfg(){try{const r=await fetch("/api/lic/config",{cache:"no-store"});if(!r.ok)return;const d=await r.json();S.cfg={paywall:!!d.paywall,plans:d.plans||{},howToBuy:d.howToBuy||"",restore:!!d.restore};lsSet("tdp-cfg",S.cfg);render();}catch(e){}}
+async function licFetchCfg(){try{const r=await fetch(api("/api/lic/config"),{cache:"no-store"});if(!r.ok)return;const d=await r.json();S.cfg={paywall:!!d.paywall,plans:d.plans||{},howToBuy:d.howToBuy||"",restore:!!d.restore};lsSet("tdp-cfg",S.cfg);render();}catch(e){}}
 async function licCheck(key,manual){
   key=String(key||"").trim().toUpperCase();if(!key)return;S.licBusy=true;S.licErr="";if(manual)render();
-  try{const r=await fetch("/api/lic/check",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key})});let d={};try{d=await r.json();}catch(e){}
+  try{const r=await fetch(api("/api/lic/check"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key})});let d={};try{d=await r.json();}catch(e){}
     if(r.ok&&d.ok){S.lic={key,ok:true,plan:d.plan,planInfo:d.planInfo,until:d.until,name:d.name||"",chk:Date.now()};lsSet("tdp-lic",S.lic);if(manual)toast(t("Planas aktyvuotas: {p}",{p:d.planInfo.name}));}
     else if(r.status===404){const why=d.why||"nf";if(manual){S.licErr={nf:t("Toks raktas nerastas. Patikrinkite, ar teisingai įvedėte."),off:t("Šis raktas išjungtas."),exp:t("Rakto galiojimas baigėsi {d}.",{d:d.until||""}),plan:t("Šio rakto planas nebegalioja.")}[why]||t("Raktas negalioja.");}
       else if(S.lic){S.lic.ok=false;S.lic.why=why;S.lic.chk=Date.now();lsSet("tdp-lic",S.lic);}}
@@ -2542,7 +2546,7 @@ async function licCheck(key,manual){
   }catch(e){if(manual)S.licErr=t("Nėra interneto ryšio – raktui patikrinti reikia interneto.");}
   S.licBusy=false;applyPlan();render();
 }
-async function licPost(path,body){const r=await fetch("/api/lic/"+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});let d={};try{d=await r.json();}catch(e){}return{r,d};}
+async function licPost(path,body){const r=await fetch(api("/api/lic/"+path),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});let d={};try{d=await r.json();}catch(e){}return{r,d};}
 function licSave(d,stripeFlag){S.lic={key:d.key,ok:true,plan:d.plan,planInfo:d.planInfo,until:d.until,name:d.name||"",stripe:!!(d.stripe||stripeFlag),chk:Date.now()};lsSet("tdp-lic",S.lic);applyPlan();}
 async function licBuy(plan){S.licBusy=true;S.licErr="";render();
   try{const{r,d}=await licPost("buy",{plan,dev:devId(),lang:LANG});if(r.ok&&d.url){location.href=d.url;return;}S.licErr=t("Nepavyko pradėti apmokėjimo. Pabandykite vėliau.");}
@@ -2573,7 +2577,7 @@ function planCard(){
   else{
     if(l&&l.key&&!l.ok)h+=`<div class="banner warn"><span>${l.why==="exp"?t("Jūsų plano galiojimas baigėsi. Pratęskite planą ir Pro vėl veiks."):t("Jūsų planas nebegalioja.")}</span></div>`;
     h+=`<p class="small ink2">${c.paywall?t("Pro funkcijoms reikia Pro plano."):t("Kol programėlė testuojama, Pro nemokamas. Jei jau turite licencijos raktą, galite jį įvesti.")}</p>`;
-    const buyable=c.paywall?Object.entries(c.plans||{}).filter(([k,p])=>p.buy):[];
+    const buyable=c.paywall&&!NATIVE?Object.entries(c.plans||{}).filter(([k,p])=>p.buy):[];
     if(buyable.length)h+=`<div class="offers">${buyable.map(([k,p])=>`<div class="offer"><div class="stack" style="gap:2px;min-width:0"><b>${esc(p.name)}</b><span class="small ink2">${t("Žaidėjų: iki {n}.",{n:p.players||4})} ${p.coach?t("Trenerio klausimų: {n} per mėnesį.",{n:p.coach}):t("Trenerio klausimų: be limito.")}</span></div><button class="btn" data-act="lic-buy" data-v="${esc(k)}" ${S.licBusy?"disabled":""}>${t("Pirkti")} · ${esc(p.price||"")}</button></div>`).join("")}</div>`;
     else{if(c.howToBuy)h+=`<p class="small">${esc(c.howToBuy)}</p>`;if(fp&&c.paywall)h+=`<p class="small"><b>${esc(fp.name)}</b> – ${esc(fp.price||"")}</p>`;}
     if(c.restore&&c.paywall){const R=S.rst;h+=R?`<div class="stack" style="gap:8px"><span class="label">${t("Atkurti pirkimą")}</span>${R.step==="email"?`<div class="row"><label for="rs-email" class="sr">${t("El. paštas")}</label><input type="email" id="rs-email" value="${esc(R.email||"")}" placeholder="${t("el. paštas, kurį nurodėte pirkdami")}" autocomplete="email" style="flex:1;min-width:0"><button class="btn sm" data-act="rs-send" ${S.licBusy?"disabled":""}>${t("Siųsti kodą")}</button></div>`:`<p class="small ink2">${t("Jei {e} yra pirkęs planą, išsiuntėme 6 skaitmenų kodą. Patikrinkite el. paštą (ir šlamšto aplanką).",{e:esc(R.email)})}</p><div class="row"><label for="rs-code" class="sr">${t("Kodas")}</label><input type="text" id="rs-code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" style="flex:1;min-width:0"><button class="btn sm" data-act="rs-verify" ${S.licBusy?"disabled":""}>${t("Patvirtinti")}</button></div><button class="linkb small" data-act="rs-open">${t("Įvesti kitą el. paštą")}</button>`}</div>`:`<button class="linkb" data-act="rs-open">${t("Jau pirkote kitame telefone? Atkurti pirkimą")}</button>`;}
@@ -2803,7 +2807,7 @@ try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if
 new MutationObserver(()=>{if(S.view==="stats")render();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
 licBoot();render();initStore();
-if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
+if(!NATIVE&&"serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 })();
 </script>

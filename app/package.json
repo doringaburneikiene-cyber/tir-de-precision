@@ -1,0 +1,13 @@
+{
+  "name": "tir-de-precision-app",
+  "private": true,
+  "description": "Tir de précision – Android / iOS programėlė (Capacitor apvalkalas aplink ../web)",
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "latest"
+  }
+}

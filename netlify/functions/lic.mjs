@@ -1,5 +1,5 @@
 // Licencijos ir planai: viešas tikrinimas + administravimas (antraštė x-admin = ADMIN_PASSWORD).
-import { getSettings, saveSettings, getLic, putLic, listLic, newKey, normKey, licStatus, usage, usageKey, totalKey, adminOk, json, kvGet, kvSet, emailHash } from "../lib/plans.mjs";
+import { cors, preflight, getSettings, saveSettings, getLic, putLic, listLic, newKey, normKey, licStatus, usage, usageKey, totalKey, adminOk, json, kvGet, kvSet, emailHash } from "../lib/plans.mjs";
 import { stripe, stripeReady, verifyWebhook, periodEnd, mailReady, sendMail } from "../lib/stripe.mjs";
 import { randomInt } from "node:crypto";
 
@@ -8,6 +8,10 @@ const okDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ""));
 const planId = (v) => String(v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
 
 export default async (req) => {
+  if (req.method === "OPTIONS") return preflight(req);
+  return cors(req, await handleLic(req));
+};
+async function handleLic(req) {
   try {
     const path = new URL(req.url).pathname.replace(/^\/api\/lic\/?/, "");
     if (path === "webhook" && req.method === "POST") return await webhook(req); // turinys skaitomas kaip tekstas parašui tikrinti

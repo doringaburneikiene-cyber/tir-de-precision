@@ -80,3 +80,15 @@ export function adminOk(req) {
   return timingSafeEqual(a, b);
 }
 export const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+
+// Programėlė telefone (Capacitor) kreipiasi iš https://localhost – leidžiame tik jai
+const CORS_OK = /^(https?:\/\/localhost(:\d+)?|capacitor:\/\/localhost)$/;
+export function cors(req, res) {
+  const o = req.headers.get("origin") || "";
+  if (!CORS_OK.test(o)) return res;
+  const h = new Headers(res.headers);
+  h.set("access-control-allow-origin", o); h.set("vary", "origin");
+  h.set("access-control-allow-headers", "content-type"); h.set("access-control-allow-methods", "GET, POST, OPTIONS");
+  return new Response(res.body, { status: res.status, headers: h });
+}
+export const preflight = (req) => cors(req, new Response(null, { status: 204 }));

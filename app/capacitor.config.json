@@ -1,0 +1,7 @@
+{
+  "appId": "lt.burnart.tirdeprecision",
+  "appName": "Tir de précision",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#E7EBEE" }
+}

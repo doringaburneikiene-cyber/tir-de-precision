@@ -2,7 +2,7 @@
 // API raktas laikomas Netlify aplinkos kintamajame ANTHROPIC_API_KEY ir niekada nepatenka į naršyklę.
 // Nebūtini kintamieji: COACH_CODE (prieigos kodas testuotojams; keli kodai – atskirti kableliais),
 // COACH_LIMIT (klausimų per mėnesį vienam kodui, numatytasis 100; 0 = be ribos), COACH_MODEL (numatytasis claude-sonnet-5).
-import { getSettings, getLic, licStatus, normKey, usage as usage2, usageKey, totalKey, bump } from "../lib/plans.mjs";
+import { cors, preflight, getSettings, getLic, licStatus, normKey, usage as usage2, usageKey, totalKey, bump } from "../lib/plans.mjs";
 
 const SYSTEM = `You are the virtual coach inside "Tir de précision", a training log app for pétanque precision shooting (tir de précision). You coach players who are preparing seriously for competitions, including European and World championships.
 
@@ -53,7 +53,8 @@ function limited(ip) {
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
 export default async (req, context) => {
-  try { return await handle(req, context); }
+  if (req.method === "OPTIONS") return preflight(req);
+  try { return cors(req, await handle(req, context)); }
   catch (e) { console.error("coach crash", e); return json(500, { error: "crash", detail: String((e && e.message) || e).slice(0, 200) }); }
 };
 
