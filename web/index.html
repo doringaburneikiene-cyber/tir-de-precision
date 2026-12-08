@@ -641,7 +641,7 @@ const ymd=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
 const today=()=>ymd(new Date());
 /* programėlė telefone (Capacitor) – serveris pasiekiamas pilnu adresu */
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-const API_HOST="https://beautiful-kleicha-2b3367.netlify.app"; /* pakeisti į https://tir.burnart.lt, kai domenas veiks */
+const API_HOST="https://tir.burnart.lt";
 const api=p=>(NATIVE?API_HOST:"")+p;
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clone=o=>JSON.parse(JSON.stringify(o));
