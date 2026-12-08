@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "jūs": "you",
   "Įveskite savo vardą. Avatarą ir tikslus galite pasirinkti dabar arba vėliau.": "Enter your name. You can choose an avatar and goals now or later.",
   "Jūsų el. paštas {e} bus susietas su šiuo vardu.": "Your e-mail {e} will be linked to this name.",
   "Paskyra sukurta": "Account created",
@@ -1027,6 +1028,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "jūs": "vous",
   "Įveskite savo vardą. Avatarą ir tikslus galite pasirinkti dabar arba vėliau.": "Saisissez votre prénom. Avatar et objectifs : maintenant ou plus tard.",
   "Jūsų el. paštas {e} bus susietas su šiuo vardu.": "Votre e-mail {e} sera associé à ce prénom.",
   "Paskyra sukurta": "Compte créé",
