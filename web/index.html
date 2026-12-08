@@ -644,6 +644,8 @@ const today=()=>ymd(new Date());
 /* programėlė telefone (Capacitor) – serveris pasiekiamas pilnu adresu */
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const API_HOST="https://tir.burnart.lt";
+/* Debesis (Supabase). Šie du yra vieši – apsauga yra duomenų bazės RLS taisyklėse. */
+const SB_URL="https://qlnblgiyjitjmvfcoqhi.supabase.co",SB_KEY="sb_publishable_O5YBaSj3hguAy5f2Kf_eMg_MxBZ_4Qs";
 const api=p=>(NATIVE?API_HOST:"")+p;
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const clone=o=>JSON.parse(JSON.stringify(o));
