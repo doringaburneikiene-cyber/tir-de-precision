@@ -38,9 +38,8 @@ jobs:
 
       - name: Icons and splash
         run: |
-          mkdir -p assets
-          cp ../web/icons/icon-512.png assets/icon-only.png
-          cp ../web/icons/icon-maskable-512.png assets/icon-foreground.png
+          rm -rf assets && mkdir -p assets
+          cp resources/* assets/
           npx capacitor-assets generate --android --iconBackgroundColor '#13202C' --iconBackgroundColorDark '#13202C' --splashBackgroundColor '#E7EBEE' --splashBackgroundColorDark '#0E1318'
 
       - name: Sync and set version
