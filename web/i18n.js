@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Pasirinkti avatarą": "Choose avatar",
   "Pastabos": "Notes",
   "Pastaba": "Note",
   "Nauja pastaba": "New note",
@@ -863,6 +864,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Pasirinkti avatarą": "Choisir un avatar",
   "Pastabos": "Notes",
   "Pastaba": "Note",
   "Nauja pastaba": "Nouvelle note",
