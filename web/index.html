@@ -16,7 +16,7 @@
 <title>Tir de précision dienynas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Bungee&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --bg:#E7EBEE; --surface:#FBFCFC; --surface-2:#F0F3F5; --ink:#13202C; --ink-2:#3B4753; --muted:#5C6874;
@@ -520,8 +520,6 @@ body.cp-lock{overflow:hidden}
   --heat-0:#FFF6DD; --heat-1:#2B3990;
   --good:#1E7B34; --bad:#B42318;
   --shadow:3px 3px 0 var(--edge); --r:16px;
-  --f-body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-cond:"Bungee","Rubik",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root[data-palette="sailor"]:not([data-theme="light"]){ color-scheme:dark;
   --bg:#141A33; --surface:#1F2746; --surface-2:#273056; --ink:#F6EFDF; --ink-2:#DDD5C2; --muted:#B9B19E;
@@ -540,8 +538,7 @@ body.cp-lock{overflow:hidden}
   --heat-0:#222A4C; --heat-1:#E3C766;
   --good:#5BD07A; --bad:#FF8F80; }
 :root[data-palette="sailor"] body{background-image:repeating-linear-gradient(180deg,#2B3990 0 6px,transparent 6px 12px);background-size:100% 18px;background-repeat:no-repeat}
-:root[data-palette="sailor"] h1,:root[data-palette="sailor"] h2,:root[data-palette="sailor"] h3,:root[data-palette="sailor"] .bigscore,:root[data-palette="sailor"] .bigscore small{font-weight:400}
-:root[data-palette="sailor"] h1{font-size:clamp(19px,6.2vw,26px);line-height:1.05} :root[data-palette="sailor"] .score-head{flex-wrap:wrap;row-gap:8px} :root[data-palette="sailor"] .score-head .label{white-space:nowrap} :root[data-palette="sailor"] .meta{flex-wrap:nowrap} :root[data-palette="sailor"] .meta b{font-weight:400} :root[data-palette="sailor"] .bigscore{white-space:nowrap;font-size:46px} :root[data-palette="sailor"] h2{font-size:19px}
+:root[data-palette="sailor"] .score-head{flex-wrap:wrap;row-gap:8px} :root[data-palette="sailor"] .score-head .label{white-space:nowrap} :root[data-palette="sailor"] .meta{flex-wrap:nowrap} :root[data-palette="sailor"] .bigscore{white-space:nowrap}
 :root[data-palette="sailor"] .card{border:1.5px solid var(--edge)}
 :root[data-palette="sailor"] .btn{border:1.5px solid var(--edge);box-shadow:2px 2px 0 var(--edge);font-weight:700}
 :root[data-palette="sailor"] .btn.ghost{background:var(--surface);border-width:1.5px;box-shadow:none}
@@ -559,7 +556,7 @@ body.cp-lock{overflow:hidden}
 :root[data-palette="sailor"] .out.o5{background:var(--o5);color:var(--o5-t)} :root[data-palette="sailor"] .out.o3{background:var(--o3);color:var(--o3-t)} :root[data-palette="sailor"] .out.o1{background:var(--o1);color:var(--o1-t)}
 :root[data-palette="sailor"] .out.o5 .t span,:root[data-palette="sailor"] .out.o3 .t span,:root[data-palette="sailor"] .out.o1 .t span{color:inherit;opacity:.85}
 :root[data-palette="sailor"] .out[aria-pressed="true"]{outline:2px solid var(--edge);outline-offset:2px}
-:root[data-palette="sailor"] .out .pts,:root[data-palette="sailor"] .cell{font-weight:400}
+
 :root[data-palette="sailor"] .fab{border:1.5px solid var(--edge);box-shadow:2px 2px 0 var(--edge);background:#E3C766;color:#1A1A1A}
 
 </style>
