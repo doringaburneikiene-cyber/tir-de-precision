@@ -133,6 +133,7 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .qn{display:flex;flex-direction:column;gap:10px;margin-top:10px}.qn textarea{width:100%;min-height:72px}
 .nrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ntx{white-space:pre-wrap;overflow-wrap:anywhere}
 .remind{border:2px solid var(--accent-strong)}.rm-blk{display:flex;flex-direction:column;gap:6px}.rm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
 .onb-dots{display:flex;gap:6px;justify-content:center;margin:2px 0}
 .onb-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
 .onb-dots i.on{width:22px;border-radius:9px;background:var(--accent)}
@@ -1133,7 +1134,7 @@ function closeSet(dir){
 function seriesSummary(s,k){
   const sh=seriesShots(s,k);const sum=sh.reduce((x,y)=>x+y.p,0);
   const st0=s.timed&&cdStart(s,k);const LEN=cdLen(s,k);
-  const dur=(Math.max(...sh.map(x=>x.t))-(st0||Math.min(...sh.map(x=>x.t))))/1000;
+  const dur=(Math.max(...sh.map(x=>x.t))-(st0||Math.min(...sh.map(x=>x.t)))-(st0?cdPause(s,k).acc||0:0))/1000;
   const byA=AT.map(a=>sh.filter(x=>x.a===a.n).reduce((x,y)=>x+y.p,0));
   const byD=DIST.map(d=>sh.filter(x=>x.d===d).reduce((x,y)=>x+y.p,0));
   const prev=isFree()?[]:dataSessions().filter(x=>x.playerId===s.playerId&&x.mode==="full").flatMap(x=>seriesTotals(x).filter(t=>t.n===20&&!(x.id===s.id&&t.k===k)).map(t=>t.sum));
@@ -1159,12 +1160,17 @@ function cdStart(s,k){return (s.tstart&&s.tstart[k])||null;}
 /* shared clock: 15 min per player in the group */
 function cdGroup(s){if(isFree()||!S.group.ids.includes(s.id))return[s];const g=groupSessions().filter(x=>x.timed&&x.mode==="full");return g.includes(s)?g:[s];}
 function cdLen(s,k){return (s.tlen&&s.tlen[k])||CD_LEN*(S.group.ids.includes(s.id)?cdGroup(s).length:1);}
+function cdPause(s,k){return (s.tpause&&s.tpause[k])||{acc:0,at:null};}
+function cdPausedMs(s,k,now){const p=cdPause(s,k);return (p.acc||0)+(p.at?((now||Date.now())-p.at):0);}
+function cdToggle(s,resumeOnly){const g=cdGroup(s);const now=Date.now();const paused=!!cdPause(s,curSeries(s)).at;if(resumeOnly&&!paused)return;
+  g.forEach(x=>{const kx=curSeries(x);x.tpause=x.tpause||{};const q=Object.assign({acc:0,at:null},x.tpause[kx]);
+    if(paused){if(q.at){q.acc+=now-q.at;q.at=null;}}else if(!q.at)q.at=now;x.tpause[kx]=q;persistSession(x);});}
 function fmtLen(sec){return Math.floor(sec/60)+":"+pad2(Math.floor(sec%60));}
 function cdHtml(s,k,n){const g=cdGroup(s);
   const sts=g.map(x=>cdStart(x,curSeries(x))).filter(Boolean);const st=sts.length?Math.min(...sts):null;
-  const len=cdLen(s,k);const done=g.reduce((a,x)=>a+seriesShots(x,curSeries(x)).length,0);const tot=20*g.length;
-  return `<div class="cd" id="cd" data-start="${st||""}" data-n="${done}" data-tot="${tot}" data-len="${len}" data-key="${g.map(x=>x.id).join("+")}:${k}"><div class="cd-row"><div><span class="label">${g.length>1?t("Liko laiko ({n} žaid. × 15 min)",{n:g.length}):t("Liko laiko")}</span><div class="cd-t num" id="cd-t">${fmtLen(len)}</div></div>
-   ${st?`<div class="cd-pace" id="cd-pace"></div>`:`<button class="btn sm" data-act="cd-start" data-v="${s.id}">${t("Paleisti laiką")}</button>`}</div>
+  const len=cdLen(s,k);const done=g.reduce((a,x)=>a+seriesShots(x,curSeries(x)).length,0);const tot=20*g.length;const pz=cdPause(s,k);
+  return `<div class="cd${pz.at?" paused":""}" id="cd" data-start="${st||""}" data-acc="${pz.acc||0}" data-pat="${pz.at||""}" data-n="${done}" data-tot="${tot}" data-len="${len}" data-key="${g.map(x=>x.id).join("+")}:${k}"><div class="cd-row"><div><span class="label">${g.length>1?t("Liko laiko · {n}×15 min",{n:g.length}):t("Liko laiko")}</span><div class="cd-t num" id="cd-t">${fmtLen(len)}</div></div>
+   ${st?`<div class="cd-side"><div class="cd-pace" id="cd-pace"></div><button class="btn sm ${pz.at?"":"ghost"} cd-pz" data-act="cd-pause" data-v="${s.id}">${pz.at?"▶ "+t("Tęsti"):"❚❚ "+t("Pauzė")}</button></div>`:`<button class="btn sm" data-act="cd-start" data-v="${s.id}">${t("Paleisti laiką")}</button>`}</div>
    <div class="cd-bar"><i id="cd-bar"></i></div></div>`;}
 function setCdStart(s,k,tm){if(!s||!s.timed)return;const g=cdGroup(s);
   const sts=g.map(x=>cdStart(x,curSeries(x))).filter(Boolean);const st=sts.length?Math.min(...sts):(tm||Date.now());
@@ -1177,17 +1183,17 @@ let timerInt=null;
 function tickTimer(){
   clearInterval(timerInt);
   const cd=$("#cd");
-  if(cd){const st=+cd.dataset.start,n=+cd.dataset.n,key=cd.dataset.key,LEN=+cd.dataset.len||CD_LEN,TOT=+cd.dataset.tot||20;
+  if(cd){const st=+cd.dataset.start,n=+cd.dataset.n,key=cd.dataset.key,LEN=+cd.dataset.len||CD_LEN,TOT=+cd.dataset.tot||20,ACC=+cd.dataset.acc||0,PAT=+cd.dataset.pat||0;
     const tEl=$("#cd-t"),bar=$("#cd-bar"),pace=$("#cd-pace");
     const f=()=>{if(!document.body.contains(cd)){clearInterval(timerInt);return;}
       if(!st){tEl.textContent=fmtLen(LEN);bar.style.width="100%";return;}
-      const el=Math.floor((Date.now()-st)/1000),rem=LEN-el,left=TOT-n;
+      const now=PAT||Date.now();const el=Math.floor((now-st-ACC)/1000),rem=LEN-el,left=TOT-n;
       const a=Math.abs(rem);tEl.textContent=(rem<0?"−":"")+Math.floor(a/60)+":"+pad2(a%60);
       bar.style.width=Math.max(0,Math.min(100,rem/LEN*100))+"%";
       const per=left?rem/left:rem;let cls="ok";
       if(rem<=0)cls="over";else if(per<35||rem<=60)cls="warn";
-      cd.className="cd "+cls;
-      if(pace)pace.innerHTML=rem<=0?`<b>${t("Laikas baigėsi")}</b>`:t("Liko {n} met. · ~{s} s metimui",{n:left,s:Math.max(0,Math.floor(per))});
+      cd.className="cd "+cls+(PAT?" paused":"");
+      if(pace)pace.innerHTML=PAT?`<b>${t("Pauzė – laikas sustabdytas")}</b>`:rem<=0?`<b>${t("Laikas baigėsi")}</b>`:t("Liko {n} met. · ~{s} s metimui",{n:left,s:Math.max(0,Math.floor(per))});
       if(rem<=300&&rem>290)cdAlert(key,300,t("Liko 5 minutės"));
       if(rem<=60&&rem>50)cdAlert(key,60,t("Liko 1 minutė"));
       if(rem<=0&&rem>-10)cdAlert(key,0,t("Laikas baigėsi"));};
@@ -1248,7 +1254,7 @@ function recordOutcome(key){
     sh.o=o.k;sh.p=o.p;if(changedKind){delete sh.m;delete sh.cd;delete sh.c;delete sh.h;}
     S.pending=idx;
   }else{
-    if(s.timed&&s.mode==="full")setCdStart(s,k);
+    if(s.timed&&s.mode==="full"){setCdStart(s,k);cdToggle(s,true);}
     s.shots.push({a:a.n,d:S.cur.d,s:s.mode==="full"?k:0,o:o.k,p:o.p,t:Date.now()});
     S.pending=s.shots.length-1;S.fix=false;
     let run=0;for(let i=s.shots.length-1;i>=0&&s.shots[i].p===5;i--)run++;
@@ -1605,7 +1611,7 @@ function badgeStats(pid){
   let wks=0,wr=0,pw=null;goodW.forEach(w=>{wr=pw!=null&&w===pw+7?wr+1:1;wks=Math.max(wks,wr);pw=w;});
   let best=0,perf=0,timed=0;ss.filter(s=>s.mode==="full").forEach(s=>seriesTotals(s).forEach(tt=>{if(tt.n!==20)return;best=Math.max(best,tt.sum);
     const sh=seriesShots(s,tt.k);if(AT.some(a=>sh.filter(x=>x.a===a.n).reduce((q,y)=>q+y.p,0)===20))perf=1;
-    const st=s.timed&&s.tstart&&s.tstart[tt.k];if(st&&Math.max(...sh.map(x=>x.t))-st<=((s.tlen&&s.tlen[tt.k])||CD_LEN)*1000)timed=1;}));
+    const st=s.timed&&s.tstart&&s.tstart[tt.k];if(st&&Math.max(...sh.map(x=>x.t))-st-(cdPause(s,tt.k).acc||0)<=((s.tlen&&s.tlen[tt.k])||CD_LEN)*1000)timed=1;}));
   let rmax=0;ss.forEach(s=>{let r=0;s.shots.slice().sort((a,b)=>(a.t||0)-(b.t||0)).forEach(x=>{r=x.p===5?r+1:0;rmax=Math.max(rmax,r);});});
   const thr=ss.reduce((a,s)=>a+s.shots.length,0);const comp=ss.some(s=>s.kind==="comp")?1:0;
   const p=S.players.find(x=>x.id===pid);const gc=p&&goalCalc(p);const goal=gc&&gc.st==="reached"?1:0;
@@ -2642,6 +2648,7 @@ document.addEventListener("click",e=>{
     case"nf-blk":{S.nf.blk=+v;lsSet("tdp-blk",+v);const multi=(S.nf.pids||[]).length>1;if(+v&&multi&&S.group.rot==="shot")S.group.rot="block";if(!+v&&(S.group.rot==="block"||S.group.rot==="line"))S.group.rot="shot";saveGroup();keepForm();render();break;}
     case"nf-kind":S.nf.kind=v;S.nf.timed=null;keepForm();render();break;
     case"nf-timed":S.nf.timed=v==="1";keepForm();render();break;
+    case"cd-pause":{const x=S.sessions.find(y=>y.id===v);if(x){cdToggle(x);render();}break;}
     case"cd-start":{const x=S.sessions.find(y=>y.id===v);if(x){setCdStart(x,curSeries(x));persistSession(x);render();}break;}
     case"start":startSession();break;
     case"out":recordOutcome(v);break;

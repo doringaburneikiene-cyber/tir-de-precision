@@ -2,7 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
-  "Liko laiko ({n} žaid. × 15 min)": "Time left ({n} players × 15 min)",
+  "Pauzė": "Pause",
+  "Pauzė – laikas sustabdytas": "Paused – clock stopped",
+  "Liko laiko · {n}×15 min": "Time left · {n}×15 min",
   "Tilpote į {L} min. – liko {m}:{s}.": "Within {L} min – {m}:{s} to spare.",
   "{L} min. viršyta {m}:{s}. Varžybose likę metimai būtų neužskaityti.": "{L} min exceeded by {m}:{s}. In competition the remaining throws would not count.",
   "15 min žaidėjui": "15 min per player",
@@ -869,7 +871,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
-  "Liko laiko ({n} žaid. × 15 min)": "Temps restant ({n} joueurs × 15 min)",
+  "Pauzė": "Pause",
+  "Pauzė – laikas sustabdytas": "En pause – chrono arrêté",
+  "Liko laiko · {n}×15 min": "Temps restant · {n}×15 min",
   "Tilpote į {L} min. – liko {m}:{s}.": "Dans les {L} min – il restait {m}:{s}.",
   "{L} min. viršyta {m}:{s}. Varžybose likę metimai būtų neužskaityti.": "{L} min dépassées de {m}:{s}. En compétition, les tirs restants ne compteraient pas.",
   "15 min žaidėjui": "15 min par joueur",
