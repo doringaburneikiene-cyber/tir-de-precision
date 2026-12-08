@@ -222,3 +222,16 @@ revoke execute on function public.has_pro(uuid), public.can_coach(uuid), public.
   public.claim_player(text), public.request_friend(text), public.on_new_user() from public, anon;
 grant execute on function public.has_pro(uuid), public.can_coach(uuid), public.is_friend(uuid), public.player_access(text, boolean),
   public.claim_player(text), public.request_friend(text) to authenticated, service_role;
+
+-- Laiko žymė nustatoma serveryje (ne telefono laikrodžiu) – pagal ją programėlė parsisiunčia tik pasikeitusius įrašus
+create or replace function public.touch_updated() returns trigger language plpgsql as $$
+begin new.updated_at = now(); return new; end $$;
+drop trigger if exists players_touch on public.players;
+create trigger players_touch before insert or update on public.players for each row execute function public.touch_updated();
+drop trigger if exists sessions_touch on public.sessions;
+create trigger sessions_touch before insert or update on public.sessions for each row execute function public.touch_updated();
+drop trigger if exists profiles_touch on public.profiles;
+create trigger profiles_touch before update on public.profiles for each row execute function public.touch_updated();
+drop trigger if exists summaries_touch on public.summaries;
+create trigger summaries_touch before insert or update on public.summaries for each row execute function public.touch_updated();
+create index if not exists players_upd on public.players(owner, updated_at);

@@ -30,6 +30,9 @@ async function handleLic(req) {
       return json(st.ok ? 200 : 404, st.ok ? { ok: true, plan: st.plan, planInfo: st.planInfo, until: st.until, name: st.name } : { ok: false, why: st.why, until: st.until || null });
     }
 
+    // ---- Debesis: Pro teisė prisijungusiam naudotojui (entitlements lentelę pildo tik serveris) ----
+    if (path === "cloud" && req.method === "POST") return await cloudGrant(body);
+
     // ---- Automatinis pirkimas (Stripe) ----
     if (path === "buy" && req.method === "POST") {
       const s = await getSettings(); const plan = s.plans[body.plan];
@@ -187,3 +190,33 @@ async function webhook(req) {
 }
 
 export const config = { path: "/api/lic/*" };
+
+// ---------- Debesis (Supabase) ----------
+const SB_URL = process.env.SUPABASE_URL || "https://qlnblgiyjitjmvfcoqhi.supabase.co";
+const plusDays = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+async function cloudGrant(body) {
+  const sk = process.env.SUPABASE_SERVICE_KEY;
+  if (!sk) return json(503, { error: "cloud_off" });
+  const token = clean(body.token, 4000);
+  if (!token) return json(401, { error: "auth" });
+  // kas prisijungęs – klausiame paties Supabase (tikrina parašą ir galiojimą)
+  const ur = await fetch(SB_URL + "/auth/v1/user", { headers: { apikey: sk, authorization: "Bearer " + token } });
+  if (!ur.ok) return json(401, { error: "auth" });
+  const user = await ur.json();
+  if (!user || !user.id) return json(401, { error: "auth" });
+  const s = await getSettings();
+  let plan = null, until = null, key = null;
+  if (body.key) {
+    const st = licStatus(await getLic(body.key), s);
+    if (st.ok) { plan = st.plan; until = st.until || null; key = normKey(body.key); }
+  }
+  if (!plan && !s.paywall) { plan = "beta"; until = plusDays(30); }   // kol testuojama – Pro visiems, atnaujinama kas kartą
+  if (!plan) return json(402, { error: "pro" });
+  const r = await fetch(SB_URL + "/rest/v1/entitlements?on_conflict=user_id", {
+    method: "POST",
+    headers: { apikey: sk, "content-type": "application/json", prefer: "resolution=merge-duplicates,return=minimal" },
+    body: JSON.stringify([{ user_id: user.id, plan, until, license_key: key, updated_at: new Date().toISOString() }]),
+  });
+  if (!r.ok) { console.error("entitlements", r.status, await r.text()); return json(502, { error: "db" }); }
+  return json(200, { ok: true, plan, until });
+}
