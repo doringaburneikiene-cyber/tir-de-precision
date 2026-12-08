@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "treniruočių: {n}, šiame telefone: {m}": "sessions: {n}, on this phone: {m}",
   "žaidėjas dar neišsaugotas debesyje": "the player is not saved in the cloud yet",
   "Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.": "Your data is stored on your phone and in the cloud – sign in on another phone with the same e-mail to see everything.",
   "Duomenys saugomi šiame telefone ir debesyje, todėl atsarginė kopija nebūtina. Ją (JSON) galite pasidaryti bet kada, pvz., norėdami turėti duomenis savo kompiuteryje.": "Your data is stored on this phone and in the cloud, so a backup isn't necessary. You can still make one (JSON) at any time, e.g. to keep the data on your computer.",
@@ -1062,6 +1063,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "treniruočių: {n}, šiame telefone: {m}": "séances : {n}, sur ce téléphone : {m}",
   "žaidėjas dar neišsaugotas debesyje": "le joueur n'est pas encore enregistré dans le cloud",
   "Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.": "Vos données sont stockées sur le téléphone et dans le cloud – connectez-vous sur un autre téléphone avec le même e-mail pour tout retrouver.",
   "Duomenys saugomi šiame telefone ir debesyje, todėl atsarginė kopija nebūtina. Ją (JSON) galite pasidaryti bet kada, pvz., norėdami turėti duomenis savo kompiuteryje.": "Vos données sont stockées sur ce téléphone et dans le cloud, une sauvegarde n'est donc pas nécessaire. Vous pouvez toutefois en faire une (JSON) à tout moment, p. ex. pour garder les données sur votre ordinateur.",

@@ -2669,9 +2669,11 @@ async function clSyncNow(){
       /* treniruotės, kurias mano vardu pažymėjo kiti (susieti žaidėjai) – rodomos kaip mano, į debesį iš čia nesiunčiamos */
       try{CL.links=await sbRest("rpc/my_links","POST",{});}catch(e){if(e.status===401||!e.status)throw e;CL.links=[];}
       const me=mePlayer(); /* jei savininkas dar nepažymėtas – pirmas (vienintelis) žaidėjas */
+      if(!me)console.info("sync linked: no owner player");
       if(me){const lk=await sbRest(`players?select=id,owner&linked_user=eq.${uid}`);
         if(lk.length){const hide=new Set(lsGet("tdp-sb-hide",[]));const by=new Map((CL.links||[]).map(l=>[l.player_id,l.owner_name]));
           const rx=await clPull("sessions",back(cur.x),uid,"player_id=in.("+lk.map(x=>encodeURIComponent('"'+x.id+'"')).join(",")+")");
+          console.info("sync linked",lk.length,"players,",rx.length,"sessions, me",me.id);
           const byId=new Map(S.sessions.map(x=>[x.id,x]));M.x=M.x||{};
           for(const r of rx){if(hide.has(r.id))continue;
             if(r.deleted){if(byId.has(r.id)){byId.delete(r.id);changed=true;}delete M.x[r.id];continue;}
@@ -2761,7 +2763,7 @@ function cloudCard(){
       <p class="small"><span class="dot ${CL.st==="err"||CL.st==="pro"?"err":CL.st==="sync"?"saving":"ok"}" style="display:inline-block;margin-right:6px"></span>${st}</p>
       ${CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:""}
       <p class="small muted">${t("Jūsų žaidėjai ir treniruotės saugomi ir debesyje (ES serveriuose). Prisijungę kitame telefone tuo pačiu el. paštu, matysite tuos pačius duomenis.")}</p>
-      ${(CL.links||[]).filter(l=>l.status==="accepted").length?`<div class="stack" style="gap:6px"><span class="label">${t("Jūsų rezultatus savo telefone žymi")}</span>${CL.links.filter(l=>l.status==="accepted").map(l=>`<div class="row between" style="flex-wrap:wrap;gap:6px"><span>${esc(l.owner_name||l.owner_email)} <span class="small muted">${esc(l.owner_email)}</span></span><button class="btn sm ghost" data-act="lk-unlink" data-v="${esc(l.player_id)}">${t("Atšaukti leidimą")}</button></div>`).join("")}</div>`:""}
+      ${(CL.links||[]).filter(l=>l.status==="accepted").length?`<div class="stack" style="gap:6px"><span class="label">${t("Jūsų rezultatus savo telefone žymi")}</span>${CL.links.filter(l=>l.status==="accepted").map(l=>`<div class="row between" style="flex-wrap:wrap;gap:6px"><span>${esc(l.owner_name||l.owner_email)} <span class="small muted">${esc(l.owner_email)} · ${t("treniruočių: {n}, šiame telefone: {m}",{n:l.sessions||0,m:S.sessions.filter(x=>x.ext&&x.ext.pid===l.player_id).length})}</span></span><button class="btn sm ghost" data-act="lk-unlink" data-v="${esc(l.player_id)}">${t("Atšaukti leidimą")}</button></div>`).join("")}</div>`:""}
       <div class="row" style="gap:8px"><button class="btn sm" data-act="cl-sync" ${CL.st==="sync"?"disabled":""}>${t("Sinchronizuoti dabar")}</button><button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button></div>`;
     return h+`</div>`;}
   h+=`<p class="small ink2">${t("Prisijunkite, ir treniruotės bus saugomos debesyje: nepradings pametus ar pakeitus telefoną. Netrukus – dalijimasis su treneriu ir draugais.")}</p>`;
