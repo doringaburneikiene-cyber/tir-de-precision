@@ -2668,7 +2668,7 @@ async function clSyncNow(){
       rp.forEach(r=>{const p=S.players.find(x=>x.id===r.id);if(!p||!p.link)return;const st=r.linked_user?"ok":r.link_pending?"pending":"no";if(p.link.status!==st){p.link.status=st;changed=true;}});
       /* treniruotės, kurias mano vardu pažymėjo kiti (susieti žaidėjai) – rodomos kaip mano, į debesį iš čia nesiunčiamos */
       try{CL.links=await sbRest("rpc/my_links","POST",{});}catch(e){if(e.status===401||!e.status)throw e;CL.links=[];}
-      const me=meKnown()&&mePlayer();
+      const me=mePlayer(); /* jei savininkas dar nepažymėtas – pirmas (vienintelis) žaidėjas */
       if(me){const lk=await sbRest(`players?select=id,owner&linked_user=eq.${uid}`);
         if(lk.length){const hide=new Set(lsGet("tdp-sb-hide",[]));const by=new Map((CL.links||[]).map(l=>[l.player_id,l.owner_name]));
           const rx=await clPull("sessions",back(cur.x),uid,"player_id=in.("+lk.map(x=>encodeURIComponent('"'+x.id+'"')).join(",")+")");
