@@ -157,7 +157,7 @@ create policy gr_del on public.grants for delete using (owner = auth.uid() or vi
 
 -- žaidėjai
 drop policy if exists pl_sel on public.players;
-create policy pl_sel on public.players for select using (player_access(id));
+create policy pl_sel on public.players for select using (owner = auth.uid() or linked_user = auth.uid() or player_access(id));
 drop policy if exists pl_ins on public.players;
 create policy pl_ins on public.players for insert with check (owner = auth.uid() and has_pro(auth.uid()));
 drop policy if exists pl_upd on public.players;
