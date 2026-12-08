@@ -2,6 +2,14 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Kuris žaidėjas esate jūs?": "Which player are you?",
+  "Užrašai, pastabos ir treneris Karo priklauso telefono savininkui. Kiti žaidėjai šiame telefone mato tik savo statistiką.": "Notes, quick notes and coach Karo belong to the phone's owner. Other players on this phone only see their statistics.",
+  "Užrašai priklauso telefono savininkui ({n}). Kiti žaidėjai savo užrašus turi savo telefone.": "Notes belong to the phone's owner ({n}). Other players keep their notes on their own phone.",
+  "Tai aš": "This is me",
+  "Perkelti į savo telefoną": "Move to their phone",
+  "„Tai aš“ – telefono savininkas: jam priklauso užrašai, pastabos ir treneris Karo. Kiti žaidėjai čia mato tik savo statistiką; savo duomenis jie gali perkelti į savo telefoną mygtuku „Perkelti į savo telefoną“ ir ten importuoti (Nustatymai → Duomenys → Įkelti iš kopijos).": "\"This is me\" is the phone's owner: notes, quick notes and coach Karo belong to them. Other players only see their statistics here; they can move their data to their own phone with \"Move to their phone\" and import it there (Settings → Data → Import from backup).",
+  "Failas paruoštas: {n} treniruotės": "File ready: {n} sessions",
+  "Telefono savininkas: {n}": "Phone owner: {n}",
   "Privatumo politika": "Privacy policy",
   "Apie programėlę": "About the app",
   "Tir de précision – petankės precizinio išmušinėjimo treniruočių programėlė.": "Tir de précision – a training app for pétanque precision shooting.",
@@ -942,6 +950,14 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Kuris žaidėjas esate jūs?": "Quel joueur êtes-vous ?",
+  "Užrašai, pastabos ir treneris Karo priklauso telefono savininkui. Kiti žaidėjai šiame telefone mato tik savo statistiką.": "Les notes et le coach Karo appartiennent au propriétaire du téléphone. Les autres joueurs ne voient que leurs statistiques sur ce téléphone.",
+  "Užrašai priklauso telefono savininkui ({n}). Kiti žaidėjai savo užrašus turi savo telefone.": "Les notes appartiennent au propriétaire du téléphone ({n}). Les autres joueurs ont leurs notes sur leur propre téléphone.",
+  "Tai aš": "C'est moi",
+  "Perkelti į savo telefoną": "Transférer sur son téléphone",
+  "„Tai aš“ – telefono savininkas: jam priklauso užrašai, pastabos ir treneris Karo. Kiti žaidėjai čia mato tik savo statistiką; savo duomenis jie gali perkelti į savo telefoną mygtuku „Perkelti į savo telefoną“ ir ten importuoti (Nustatymai → Duomenys → Įkelti iš kopijos).": "« C'est moi » = le propriétaire du téléphone : les notes et le coach Karo lui appartiennent. Les autres joueurs ne voient ici que leurs statistiques ; ils peuvent transférer leurs données sur leur téléphone avec « Transférer sur son téléphone » puis les importer (Réglages → Données → Importer une sauvegarde).",
+  "Failas paruoštas: {n} treniruotės": "Fichier prêt : {n} séances",
+  "Telefono savininkas: {n}": "Propriétaire du téléphone : {n}",
   "Privatumo politika": "Politique de confidentialité",
   "Apie programėlę": "À propos",
   "Tir de précision – petankės precizinio išmušinėjimo treniruočių programėlė.": "Tir de précision – application d'entraînement au tir de précision à la pétanque.",
