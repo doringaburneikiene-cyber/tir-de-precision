@@ -2824,7 +2824,7 @@ function keepCards(){if(S.view==="settings")return "";let h=linkReqCards();
      :p.link&&p.link.status==="pending"?`<p class="small ink2">${t("Laukiama, kol {e} patvirtins. Tada rezultatai atsiras jo programėlėje.",{e:esc(p.link.email)})}</p>`
      :`<p class="small ink2">${clOn()?t("Jei žaidėjas turi programėlę, nusiųskite jam rezultatus pagal el. paštą. Jei neturi – tiesiog ištrinkite."):t("Rezultatai bus ištrinti iš šio telefono.")}</p>`}
     ${linkForm(p.id)}
-    <div class="row" style="gap:8px;flex-wrap:wrap">${clOn()&&!p.link&&!(S.linkF&&S.linkF.pid===p.id)?`<button class="btn sm" data-act="lk-open" data-v="${p.id}">${t("Siųsti žaidėjui")}</button>`:""}<button class="btn sm ghost" data-act="keep-yes" data-v="${p.id}">${t("Vis dėlto išsaugoti")}</button>${p.link&&p.link.status==="pending"?"":`<button class="btn sm ghost" data-act="temp-del" data-v="${p.id}">${t("Ištrinti")}</button>`}</div></div>`;});
+    <div class="row" style="gap:8px;flex-wrap:wrap">${clOn()&&!p.link&&!(S.linkF&&S.linkF.pid===p.id)?`<button class="btn sm" data-act="lk-open" data-v="${p.id}">${t("Siųsti žaidėjui")}</button>`:""}<button class="btn sm ghost" data-act="keep-yes" data-v="${p.id}">${t("Išsaugoti")}</button>${p.link&&p.link.status==="pending"?"":`<button class="btn sm ghost" data-act="temp-del" data-v="${p.id}">${t("Ištrinti")}</button>`}</div></div>`;});
   return h;}
 /* ---- planai ir licencijos ---- */
 let PRO_MAX=4;
