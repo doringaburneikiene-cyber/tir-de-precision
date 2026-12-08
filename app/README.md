@@ -11,3 +11,5 @@ Ką daro surinkimas:
 
 GitHub paslaptys (Settings → Secrets and variables → Actions):
 `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+
+Paskutinis surinkimo patikrinimas: 2026-12-08 (pasirašymas).
