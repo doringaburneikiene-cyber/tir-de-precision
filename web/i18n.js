@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Privatumo politika": "Privacy policy",
   "Apie programėlę": "About the app",
   "Tir de précision – petankės tikslaus šaudymo treniruočių programėlė.": "Tir de précision – a training app for pétanque precision shooting.",
   "Sukūrė": "Made by",
@@ -941,6 +942,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Privatumo politika": "Politique de confidentialité",
   "Apie programėlę": "À propos",
   "Tir de précision – petankės tikslaus šaudymo treniruočių programėlė.": "Tir de précision – application d'entraînement au tir de précision à la pétanque.",
   "Sukūrė": "Créé par",

@@ -1538,7 +1538,8 @@ function viewEdition(){
    ${edCard("pro",firstPlan()&&licCfg().paywall?esc(firstPlan().name):"Pro",licCfg().paywall?esc((firstPlan()||{}).price||""):`${t("testuojant – 0 €")}`,ED_PRO,t("Naudoti Pro"))}
    ${rulesBtn("block")}
    <p class="small muted">${licCfg().paywall?esc(licCfg().howToBuy||""):t("Kol programėlė testuojama, abi versijos nemokamos.")}</p>
-   <div class="about-by foot"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="120" height="55"></div>`;
+   <div class="about-by foot"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="120" height="55"></div>
+   <p class="small" style="text-align:center"><a href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></p>`;
 }
 function freeReset(){S.fs=null;lsSet("tdp-free-cur",null);S.pending=null;S.editing=false;S.ff={a:0,d:0};S.freeConfirm=false;render();window.scrollTo(0,0);}
 function freeStart(){
@@ -2484,7 +2485,8 @@ function curPalette(){return document.documentElement.getAttribute("data-palette
 function setPalette(v){lsSet("tdp-palette",v);if(v==="steel")document.documentElement.removeAttribute("data-palette");else document.documentElement.setAttribute("data-palette",v);render();}
 function aboutCard(){return `<div class="card about"><h2>${t("Apie programėlę")}</h2>
   <p class="small ink2">${t("Tir de précision – petankės tikslaus šaudymo treniruočių programėlė.")}</p>
-  <div class="about-by"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="200" height="92"></div></div>`;}
+  <div class="about-by"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="200" height="92"></div>
+  <a class="small" href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></div>`;}
 function themeCard(){
   const cur=curPalette();
   return `<div class="card"><h2>${t("Spalvos")}</h2><div class="pals">${PALETTES.map(([k,l,c])=>`<button class="pal" data-act="pal" data-v="${k}" aria-pressed="${cur===k}"><span class="sw" aria-hidden="true">${c.map(x=>`<i style="background:${x}"></i>`).join("")}</span>${t(l)}</button>`).join("")}</div>
