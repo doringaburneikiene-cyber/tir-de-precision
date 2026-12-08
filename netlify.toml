@@ -11,6 +11,12 @@
   [headers.values]
     Cache-Control = "no-cache"
 
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"

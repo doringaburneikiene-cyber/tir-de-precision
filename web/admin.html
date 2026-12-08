@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tir de précision – administravimas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#E7EBEE;color:#13202C;font-size:15px;line-height:1.45}
+main{max-width:860px;margin:0 auto;padding:16px 14px 60px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:24px;margin:4px 0 0}h2{font-size:19px;margin:0}
+.card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+label{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4B5763}
+input,select,textarea{font:inherit;padding:9px 10px;border:1px solid #C9D0D6;border-radius:9px;background:#F7F9FA;width:100%;min-height:40px}
+textarea{min-height:70px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 14px;background:#13202C;color:#fff;cursor:pointer;min-height:42px}
+button.ghost{background:#fff;color:#13202C;box-shadow:inset 0 0 0 1.5px #BFC7CE}
+button.sm{padding:6px 10px;min-height:34px;font-size:13px}
+button.danger{color:#B42F2F}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 140px}
+.f{display:flex;flex-direction:column;gap:5px}
+.muted{color:#5C6874;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid #E3E7EA;text-align:left;vertical-align:middle}th{font-size:12px;color:#4B5763}
+td input{min-height:34px;padding:5px 7px}
+.key{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.04em}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;background:#E3F6EC;color:#11653A}.tag.off{background:#FDE3E1;color:#9B2C2C}.tag.exp{background:#FFF1CC;color:#7A5200}
+.new{background:#E3F6EC;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.toggle{display:flex;gap:10px;align-items:center;font-weight:600}.toggle input{width:22px;height:22px;min-height:0}
+.err{color:#B42F2F;font-weight:600}
+.lic{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid #E3E7EA}
+.lic .acts{display:flex;gap:6px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div><span class="muted">TIR DE PRÉCISION</span><h1>Administravimas</h1></div>
+
+  <section class="card" id="login">
+    <h2>Prisijungimas</h2>
+    <div class="f"><label for="pw">Administratoriaus slaptažodis</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <button id="go">Prisijungti</button>
+    <p class="err" id="lerr" hidden></p>
+    <p class="muted">Slaptažodis nustatomas Netlify kintamuoju <b>ADMIN_PASSWORD</b> (bent 6 simboliai).</p>
+  </section>
+
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:14px">
+    <section class="card">
+      <h2>Nauja licencija</h2>
+      <p class="muted">Kai žmogus sumoka, sukurkite raktą ir nusiųskite jam. Jis įves raktą programėlėje: <b>Nustatymai → Planas</b>.</p>
+      <div class="row">
+        <div class="f"><label for="nName">Vardas / el. paštas</label><input id="nName" placeholder="pvz. Jonas, jonas@pastas.lt"></div>
+        <div class="f"><label for="nPlan">Planas</label><select id="nPlan"></select></div>
+        <div class="f"><label for="nUntil">Galioja iki</label><input id="nUntil" type="date"></div>
+      </div>
+      <div class="f"><label for="nNote">Pastaba (pvz. kaip sumokėjo)</label><input id="nNote" placeholder="PayPal 2026-12-08, 10 €"></div>
+      <button id="create">Sukurti raktą</button>
+      <div class="new" id="newBox" hidden>
+        <span class="muted">Naujas raktas:</span><span class="key" id="newKey" style="font-size:22px"></span>
+        <div class="row"><button class="ghost sm" id="copyKey">Kopijuoti raktą</button><button class="ghost sm" id="copyMsg">Kopijuoti žinutę žmogui</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="align-items:center"><h2 style="flex:3">Licencijos</h2><input id="q" placeholder="Paieška" style="flex:2"></div>
+      <div id="lics"></div>
+    </section>
+
+    <section class="card">
+      <h2>Planai ir limitai</h2>
+      <p class="muted">„Trenerio kl./mėn.“ – kiek klausimų treneriui per mėnesį gali užduoti vienas raktas (0 – be limito). Pakeitimai galioja iškart, nieko įkelti nereikia.</p>
+      <table><thead><tr><th>ID</th><th>Pavadinimas</th><th>Kaina (tekstas)</th><th>Trenerio kl./mėn.</th><th>Žaidėjų</th><th></th></tr></thead><tbody id="plans"></tbody></table>
+      <button class="ghost sm" id="addPlan" style="align-self:flex-start">+ Pridėti planą</button>
+      <hr style="border:0;border-top:1px solid #E3E7EA;width:100%">
+      <label class="toggle"><input type="checkbox" id="paywall"> Mokamas režimas įjungtas</label>
+      <p class="muted">Išjungta (testavimas): Pro visiems nemokamas, treneris – su nemokamu limitu kiekvienam telefonui. Įjungta: Pro funkcijos ir treneris – tik su galiojančiu raktu; nemokama versija veikia visiems.</p>
+      <div class="row">
+        <div class="f"><label for="freeCoach">Nemokamas trenerio limitas telefonui (kol mokamas režimas išjungtas)</label><input id="freeCoach" type="number" min="0"></div>
+        <div class="f"><label for="total">Bendras mėnesio limitas visiems (0 – nėra)</label><input id="total" type="number" min="0"></div>
+      </div>
+      <p class="muted" id="totalUsed"></p>
+      <div class="f"><label for="howToBuy">Kaip įsigyti (rodoma programėlėje)</label><textarea id="howToBuy"></textarea></div>
+      <button id="save">Išsaugoti nustatymus</button>
+      <p class="muted" id="saved"></p>
+    </section>
+    <button class="ghost" id="out" style="align-self:flex-start">Atsijungti</button>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let PW=sessionStorage.getItem("tdp-admin")||"",ST=null;
+async function api(path,body){const r=await fetch("/api/lic/"+path,{method:body?"POST":"GET",headers:{"content-type":"application/json","x-admin":PW},body:body?JSON.stringify(body):undefined});let d={};try{d=await r.json();}catch(e){}if(!r.ok)throw Object.assign(new Error(d.error||("HTTP "+r.status)),{code:d.error,status:r.status});return d;}
+const yearLater=()=>{const d=new Date();d.setFullYear(d.getFullYear()+1);return d.toISOString().slice(0,10);};
+const today=()=>new Date().toISOString().slice(0,10);
+async function load(){
+  try{ST=await api("admin/state");}catch(e){
+    $("#app").hidden=true;$("#login").hidden=false;
+    const m={auth:"Neteisingas slaptažodis.",no_admin_password:"Netlify nenustatytas ADMIN_PASSWORD (bent 6 simboliai)."}[e.code]||("Klaida: "+e.message);
+    if(PW){$("#lerr").textContent=m;$("#lerr").hidden=false;}return;}
+  sessionStorage.setItem("tdp-admin",PW);$("#login").hidden=true;$("#app").hidden=false;render();
+}
+function render(){
+  const s=ST.settings;
+  $("#paywall").checked=!!s.paywall;$("#freeCoach").value=s.freeCoach||0;$("#total").value=s.total||0;$("#howToBuy").value=s.howToBuy||"";
+  $("#totalUsed").textContent="Šį mėnesį treneris iš viso atsakė: "+(ST.totalUsed||0)+" kartų"+(s.total?" (iš "+s.total+").":".");
+  $("#plans").innerHTML=Object.entries(s.plans).map(([k,p])=>`<tr data-id="${esc(k)}"><td class="key">${esc(k)}</td><td><input data-f="name" value="${esc(p.name)}"></td><td><input data-f="price" value="${esc(p.price)}"></td><td><input data-f="coach" type="number" min="0" value="${p.coach}"></td><td><input data-f="players" type="number" min="1" max="50" value="${p.players}"></td><td><button class="ghost sm danger" data-del="${esc(k)}" aria-label="Pašalinti planą">✕</button></td></tr>`).join("");
+  $("#nPlan").innerHTML=Object.entries(s.plans).map(([k,p])=>`<option value="${esc(k)}">${esc(p.name)}</option>`).join("");
+  if(!$("#nUntil").value)$("#nUntil").value=yearLater();
+  renderLics();
+}
+function renderLics(){
+  const q=($("#q").value||"").toLowerCase();const s=ST.settings;
+  const L=ST.licenses.filter(l=>!q||(l.key+" "+(l.name||"")+" "+(l.note||"")).toLowerCase().includes(q));
+  $("#lics").innerHTML=L.length?L.map(l=>{const p=s.plans[l.plan];const exp=l.until&&l.until<today();
+    const tag=l.disabled?'<span class="tag off">Išjungta</span>':exp?'<span class="tag exp">Pasibaigė</span>':'<span class="tag">Galioja</span>';
+    return `<div class="lic"><div class="row" style="align-items:center"><span class="key" style="flex:2">${esc(l.key)}</span><span style="flex:1;text-align:right">${tag}</span></div>
+     <div>${esc(l.name||"—")}${l.note?` <span class="muted">· ${esc(l.note)}</span>`:""}</div>
+     <div class="muted">Planas: <b>${esc(p?p.name:l.plan+" (nėra)")}</b> · galioja iki <b>${esc(l.until||"neribotai")}</b> · trenerio klausimų šį mėn.: <b>${l.used||0}</b>${p&&p.coach?" / "+p.coach:""}</div>
+     <div class="acts"><button class="ghost sm" data-ext="${esc(l.key)}">+1 metai</button>
+      <select data-plan="${esc(l.key)}" style="width:auto;min-height:34px">${Object.entries(s.plans).map(([k,pp])=>`<option value="${esc(k)}" ${k===l.plan?"selected":""}>${esc(pp.name)}</option>`).join("")}</select>
+      <button class="ghost sm ${l.disabled?"":"danger"}" data-tog="${esc(l.key)}">${l.disabled?"Įjungti":"Išjungti"}</button></div></div>`;}).join(""):'<p class="muted">Licencijų dar nėra.</p>';
+}
+function collectPlans(){const o={};document.querySelectorAll("#plans tr").forEach(tr=>{const p={};tr.querySelectorAll("input").forEach(i=>p[i.dataset.f]=i.type==="number"?Number(i.value):i.value);o[tr.dataset.id]=p;});return o;}
+$("#go").onclick=()=>{PW=$("#pw").value;load();};
+$("#pw").onkeydown=e=>{if(e.key==="Enter"){PW=$("#pw").value;load();}};
+$("#out").onclick=()=>{sessionStorage.removeItem("tdp-admin");PW="";location.reload();};
+$("#q").oninput=renderLics;
+$("#addPlan").onclick=()=>{const id=prompt("Plano ID (lotyniškos raidės, pvz. klubas):");if(!id)return;const k=id.toLowerCase().replace(/[^a-z0-9_-]/g,"");if(!k||ST.settings.plans[k])return;ST.settings.plans=collectPlans();ST.settings.plans[k]={name:id,price:"",coach:100,players:4};render();};
+$("#plans").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;const k=b.dataset.del;if(ST.licenses.some(l=>l.plan===k)&&!confirm("Šį planą turi licencijų. Jos nustos galioti. Tęsti?"))return;ST.settings.plans=collectPlans();delete ST.settings.plans[k];render();};
+$("#save").onclick=async()=>{try{const d=await api("admin/settings",{paywall:$("#paywall").checked,freeCoach:$("#freeCoach").value,total:$("#total").value,howToBuy:$("#howToBuy").value,plans:collectPlans()});ST.settings=d.settings;render();$("#saved").textContent="Išsaugota "+new Date().toLocaleTimeString("lt-LT");}catch(e){alert("Nepavyko: "+e.message);}};
+$("#create").onclick=async()=>{try{const d=await api("admin/lic",{name:$("#nName").value,note:$("#nNote").value,plan:$("#nPlan").value,until:$("#nUntil").value});ST.licenses.unshift(Object.assign(d.license,{used:0}));
+  $("#newKey").textContent=d.license.key;$("#newBox").hidden=false;$("#nName").value="";$("#nNote").value="";renderLics();}catch(e){alert("Nepavyko: "+e.message);}};
+const copy=t=>navigator.clipboard.writeText(t).then(()=>{},()=>prompt("Nukopijuokite:",t));
+$("#copyKey").onclick=()=>copy($("#newKey").textContent);
+$("#copyMsg").onclick=()=>{const l=ST.licenses[0];const p=ST.settings.plans[l.plan];copy(`Ačiū! Jūsų „Tir de précision“ ${p?p.name:""} raktas: ${l.key}\nGalioja iki ${l.until||"neribotai"}.\nProgramėlėje atidarykite Nustatymai (krumpliaratis) → Planas → įveskite raktą.`);};
+$("#lics").onclick=async e=>{const b=e.target.closest("button");if(!b)return;try{
+  if(b.dataset.ext){const l=ST.licenses.find(x=>x.key===b.dataset.ext);const base=l.until&&l.until>today()?new Date(l.until+"T12:00:00"):new Date();base.setFullYear(base.getFullYear()+1);const d=await api("admin/lic",{key:l.key,until:base.toISOString().slice(0,10)});Object.assign(l,d.license);}
+  if(b.dataset.tog){const l=ST.licenses.find(x=>x.key===b.dataset.tog);const d=await api("admin/lic",{key:l.key,disabled:!l.disabled});Object.assign(l,d.license);}
+  renderLics();}catch(er){alert("Nepavyko: "+er.message);}};
+$("#lics").onchange=async e=>{const s=e.target.closest("[data-plan]");if(!s)return;try{const l=ST.licenses.find(x=>x.key===s.dataset.plan);const d=await api("admin/lic",{key:l.key,plan:s.value});Object.assign(l,d.license);renderLics();}catch(er){alert("Nepavyko: "+er.message);}};
+if(PW)load();
+</script>
+</body>
+</html>

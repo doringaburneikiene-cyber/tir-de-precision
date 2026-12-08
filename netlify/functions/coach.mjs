@@ -2,7 +2,7 @@
 // API raktas laikomas Netlify aplinkos kintamajame ANTHROPIC_API_KEY ir niekada nepatenka į naršyklę.
 // Nebūtini kintamieji: COACH_CODE (prieigos kodas testuotojams; keli kodai – atskirti kableliais),
 // COACH_LIMIT (klausimų per mėnesį vienam kodui, numatytasis 100; 0 = be ribos), COACH_MODEL (numatytasis claude-sonnet-5).
-import { createHash } from "node:crypto";
+import { getSettings, getLic, licStatus, normKey, usage as usage2, usageKey, totalKey, bump } from "../lib/plans.mjs";
 
 const SYSTEM = `You are the virtual coach inside "Tir de précision", a training log app for pétanque precision shooting (tir de précision). You coach players who are preparing seriously for competitions, including European and World championships.
 
@@ -38,12 +38,6 @@ function limited(ip) {
   arr.push(now); hits.set(ip, arr);
   return arr.length > 40;
 }
-// Mėnesio skaitiklis vienam prieigos kodui (Netlify Blobs), kad testuojant nebūtų netikėtų išlaidų.
-const monthKey = (code) => new Date().toISOString().slice(0, 7) + "/" + (code ? createHash("sha256").update(code).digest("hex").slice(0, 16) : "open");
-async function usage(key) {
-  try { const { getStore } = await import("@netlify/blobs"); const store = getStore({ name: "coach-usage", consistency: "strong" }); const v = await store.get(key, { type: "json" }); return { store, n: (v && v.n) || 0 }; }
-  catch (e) { console.error("usage store", e); return { store: null, n: 0 }; }
-}
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
@@ -58,21 +52,28 @@ async function handle(req, context) {
   if (!key) return json(503, { error: "not_configured" });
   let body;
   try { body = await req.json(); } catch { return json(400, { error: "bad_request" }); }
-  const codes = String(process.env.COACH_CODE || "").split(",").map(c => c.trim()).filter(Boolean);
-  const given = String(body.code || "").trim();
-  if (codes.length && !codes.includes(given)) return json(401, { error: "code" });
-  const limit = Number(process.env.COACH_LIMIT ?? 100) || 0;
   const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "x";
-  // Be kodų: limitas skaičiuojamas kiekvienam telefonui (įrenginio ID iš programėlės), jo nesant – IP adresui.
-  const dev = String(body.dev || "").replace(/[^a-z0-9]/gi, "").slice(0, 40);
-  const who = codes.length ? given : (dev.length >= 6 ? "dev:" + dev : "ip:" + ip);
-  const ukey = monthKey(who);
-  const use = limit ? await usage(ukey) : { store: null, n: 0 };
+  const S = await getSettings();
+  // 1) galiojantis licencijos raktas – limitas pagal planą (0 = be limito)
+  // 2) be rakto: jei įjungtas mokamas režimas – treneris tik su raktu; kitaip – nemokamas limitas telefonui
+  let limit, who, planName = null;
+  const lst = body.lic ? licStatus(await getLic(body.lic), S) : { ok: false };
+  if (lst.ok) { limit = lst.planInfo.coach || 0; who = "lic:" + normKey(body.lic); planName = lst.planInfo.name; }
+  else if (S.paywall) return json(402, { error: "pro", why: body.lic ? lst.why : "none" });
+  else {
+    const codes = String(process.env.COACH_CODE || "").split(",").map(c => c.trim()).filter(Boolean);
+    const given = String(body.code || "").trim();
+    if (codes.length && !codes.includes(given)) return json(401, { error: "code" });
+    const dev = String(body.dev || "").replace(/[^a-z0-9]/gi, "").slice(0, 40);
+    limit = S.freeCoach || 0;
+    who = codes.length ? "code:" + given : (dev.length >= 6 ? "dev:" + dev : "ip:" + ip);
+  }
+  const ukey = usageKey(who);
+  const use = limit ? await usage2(ukey) : null;
   if (limit && use.n >= limit) return json(429, { error: "limit", limit });
-  // Bendras mėnesio limitas visiems kartu (COACH_TOTAL), kad išlaidos neviršytų biudžeto.
-  const total = Number(process.env.COACH_TOTAL ?? 0) || 0;
-  const tkey = new Date().toISOString().slice(0, 7) + "/__total";
-  const tuse = total ? await usage(tkey) : { store: null, n: 0 };
+  const total = S.total || 0;
+  const tkey = totalKey();
+  const tuse = await usage2(tkey); // skaičiuojama visada – matosi administravimo puslapyje
   if (total && tuse.n >= total) return json(429, { error: "total" });
   if (limited(ip)) return json(429, { error: "rate" });
 
@@ -118,11 +119,9 @@ async function handle(req, context) {
     }
     const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
     let left = null;
-    if (limit && use.store) {
-      try { await use.store.setJSON(ukey, { n: use.n + 1 }); left = Math.max(0, limit - use.n - 1); } catch (e) { console.error("usage save", e); }
-    }
-    if (total && tuse.store) { try { await tuse.store.setJSON(tkey, { n: tuse.n + 1 }); } catch (e) { console.error("total save", e); } }
-    return json(200, { text: text || "…", left, limit: limit || null });
+    if (limit) { await bump(use, ukey); left = Math.max(0, limit - use.n - 1); }
+    await bump(tuse, tkey);
+    return json(200, { text: text || "…", left, limit: limit || null, plan: planName });
   } catch (e) {
     return json(502, { error: "upstream", detail: "fetch: " + String((e && e.message) || e).slice(0, 150) });
   }
