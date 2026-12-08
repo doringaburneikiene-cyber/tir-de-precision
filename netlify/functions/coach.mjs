@@ -62,10 +62,18 @@ async function handle(req, context) {
   const given = String(body.code || "").trim();
   if (codes.length && !codes.includes(given)) return json(401, { error: "code" });
   const limit = Number(process.env.COACH_LIMIT ?? 100) || 0;
-  const ukey = monthKey(codes.length ? given : "");
+  const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "x";
+  // Be kodų: limitas skaičiuojamas kiekvienam telefonui (įrenginio ID iš programėlės), jo nesant – IP adresui.
+  const dev = String(body.dev || "").replace(/[^a-z0-9]/gi, "").slice(0, 40);
+  const who = codes.length ? given : (dev.length >= 6 ? "dev:" + dev : "ip:" + ip);
+  const ukey = monthKey(who);
   const use = limit ? await usage(ukey) : { store: null, n: 0 };
   if (limit && use.n >= limit) return json(429, { error: "limit", limit });
-  const ip = (context && context.ip) || req.headers.get("x-nf-client-connection-ip") || "x";
+  // Bendras mėnesio limitas visiems kartu (COACH_TOTAL), kad išlaidos neviršytų biudžeto.
+  const total = Number(process.env.COACH_TOTAL ?? 0) || 0;
+  const tkey = new Date().toISOString().slice(0, 7) + "/__total";
+  const tuse = total ? await usage(tkey) : { store: null, n: 0 };
+  if (total && tuse.n >= total) return json(429, { error: "total" });
   if (limited(ip)) return json(429, { error: "rate" });
 
   const msgs = Array.isArray(body.messages) ? body.messages.slice(-MAX_TURNS) : [];
@@ -113,6 +121,7 @@ async function handle(req, context) {
     if (limit && use.store) {
       try { await use.store.setJSON(ukey, { n: use.n + 1 }); left = Math.max(0, limit - use.n - 1); } catch (e) { console.error("usage save", e); }
     }
+    if (total && tuse.store) { try { await tuse.store.setJSON(tkey, { n: tuse.n + 1 }); } catch (e) { console.error("total save", e); } }
     return json(200, { text: text || "…", left, limit: limit || null });
   } catch (e) {
     return json(502, { error: "upstream", detail: "fetch: " + String((e && e.message) || e).slice(0, 150) });

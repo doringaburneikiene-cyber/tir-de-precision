@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Šį mėnesį treneris jau atsakė į labai daug klausimų – bendras limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d.": "The coach has answered a lot of questions this month – the overall limit has been reached. The coach will answer again from the 1st of next month.",
   "Nepasiekė apskritimo": "Short of the circle",
   "Permetė apskritimą": "Past the circle",
   "Nepataikė į apskritimą:": "Missed the circle:",
@@ -875,6 +876,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Šį mėnesį treneris jau atsakė į labai daug klausimų – bendras limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d.": "Le coach a déjà répondu à beaucoup de questions ce mois-ci – la limite globale est atteinte. Il répondra de nouveau à partir du 1er du mois prochain.",
   "Nepasiekė apskritimo": "Avant le cercle",
   "Permetė apskritimą": "Au-delà du cercle",
   "Nepataikė į apskritimą:": "Hors du cercle :",
