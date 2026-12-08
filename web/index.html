@@ -958,7 +958,7 @@ function render(){
   document.body.classList.toggle("no-nav",S.ed!=="pro");
   if(S.ed!=="pro"){
     let h="";
-    if(!S.ed){h+=`<header class="top"><div class="brand"><span class="label">${t("Petankės tikslaus šaudymo programėlė")}</span><h1>Tir de précision</h1></div><div class="top-r">${langSw()}</div></header>`+viewEdition();}
+    if(!S.ed){h+=`<header class="top"><div class="brand"><span class="label">${t("Petankės precizinio išmušinėjimo programėlė")}</span><h1>Tir de précision</h1></div><div class="top-r">${langSw()}</div></header>`+viewEdition();}
     else{h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${S.freeSet?t("Nustatymai"):t("Varžybos")}</h1></div><div class="top-r"><div class="row" style="gap:6px">${langSw()}${gearBtn(S.freeSet)}</div>${edBadge()}</div></header>`+(S.freeSet?`<button class="btn ghost sm" data-act="settings" style="align-self:flex-start">← ${t("Atgal")}</button>`+viewSettings():viewFree());}
     app.innerHTML=h;$("#nav").innerHTML="";tickTimer();renderCoach();return;
   }
@@ -1446,7 +1446,7 @@ function fieldSvg(){
 }
 function viewRules(){
   let h=`<button class="btn ghost sm" data-act="rules" style="align-self:flex-start">← ${t("Atgal")}</button>`;
-  h+=`<div class="card"><h2>${t("Kas yra šaudymas tikslumu")}</h2>
+  h+=`<div class="card"><h2>${t("Kas yra precizinis išmušinėjimas")}</h2>
    <p class="ink2">${t("Varžybose šaunama į 5 skirtingas rungtis, kiekvieną – iš 4 atstumų. Viena serija – 20 metimų, daugiausia 100 taškų.")}</p>
    ${fieldSvg()}
    <ul class="insight"><li>${t("Serijai skiriama <b>15 minučių</b>.")}</li><li>${t("Kojos turi likti metimo rate, kol rutulys nukrenta.")}</li><li>${t("Rutuliui nukritus ant apskritimo linijos ar už jos – <b>0 taškų</b>, net jei paskui jis pataiko į taikinį.")}</li><li>${t("Esant lygiam rezultatui laimi tas, kuris turi daugiau 5 taškų metimų, po to – daugiau 3 taškų.")}</li></ul>
@@ -1455,7 +1455,7 @@ function viewRules(){
     h+=`<div class="card"><div class="shot-title"><div class="diag">${diagram(a.n,84)}</div><div class="stack" style="gap:2px"><span class="label">${t("Rungtis")} ${a.n}</span><h2>${esc(a.name)}</h2><p class="small ink2">${esc(a.desc)}</p></div></div>
      <div class="rgrid">${a.outs.map(o=>`<div class="rcell"><div class="rpic">${scoreSvg(a.n,o.k)}</div><div><span class="rpts p${o.p}">${o.p}</span> <b>${esc(o.l)}</b><p class="small ink2">${esc(o.s)}</p></div></div>`).join("")}</div>
      ${a.n===2||a.n===4?`<p class="small ink2">${t("Jei pirma pataikote į kliūtį – 0 taškų.")}</p>`:""}</div>`;});
-  h+=`<p class="small muted">${t("Pagal FIPJP šaudymo tikslumu taisykles (2025). Ginčytinais atvejais sprendžia teisėjas.")}</p>`;
+  h+=`<p class="small muted">${t("Pagal FIPJP precizinio išmušinėjimo taisykles (2025). Ginčytinais atvejais sprendžia teisėjas.")}</p>`;
   return h;
 }
 function scoreLeg(k){const m={T:'<circle cx="8" cy="8" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>',O:'<circle cx="8" cy="8" r="6" fill="var(--ink-2)"/>',S:'<circle cx="8" cy="8" r="6" fill="var(--accent)" stroke="var(--accent-strong)" stroke-width="2"/>',G:'<circle cx="8" cy="8" r="6" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>'};return `<svg viewBox="0 0 16 16" width="14" height="14" style="vertical-align:-2px;margin-right:5px" aria-hidden="true">${m[k]}</svg>`;}
@@ -2488,7 +2488,7 @@ const PALETTES=[["steel","Plienas",["#E7EBEE","#13202C","#12B5B0","#2A78D6"]],["
 function curPalette(){return document.documentElement.getAttribute("data-palette")||"steel";}
 function setPalette(v){lsSet("tdp-palette",v);if(v==="steel")document.documentElement.removeAttribute("data-palette");else document.documentElement.setAttribute("data-palette",v);render();}
 function aboutCard(){return `<div class="card about"><h2>${t("Apie programėlę")}</h2>
-  <p class="small ink2">${t("Tir de précision – petankės tikslaus šaudymo treniruočių programėlė.")}</p>
+  <p class="small ink2">${t("Tir de précision – petankės precizinio išmušinėjimo treniruočių programėlė.")}</p>
   <div class="about-by"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="200" height="92"></div>
   <a class="small" href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></div>`;}
 function themeCard(){

@@ -1,7 +1,7 @@
 {
   "name": "Tir de précision",
   "short_name": "Tir de précision",
-  "description": "Petankės tikslaus šaudymo (tir de précision) treniruočių dienynas: metimų žymėjimas, statistika, užrašai ir virtualus treneris.",
+  "description": "Petankės precizinio išmušinėjimo (tir de précision) treniruočių dienynas: metimų žymėjimas, statistika, užrašai ir virtualus treneris.",
   "lang": "lt",
   "start_url": "./",
   "scope": "./",
