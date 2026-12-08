@@ -40,6 +40,9 @@ export async function getLic(key) {
   const k = normKey(key); if (k.length < 8) return null;
   try { return await (await store("tdp-lic")).get("lic/" + k, { type: "json" }); } catch (e) { console.error("lic get", e); return null; }
 }
+export async function kvGet(k) { try { return await (await store("tdp-lic")).get(k, { type: "json" }); } catch (e) { console.error("kv get", e); return null; } }
+export async function kvSet(k, v) { await (await store("tdp-lic")).setJSON(k, v); }
+export const emailHash = (e) => createHash("sha256").update(String(e || "").trim().toLowerCase()).digest("hex").slice(0, 24);
 export async function putLic(lic) { await (await store("tdp-lic")).setJSON("lic/" + normKey(lic.key), lic); }
 export async function listLic() {
   const st = await store("tdp-lic"); const { blobs } = await st.list({ prefix: "lic/" });
@@ -55,7 +58,8 @@ export function licStatus(lic, settings) {
   if (lic.until && lic.until < today()) return { ok: false, why: "exp", until: lic.until };
   const plan = settings.plans[lic.plan];
   if (!plan) return { ok: false, why: "plan" };
-  return { ok: true, plan: lic.plan, planInfo: plan, until: lic.until || null, name: lic.name || "" };
+  const { stripePrice, ...pub } = plan;
+  return { ok: true, plan: lic.plan, planInfo: pub, until: lic.until || null, name: lic.name || "" };
 }
 
 // Mėnesio skaitikliai

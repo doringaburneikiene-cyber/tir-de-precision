@@ -134,7 +134,8 @@ input[type=date]::-webkit-calendar-picker-indicator{margin:0}
 .nrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ntx{white-space:pre-wrap;overflow-wrap:anywhere}
 .remind{border:2px solid var(--accent-strong)}.rm-blk{display:flex;flex-direction:column;gap:6px}.rm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
-.banner.warn{background:#FFF4D6;color:#5A4200}.plan-on{display:flex;flex-direction:column;gap:4px}.lic-key{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.03em}.sr{position:absolute;left:-9999px}
+.banner.warn{background:#FFF4D6;color:#5A4200}.offers{display:flex;flex-direction:column;gap:10px}.offer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}.offer .btn{flex:none}.linkb{border:0;background:none;padding:6px 0;color:var(--accent-strong);font-weight:600;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;text-align:left}
+.plan-on{display:flex;flex-direction:column;gap:4px}.lic-key{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.03em}.sr{position:absolute;left:-9999px}
 .onb-dots{display:flex;gap:6px;justify-content:center;margin:2px 0}
 .onb-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
 .onb-dots i.on{width:22px;border-radius:9px;background:var(--accent)}
@@ -2124,7 +2125,7 @@ async function coachSend(text){
     else throw{k:(d&&d.error)||(r.status===404?"not_configured":"upstream"),det:(d&&d.detail)||(d&&d.error?"":"HTTP "+r.status)};
   }catch(e){
     const k=e&&e.k||"offline";
-    errMsg={not_configured:t("Treneris dar neprijungtas. Programėlės savininkas turi įrašyti Claude API raktą Netlify nustatymuose."),code:t("Reikia prieigos kodo."),rate:t("Per daug klausimų per trumpą laiką. Pabandykite po kelių minučių."),offline:t("Nėra interneto ryšio. Treneriui reikia interneto."),upstream:t("Nepavyko gauti atsakymo. Pabandykite dar kartą."),limit:t("Šio mėnesio klausimų limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d."),pro:t("Treneris Karo – Pro funkcija. Įveskite licencijos raktą: Nustatymai → Planas."),total:t("Šį mėnesį treneris jau atsakė į labai daug klausimų – bendras limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d."),
+    errMsg={not_configured:t("Treneris dar neprijungtas. Programėlės savininkas turi įrašyti Claude API raktą Netlify nustatymuose."),code:t("Reikia prieigos kodo."),rate:t("Per daug klausimų per trumpą laiką. Pabandykite po kelių minučių."),offline:t("Nėra interneto ryšio. Treneriui reikia interneto."),upstream:t("Nepavyko gauti atsakymo. Pabandykite dar kartą."),limit:t("Šio mėnesio klausimų limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d."),pro:t("Treneris Karo – Pro funkcija. Planą galite įsigyti: Nustatymai → Planas."),total:t("Šį mėnesį treneris jau atsakė į labai daug klausimų – bendras limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d."),
       key:t("Claude API raktas netinka. Netlify nustatymuose patikrinkite ANTHROPIC_API_KEY – ar nukopijuotas visas, be tarpų – ir paleiskite naują diegimą."),
       credit:t("Anthropic paskyroje baigėsi kreditas. Papildykite jį console.anthropic.com skiltyje „Billing“."),
       model:t("Netinka Claude modelio pavadinimas. Netlify nustatymuose ištrinkite arba pataisykite COACH_MODEL."),
@@ -2522,7 +2523,7 @@ function licValid(){const l=licCur();return !!(l&&l.ok&&(!l.until||l.until>=toda
 function proOk(){return !licCfg().paywall||licValid();}
 function applyPlan(){const l=licCur();PRO_MAX=licValid()&&l.planInfo&&l.planInfo.players?Math.max(1,+l.planInfo.players):4;}
 function firstPlan(){const p=licCfg().plans||{};const k=Object.keys(p)[0];return k?p[k]:null;}
-async function licFetchCfg(){try{const r=await fetch("/api/lic/config",{cache:"no-store"});if(!r.ok)return;const d=await r.json();S.cfg={paywall:!!d.paywall,plans:d.plans||{},howToBuy:d.howToBuy||""};lsSet("tdp-cfg",S.cfg);render();}catch(e){}}
+async function licFetchCfg(){try{const r=await fetch("/api/lic/config",{cache:"no-store"});if(!r.ok)return;const d=await r.json();S.cfg={paywall:!!d.paywall,plans:d.plans||{},howToBuy:d.howToBuy||"",restore:!!d.restore};lsSet("tdp-cfg",S.cfg);render();}catch(e){}}
 async function licCheck(key,manual){
   key=String(key||"").trim().toUpperCase();if(!key)return;S.licBusy=true;S.licErr="";if(manual)render();
   try{const r=await fetch("/api/lic/check",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key})});let d={};try{d=await r.json();}catch(e){}
@@ -2533,28 +2534,52 @@ async function licCheck(key,manual){
   }catch(e){if(manual)S.licErr=t("Nėra interneto ryšio – raktui patikrinti reikia interneto.");}
   S.licBusy=false;applyPlan();render();
 }
-function licBoot(){applyPlan();licFetchCfg();const l=licCur();if(l&&l.key&&(!l.chk||Date.now()-l.chk>12*36e5))licCheck(l.key,false);}
+async function licPost(path,body){const r=await fetch("/api/lic/"+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});let d={};try{d=await r.json();}catch(e){}return{r,d};}
+function licSave(d,stripeFlag){S.lic={key:d.key,ok:true,plan:d.plan,planInfo:d.planInfo,until:d.until,name:d.name||"",stripe:!!(d.stripe||stripeFlag),chk:Date.now()};lsSet("tdp-lic",S.lic);applyPlan();}
+async function licBuy(plan){S.licBusy=true;S.licErr="";render();
+  try{const{r,d}=await licPost("buy",{plan,dev:devId(),lang:LANG});if(r.ok&&d.url){location.href=d.url;return;}S.licErr=t("Nepavyko pradėti apmokėjimo. Pabandykite vėliau.");}
+  catch(e){S.licErr=t("Nėra interneto ryšio.");}S.licBusy=false;render();}
+async function licActivate(sid){S.licBusy=true;
+  for(let i=0;i<6;i++){try{const{r,d}=await licPost("activate",{session:sid});if(r.ok&&d.ok){licSave(d,true);S.licBusy=false;if(!S.ed){S.ed="pro";lsSet("tdp-edition","pro");}toast(t("Ačiū! Planas aktyvuotas: {p}",{p:d.planInfo.name}));render();return;}
+      if(r.status!==402)break;}catch(e){}await new Promise(z=>setTimeout(z,2000));}
+  S.licBusy=false;S.licErr=t("Apmokėjimo dar nepavyko patvirtinti. Jei pinigai nuskaičiuoti, atnaujinkite programėlę po minutės arba atkurkite pirkimą el. paštu.");render();}
+async function licRestore(step){const em=$("#rs-email"),cd=$("#rs-code");S.licErr="";
+  if(step==="send"){const email=em?em.value.trim():"";if(!email)return;S.rst={step:"code",email};S.licBusy=true;render();
+    try{const{r,d}=await licPost("restore",{email,lang:LANG});if(!r.ok){S.rst={step:"email",email};S.licErr=d.error==="email"?t("Neteisingas el. pašto adresas."):t("Atkūrimas laikinai neveikia.");}}catch(e){S.rst={step:"email",email};S.licErr=t("Nėra interneto ryšio.");}
+    S.licBusy=false;render();return;}
+  const code=cd?cd.value.trim():"";if(!code)return;S.licBusy=true;render();
+  try{const{r,d}=await licPost("restore-verify",{email:S.rst.email,code});
+    if(r.ok&&d.ok){licSave(d);S.rst=null;toast(t("Pirkimas atkurtas: {p}",{p:d.planInfo.name}));}
+    else S.licErr={code:t("Neteisingas kodas."),code_expired:t("Kodas nebegalioja – paprašykite naujo."),none_active:t("Šiam el. paštui galiojančio plano neradome.")}[d.error]||t("Nepavyko atkurti.");}
+  catch(e){S.licErr=t("Nėra interneto ryšio.");}S.licBusy=false;render();}
+async function licPortal(){try{const{r,d}=await licPost("portal",{key:licCur().key});if(r.ok&&d.url){location.href=d.url;return;}}catch(e){}toast(t("Nepavyko atidaryti prenumeratos valdymo."));}
+function licBoot(){applyPlan();licFetchCfg();
+  try{const q=new URLSearchParams(location.search);const sid=q.get("paid");if(sid||q.get("paycancel")){history.replaceState(null,"",location.pathname);if(sid)licActivate(sid);else setTimeout(()=>toast(t("Apmokėjimas atšauktas.")),300);return;}}catch(e){}
+  const l=licCur();if(l&&l.key&&(!l.chk||Date.now()-l.chk>12*36e5))licCheck(l.key,false);}
 function planCard(){
   const l=licCur(),c=licCfg(),fp=firstPlan();let h=`<div class="card" id="plan-card"><h2>${t("Planas")}</h2>`;
   if(licValid()){const p=l.planInfo||{};
     h+=`<div class="plan-on"><div class="row" style="gap:8px;align-items:center"><b style="font-size:18px">${esc(p.name||l.plan)}</b><span class="tag">${t("aktyvus")}</span></div><p class="small ink2">${l.until?t("Galioja iki {d}.",{d:l.until}):t("Galioja neribotai.")} ${t("Žaidėjų: iki {n}.",{n:p.players||4})} ${p.coach?t("Trenerio klausimų: {n} per mėnesį.",{n:p.coach}):t("Trenerio klausimų: be limito.")}</p>
       <p class="small muted">${t("Raktas:")} <span class="lic-key">${esc(l.key)}</span></p></div>
-      <button class="btn sm ghost" data-act="lic-rm">${t("Pašalinti raktą iš šio telefono")}</button>`;}
+      <div class="row" style="gap:8px">${l.stripe?`<button class="btn sm ghost" data-act="lic-portal">${t("Valdyti prenumeratą")}</button>`:""}<button class="btn sm ghost" data-act="lic-rm">${t("Pašalinti iš šio telefono")}</button></div>`;}
   else{
-    if(l&&l.key&&!l.ok)h+=`<div class="banner warn"><span>${l.why==="exp"?t("Jūsų rakto galiojimas baigėsi. Pratęskite planą ir raktas vėl veiks."):t("Jūsų raktas nebegalioja.")}</span></div>`;
-    h+=`<p class="small ink2">${c.paywall?t("Pro funkcijoms reikia galiojančio licencijos rakto."):t("Kol programėlė testuojama, Pro nemokamas. Jei jau turite licencijos raktą, galite jį įvesti.")}</p>`;
-    if(c.howToBuy)h+=`<p class="small">${esc(c.howToBuy)}</p>`;
-    if(fp&&c.paywall)h+=`<p class="small"><b>${esc(fp.name)}</b> – ${esc(fp.price||"")}</p>`;
-    h+=`<div class="row"><label for="lic-in" class="sr">${t("Licencijos raktas")}</label><input type="text" id="lic-in" placeholder="TDP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1;min-width:0"><button class="btn sm" data-act="lic-check" ${S.licBusy?"disabled":""}>${S.licBusy?t("Tikrinama…"):t("Aktyvuoti")}</button></div>
-     ${S.licErr?`<p class="small" style="color:var(--bad)">${esc(S.licErr)}</p>`:""}`;}
+    if(l&&l.key&&!l.ok)h+=`<div class="banner warn"><span>${l.why==="exp"?t("Jūsų plano galiojimas baigėsi. Pratęskite planą ir Pro vėl veiks."):t("Jūsų planas nebegalioja.")}</span></div>`;
+    h+=`<p class="small ink2">${c.paywall?t("Pro funkcijoms reikia Pro plano."):t("Kol programėlė testuojama, Pro nemokamas. Jei jau turite licencijos raktą, galite jį įvesti.")}</p>`;
+    const buyable=c.paywall?Object.entries(c.plans||{}).filter(([k,p])=>p.buy):[];
+    if(buyable.length)h+=`<div class="offers">${buyable.map(([k,p])=>`<div class="offer"><div class="stack" style="gap:2px;min-width:0"><b>${esc(p.name)}</b><span class="small ink2">${t("Žaidėjų: iki {n}.",{n:p.players||4})} ${p.coach?t("Trenerio klausimų: {n} per mėnesį.",{n:p.coach}):t("Trenerio klausimų: be limito.")}</span></div><button class="btn" data-act="lic-buy" data-v="${esc(k)}" ${S.licBusy?"disabled":""}>${t("Pirkti")} · ${esc(p.price||"")}</button></div>`).join("")}</div>`;
+    else{if(c.howToBuy)h+=`<p class="small">${esc(c.howToBuy)}</p>`;if(fp&&c.paywall)h+=`<p class="small"><b>${esc(fp.name)}</b> – ${esc(fp.price||"")}</p>`;}
+    if(c.restore&&c.paywall){const R=S.rst;h+=R?`<div class="stack" style="gap:8px"><span class="label">${t("Atkurti pirkimą")}</span>${R.step==="email"?`<div class="row"><label for="rs-email" class="sr">${t("El. paštas")}</label><input type="email" id="rs-email" value="${esc(R.email||"")}" placeholder="${t("el. paštas, kurį nurodėte pirkdami")}" autocomplete="email" style="flex:1;min-width:0"><button class="btn sm" data-act="rs-send" ${S.licBusy?"disabled":""}>${t("Siųsti kodą")}</button></div>`:`<p class="small ink2">${t("Jei {e} yra pirkęs planą, išsiuntėme 6 skaitmenų kodą. Patikrinkite el. paštą (ir šlamšto aplanką).",{e:esc(R.email)})}</p><div class="row"><label for="rs-code" class="sr">${t("Kodas")}</label><input type="text" id="rs-code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" style="flex:1;min-width:0"><button class="btn sm" data-act="rs-verify" ${S.licBusy?"disabled":""}>${t("Patvirtinti")}</button></div><button class="linkb small" data-act="rs-open">${t("Įvesti kitą el. paštą")}</button>`}</div>`:`<button class="linkb" data-act="rs-open">${t("Jau pirkote kitame telefone? Atkurti pirkimą")}</button>`;}
+    h+=S.keyOpen||!buyable.length?`<div class="row"><label for="lic-in" class="sr">${t("Licencijos raktas")}</label><input type="text" id="lic-in" placeholder="TDP-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1;min-width:0"><button class="btn sm" data-act="lic-check" ${S.licBusy?"disabled":""}>${S.licBusy?t("Tikrinama…"):t("Aktyvuoti")}</button></div>
+`:`<button class="linkb" data-act="key-open">${t("Turiu licencijos raktą")}</button>`;
+    h+=S.licErr?`<p class="small" style="color:var(--bad)">${esc(S.licErr)}</p>`:"";}
   return h+`</div>`;
 }
 function viewLocked(){
   const c=licCfg(),fp=firstPlan();
-  return `<div class="card"><h2>${t("Pro – su licencijos raktu")}</h2>
+  return `<div class="card"><h2>${t("Pro planas")}</h2>
    <p class="ink2">${t("Treniruotės, istorija, statistika, užrašai ir treneris Karo – Pro plane.")}${fp?` <b>${esc(fp.name)}: ${esc(fp.price||"")}</b>`:""}</p>
    ${c.howToBuy?`<p class="small">${esc(c.howToBuy)}</p>`:""}
-   <p class="small ink2">${t("Jūsų užrašyti duomenys niekur nedingsta – aktyvavus raktą viską vėl matysite.")}</p></div>`+planCard()+
+   <p class="small ink2">${t("Jūsų užrašyti duomenys niekur nedingsta – įsigijus planą viską vėl matysite.")}</p></div>`+planCard()+
    `<button class="btn ghost block" data-act="ed-pick" data-v="free">${t("Naudoti nemokamą versiją")}</button>`;
 }
 
@@ -2696,6 +2721,12 @@ document.addEventListener("click",e=>{
     case"nf-kind":S.nf.kind=v;S.nf.timed=null;keepForm();render();break;
     case"nf-timed":S.nf.timed=v==="1";keepForm();render();break;
     case"lic-check":{const el=$("#lic-in");licCheck(el?el.value:"",true);break;}
+    case"lic-buy":licBuy(v);break;
+    case"lic-portal":licPortal();break;
+    case"key-open":S.keyOpen=true;render();setTimeout(()=>{const e=$("#lic-in");if(e)e.focus();},30);break;
+    case"rs-open":S.rst={step:"email",email:(S.rst&&S.rst.email)||""};S.licErr="";render();setTimeout(()=>{const e=$("#rs-email");if(e)e.focus();},30);break;
+    case"rs-send":licRestore("send");break;
+    case"rs-verify":licRestore("verify");break;
     case"lic-rm":S.lic=null;lsSet("tdp-lic",null);applyPlan();render();break;
     case"cd-pause":{const x=S.sessions.find(y=>y.id===v);if(x){cdToggle(x);render();}break;}
     case"cd-start":{const x=S.sessions.find(y=>y.id===v);if(x){setCdStart(x,curSeries(x));persistSession(x);render();}break;}
