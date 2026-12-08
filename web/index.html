@@ -950,7 +950,7 @@ function backupDue(){
   if(Date.now()<lsGet("tdp-backup-snooze",0))return false;
   return b.last?b.days>=BACKUP_DAYS:b.count>=2;
 }
-function backupBanner(){
+function backupBanner(){if(clOn())return "";
   if(!backupDue())return"";const b=backupInfo();
   return `<div class="banner backup" role="status"><span>${b.last?t("Paskutinė atsarginė kopija – prieš <b>{d} d.</b>",{d:b.days}):t("<b>Dar nė karto nesidarėte atsarginės kopijos.</b>")} ${t("Treniruotės saugomos tik šiame telefone. Pasidarykite kopiją ir išsisaugokite ją el. pašte ar debesyje – tada nieko neprarasite, net pametę telefoną.")}</span>
    <div class="row"><button class="btn sm" data-act="exp-json">${t("Pasidaryti kopiją")}</button><button class="btn sm ghost" data-act="backup-later">${t("Priminti vėliau")}</button></div></div>`;
@@ -1575,7 +1575,7 @@ function viewOnb(){
        ["hist",t("Istorija"),t("Visos treniruotės ir varžybos – galite peržiūrėti, tęsti ar ištrinti.")],
        ["players",t("Žaidėjai"),t("Iki 4 žaidėjų viename telefone.")]].map(([ic,n,d])=>`<div class="onb-r"><span class="onb-ic">${IC[ic]}</span><div><b>${n}</b><br><span class="small ink2">${d}</span></div></div>`).join("")}
      <div class="onb-r"><span class="onb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg></span><div><b>${t("Treneris Karo")}</b><br><span class="small ink2">${t("Burbuliukas apačioje dešinėje – paklauskite, kas nesiseka ir ką treniruoti.")}</span></div></div>
-    </div></div><div class="banner"><span>${t("Duomenys saugomi tik šiame telefone – kartais pasidarykite atsarginę kopiją nustatymuose.")}</span></div>`;
+    </div></div><div class="banner"><span>${t("Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.")}</span></div>`;
   else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
      <li>${t("Žymite vienas varžybų serijas po 20 metimų.")}</li><li>${t("Pabaigoje matote statistiką: kur prarandate taškus ir kur krenta klaidos.")}</li><li>${t("Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo.")}</li></ul>
      <p class="small ink2">${t("Pro versijoje – keli žaidėjai, istorija, progreso grafikai, užrašai ir treneris Karo. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;
@@ -2584,8 +2584,8 @@ function viewSettings(){
   if(isFree())return h+aboutCard();
   h+=planCard()+cloudCard();
   h+=`<div class="card"><h2>${t("Duomenys")}</h2>
-   <p class="small ink2">${S.store==="db"?t("Duomenys saugomi šios programėlės bendroje duomenų bazėje – juos mato ir gali pildyti visi, kuriems pasidalinta programėle (su „Contributor“ ar aukštesne teise)."):t("Duomenys saugomi tik šiame telefone. Kartą per savaitę ar po svarbios treniruotės pasidarykite atsarginę kopiją (JSON) ir išsisaugokite ją, pvz., el. pašte ar debesyje. Tą patį failą galite įkelti kitame telefone.")}</p>
-   ${S.store==="local"?`<p class="small">${backupStatusText()}</p>`:""}
+   <p class="small ink2">${S.store==="db"?t("Duomenys saugomi šios programėlės bendroje duomenų bazėje – juos mato ir gali pildyti visi, kuriems pasidalinta programėle (su „Contributor“ ar aukštesne teise)."):(clOn()?t("Duomenys saugomi šiame telefone ir debesyje, todėl atsarginė kopija nebūtina. Ją (JSON) galite pasidaryti bet kada, pvz., norėdami turėti duomenis savo kompiuteryje."):t("Duomenys saugomi tik šiame telefone. Prisijunkite (Paskyra ir debesis), ir jie bus saugomi debesyje. Arba kartais pasidarykite atsarginę kopiją (JSON) ir išsisaugokite ją, pvz., el. pašte. Tą patį failą galite įkelti kitame telefone."))}</p>
+   ${S.store==="local"&&!clOn()?`<p class="small">${backupStatusText()}</p>`:""}
    <div class="row"><button class="btn sm ghost" data-act="exp-json">${t("Atsarginė kopija (JSON)")}</button><button class="btn sm ghost" data-act="exp-csv">${t("Visi metimai (CSV)")}</button><button class="btn sm ghost" data-act="imp">${t("Įkelti iš kopijos")}</button></div>
    ${S.msg?`<p class="small">${esc(S.msg)}</p>`:""}
   </div>`;

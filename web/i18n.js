@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.": "Your data is stored on your phone and in the cloud – sign in on another phone with the same e-mail to see everything.",
+  "Duomenys saugomi šiame telefone ir debesyje, todėl atsarginė kopija nebūtina. Ją (JSON) galite pasidaryti bet kada, pvz., norėdami turėti duomenis savo kompiuteryje.": "Your data is stored on this phone and in the cloud, so a backup isn't necessary. You can still make one (JSON) at any time, e.g. to keep the data on your computer.",
+  "Duomenys saugomi tik šiame telefone. Prisijunkite (Paskyra ir debesis), ir jie bus saugomi debesyje. Arba kartais pasidarykite atsarginę kopiją (JSON) ir išsisaugokite ją, pvz., el. pašte. Tą patį failą galite įkelti kitame telefone.": "Your data is stored only on this phone. Sign in (Account and cloud) to store it in the cloud. Or make a backup (JSON) from time to time and keep it, e.g. in your e-mail. You can import the same file on another phone.",
   "Susieti su paskyra": "Link to account",
   "arba rasti užsiregistravusį žaidėją pagal el. paštą": "or find a registered player by e-mail",
   "Jūsų rezultatus savo telefone žymi": "Recording your results on their phone",
@@ -1058,6 +1061,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.": "Vos données sont stockées sur le téléphone et dans le cloud – connectez-vous sur un autre téléphone avec le même e-mail pour tout retrouver.",
+  "Duomenys saugomi šiame telefone ir debesyje, todėl atsarginė kopija nebūtina. Ją (JSON) galite pasidaryti bet kada, pvz., norėdami turėti duomenis savo kompiuteryje.": "Vos données sont stockées sur ce téléphone et dans le cloud, une sauvegarde n'est donc pas nécessaire. Vous pouvez toutefois en faire une (JSON) à tout moment, p. ex. pour garder les données sur votre ordinateur.",
+  "Duomenys saugomi tik šiame telefone. Prisijunkite (Paskyra ir debesis), ir jie bus saugomi debesyje. Arba kartais pasidarykite atsarginę kopiją (JSON) ir išsisaugokite ją, pvz., el. pašte. Tą patį failą galite įkelti kitame telefone.": "Vos données sont stockées uniquement sur ce téléphone. Connectez-vous (Compte et cloud) pour les stocker dans le cloud. Ou faites de temps en temps une sauvegarde (JSON) et gardez-la, p. ex. dans vos e-mails. Vous pouvez importer ce fichier sur un autre téléphone.",
   "Susieti su paskyra": "Lier au compte",
   "arba rasti užsiregistravusį žaidėją pagal el. paštą": "ou trouver un joueur inscrit par e-mail",
   "Jūsų rezultatus savo telefone žymi": "Enregistrent vos résultats sur leur téléphone",
