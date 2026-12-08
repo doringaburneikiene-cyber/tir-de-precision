@@ -206,3 +206,19 @@ language plpgsql security definer set search_path = public as $$
 begin insert into profiles(id, display_name) values (new.id, coalesce(new.raw_user_meta_data->>'name', '')) on conflict do nothing; return new; end $$;
 drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.on_new_user();
+
+-- Prieigos teisės (reikia, kai Supabase „Grant API access to new tables automatically“ išjungta).
+-- Neprisijungę (anon) negauna nieko; prisijungusiems leidžiama tik tai, ką dar papildomai riboja RLS taisyklės.
+revoke all on public.profiles, public.entitlements, public.grants, public.players, public.sessions, public.claims, public.summaries from anon;
+grant select, insert, update, delete on public.profiles  to authenticated;
+grant select                         on public.entitlements to authenticated;
+grant select, insert, update, delete on public.grants    to authenticated;
+grant select, insert, update         on public.players   to authenticated;
+grant select, insert, update         on public.sessions  to authenticated;
+grant select, insert                 on public.claims    to authenticated;
+grant select, insert, update, delete on public.summaries to authenticated;
+grant all on public.profiles, public.entitlements, public.grants, public.players, public.sessions, public.claims, public.summaries to service_role;
+revoke execute on function public.has_pro(uuid), public.can_coach(uuid), public.is_friend(uuid), public.player_access(text, boolean),
+  public.claim_player(text), public.request_friend(text), public.on_new_user() from public, anon;
+grant execute on function public.has_pro(uuid), public.can_coach(uuid), public.is_friend(uuid), public.player_access(text, boolean),
+  public.claim_player(text), public.request_friend(text) to authenticated, service_role;
