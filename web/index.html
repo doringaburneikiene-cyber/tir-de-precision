@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#13202C">
-<script>try{var de=document.documentElement,tp=JSON.parse(localStorage.getItem("tdp-palette"));if(tp&&tp!=="steel")de.setAttribute("data-palette",tp);var tm=JSON.parse(localStorage.getItem("tdp-theme"));if(tm==="light"||tm==="dark")de.setAttribute("data-theme",tm);var fz=JSON.parse(localStorage.getItem("tdp-fz"));if(fz)de.style.setProperty("--fz",fz);}catch(e){}</script>
+<script>try{var de=document.documentElement,tp=JSON.parse(localStorage.getItem("tdp-palette"));if(tp==="sage"){tp="sailor";localStorage.setItem("tdp-palette",JSON.stringify(tp));}if(tp&&tp!=="steel")de.setAttribute("data-palette",tp);var tm=JSON.parse(localStorage.getItem("tdp-theme"));if(tm==="light"||tm==="dark")de.setAttribute("data-theme",tm);var fz=JSON.parse(localStorage.getItem("tdp-fz"));if(fz)de.style.setProperty("--fz",fz);}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tir de précision">
@@ -16,7 +16,7 @@
 <title>Tir de précision dienynas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Bungee&family=Rubik:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --bg:#E7EBEE; --surface:#FBFCFC; --surface-2:#F0F3F5; --ink:#13202C; --ink-2:#3B4753; --muted:#5C6874;
@@ -505,33 +505,57 @@ body.cp-lock{overflow:hidden}
   --o5:#F4C6D8; --o5-t:#3A1029; --o3:#B84F7A; --o3-t:#FFFFFF; --o1:#6E2F50; --o1-t:#FFFFFF; --o0:#3A3140; --o0-t:#F2ECF0;
   --heat-0:#241B26; --heat-1:#F4C6D8;
 }
-/* palettes: sage (grey-green) */
-:root[data-palette="sage"]{
-  --bg:#E6ECE8; --surface:#FBFCFB; --surface-2:#F0F4F1; --ink:#1B2620; --ink-2:#3C4A42; --muted:#56655C;
-  --line:#D2DCD5; --line-2:#BECAC2;
-  --accent:#7FB394; --accent-strong:#2F6B4C; --accent-soft:#E1F0E7;
-  --btn:#1B2620; --btn-ink:#FFFFFF;
-  --o5:#1F4D3A; --o5-t:#FFFFFF; --o3:#357A5B; --o3-t:#FFFFFF; --o1:#A9D2BC; --o1-t:#12291E; --o0:#C8D0CB; --o0-t:#1B2620;
-  --heat-0:#EEF5F0; --heat-1:#1A4232;
+/* palettes: sailor (jūrininkas – pagal avatarus) */
+:root[data-palette="sailor"]{
+  --bg:#FBF4E2; --surface:#FFFFFF; --surface-2:#FFF8E8; --ink:#1A1A1A; --ink-2:#3A3631; --muted:#5C564C;
+  --line:#E4D8BC; --line-2:#1A1A1A; --edge:#1A1A1A;
+  --accent:#1AAEAF; --accent-strong:#0B6F70; --accent-soft:#D3F1F1;
+  --btn:#1A1A1A; --btn-ink:#FFFFFF;
+  --o5:#1AAEAF; --o5-t:#1A1A1A; --o3:#E3C766; --o3-t:#1A1A1A; --o1:#F7B6CF; --o1-t:#1A1A1A; --o0:#FFFFFF; --o0-t:#B42318;
+  --heat-0:#FFF6DD; --heat-1:#2B3990;
+  --good:#1E7B34; --bad:#B42318;
+  --shadow:4px 4px 0 var(--edge); --r:16px;
+  --f-body:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-cond:"Bungee","Rubik",system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root[data-palette="sage"]:not([data-theme="light"]){
-    --bg:#0F1512; --surface:#18211C; --surface-2:#1F2A24; --ink:#E9F0EB; --ink-2:#CBD8CF; --muted:#A3B3A9;
-    --line:#2B3830; --line-2:#3A4A40;
-    --accent:#8CC4A4; --accent-strong:#A9D8BC; --accent-soft:#1F3328;
-    --btn:#E9F0EB; --btn-ink:#0F1512;
-    --o5:#BFE3CF; --o5-t:#10261A; --o3:#3F8F69; --o3-t:#FFFFFF; --o1:#1F5A40; --o1-t:#FFFFFF; --o0:#36423B; --o0-t:#E9F0EB;
-    --heat-0:#1A241F; --heat-1:#A9D8BC;
-  }
-}
-:root[data-palette="sage"][data-theme="dark"]{
-  --bg:#0F1512; --surface:#18211C; --surface-2:#1F2A24; --ink:#E9F0EB; --ink-2:#CBD8CF; --muted:#A3B3A9;
-  --line:#2B3830; --line-2:#3A4A40;
-  --accent:#8CC4A4; --accent-strong:#A9D8BC; --accent-soft:#1F3328;
-  --btn:#E9F0EB; --btn-ink:#0F1512;
-  --o5:#BFE3CF; --o5-t:#10261A; --o3:#3F8F69; --o3-t:#FFFFFF; --o1:#1F5A40; --o1-t:#FFFFFF; --o0:#36423B; --o0-t:#E9F0EB;
-  --heat-0:#1A241F; --heat-1:#A9D8BC;
-}
+@media (prefers-color-scheme: dark){ :root[data-palette="sailor"]:not([data-theme="light"]){ color-scheme:dark;
+  --bg:#141A33; --surface:#1F2746; --surface-2:#273056; --ink:#F6EFDF; --ink-2:#DDD5C2; --muted:#B9B19E;
+  --line:#36406A; --line-2:#F6EFDF; --edge:#05070F;
+  --accent:#3CCFC8; --accent-strong:#7FE3DE; --accent-soft:#173B45;
+  --btn:#E3C766; --btn-ink:#1A1A1A;
+  --o5:#1AAEAF; --o5-t:#0B1020; --o3:#E3C766; --o3-t:#1A1A1A; --o1:#F7B6CF; --o1-t:#1A1A1A; --o0:#3A4470; --o0-t:#FFB4A8;
+  --heat-0:#222A4C; --heat-1:#E3C766;
+  --good:#5BD07A; --bad:#FF8F80; } }
+:root[data-palette="sailor"][data-theme="dark"]{ color-scheme:dark;
+  --bg:#141A33; --surface:#1F2746; --surface-2:#273056; --ink:#F6EFDF; --ink-2:#DDD5C2; --muted:#B9B19E;
+  --line:#36406A; --line-2:#F6EFDF; --edge:#05070F;
+  --accent:#3CCFC8; --accent-strong:#7FE3DE; --accent-soft:#173B45;
+  --btn:#E3C766; --btn-ink:#1A1A1A;
+  --o5:#1AAEAF; --o5-t:#0B1020; --o3:#E3C766; --o3-t:#1A1A1A; --o1:#F7B6CF; --o1-t:#1A1A1A; --o0:#3A4470; --o0-t:#FFB4A8;
+  --heat-0:#222A4C; --heat-1:#E3C766;
+  --good:#5BD07A; --bad:#FF8F80; }
+:root[data-palette="sailor"] body{background-image:repeating-linear-gradient(180deg,#2B3990 0 6px,transparent 6px 12px);background-size:100% 18px;background-repeat:no-repeat}
+:root[data-palette="sailor"] h1,:root[data-palette="sailor"] h2,:root[data-palette="sailor"] h3,:root[data-palette="sailor"] .bigscore,:root[data-palette="sailor"] .bigscore small{font-weight:400}
+:root[data-palette="sailor"] h1{font-size:27px} :root[data-palette="sailor"] .score-head{flex-wrap:wrap;row-gap:8px} :root[data-palette="sailor"] .score-head .label{white-space:nowrap} :root[data-palette="sailor"] .meta{flex-wrap:nowrap} :root[data-palette="sailor"] .meta b{font-weight:400} :root[data-palette="sailor"] .bigscore{white-space:nowrap;font-size:46px} :root[data-palette="sailor"] h2{font-size:19px}
+:root[data-palette="sailor"] .card{border:3px solid var(--edge)}
+:root[data-palette="sailor"] .btn{border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge);font-weight:700}
+:root[data-palette="sailor"] .btn.ghost{background:var(--surface);border-width:2px;box-shadow:none}
+:root[data-palette="sailor"] .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
+:root[data-palette="sailor"] .chip{box-shadow:none;border:2px solid var(--edge);font-weight:600}
+:root[data-palette="sailor"] .chip[aria-pressed="true"]{background:#E3C766;color:#1A1A1A}
+:root[data-palette="sailor"] .cell{box-shadow:none;border:2px solid var(--edge)}
+:root[data-palette="sailor"] .out{border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
+:root[data-palette="sailor"] .pl-chip{border:3px solid var(--edge);box-shadow:none}
+:root[data-palette="sailor"] .pl-chip[aria-pressed="true"]{background:#E3C766;color:#1A1A1A;box-shadow:4px 4px 0 var(--edge)}
+:root[data-palette="sailor"] .seg{background:var(--edge);border:2px solid var(--edge)} :root[data-palette="sailor"] .seg button{color:#F6EFDF} :root[data-palette="sailor"] .seg button[aria-selected="true"]{background:#E3C766;color:#1A1A1A}
+:root[data-palette="sailor"] .nav{background:#2B3990;border-top:3px solid var(--edge)} :root[data-palette="sailor"] .nav button{color:#E6E9FF}
+:root[data-palette="sailor"] .nav button[aria-current="page"]{color:#E3C766} :root[data-palette="sailor"] .nav button[aria-current="page"] svg{color:#E3C766}
+:root[data-palette="sailor"] .av{border:2px solid var(--edge)}
+:root[data-palette="sailor"] .out.o5{background:var(--o5);color:var(--o5-t)} :root[data-palette="sailor"] .out.o3{background:var(--o3);color:var(--o3-t)} :root[data-palette="sailor"] .out.o1{background:var(--o1);color:var(--o1-t)}
+:root[data-palette="sailor"] .out.o5 .t span,:root[data-palette="sailor"] .out.o3 .t span,:root[data-palette="sailor"] .out.o1 .t span{color:inherit;opacity:.85}
+:root[data-palette="sailor"] .out[aria-pressed="true"]{outline:3px solid var(--edge);outline-offset:3px}
+:root[data-palette="sailor"] .out .pts,:root[data-palette="sailor"] .cell{font-weight:400}
+:root[data-palette="sailor"] .fab{border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge);background:#E3C766;color:#1A1A1A}
 
 </style>
 </head>
@@ -2428,7 +2452,7 @@ function viewHist(){
 }
 
 /* ----- Players & data ----- */
-const PALETTES=[["steel","Plienas",["#E7EBEE","#13202C","#12B5B0","#2A78D6"]],["rose","Rožė",["#ECE8EA","#2A1F26","#D0668F","#B84F7A"]],["sage","Šalavijas",["#E6ECE8","#1B2620","#7FB394","#357A5B"]]];
+const PALETTES=[["steel","Plienas",["#E7EBEE","#13202C","#12B5B0","#2A78D6"]],["rose","Rožė",["#ECE8EA","#2A1F26","#D0668F","#B84F7A"]],["sailor","Jūrininkas",["#FBF4E2","#2B3990","#E3C766","#E0322B"]]];
 function curPalette(){return document.documentElement.getAttribute("data-palette")||"steel";}
 function setPalette(v){lsSet("tdp-palette",v);if(v==="steel")document.documentElement.removeAttribute("data-palette");else document.documentElement.setAttribute("data-palette",v);render();}
 function themeCard(){
