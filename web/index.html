@@ -137,6 +137,7 @@ button.status{position:relative;border:0;background:none;padding:4px 2px;margin:
 .cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
 .plrow2{padding:10px 0;border-top:1px solid var(--line)}.plrow2:first-of-type{border-top:0}.chip.addp{border-style:dashed}
 .blk-left{font-size:15px;font-weight:700}.blk-left b{font-size:34px;line-height:1;margin-left:4px;color:var(--accent);font-family:var(--f-num,inherit)}
+button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflow:visible}
 .fab-dot::after{content:"";position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#E5484D;border:2px solid var(--surface)}
 .tasks{background:transparent;border:2px solid var(--accent);border-radius:10px;padding:10px 12px;margin-top:8px}.tasks ul{margin:6px 0 0;padding-left:18px}.tasks li{margin:3px 0}
 .dots .sdot{border:0;cursor:pointer;padding:0}.sdot.sel{outline:3px solid var(--ink);outline-offset:1px}.dotedit{margin-top:8px;display:flex;flex-direction:column;gap:6px}.chip.danger{color:var(--bad)}
@@ -2243,7 +2244,7 @@ function renderCoach(){
   keepCoachDraft();
   const hideFab=S.store==="pending";
   document.body.classList.toggle("cp-lock",!!S.coachOpen);
-  if(!S.coachOpen){root.innerHTML=hideFab?"":`<button class="fab ${S.coachUnread||S.coachBusy?"fab-dot":""}" data-act="co-open" aria-label="${t("Virtualus treneris")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg></button>`;return;}
+  if(!S.coachOpen){root.innerHTML=hideFab?"":`<button class="fab ${S.coachUnread||S.coachBusy?"fab-dot":""}" data-act="co-open" aria-label="${t("Virtualus treneris")}">${COACH_AV}</button>`;return;}
   const p=coachPlayer();const busy=p&&S.coachBusy===p.id;const chat=p?chatOf(p.id):[];
   if(activePlayers().length>1&&!lsGet("tdp-me-set",false)){root.innerHTML=`<div class="cp-back" data-act="co-close"></div><section class="cp" role="dialog" aria-modal="true" aria-label="${t("Virtualus treneris")}"><header class="cp-h"><span class="cp-av">${COACH_AV}</span><div class="cp-t"><b>Karo</b><span>${t("DI treneris")}</span></div><button class="cp-ib" data-act="co-close" aria-label="${t("Uždaryti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header><div class="cp-body">${meAsk()}</div></section>`;return;}
   let body=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Labas! Aš Karo, tavo DI treneris. Pažiūriu į tavo statistiką ir užrašus ir padedu suprasti, kas nesiseka ir ką treniruoti. Kuo galiu padėti?")}<p class="cp-note">${t("Atsakymus kuria dirbtinis intelektas – vertink juos kritiškai. Tavo metimų jis nemato.")}</p></div></div>`;
