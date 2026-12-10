@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Kaip dažnai norite treniruotis? (neprivaloma)": "How often do you want to train? (optional)",
   "Kartą per mėnesį": "Once a month",
   "2 kartus per mėnesį": "Twice a month",
   "Kartą per savaitę": "Once a week",
@@ -1194,6 +1195,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Kaip dažnai norite treniruotis? (neprivaloma)": "À quelle fréquence voulez-vous vous entraîner ? (facultatif)",
   "Kartą per mėnesį": "Une fois par mois",
   "2 kartus per mėnesį": "Deux fois par mois",
   "Kartą per savaitę": "Une fois par semaine",
