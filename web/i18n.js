@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Pasiūlymai": "Suggestions",
+  "Nepavyko rasti": "Not found",
   "Jūsų vardas, avataras, rekordai, ženkliukai ir draugai. Kitus žaidėjus pridėsite pradėdami treniruotę.": "Your name, avatar, records, badges and friends. Add other players when you start a session.",
   "Lyginkitės su draugais": "Compare with friends",
   "Profilis → „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, matysite vienas kito vidurkį, rekordą ir progresą bendroje lentelėje. Ką rodyti draugams, nusprendžiate patys.": "Profile → “Friends”: invite a friend by e-mail. Once they accept, you'll see each other's average, record and progress in a shared table. You decide what friends can see.",
@@ -1229,6 +1231,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Pasiūlymai": "Suggestions",
+  "Nepavyko rasti": "Introuvable",
   "Jūsų vardas, avataras, rekordai, ženkliukai ir draugai. Kitus žaidėjus pridėsite pradėdami treniruotę.": "Votre prénom, avatar, records, badges et amis. Ajoutez d'autres joueurs en commençant une séance.",
   "Lyginkitės su draugais": "Comparez-vous avec vos amis",
   "Profilis → „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, matysite vienas kito vidurkį, rekordą ir progresą bendroje lentelėje. Ką rodyti draugams, nusprendžiate patys.": "Profil → « Amis » : invitez un ami par e-mail. Une fois accepté, vous verrez la moyenne, le record et la progression de l'autre dans un tableau commun. Vous décidez ce que vos amis voient.",

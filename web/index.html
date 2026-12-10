@@ -3068,6 +3068,12 @@ function friendsCard(){
     <p class="small muted">${t("Rikiuojama pagal pilnų serijų vidurkį per 30 dienų.")}</p>`;}
   else if(!inc.length)h+=`<p class="small ink2">${t("Pridėkite draugą pagal el. paštą – kai jis sutiks, matysite vienas kito vidurkį, rekordą ir progresą ir galėsite lygintis.")}</p>`;
   if(out.length)h+=`<p class="small muted">${t("Laukiama patvirtinimo:")} ${out.map(f=>esc(f.display_name||"?")).join(", ")}</p>`;
+  /* pasiūlymai: žaidėjai, susieti su paskyromis, ir tie, kurie žymi mano rezultatus */
+  const known=new Set(F.map(f=>f.uid));const sug=[];
+  S.players.forEach(pl=>{if(pl.link&&pl.link.status==="ok"&&pl.link.uid&&!known.has(pl.link.uid)&&!sug.some(x=>x.uid===pl.link.uid))sug.push({uid:pl.link.uid,name:pl.link.name||pl.name,av:pl.av});});
+  (CL.links||[]).filter(l=>l.status==="accepted"&&l.owner_email).forEach(l=>{if(!sug.some(x=>x.email===l.owner_email))sug.push({email:l.owner_email,name:l.owner_name||l.owner_email});});
+  const sugF=sug.filter(x=>!x.email||!F.some(f=>(f.display_name||"")===x.name));
+  if(sugF.length)h+=`<div class="stack" style="gap:6px"><span class="label">${t("Pasiūlymai")}</span>${sugF.map(x=>`<div class="frrow"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:x.name,av:x.av},32)}<b>${esc(x.name)}</b></div><button class="btn sm" data-act="fr-sug" data-v="${esc(x.uid||"")}" data-e="${esc(x.email||"")}" data-n="${esc(x.name)}">+ ${t("Pridėti")}</button></div>`).join("")}</div>`;
   const A=S.frAdd;
   h+=A?`<div class="stack" style="gap:6px">${A.found?`<div class="row" style="gap:10px;align-items:center">${avatarHtml({name:A.found.display_name||"?",av:A.found.avatar},36)}<b>${esc(A.found.display_name||A.email)}</b></div><div class="row" style="gap:8px"><button class="btn sm" data-act="fr-send">${t("Siųsti draugystės prašymą")}</button><button class="btn sm ghost" data-act="fr-x">${t("Atšaukti")}</button></div>`
       :`<div class="row"><label for="fr-email" class="sr">${t("Draugo el. paštas")}</label><input type="email" id="fr-email" value="${esc(A.email||"")}" placeholder="${t("Draugo el. paštas")}" style="flex:1;min-width:0"><button class="btn sm" data-act="fr-find" ${A.busy?"disabled":""}>${t("Ieškoti")}</button></div><button class="linkb" data-act="fr-x">${t("Atšaukti")}</button>`}
@@ -3358,6 +3364,8 @@ document.addEventListener("click",e=>{
     case"free-pro-x":S.freePro=false;render();break;
     case"pl-fq":{const me=mePlayer();const m=String(v).match(/^(\d+)([wm])$/);if(me&&m){me.freq={n:+m[1],per:m[2]};savePlayer(me);toast(t("Tikslas: {f}",{f:freqLabel(me.freq).toLowerCase()}));}render();break;}
     case"fr-add":S.frAdd={email:"",found:null,err:"",busy:false};render();setTimeout(()=>{const e=$("#fr-email");if(e)e.focus();},40);break;
+    case"fr-sug":{const nm=b.dataset.n;if(v){frCall("request_friend_uid",{p_target:v},t("Prašymas išsiųstas: {n}",{n:nm}));break;}
+      (async()=>{try{const r=await sbRest("rpc/find_user","POST",{p_email:b.dataset.e});if(r&&r.length)await frCall("request_friend_uid",{p_target:r[0].id},t("Prašymas išsiųstas: {n}",{n:nm}));else toast(t("Nepavyko rasti"));}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}})();break;}
     case"fr-x":S.frAdd=null;render();break;
     case"fr-find":frFind();break;
     case"fr-send":{const A=S.frAdd;if(!A||!A.found)break;const nm=A.found.display_name||A.email;S.frAdd=null;frCall("request_friend_uid",{p_target:A.found.id},t("Prašymas išsiųstas: {n}",{n:nm}));break;}
