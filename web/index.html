@@ -1082,10 +1082,14 @@ function viewNew(){
      ${FP?`<button class="linkb" data-act="full-setup" style="align-self:center">${t("Keisti pilnos serijos nustatymus")}</button>`:""}
      <button class="btn bigb acc" data-act="go-drill" ${nf.pids.length?"":"disabled"}><b>${t("Pratimas: viena rungtis")}</b><span>${t("Kartojate rungtį ir atstumą – po {n} metimų",{n:lsGet("tdp-blk",10)||10})}</span></button>
    </div>
+   ${weekTasksHtml(meP)}
    ${tasks&&nf.pids.some(isMe)?`<div class="tasks"><span class="label">${t("Karo pratimai ({d})",{d:dateLt(tasks.date)})}</span><ul>${tasks.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
   </div>
   ${openSessionsHtml()}${rulesBtn("block")}`;
 }
+/* savaitės užduotys (iš praėjusios savaitės ataskaitos) – treniruočių lange */
+function weekTasksHtml(me){if(!me||isDemo())return "";let r=weekReport(me.id,1);if(!r.focus.length)return "";
+  return `<div class="tasks"><span class="label">${t("Šios savaitės užduotys")}</span><div class="stack" style="gap:6px;margin-top:6px">${r.focus.map(x=>`<div class="erow"><span><b>${t("{a} rungtis, {d} m",{a:x.a,d:x.d})}</b> <span class="small muted">${t("vid. {v} t./met.",{v:fmt1(x.v)})} · ${t("3 × 10 metimų")}</span></span><button class="btn sm" data-act="g-drill" data-v="${me.id}" data-a="${x.a}" data-d="${x.d}">${t("Pradėti")}</button></div>`).join("")}</div></div>`;}
 /* pasisveikinimas: po dienos – „Sveiki sugrįžę“, po ilgesnės pertraukos – įkvepiantis */
 function greetHtml(me){if(!me)return "";
   const ds=S.sessions.filter(x=>x.playerId===me.id&&x.shots&&x.shots.length).map(x=>x.date).sort();const nm=esc(me.name);
@@ -1181,7 +1185,7 @@ function shotPanel(s){
   let idx=S.pending;
   if(idx==null&&s.mode==="full"){const i=findShot(s,k,a.n,d);if(i>=0&&S.editing)idx=i;}
   const shot=idx!=null?s.shots[idx]:null;
-  let h=`<div class="card"><div class="shot-title"><div class="diag">${diagram(a.n,76)}</div><div class="stack" style="gap:2px">${isFree()?"":`<span class="thrower">${t("Meta:")} <b>${esc(playerName(s.playerId))}</b></span>`}<span class="label">${t("Rungtis")} ${a.n} · ${d} m</span><h2>${esc(a.name)}</h2><p class="small muted">${esc(a.desc)}</p></div></div>
+  let h=`<div class="card"><div class="shot-title"><div class="diag">${diagram(a.n,76)}</div><div class="stack" style="gap:2px">${isFree()||groupSessions().length<2?"":`<span class="thrower">${t("Meta:")} <b>${esc(playerName(s.playerId))}</b></span>`}<span class="label">${t("Rungtis")} ${a.n} · ${d} m</span><h2>${esc(a.name)}</h2><p class="small muted">${esc(a.desc)}</p></div></div>
    <div class="outs">${a.outs.map(o=>`<button class="out o${o.p} ${o.wide?"wide":""}" data-act="out" data-v="${o.k}" aria-pressed="${shot&&shot.o===o.k?"true":"false"}"><span class="pts">${o.p}</span><span class="t"><b>${o.l}</b><span>${o.s}</span></span></button>`).join("")}</div>`;
   if(shot){
     if(shot.o==="miss"){
@@ -1809,7 +1813,7 @@ function weekReportCard(p){
   if(r.down.length)h+=`<div><h3>${t("Pablogėjo")}</h3><ul class="insight">${li(r.down,"down")}</ul></div>`;
   if(!r.up.length&&!r.down.length)h+=`<p class="small ink2">${r.pser.length||r.ss.length?t("Lyginant su ankstesne savaite didelių pokyčių nėra (arba per mažai metimų palyginimui)."):""}</p>`;
   if(r.iss.length){const i=r.iss[0];h+=`<div class="tipbox"><p class="small"><b>${t("Dažniausia klaida:")}</b> ${esc(t(TIP[i.k][0]))}.</p><p class="small"><b>${t("Pastebėjimas:")}</b> ${esc(t(TIP_DEEP[i.k]))}</p></div>`;}
-  if(r.focus.length)h+=`<h3>${t("Kitai savaitei")}</h3><div class="stack">${r.focus.map(x=>`<div class="erow"><span><b>${t("{a} rungtis, {d} m",{a:x.a,d:x.d})}</b> <span class="small muted">${t("vid. {v} t./met.",{v:fmt1(x.v)})} · ${t("3 × 10 metimų")}</span></span><button class="btn sm" data-act="g-drill" data-v="${p.id}" data-a="${x.a}" data-d="${x.d}">${t("Pradėti")}</button></div>`).join("")}</div>`;
+  if(r.focus.length&&isMe(p.id))h+=`<p class="small muted">${t("Užduotis kitai savaitei rasite skiltyje „Treniruotė“.")}</p>`;
   if(isMe(p.id))h+=`<button class="btn ghost sm" data-act="wr-coach" data-v="${p.id}" style="align-self:flex-start">${t("Aptarti su Karo")}</button>`;
   return h+`</div>`;
 }
@@ -2231,6 +2235,7 @@ function fmtCoach(txt){
 const COACH_AV='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--accent-soft)"/><circle cx="20" cy="21" r="11" fill="var(--ink-2)"/><path d="M10.5 17.5c6 2.2 13 2.2 19 0M10.5 24.5c6-2.2 13-2.2 19 0" fill="none" stroke="var(--surface)" stroke-width="1.6" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="2.2" fill="var(--surface)" opacity=".7"/><circle cx="31" cy="31" r="3.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/></svg>';
 function coachPlayer(){return mePlayer();}
 function keepCoachDraft(){const ci=$("#co-in");if(ci)S.coachDraft=ci.value;}
+function paintLive(){const el=$("#co-live");if(!el){renderCoach();return;}el.classList.remove("typing");el.innerHTML=fmtCoach(S.coachLive||"");const bd=$("#cp-body");if(bd&&bd.scrollHeight-bd.scrollTop-bd.clientHeight<160)bd.scrollTop=bd.scrollHeight;}
 function renderCoach(){
   const root=$("#coach-root");if(!root)return;
   if(S.ed!=="pro"){root.innerHTML="";document.body.classList.remove("cp-lock");return;}
@@ -2243,7 +2248,7 @@ function renderCoach(){
   let body=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Labas! Aš Karo, tavo DI treneris. Pažiūriu į tavo statistiką ir užrašus ir padedu suprasti, kas nesiseka ir ką treniruoti. Kuo galiu padėti?")}<p class="cp-note">${t("Atsakymus kuria dirbtinis intelektas – vertink juos kritiškai. Tavo metimų jis nemato.")}</p></div></div>`;
   if(!p)body+=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Pirmiausia pridėk žaidėją skiltyje „Treniruotė“ – tada galėsiu pažiūrėti į tavo rezultatus.")}</div></div>`;
   body+=chat.map(m=>m.r==="u"?`<div class="cm me"><div class="msg me">${esc(m.c).replace(/\n/g,"<br>")}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${fmtCoach(m.c)}${coachNotes(m.c).map((n,j)=>{const done=(m.ns||[]).includes(j);return `<button class="btn sm ${done?"ghost":""} cp-save" data-act="co-note" data-v="${chat.indexOf(m)}|${j}" ${done?"disabled":""}>${done?"✓ "+t("Įrašyta į užrašus"):"＋ "+t("Įrašyti į užrašus")}</button>`;}).join("")}</div></div>`).join("");
-  if(busy)body+=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co typing"><span></span><span></span><span></span><span class="sr">${t("Treneris rašo…")}</span></div></div>`;
+  if(busy)body+=S.coachLive?`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co" id="co-live">${fmtCoach(S.coachLive)}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co typing" id="co-live"><span></span><span></span><span></span><span class="sr">${t("Treneris rašo…")}</span></div></div>`;
   if(S.coachErr)body+=`<div class="cp-err" role="alert">${S.coachErr}</div>`;
   if(S.coachNeedCode)body+=`<div class="cp-code"><label class="label" for="co-code">${t("Prieigos kodas")}</label><p class="small ink2">${t("Treneris kol kas veikia tik su prieigos kodu. Jį gausite iš programėlės savininko.")}</p><div class="row"><input type="text" id="co-code" value="${esc(lsGet("tdp-coach-code",""))}" style="flex:1;min-width:0" autocomplete="off"><button class="btn sm" data-act="co-code">${t("Išsaugoti")}</button></div></div>`;
   const lf=lsGet("tdp-coach-left",null);
@@ -2301,8 +2306,16 @@ async function coachSend(text,extra){
   let errMsg="";
   try{
     if(!navigator.onLine)throw{k:"offline"};
-    const r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))})});
-    let d={};try{d=await r.json();}catch(e){}
+    const r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({stream:true,lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))})});
+    let d={};
+    if(r.ok&&/ndjson/.test(r.headers.get("content-type")||"")&&r.body&&r.body.getReader){
+      /* atsakymas atkeliauja dalimis – rodome iškart, kaip rašomas */
+      const rd=r.body.getReader(),dc=new TextDecoder();let buf="",txt="";S.coachLive="";
+      for(;;){const {value,done}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});let i;
+        while((i=buf.indexOf("\n"))>=0){const ln=buf.slice(0,i);buf=buf.slice(i+1);if(!ln.trim())continue;let o;try{o=JSON.parse(ln);}catch(e){continue;}
+          if(o.t){txt+=o.t;S.coachLive=txt;paintLive();}else if(o.error){d={error:o.error,detail:o.detail};}else if(o.done){d=Object.assign({text:txt.trim()},o);}}}
+      S.coachLive=null;if(!d.text&&!d.error)d={error:"upstream",detail:txt?"":"empty"};
+    }else{try{d=await r.json();}catch(e){}}
     if(r.ok&&d.text){const c2=chatOf(p.id);c2.push({r:"a",c:d.text,t:Date.now()});saveChat(p.id,c2);{const tk=coachTasks(d.text);if(tk.length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk});}
       if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
@@ -3179,7 +3192,9 @@ document.addEventListener("click",e=>{
     case"g-cancel":S.goalEdit=null;render();break;
     case"g-save":saveGoal(v);break;
     case"g-del":{const p=S.players.find(x=>x.id===v);if(p){delete p.goal;S.goalEdit=null;savePlayer(p);render();}break;}
-    case"g-drill":{if(active()){toast(t("Pirmiausia baikite dabartinę treniruotę"));S.view="rec";lsSet("tdp-view","rec");render();break;}S.nf.pids=[v];S.nf.mode="drill";S.nf.kind="train";S.nf.preCur={a:+b.dataset.a,d:+b.dataset.d};S.view="rec";lsSet("tdp-view","rec");render();window.scrollTo(0,0);toast(t("Pratimas paruoštas – {a} rungtis, {d} m. Paspauskite „Pradėti“.",{a:b.dataset.a,d:b.dataset.d}));break;}
+    case"g-drill":{if(active()){toast(t("Pirmiausia baikite dabartinę treniruotę"));S.view="rec";lsSet("tdp-view","rec");render();break;}
+      const nf=S.nf;nf.pids=[v];nf.mode="drill";nf.kind="train";nf.timed=false;nf.blk=lsGet("tdp-blk",10)||10;nf.preCur={a:+b.dataset.a,d:+b.dataset.d};
+      const me=mePlayer();nf.coach=isMe(v)&&(me&&tasksOf(me.id)?true:lsGet("tdp-drill-coach",false));S.view="rec";lsSet("tdp-view","rec");startSession();window.scrollTo(0,0);break;}
     case"ed-pick":S.ed=v;lsSet("tdp-edition",v);if(!lsGet("tdp-onb-done",false)&&(v==="free"||proOk()))onbStart();S.pending=null;S.editing=false;S.coachOpen=false;
       if(v==="pro"&&S.activeId){const a=S.sessions.find(x=>x.id===S.activeId);if(a&&a.mode==="full"){S.cur=nextEmpty(a,curSeries(a),null)||{a:1,d:6};}}
       if(v==="free"&&S.fs&&!S.fs.done){S.cur=nextEmpty(S.fs,curSeries(S.fs),null)||{a:1,d:6};}

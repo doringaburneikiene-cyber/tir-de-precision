@@ -117,8 +117,15 @@ async function handle(req, context) {
           { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
           { type: "text", text: `Answer language: ${lang}\n\nPLAYER DATA (from the app, may be incomplete):\n${ctx || "(no data yet)"}` }
         ],
-        messages: clean
+        messages: clean,
+        ...(body.stream ? { stream: true } : {})
       })
+    });
+    if (r.ok && body.stream) return streamOut(r, async () => {
+      let left = null;
+      if (limit) { await bump(use, ukey); left = Math.max(0, limit - use.n - 1); }
+      await bump(tuse, tkey);
+      return { left, limit: limit || null, plan: planName };
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) {
@@ -141,6 +148,36 @@ async function handle(req, context) {
   } catch (e) {
     return json(502, { error: "upstream", detail: "fetch: " + String((e && e.message) || e).slice(0, 150) });
   }
+}
+
+/* Atsakymas siunčiamas dalimis (kaip rašomas), kad žmogus nelauktų viso teksto: eilutės {"t":"…"}, pabaigoje {"done":1,…} */
+function streamOut(r, finish) {
+  const enc = new TextEncoder(), dec = new TextDecoder();
+  const reader = r.body.getReader();
+  return new Response(new ReadableStream({
+    async start(ctrl) {
+      const send = (o) => ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n"));
+      let buf = "", any = false;
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let i;
+          while ((i = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+            if (!line.startsWith("data:")) continue;
+            let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+            if (ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta") { any = true; send({ t: ev.delta.text }); }
+            else if (ev.type === "error") send({ error: (ev.error && ev.error.type) === "overloaded_error" ? "busy" : "upstream", detail: String((ev.error && ev.error.message) || "").slice(0, 150) });
+          }
+        }
+        const extra = any ? await finish() : {};
+        send({ done: 1, ...extra });
+      } catch (e) { send({ error: "upstream", detail: "stream: " + String((e && e.message) || e).slice(0, 120) }); }
+      ctrl.close();
+    }
+  }), { status: 200, headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store", "x-accel-buffering": "no" } });
 }
 
 export const config = { path: "/api/coach" };

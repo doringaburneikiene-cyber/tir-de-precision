@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Užduotis kitai savaitei rasite skiltyje „Treniruotė“.": "You'll find next week's tasks in the “Training” tab.",
+  "Šios savaitės užduotys": "This week's tasks",
   "Kita: {n}": "Other: {n}",
   "Kita": "Other",
   "Metimų skaičius": "Number of throws",
@@ -1139,6 +1141,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Užduotis kitai savaitei rasite skiltyje „Treniruotė“.": "Les exercices de la semaine sont dans l'onglet « Entraînement ».",
+  "Šios savaitės užduotys": "Exercices de la semaine",
   "Kita: {n}": "Autre : {n}",
   "Kita": "Autre",
   "Metimų skaičius": "Nombre de tirs",
