@@ -1361,6 +1361,8 @@ function endSession(){
   S.group.ids=[];saveGroup();S.curs={};S.adding=false;S.remind=null;if(S.qn&&S.qn.where==="rec"){keepQn();if(S.qn.text.trim())addNote(S.qn.pid,S.qn.text,S.qn.remind,S.qn.sid);S.qn=null;}
   {const L=podiumList(g);if(L.length>=2){CEL.push({podium:L});if(!celOpen)nextCel();}}
   [...new Set(g.filter(x=>x.shots.length).map(x=>x.playerId))].forEach(pid=>{checkWeek(pid);checkBadges(pid);});
+  /* treniravosi kartu su kitais – pasiūlysime nusiųsti jiems rezultatus */
+  {const ask=[...new Set(g.filter(x=>x.shots.length&&!isMe(x.playerId)).map(x=>x.playerId))];if(ask.length)lsSet("tdp-sendask",[...new Set(lsGet("tdp-sendask",[]).concat(ask))]);}
   setActive(null);S.view=focus?"stats":"rec";lsSet("tdp-view",S.view);
   if(focus){S.f.player=g.filter(s=>s.shots.length).length>1?"":focus.playerId;lsSet("tdp-f",S.f);}
   const doneIds=g.filter(x=>x.shots.length&&isMe(x.playerId)).map(x=>x.id);
@@ -2837,7 +2839,7 @@ async function lkSend(){const F=S.linkF;if(!F||!F.found)return;F.busy=true;F.err
   if(!p){if(plFull()){F.err=limitMsg();F.busy=false;render();return;}
     p={id:uid("p"),name:String(F.found.display_name||F.email.split("@")[0]).slice(0,30),createdAt:Date.now(),archived:false};if(F.found.gender)p.g=F.found.gender;if(F.found.avatar)p.av=F.found.avatar;S.players.push(p);}
   p.link={email:F.email,name:F.found.display_name||"",uid:F.found.id,status:"pending"};await savePlayer(p);
-  try{await clSyncNow();await sbRest("rpc/request_link","POST",{p_player:p.id,p_target:F.found.id});S.linkF=null;
+  try{await clSyncNow();await sbRest("rpc/request_link","POST",{p_player:p.id,p_target:F.found.id});S.linkF=null;lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==p.id));
     toast(t("Prašymas išsiųstas: {n}",{n:F.found.display_name||F.email}));}
   catch(e){console.warn("link",e);const m=String(e&&e.message||"");
     F.err=t("Nepavyko išsiųsti prašymo. Pabandykite vėliau.")+(CL.st==="pro"?" "+t("Debesiui reikia Pro plano."):CL.st==="err"?" "+CL.err:"")+` (${/not_owner/.test(m)?t("žaidėjas dar neišsaugotas debesyje"):esc(m.slice(0,120))})`;}
@@ -2858,6 +2860,13 @@ function keepCards(){if(S.view==="settings")return "";let h=linkReqCards();
     <p class="small ink2">${t("Jei {n} dažnai treniruojasi su jumis šiuo telefonu – išsaugokite. Jei tik šį kartą – pabaigoje galėsite persiųsti jam rezultatus, o po to jie bus ištrinti.",{n:esc(ask.name)})}</p>
     <div class="row" style="gap:8px"><button class="btn" data-act="keep-yes" data-v="${ask.id}" style="flex:1">${t("Taip, išsaugoti")}</button><button class="btn ghost" data-act="keep-temp" data-v="${ask.id}" style="flex:1">${t("Tik šiai treniruotei")}</button></div></div>`;
   const busy=new Set(groupSessions().map(x=>x.playerId));
+  if(clOn())lsGet("tdp-sendask",[]).forEach(id=>{const p=S.players.find(x=>x.id===id);
+    if(!p||p.temp||p.noAsk||busy.has(id)||(p.link&&(p.link.status==="ok"||p.link.status==="pending")))return;
+    const open=S.linkF&&S.linkF.pid===id;
+    h+=`<div class="card keep-card"><h2>${t("Nusiųsti rezultatus žaidėjui {n}?",{n:esc(p.name)})}</h2>
+    <p class="small ink2">${t("Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir kitos treniruotės, kurias pažymėsite, atsiras ir žaidėjo programėlėje.",{n:esc(p.name)})}</p>
+    ${linkForm(id)}
+    ${open?"":`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="lk-open" data-v="${id}">${t("Siųsti pagal el. paštą")}</button><button class="btn sm ghost" data-act="sa-skip" data-v="${id}">${t("Ne dabar")}</button><button class="btn sm ghost" data-act="sa-never" data-v="${id}">${t("Nebeklausti")}</button></div>`}</div>`;});
   S.players.filter(p=>p.temp&&!p.archived&&!busy.has(p.id)&&S.sessions.some(x=>x.playerId===p.id&&x.done)).forEach(p=>{
     h+=`<div class="card keep-card"><h2>${t("{n}: rezultatai neišsaugomi",{n:esc(p.name)})}</h2>
     ${p.link&&p.link.status==="ok"?`<p class="small">✓ ${t("Rezultatai perduoti: {e}. Iš šio telefono galite ištrinti – pas jį jie liks.",{e:esc(p.link.email)})}</p>`
@@ -3078,6 +3087,8 @@ document.addEventListener("click",e=>{
     case"rot":S.group.rot=v;saveGroup();render();break;
     case"sw":S.pending=null;switchTo(v,false);render();break;
     case"st-info":{const el=$("#st");toast(el?el.getAttribute("aria-label"):"");break;}
+    case"sa-skip":lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));if(S.linkF&&S.linkF.pid===v)S.linkF=null;render();break;
+    case"sa-never":{const p=S.players.find(x=>x.id===v);if(p){p.noAsk=true;savePlayer(p);}lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));render();break;}
     case"pl-more":S.plMore=S.plMore===v?null:v;render();break;
     case"np-open":S.npOpen=S.npOpen===v?null:v;if(S.linkF&&S.linkF.pid==="")S.linkF=null;render();if(S.npOpen)setTimeout(()=>{const e=$("#"+v);if(e)e.focus();},30);break;
     case"sw-add":S.adding=!S.adding;render();break;

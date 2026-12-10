@@ -2,6 +2,11 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Nusiųsti rezultatus žaidėjui {n}?": "Send the results to {n}?",
+  "Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir kitos treniruotės, kurias pažymėsite, atsiras ir žaidėjo programėlėje.": "If {n} uses the app, enter their e-mail. Once they accept, this and future sessions you record for them will appear in their app.",
+  "Siųsti pagal el. paštą": "Send by e-mail",
+  "Ne dabar": "Not now",
+  "Nebeklausti": "Don't ask again",
   "Mano rekordai": "My records",
   "dar nėra pilnos serijos": "no full series yet",
   "Geriausia varžybose": "Best in competition",
@@ -1080,6 +1085,11 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Nusiųsti rezultatus žaidėjui {n}?": "Envoyer les résultats à {n} ?",
+  "Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir kitos treniruotės, kurias pažymėsite, atsiras ir žaidėjo programėlėje.": "Si {n} utilise l'application, saisissez son e-mail. Une fois accepté, cette séance et les suivantes que vous enregistrez pour lui apparaîtront dans son application.",
+  "Siųsti pagal el. paštą": "Envoyer par e-mail",
+  "Ne dabar": "Pas maintenant",
+  "Nebeklausti": "Ne plus demander",
   "Mano rekordai": "Mes records",
   "dar nėra pilnos serijos": "pas encore de série complète",
   "Geriausia varžybose": "Meilleure en compétition",
