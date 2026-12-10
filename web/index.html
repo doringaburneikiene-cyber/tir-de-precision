@@ -975,7 +975,9 @@ function backupStatusText(){
 function edBadge(){return S.ed?`<button class="edb ${S.ed}" data-act="ed-change" aria-label="${t("Keisti versiją")}">${S.ed==="pro"?"Pro":t("Nemokama")}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:"";}
 function gearBtn(on){return `<button class="gear" data-act="settings" aria-pressed="${!!on}" aria-label="${t("Nustatymai")}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>`;}
 function langSw(){return `<div class="lsw" role="group" aria-label="${t("Kalba")}">${LANGS.map(([k,l])=>`<button data-act="lang" data-v="${k}" aria-pressed="${LANG===k}" aria-label="${l}">${k.toUpperCase()}</button>`).join("")}</div>`;}
+let lastAtW=0;
 function render(){
+  if(Date.now()-lastAtW>60000){lastAtW=Date.now();lsSet("tdp-last-at",lastAtW);}
   const app=$("#app");if(S.onb!=null&&S.onbNew)onbKeep();
   if(S.onb!=null&&!S.rules&&S.ed){document.body.classList.add("no-nav");app.innerHTML=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${S.ed==="pro"?"Pro":t("Nemokama")}</h1></div><div class="top-r">${langSw()}</div></header>`+viewOnb();$("#nav").innerHTML="";const cr=$("#coach-root");if(cr)cr.innerHTML="";return;}
   if(S.rules){document.body.classList.add("no-nav");app.innerHTML=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${t("Taisyklės")}</h1></div><div class="top-r">${langSw()}</div></header>`+viewRules();$("#nav").innerHTML="";const cr=$("#coach-root");if(cr)cr.innerHTML="";return;}
@@ -1022,8 +1024,11 @@ function limitNote(){return `<div class="banner lim"><span>${limitMsg()}</span><
 /* naujas žaidėjas – tik paspaudus „+ Žaidėjas“ (programėlė skirta vienam žaidėjui, kiti – retkarčiais) */
 function addChip(id){return `<button class="chip addp" data-act="np-open" data-v="${id}" aria-expanded="${S.npOpen===id}">+ ${t("Žaidėjas")}</button>`;}
 function newPlayerRow(id,btn){if(S.npOpen!==id)return "";
-  if(plFull())return `<p class="small muted">${t("Žaidėjų: {a} iš {n} (Pro limitas).",{a:activePlayers().length,n:PRO_MAX})}</p>`;
-  return `<div class="stack np-row" style="gap:6px"><div class="row"><input type="text" id="${id}" placeholder="${t("Žaidėjo vardas")}" style="flex:1;min-width:0" autocomplete="off"><button class="btn sm" data-act="pl-add" data-src="${id}">${btn||t("Pridėti")}</button><button class="btn sm ghost" data-act="np-open" data-v="${id}" aria-label="${t("Uždaryti")}">×</button></div>
+  /* pirmiausia – jau buvę žaidėjai, tada naujo vardas */
+  const prev=id==="nf-newpl"?activePlayers().filter(p=>!isMe(p.id)&&!(S.nf.pids||[]).includes(p.id)):[];
+  const prevH=prev.length?`<div class="chips">${prev.map(p=>`<button class="chip" data-act="nf-pick" data-v="${p.id}" style="display:inline-flex;align-items:center;gap:6px">${avatarHtml(p,22)}${esc(p.name)}</button>`).join("")}</div><span class="small muted">${t("arba naujas žaidėjas:")}</span>`:"";
+  if(plFull())return prevH?`<div class="stack np-row" style="gap:6px">${prevH.replace(`<span class="small muted">${t("arba naujas žaidėjas:")}</span>`,"")}<p class="small muted">${t("Žaidėjų: {a} iš {n} (Pro limitas).",{a:activePlayers().length,n:PRO_MAX})}</p></div>`:`<p class="small muted">${t("Žaidėjų: {a} iš {n} (Pro limitas).",{a:activePlayers().length,n:PRO_MAX})}</p>`;
+  return `<div class="stack np-row" style="gap:6px">${prevH}<div class="row"><input type="text" id="${id}" placeholder="${t("Žaidėjo vardas")}" style="flex:1;min-width:0" autocomplete="off"><button class="btn sm" data-act="pl-add" data-src="${id}">${btn||t("Pridėti")}</button><button class="btn sm ghost" data-act="np-open" data-v="${id}" aria-label="${t("Uždaryti")}">×</button></div>
     ${clOn()?(S.linkF&&S.linkF.pid===""?linkForm(""):`<button class="linkb" data-act="lk-open" data-v="">${t("arba rasti užsiregistravusį žaidėją pagal el. paštą")}</button>`):""}</div>`;}
 function viewNew(){
   const pl=activePlayers();
@@ -1036,7 +1041,7 @@ function viewNew(){
   }
   const nf=S.nf;const meP=mePlayer();const tasks=meP&&tasksOf(meP.id);if(nf.coach==null)nf.coach=tasks?true:lsGet("tdp-nf-coach",false);
   if(meP)pl.sort((a,b)=>(b.id===meP.id)-(a.id===meP.id)); /* savininkas – pirmas ir pažymėtas pagal nutylėjimą */
-  if(!nf.pids){const last=lsGet("tdp-lastps",[]);nf.pids=last.filter(id=>pl.some(p=>p.id===id));if(!nf.pids.length)nf.pids=[pl[0].id];}
+  if(!nf.pids)nf.pids=[(meP||pl[0]).id]; /* pagal nutylėjimą – tik savininkas; kiti pridedami per „+ Žaidėjas“ */
   nf.pids=nf.pids.filter(id=>pl.some(p=>p.id===id));
   if(nf.mode==="drill"&&S.group.rot==="task"){S.group.rot="shot";saveGroup();}
   if((nf.mode!=="drill"||!nf.blk)&&(S.group.rot==="block"||S.group.rot==="line")){S.group.rot="shot";saveGroup();}
@@ -1048,7 +1053,7 @@ function viewNew(){
    <div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0">${t("Nauja treniruotė")}</h2>${S.nfDate?"":`<button class="btn sm ghost" data-act="nf-date-ed" aria-label="${t("Keisti datą")}">${dateLt(nf.date||today())} ✎</button>`}</div>
    ${S.nfDate?`<div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date||today())}" max="${today()}"></div>`:""}
    <div class="field"><span class="label">${pl.length>1?t("Kas meta? Galima pasirinkti kelis"):t("Kas meta?")}</span>
-     <div class="chips">${pl.map(p=>{const i=nf.pids.indexOf(p.id);return chip("nf-player",p.id,(i>=0&&multi?(i+1)+". ":"")+p.name,i>=0);}).join("")}${addChip("nf-newpl")}</div>
+     <div class="chips">${pl.filter(p=>(meP&&p.id===meP.id)||nf.pids.includes(p.id)).map(p=>{const i=nf.pids.indexOf(p.id);return chip("nf-player",p.id,(i>=0&&multi?(i+1)+". ":"")+p.name,i>=0);}).join("")}${addChip("nf-newpl")}</div>
      ${newPlayerRow("nf-newpl")}
      ${multi?`<p class="small muted">${t("Skaičius rodo metimo eilę. Kiekvienam žaidėjui rezultatai saugomi atskirai.")}</p>`:""}</div>
    <div class="field"><span class="label">${t("Režimas")}</span><div class="chips">${chip("nf-mode","full",t("Pilna serija 5×4"),nf.mode==="full")}${chip("nf-mode","drill",t("Pratimas: viena rungtis"),nf.mode==="drill")}</div>
@@ -1092,6 +1097,8 @@ function switcherHtml(s){
 }
 function viewActive(s){
   const k=curSeries(s);
+  if(s.date<today()&&!S.staleOk)return `<div class="card keep-card"><h2>${t("Nebaigta treniruotė")}</h2><p class="ink2">${t("Ši treniruotė pradėta {d} ir dar nebaigta. Tęsti ją ar baigti?",{d:dateLt(s.date)})}</p>
+    <div class="row" style="gap:8px"><button class="btn" data-act="end" style="flex:1">${t("Baigti")}</button><button class="btn ghost" data-act="stale-ok" style="flex:1">${t("Tęsti")}</button></div></div>`;
   if(s.mode==="full"&&!S.editing&&S.pending==null&&findShot(s,k,S.cur.a,S.cur.d)>=0){const n=nextEmpty(s,k,S.cur);if(n)S.cur=n;}
   let h=isFree()?"":switcherHtml(s);
   if(!isFree()&&S.remind)h+=remindHtml();
@@ -3145,6 +3152,8 @@ document.addEventListener("click",e=>{
     case"free-new":S.freeConfirm=true;render();break;
     case"free-new-no":S.freeConfirm=false;render();break;
     case"free-new-yes":freeReset();break;
+    case"stale-ok":S.staleOk=true;render();break;
+    case"nf-pick":{const p=S.nf.pids||[];if(!p.includes(v))p.push(v);S.nf.pids=p;S.npOpen=null;keepForm();render();break;}
     case"nf-player":{const p=S.nf.pids||[];const i=p.indexOf(v);if(i>=0)p.splice(i,1);else p.push(v);S.nf.pids=p;keepForm();render();break;}
     case"rot":S.group.rot=v;saveGroup();render();break;
     case"sw":S.pending=null;switchTo(v,false);render();break;
@@ -3276,6 +3285,7 @@ let rsT;window.addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout((
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.view==="stats")render();});}catch(e){}
 new MutationObserver(()=>{if(S.view==="stats")render();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
+{const la=lsGet("tdp-last-at",0);if(la&&Date.now()-la>4*36e5&&S.view!=="rec"){S.view="rec";lsSet("tdp-view","rec");}} /* po ilgesnės pertraukos – į pradžią */
 licBoot();clBoot();render();initStore();
 if(location.hostname==="localhost"&&location.port==="8765")window.__t={S,CL,clSyncNow,deleteSession,savePlayer,render}; /* tik vietiniams testams */
 if(!NATIVE&&"serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}

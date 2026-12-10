@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "arba naujas žaidėjas:": "or a new player:",
+  "Nebaigta treniruotė": "Unfinished session",
+  "Ši treniruotė pradėta {d} ir dar nebaigta. Tęsti ją ar baigti?": "This session was started on {d} and isn't finished. Continue or finish it?",
   "Netyčia pažymėjote ne tuo atstumu? Paspauskite tašką – galėsite perkelti ar ištrinti.": "Recorded at the wrong distance? Tap a dot to move or delete it.",
   "Šiuo atstumu ({d} m) dar liko metimų: {n}. Tikrai pereiti į {to} m?": "{n} throws left at this distance ({d} m). Switch to {to} m anyway?",
   "Taip, pereiti": "Yes, switch",
@@ -1114,6 +1117,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "arba naujas žaidėjas:": "ou un nouveau joueur :",
+  "Nebaigta treniruotė": "Séance non terminée",
+  "Ši treniruotė pradėta {d} ir dar nebaigta. Tęsti ją ar baigti?": "Cette séance a commencé le {d} et n'est pas terminée. La continuer ou la terminer ?",
   "Netyčia pažymėjote ne tuo atstumu? Paspauskite tašką – galėsite perkelti ar ištrinti.": "Mauvaise distance ? Touchez un point pour le déplacer ou le supprimer.",
   "Šiuo atstumu ({d} m) dar liko metimų: {n}. Tikrai pereiti į {to} m?": "Il reste {n} tirs à cette distance ({d} m). Passer quand même à {to} m ?",
   "Taip, pereiti": "Oui, changer",
