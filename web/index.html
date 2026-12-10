@@ -1865,7 +1865,8 @@ function planHas(p){const x=planOf(p);return x.cues.length+x.ritual.length+x.ifs
 /* telefono savininkas: jam priklauso užrašai, pastabos ir treneris; kiti žaidėjai – svečiai */
 function mePlayer(){const pl=activePlayers();if(!pl.length)return null;
   let p=pl.find(x=>x.id===lsGet("tdp-me",""));
-  if(!p){p=pl.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))[0];lsSet("tdp-me",p.id);}
+  if(!p)p=pl.find(x=>x.isMe); /* pažymėtas registruojantis (sinchronizuojamas) */
+  if(!p)p=pl.slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))[0]; /* spėjimas – neįsimenamas */
   return p;}
 const isMe=pid=>{const m=mePlayer();return !!m&&m.id===pid;};
 function notePlayer(){return mePlayer();}
@@ -2307,7 +2308,7 @@ function viewStats(){
    <div class="field"><span class="label">${t("Rungtis")}</span><div class="chips">${chip("f-a",0,t("Visos"),!f.a)}${AT.map(a=>chip("f-a",a.n,String(a.n),f.a===a.n,` aria-label="${esc(a.name)}"`)).join("")}</div></div>
    <div class="field"><span class="label">${t("Atstumas")}</span><div class="chips">${chip("f-d",0,t("Visi"),!f.d)}${DIST.map(d=>chip("f-d",d,d+" m",f.d===d)).join("")}</div></div>
   </div>`;
-  if(!isDemo()&&f.player){const pp=S.players.find(x=>x.id===f.player);h+=goalCard(pp)+weekReportCard(pp);S._bdg=isMe(pp.id)?null:pp;}else S._bdg=null; /* savininko pasiekimai – Profilyje */
+  if(!isDemo()&&f.player){const pp=S.players.find(x=>x.id===f.player);h+=(isMe(pp.id)?goalCard(pp):"")+weekReportCard(pp);S._bdg=isMe(pp.id)?null:pp;}else S._bdg=null; /* savininko pasiekimai – Profilyje */
   const ss=filteredSessions(f);const shots=flatShots(ss,f);
   if(!shots.length){return h+`<div class="card"><p class="empty">${t("Pagal pasirinktus filtrus metimų nėra. Pabandykite ilgesnį laikotarpį arba kitą žaidėją.")}</p></div>`;}
   const m=metrics(shots);
@@ -2714,7 +2715,12 @@ async function clEnt(){
   CL.ent={uid:CL.s.uid,ok:r.ok&&!!d.ok,why:d.error||"",plan:d.plan||"",chk:Date.now()};lsSet("tdp-sb-ent",CL.ent);
   if(!r.ok&&r.status!==402)CL.ent.chk=0;
   return CL.ent.ok;}
-const plRow=(p,uid)=>({id:p.id,owner:uid,name:String(p.name||"?").slice(0,60),gender:p.g==="m"||p.g==="f"?p.g:null,avatar:p.av||null,extra:p,deleted:false});
+/* užrašai, planas, tikslai priklauso tik pačiam žmogui: kitų žaidėjų šie laukai į debesį nekeliami ir niekam nerodomi */
+const PRIV=["notes","plan","goal","aims"];
+const ownP=p=>isMe(p.id)||!!p.isMe;
+function pubP(p){if(ownP(p))return p;const q=Object.assign({},p);PRIV.forEach(k=>delete q[k]);return q;}
+function privOf(p){const q={};if(p)PRIV.forEach(k=>{if(p[k]!=null)q[k]=p[k];});return q;}
+const plRow=(p,uid)=>({id:p.id,owner:uid,name:String(p.name||"?").slice(0,60),gender:p.g==="m"||p.g==="f"?p.g:null,avatar:p.av||null,extra:pubP(p),deleted:false});
 const seRow=(s,uid)=>({id:s.id,player_id:s.playerId,recorded_by:uid,date:s.date||today(),kind:s.kind||null,mode:s.mode||null,data:s,deleted:false});
 async function clUpsert(table,rows){
   const bad=[];
@@ -2739,16 +2745,16 @@ async function clSyncNow(){
       /* 1) parsisiunčiame tai, kas pasikeitė kitur */
       const back=t=>t?new Date(Date.parse(t)-120000).toISOString():null;
       const rp=await clPull("players",back(cur.p),uid),rs=await clPull("sessions",back(cur.s),uid);
-      const merge=(list,rows,key,mk)=>{const byId=new Map(list.map(x=>[x.id,x]));
+      const merge=(list,rows,key,mk,norm)=>{norm=norm||(x=>x);const byId=new Map(list.map(x=>[x.id,x]));
         for(const r of rows){const loc=byId.get(r.id);const remote=r[key];
           if(r.deleted){if(loc&&!(groupSessions&&key==="data"&&groupSessions().some(g=>g.id===r.id))){byId.delete(r.id);changed=true;}delete mk[r.id];continue;}
           if(!remote||typeof remote!=="object")continue;remote.id=r.id;const hr=clHash(remote);
           if(!loc&&mk[r.id])continue; /* šiame telefone ištrinta, ištrynimas dar neišsiųstas */
-          if(loc){const hl=clHash(loc);if(hl===hr){mk[r.id]=hr;continue;}
+          if(loc){const hl=clHash(norm(loc));if(hl===hr){mk[r.id]=hr;continue;}
             const locDirty=mk[r.id]!==hl;if(locDirty&&(loc.updatedAt||0)>=(remote.updatedAt||0))continue;}
-          byId.set(r.id,remote);mk[r.id]=hr;changed=true;}
+          byId.set(r.id,key==="extra"&&loc&&!ownP(remote)?Object.assign({},remote,privOf(loc)):remote);mk[r.id]=hr;changed=true;}
         return [...byId.values()];};
-      S.players=merge(S.players,rp,"extra",M.p);S.sessions=merge(S.sessions,rs,"data",M.s);
+      S.players=merge(S.players,rp,"extra",M.p,pubP);S.sessions=merge(S.sessions,rs,"data",M.s);
       /* mano žaidėjų susiejimo būsena (ar žmogus patvirtino) */
       rp.forEach(r=>{const p=S.players.find(x=>x.id===r.id);if(!p||!p.link)return;const st=r.linked_user?"ok":r.link_pending?"pending":"no";if(p.link.status!==st){p.link.status=st;changed=true;}});
       /* treniruotės, kurias mano vardu pažymėjo kiti (susieti žaidėjai) – rodomos kaip mano, į debesį iš čia nesiunčiamos */
@@ -2771,11 +2777,11 @@ async function clSyncNow(){
       const tmp=new Set(S.players.filter(p=>p.temp&&!p.link).map(p=>p.id));
       /* 2) išsiunčiame tai, kas pasikeitė čia (žaidėjai pirmiau – treniruotės nuo jų priklauso) */
       /* laikini žaidėjai (tik šiai treniruotei) į debesį nekeliami */
-      const pP=S.players.filter(p=>!tmp.has(p.id)&&M.p[p.id]!==clHash(p)),pS=S.sessions.filter(s=>!s.ext&&!tmp.has(s.playerId)&&M.s[s.id]!==clHash(s));
+      const pP=S.players.filter(p=>!tmp.has(p.id)&&M.p[p.id]!==clHash(pubP(p))),pS=S.sessions.filter(s=>!s.ext&&!tmp.has(s.playerId)&&M.s[s.id]!==clHash(s));
       const liveP=new Set(S.players.filter(p=>!tmp.has(p.id)).map(p=>p.id)),liveS=new Set(S.sessions.filter(s=>!s.ext&&!tmp.has(s.playerId)).map(s=>s.id));
       const gP=Object.keys(M.p).filter(id=>!liveP.has(id)),gS=Object.keys(M.s).filter(id=>!liveS.has(id));
       const badP=await clUpsert("players",pP.map(p=>plRow(p,uid)));
-      pP.forEach(p=>{if(!badP.includes(p.id))M.p[p.id]=clHash(p);});
+      pP.forEach(p=>{if(!badP.includes(p.id))M.p[p.id]=clHash(pubP(p));});
       const okPl=new Set(Object.keys(M.p));
       const sendS=pS.filter(s=>okPl.has(s.playerId));
       const badS=await clUpsert("sessions",sendS.map(s=>seRow(s,uid)));
@@ -2820,7 +2826,8 @@ async function onbAfterReg(){if(S.onb==null)return;CL.busy=true;
   if(S.onbSt&&meKnown())S.onbSt=S.onbSt.filter(x=>x!=="me");
   const st=onbSteps(),i=S.onb||0;
   if(i+1>=st.length){S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);}else S.onb=i+1;window.scrollTo(0,0);}
-function clMeFromCloud(){if(meKnown())return;const p=S.players.find(x=>x.isMe&&!x.archived);if(p){lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);}}
+function clMeFromCloud(){const p=S.players.find(x=>x.isMe&&!x.archived);if(!p)return;
+  if(!meKnown()||lsGet("tdp-me","")!==p.id){lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);}}
 function clGoogle(){const back=location.origin+location.pathname;lsSet("tdp-sb-back",S.view);
   if(S.onb!=null)lsSet("tdp-onb-resume",{st:S.onbSt,i:S.onb});
   location.href=SB_URL+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(back);}
