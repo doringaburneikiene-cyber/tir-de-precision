@@ -1,0 +1,25 @@
+# Idėjos ateičiai (aptarta, dar nedaryta)
+
+## Greitas žymėjimas treniruojantis vienam (aptarta 2026-12-10)
+Problema: treniruojantis vienam nepatogu po kiekvieno metimo traukti telefoną.
+
+1. **Greito žymėjimo režimas** (siūlyta daryti pirmiausia)
+   - Keturi dideli mygtukai 5 / 3 / 1 / 0 per visą ekraną, metimai sustoja eilutėje viršuje, „Liko N“.
+   - Detalės (tiesiai / prieš, per trumpai / per toli / kairėn / dešinėn) neprivalomos – paspaudus skrituliuką eilutėje.
+   - Mygtukai „Atšaukti“ ir „Balsu“.
+   - Klausimas: įjungti jungikliu treniruotės metu ar tik „Pratimui“ (pilna serija liktų kaip dabar).
+   - Kompromisas: be detalių Karo gauna mažiau informacijos apie klaidų kryptis.
+   - Maketas buvo parodytas pokalbyje.
+2. **Balsu, keli metimai iš karto**: „penki tiesiai, trys, nulis per trumpai“ → įrašo ir garsiai pakartoja.
+   Android Chrome palaiko lietuvių kalbą (reikia interneto); iPhone – patikrinti. Patikimiau „paspaudi ir kalbi“.
+3. **Balsas per Bluetooth ausinukus**: ausinuko paspaudimas (Media Session „play/pause“) → klauso → patvirtinimas į ausį.
+   Reikia išbandyti su konkrečiais ausinukais; Google Play programėlėje patikimiau.
+4. **Išmanusis laikrodis** (Wear OS / Apple Watch) – 4 mygtukai; didžiausias darbas, vėlesniam laikui.
+
+Siūlyta tvarka: 1 → išbandyti 2–3 Samsung telefone → 4.
+
+## Kita
+- iPhone App Store versijoje išjungti „Shake to Undo“ (applicationSupportsShakeToEdit = false).
+- Jei Karo atsakymai dažnai nutrūksta – perkelti trenerį į Netlify Edge funkciją (be laiko ribos).
+- Google prisijungimas Android programėlėje (deep link) – kartu su Google Play mokėjimais.
+- Google Play Data safety: pažymėti anonimišką statistiką (App interactions, analytics, optional).
