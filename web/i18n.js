@@ -2,6 +2,12 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Ar Karo gali matyti tavo rezultatus?": "Can Karo see your results?",
+  "Kad galėtų patarti, Karo gauna tavo vardą ir treniruočių suvestinę: taškus, klaidų kryptis, tikslus ir užrašus. El. pašto nesiunčiame. Suvestinė perduodama dirbtinio intelekto paslaugai (Anthropic Claude) tik atsakymui sukurti ir nenaudojama jai mokyti.": "To give advice, Karo receives your name and a summary of your training: points, miss directions, goals and notes. Your e-mail is never sent. The summary goes to an AI service (Anthropic Claude) only to create the answer and is not used to train it.",
+  "Sutinku – Karo gali matyti mano rezultatus": "I agree – Karo can see my results",
+  "Tik pokalbis, be mano rezultatų": "Chat only, without my results",
+  "Pasirinkimą galėsi pakeisti trenerio meniu (⋮).": "You can change this in the coach menu (⋮).",
+  "Treniruotės peržiūrai Karo turi matyti tavo rezultatus – tai galite leisti trenerio meniu.": "To review the session Karo needs to see your results – you can allow it in the coach menu.",
   "Treniruojate pasirinktą rungtį ir atstumus": "Train the workshop and distances you choose",
   "Tęsti atsakymą": "Continue the answer",
   "Tęsk, kur nutrūko.": "Please continue where you stopped.",
@@ -1146,6 +1152,12 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Ar Karo gali matyti tavo rezultatus?": "Karo peut-il voir tes résultats ?",
+  "Kad galėtų patarti, Karo gauna tavo vardą ir treniruočių suvestinę: taškus, klaidų kryptis, tikslus ir užrašus. El. pašto nesiunčiame. Suvestinė perduodama dirbtinio intelekto paslaugai (Anthropic Claude) tik atsakymui sukurti ir nenaudojama jai mokyti.": "Pour te conseiller, Karo reçoit ton prénom et un résumé de tes entraînements : points, directions des erreurs, objectifs et notes. Ton e-mail n'est jamais envoyé. Le résumé est transmis à un service d'IA (Anthropic Claude) uniquement pour créer la réponse et n'est pas utilisé pour l'entraîner.",
+  "Sutinku – Karo gali matyti mano rezultatus": "J'accepte – Karo peut voir mes résultats",
+  "Tik pokalbis, be mano rezultatų": "Discussion seulement, sans mes résultats",
+  "Pasirinkimą galėsi pakeisti trenerio meniu (⋮).": "Tu peux changer ce choix dans le menu du coach (⋮).",
+  "Treniruotės peržiūrai Karo turi matyti tavo rezultatus – tai galite leisti trenerio meniu.": "Pour analyser la séance, Karo doit voir tes résultats – autorise-le dans le menu du coach.",
   "Treniruojate pasirinktą rungtį ir atstumus": "Entraînez l'atelier et les distances de votre choix",
   "Tęsti atsakymą": "Continuer la réponse",
   "Tęsk, kur nutrūko.": "Continue là où tu t'es arrêté.",

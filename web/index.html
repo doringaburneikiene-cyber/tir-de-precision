@@ -146,6 +146,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .bigb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:16px 18px;min-height:72px;text-align:left;border-radius:16px}
 .bigb b{font-size:19px;font-weight:800}.bigb span{font-size:13px;font-weight:500;opacity:.85}
 .bigb.acc{background:var(--accent);color:#0B2B2A;border-color:var(--accent)}
+.cp-consent{border:2px solid var(--accent);border-radius:14px;padding:12px 14px;margin:6px 0;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
 .cp-save{margin-top:8px;display:flex;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .keep-card{border:2px solid var(--accent)}
@@ -2248,6 +2249,11 @@ function renderCoach(){
   const p=coachPlayer();const busy=p&&S.coachBusy===p.id;const chat=p?chatOf(p.id):[];
   if(activePlayers().length>1&&!lsGet("tdp-me-set",false)){root.innerHTML=`<div class="cp-back" data-act="co-close"></div><section class="cp" role="dialog" aria-modal="true" aria-label="${t("Virtualus treneris")}"><header class="cp-h"><span class="cp-av">${COACH_AV}</span><div class="cp-t"><b>Karo</b><span>${t("DI treneris")}</span></div><button class="cp-ib" data-act="co-close" aria-label="${t("Uždaryti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header><div class="cp-body">${meAsk()}</div></section>`;return;}
   let body=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Labas! Aš Karo, tavo DI treneris. Pažiūriu į tavo statistiką ir užrašus ir padedu suprasti, kas nesiseka ir ką treniruoti. Kuo galiu padėti?")}<p class="cp-note">${t("Atsakymus kuria dirbtinis intelektas – vertink juos kritiškai. Tavo metimų jis nemato.")}</p></div></div>`;
+  const needOk=lsGet("tdp-coach-ok",null)==null;
+  if(needOk)body+=`<div class="cp-consent"><b>${t("Ar Karo gali matyti tavo rezultatus?")}</b>
+    <p class="small">${t("Kad galėtų patarti, Karo gauna tavo vardą ir treniruočių suvestinę: taškus, klaidų kryptis, tikslus ir užrašus. El. pašto nesiunčiame. Suvestinė perduodama dirbtinio intelekto paslaugai (Anthropic Claude) tik atsakymui sukurti ir nenaudojama jai mokyti.")}</p>
+    <div class="stack" style="gap:6px"><button class="btn" data-act="co-ok" data-v="1">${t("Sutinku – Karo gali matyti mano rezultatus")}</button><button class="btn ghost" data-act="co-ok" data-v="0">${t("Tik pokalbis, be mano rezultatų")}</button></div>
+    <p class="small muted">${t("Pasirinkimą galėsi pakeisti trenerio meniu (⋮).")} <a href="privacy.html" target="_blank" rel="noopener">${t("Privatumo politika")}</a></p></div>`;
   if(!p)body+=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Pirmiausia pridėk žaidėją skiltyje „Treniruotė“ – tada galėsiu pažiūrėti į tavo rezultatus.")}</div></div>`;
   body+=chat.map(m=>m.r==="u"?`<div class="cm me"><div class="msg me">${esc(m.c).replace(/\n/g,"<br>")}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${fmtCoach(m.c+(m.cut?" …":""))}${m.cut&&m===chat[chat.length-1]&&!busy?`<button class="btn sm ghost cp-save" data-act="co-cont">${t("Tęsti atsakymą")}</button>`:""}${coachNotes(m.c).map((n,j)=>{const done=(m.ns||[]).includes(j);return `<button class="btn sm ${done?"ghost":""} cp-save" data-act="co-note" data-v="${chat.indexOf(m)}|${j}" ${done?"disabled":""}>${done?"✓ "+t("Įrašyta į užrašus"):"＋ "+t("Įrašyti į užrašus")}</button>`;}).join("")}</div></div>`).join("");
   if(busy)body+=S.coachLive?`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co" id="co-live">${fmtCoach(S.coachLive)}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co typing" id="co-live"><span></span><span></span><span></span><span class="sr">${t("Treneris rašo…")}</span></div></div>`;
@@ -2259,7 +2265,7 @@ function renderCoach(){
     if(lf.n>0&&lf.n<=10)body+=`<p class="cp-note cp-left">${t("Šį mėnesį liko {n} klausimų iš {l}.",{n:lf.n,l:lf.l})}</p>`;
     else if(lf.n>0&&lf.l-lf.n>=lf.l/2&&lsGet("tdp-coach-half","")!==lf.m){body+=`<p class="cp-note cp-left">${t("Šį mėnesį jau išnaudojote pusę klausimų limito ({u} iš {l}). Limitas atsinaujins kito mėnesio 1 d.",{u:lf.l-lf.n,l:lf.l})}</p>`;S.halfShown=lf.m;}
     else if(lf.n===0)body+=`<p class="cp-note cp-left">${t("Šio mėnesio klausimų limitas išnaudotas. Jis atsinaujins kito mėnesio 1 d.")}</p>`;}
-  if(p&&!busy)body+=`<div class="chips cp-quick">${(chat.length?COACH_PROMPTS.slice(0,3):COACH_PROMPTS).map((q,i)=>`<button class="chip" data-act="co-quick" data-v="${i}">${esc(t(q))}</button>`).join("")}</div>`;
+  if(p&&!busy&&!needOk)body+=`<div class="chips cp-quick">${(chat.length?COACH_PROMPTS.slice(0,3):COACH_PROMPTS).map((q,i)=>`<button class="chip" data-act="co-quick" data-v="${i}">${esc(t(q))}</button>`).join("")}</div>`;
   const pl=activePlayers();
   const menu=S.coachMenu?`<div class="cp-menu" role="menu">
      ${S.coachConfirmClear?`<div class="stack"><span class="small">${t("Ištrinti visą pokalbį su treneriu?")}</span><div class="row"><button class="btn warn sm" data-act="co-clear-yes">${t("Taip, ištrinti")}</button><button class="btn ghost sm" data-act="co-clear-no">${t("Ne")}</button></div></div>`:`<button class="cp-mi" role="menuitem" data-act="co-clear" ${chat.length?"":"disabled"}>${t("Išvalyti pokalbį")}</button>`}
@@ -2271,7 +2277,7 @@ function renderCoach(){
       <button class="cp-ib" data-act="co-close" aria-label="${t("Uždaryti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header>
     ${menu}
     <div class="cp-body" id="cp-body" aria-live="polite">${body}</div>
-    <div class="cp-f"><label class="sr" for="co-in">${t("Jūsų klausimas")}</label><textarea id="co-in" rows="1" maxlength="1200" placeholder="${t("Parašyk klausimą…")}" ${p?"":"disabled"}>${esc(S.coachDraft||"")}</textarea>
+    <div class="cp-f"><label class="sr" for="co-in">${t("Jūsų klausimas")}</label><textarea id="co-in" rows="1" maxlength="1200" placeholder="${t("Parašyk klausimą…")}" ${p&&!needOk?"":"disabled"}>${esc(S.coachDraft||"")}</textarea>
       <button class="cp-send" data-act="co-send" aria-label="${t("Siųsti")}" ${busy||!p?"disabled":""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></button></div>
   </section>`;
   const bd=$("#cp-body");if(bd)bd.scrollTop=bd.scrollHeight;
@@ -2298,6 +2304,8 @@ function distCmp(s,prev){if(!prev)return "";const L=[];
     L.push(`${d} m: hit rate ${A.hit}% (was ${B.hit}%), carreaux ${A.car}/${A.n} (was ${B.car}/${B.n}), direct au fer ${A.fer} (was ${B.fer}), devant ${A.dev} (was ${B.dev}), short misses ${A.sh} (was ${B.sh}), long misses ${A.lo} (was ${B.lo}), side misses ${A.lr} (was ${B.lr})`);});
   return L.length?"DISTANCE BY DISTANCE vs previous session:\n"+L.join("\n")+"\n\n":"";}
 function coachReview(s){
+  if(lsGet("tdp-coach-ok",null)==null){S.pendingReview=s.id;S.coachOpen=true;renderCoach();return;} /* pirmiausia – sutikimas */
+  if(!lsGet("tdp-coach-ctx",true)){toast(t("Treniruotės peržiūrai Karo turi matyti tavo rezultatus – tai galite leisti trenerio meniu."));return;}
   const p=S.players.find(x=>x.id===s.playerId);if(!p)return;
   const as=new Set(s.shots.map(x=>x.a));
   const prev=S.sessions.filter(x=>x.id!==s.id&&x.playerId===s.playerId&&x.mode===s.mode&&x.shots&&x.shots.length>=5&&(x.createdAt||0)<(s.createdAt||Date.now())&&x.shots.some(y=>as.has(y.a))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
@@ -3192,7 +3200,7 @@ document.addEventListener("click",e=>{
     case"co-open":S.coachOpen=true;S.coachUnread=false;S.coachMenu=false;renderCoach();break;
     case"co-close":keepCoachDraft();if(S.halfShown){lsSet("tdp-coach-half",S.halfShown);S.halfShown=null;}S.coachOpen=false;S.coachMenu=false;S.coachConfirmClear=false;renderCoach();break;
     case"co-menu":S.coachMenu=!S.coachMenu;S.coachConfirmClear=false;renderCoach();break;
-    case"co-ctx":lsSet("tdp-coach-ctx",!lsGet("tdp-coach-ctx",true));renderCoach();break;
+    case"co-ctx":lsSet("tdp-coach-ctx",!lsGet("tdp-coach-ctx",true));lsSet("tdp-coach-ok",lsGet("tdp-coach-ctx",true)?1:0);renderCoach();break;
     case"co-showcode":S.coachNeedCode=true;S.coachMenu=false;renderCoach();break;
     case"co-p":keepCoachDraft();S.coachP=v;S.coachErr="";renderCoach();break;
     case"ask-coach":S.coachOpen=true;S.coachMenu=false;if(v)S.coachP=v;S.coachDraft=t("Paaiškink mano pastebėjimus ir ką man treniruoti pirmiausia.");renderCoach();break;
@@ -3239,6 +3247,8 @@ document.addEventListener("click",e=>{
     case"st-info":{const el=$("#st");toast(el?el.getAttribute("aria-label"):"");break;}
     case"sa-skip":lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));if(S.linkF&&S.linkF.pid===v)S.linkF=null;render();break;
     case"sa-never":{const p=S.players.find(x=>x.id===v);if(p){p.noAsk=true;savePlayer(p);}lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));render();break;}
+    case"co-ok":{const yes=v==="1";lsSet("tdp-coach-ok",yes?1:0);lsSet("tdp-coach-ctx",yes);renderCoach();
+      const rid=S.pendingReview;S.pendingReview=null;if(rid&&yes){const ss=S.sessions.find(x=>x.id===rid);if(ss)coachReview(ss);}break;}
     case"co-cont":coachSend(t("Tęsk, kur nutrūko."));break;
     case"co-note":{const p=coachPlayer();if(!p)break;const [mi,j]=v.split("|").map(Number);const c=chatOf(p.id);const m=c[mi];if(!m)break;const txt=coachNotes(m.c)[j];if(!txt)break;
       if(addNote(p.id,txt,true)){m.ns=(m.ns||[]).concat(j);saveChat(p.id,c);toast(t("Įrašyta į užrašus"));}renderCoach();break;}
