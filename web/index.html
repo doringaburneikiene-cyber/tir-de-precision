@@ -137,6 +137,7 @@ button.status{position:relative;border:0;background:none;padding:4px 2px;margin:
 .cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
 .plrow2{padding:10px 0;border-top:1px solid var(--line)}.plrow2:first-of-type{border-top:0}.chip.addp{border-style:dashed}
 .blk-left{font-size:15px;font-weight:700}.blk-left b{font-size:34px;line-height:1;margin-left:4px;color:var(--accent);font-family:var(--f-num,inherit)}
+.fab-dot::after{content:"";position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#E5484D;border:2px solid var(--surface)}
 .cp-save{margin-top:8px;display:flex;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .keep-card{border:2px solid var(--accent)}
@@ -1031,7 +1032,7 @@ function viewNew(){
     ${isDemo()?`<div class="banner"><span>${t("Skiltyse „Statistika“ ir „Istorija“ kol kas rodomi <b>pavyzdiniai duomenys</b>, kad matytumėte, kaip atrodys analizė. Pridėjus pirmą žaidėją jie dings.")}</span></div>`:""}
     ${langCard()}`;
   }
-  const nf=S.nf;const meP=mePlayer();
+  const nf=S.nf;const meP=mePlayer();if(nf.coach==null)nf.coach=lsGet("tdp-nf-coach",false);
   if(meP)pl.sort((a,b)=>(b.id===meP.id)-(a.id===meP.id)); /* savininkas – pirmas ir pažymėtas pagal nutylėjimą */
   if(!nf.pids){const last=lsGet("tdp-lastps",[]);nf.pids=last.filter(id=>pl.some(p=>p.id===id));if(!nf.pids.length)nf.pids=[pl[0].id];}
   nf.pids=nf.pids.filter(id=>pl.some(p=>p.id===id));
@@ -1052,6 +1053,7 @@ function viewNew(){
    ${nf.mode==="drill"?`<div class="field"><span class="label">${t("Metimų kiekvienu atstumu")}</span><div class="chips">${[5,10,15,20].map(n=>chip("nf-blk",n,String(n),nf.blk===n)).join("")}${chip("nf-blk",0,t("Rankiniu būdu"),!nf.blk)}</div>
      <p class="small muted">${nf.blk?(multi?t("Kiekvienas meta po {n} kartų iš to paties atstumo, tada atstumas pasikeičia: 6 → 7 → 8 → 9 m.",{n:nf.blk}):t("Po {n} metimų atstumas pasikeis automatiškai: 6 → 7 → 8 → 9 m.",{n:nf.blk})):t("Atstumą keisite patys eigoje.")}</p></div>`:""}
    ${multi?`<div class="field"><span class="label">${t("Kada keičiatės?")}</span><div class="chips">${rotChips(nf.mode,nf.mode==="drill"?nf.blk:0)}</div></div>`:""}
+   ${nf.pids&&nf.pids.some(isMe)?`<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("nf-coach","1",t("Su treneriu"),!!nf.coach)}${chip("nf-coach","0",t("Be trenerio"),!nf.coach)}</div><p class="small muted">${nf.coach?t("Baigus treniruotę treneris Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir pasakys, ką treniruoti toliau."):t("Pasirinkus „Su treneriu“, baigus treniruotę Karo ją peržiūrės ir pakomentuos.")}</p></div>`:""}
    <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("nf-kind","train",t("Treniruotė"),nf.kind==="train")}${chip("nf-kind","comp",t("Varžybos"),nf.kind==="comp")}</div></div>
    ${nf.mode==="full"?`<div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("nf-timed","1",t("15 min žaidėjui"),nfTimed())}${chip("nf-timed","0",t("Be laikmačio"),!nfTimed())}</div><p class="small muted">${t("Kiekvienam žaidėjui – 15 minučių 20 metimų serijai, kaip varžybose: dviem žaidėjams bendras laikas 30 min., trims – 45 min. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.")}</p></div>`:""}
    <div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date)}"></div>
@@ -1266,6 +1268,7 @@ function startSession(){
   lsSet("tdp-lastps",nf.pids);
   const base={date:nf.date||today(),kind:nf.kind,mode:nf.mode,note:nf.note.trim(),timed:nfTimed()};
   const made=nf.pids.map(pid=>newSessionFor(pid,base));
+  if(nf.coach)made.forEach(x=>{if(isMe(x.playerId))x.coachRev=true;});lsSet("tdp-nf-coach",!!nf.coach);
   made.forEach(x=>{S.sessions.push(x);persistSession(x);});
   S.group.ids=made.map(x=>x.id);S.group.blk=nf.mode==="drill"?(nf.blk||0):0;S.group.blkStart=Date.now();S.group.lineDone=[];saveGroup();S.curs={};
   setActive(made[0].id);S.cur=nf.preCur||{a:1,d:6};nf.preCur=null;S.editing=false;nf.note="";S.qn=null;
@@ -1375,6 +1378,7 @@ function endSession(){
   setActive(null);S.view=focus?"stats":"rec";lsSet("tdp-view",S.view);
   if(focus){S.f.player=g.filter(s=>s.shots.length).length>1?"":focus.playerId;lsSet("tdp-f",S.f);}
   const doneIds=g.filter(x=>x.shots.length&&isMe(x.playerId)).map(x=>x.id);
+  {const rv=g.find(x=>x.coachRev&&isMe(x.playerId)&&x.shots.length>=5);if(rv&&!isFree())setTimeout(()=>coachReview(rv),300);}
   if(doneIds.length&&!lsGet("tdp-reflect-off",false)){S.reflectBack="stats";openReflect(doneIds);}
   render();window.scrollTo(0,0);
 }
@@ -2177,7 +2181,7 @@ function renderCoach(){
   keepCoachDraft();
   const hideFab=S.store==="pending";
   document.body.classList.toggle("cp-lock",!!S.coachOpen);
-  if(!S.coachOpen){root.innerHTML=hideFab?"":`<button class="fab" data-act="co-open" aria-label="${t("Virtualus treneris")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg></button>`;return;}
+  if(!S.coachOpen){root.innerHTML=hideFab?"":`<button class="fab ${S.coachUnread||S.coachBusy?"fab-dot":""}" data-act="co-open" aria-label="${t("Virtualus treneris")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg></button>`;return;}
   const p=coachPlayer();const busy=p&&S.coachBusy===p.id;const chat=p?chatOf(p.id):[];
   if(activePlayers().length>1&&!lsGet("tdp-me-set",false)){root.innerHTML=`<div class="cp-back" data-act="co-close"></div><section class="cp" role="dialog" aria-modal="true" aria-label="${t("Virtualus treneris")}"><header class="cp-h"><span class="cp-av">${COACH_AV}</span><div class="cp-t"><b>Karo</b><span>${t("DI treneris")}</span></div><button class="cp-ib" data-act="co-close" aria-label="${t("Uždaryti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header><div class="cp-body">${meAsk()}</div></section>`;return;}
   let body=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Labas! Aš Karo, tavo DI treneris. Pažiūriu į tavo statistiką ir užrašus ir padedu suprasti, kas nesiseka ir ką treniruoti. Kuo galiu padėti?")}<p class="cp-note">${t("Atsakymus kuria dirbtinis intelektas – vertink juos kritiškai. Tavo metimų jis nemato.")}</p></div></div>`;
@@ -2205,7 +2209,29 @@ function renderCoach(){
   </section>`;
   const bd=$("#cp-body");if(bd)bd.scrollTop=bd.scrollHeight;
 }
-async function coachSend(text){
+/* treniruotės peržiūra: šios treniruotės skaičiai + ankstesnė panaši treniruotė */
+function sessDigest(s){
+  const sh=s.shots.slice().sort((a,b)=>(a.t||0)-(b.t||0));const L=[];
+  const line=(lab,x)=>{if(!x.length)return null;const hit=x.filter(y=>y.p>0),car=x.filter(y=>y.p===5),fer=hit.filter(y=>y.c==="F").length,dev=hit.filter(y=>y.c==="B").length;
+    const ms=x.filter(y=>y.p===0),sh2=ms.filter(y=>["S","SW","SE","XS"].includes(y.m)).length,lo=ms.filter(y=>["N","NW","NE","XL"].includes(y.m)).length,le=ms.filter(y=>["W","NW","SW"].includes(y.m)).length,ri=ms.filter(y=>["E","NE","SE"].includes(y.m)).length;
+    return `${lab}: ${x.length} throws, ${fmt1(avg(x.map(y=>y.p))*20)}/100, hits ${hit.length}/${x.length}, carreaux ${car.length}${fer||dev?`, direct (au fer) ${fer}, in front (devant) ${dev}`:""}${ms.length?`; misses short ${sh2}, long ${lo}, left ${le}, right ${ri}${ms.filter(y=>y.m==="XS").length?`, fell short of the circle ${ms.filter(y=>y.m==="XS").length}`:""}${ms.filter(y=>y.m==="XL").length?`, over the circle ${ms.filter(y=>y.m==="XL").length}`:""}`:""}`;};
+  const as=[...new Set(sh.map(x=>x.a))].sort();
+  L.push(line("Whole session",sh));
+  DIST.forEach(d=>{const r=line(`${d} m`,sh.filter(x=>x.d===d));if(r)L.push(r);});
+  if(as.length>1)as.forEach(a=>{const r=line(`Workshop ${a}`,sh.filter(x=>x.a===a));if(r)L.push(r);});
+  else L.push(`Workshop: ${as[0]}.`);
+  DIST.forEach(d=>{const x=sh.filter(y=>y.d===d);if(x.length>=4){const h=Math.floor(x.length/2);L.push(`${d} m first half ${fmt1(avg(x.slice(0,h).map(y=>y.p))*20)}/100 → second half ${fmt1(avg(x.slice(h).map(y=>y.p))*20)}/100`);}});
+  if(s.mode==="full")L.push("Full series totals: "+seriesTotals(s).map(x=>`${x.sum}/100 (${x.n} throws)`).join(", "));
+  return L.join("\n");}
+function coachReview(s){
+  const p=S.players.find(x=>x.id===s.playerId);if(!p)return;
+  const as=new Set(s.shots.map(x=>x.a));
+  const prev=S.sessions.filter(x=>x.id!==s.id&&x.playerId===s.playerId&&x.mode===s.mode&&x.shots&&x.shots.length>=5&&(x.createdAt||0)<(s.createdAt||Date.now())&&x.shots.some(y=>as.has(y.a))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+  const ctx=`SESSION REVIEW REQUEST. The player just finished this ${s.kind==="comp"?"competition":"training"} session (${s.date}, ${s.mode==="full"?"full series 5×4":"single-workshop drill"}${s.note?`, player's note: "${s.note}"`:""}):\n${sessDigest(s)}\n\n`+
+    (prev?`PREVIOUS COMPARABLE SESSION (${prev.date}):\n${sessDigest(prev)}\n\n`:"No previous comparable session.\n\n")+
+    `HOW TO REVIEW: start with sincere, specific praise from these numbers – look for positives even where the percentage is low (e.g. carreaux or direct hits at 9 m). Then compare with the previous comparable session with concrete numbers (what improved, what dropped). Then give 1–2 concrete things to work on next time, with a short drill. 150–250 words. If something is worth keeping, add one note suggestion line.`;
+  coachSend(t("Peržiūrėk mano treniruotę ({d}) ir pakomentuok.",{d:dateLt(s.date)}),ctx);}
+async function coachSend(text,extra){
   keepCoachDraft();const p=coachPlayer();if(!p)return;text=String(text||"").trim();if(!text||S.coachBusy)return;
   const ciEl=$("#co-in");if(ciEl)ciEl.value="";
   const ctxOn=$("#co-ctx")?$("#co-ctx").checked:lsGet("tdp-coach-ctx",true);lsSet("tdp-coach-ctx",ctxOn);
@@ -2216,9 +2242,9 @@ async function coachSend(text){
   let errMsg="";
   try{
     if(!navigator.onLine)throw{k:"offline"};
-    const r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:ctxOn?buildCoachContext(p):"",messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))})});
+    const r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))})});
     let d={};try{d=await r.json();}catch(e){}
-    if(r.ok&&d.text){const c2=chatOf(p.id);c2.push({r:"a",c:d.text,t:Date.now()});saveChat(p.id,c2);S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
+    if(r.ok&&d.text){const c2=chatOf(p.id);c2.push({r:"a",c:d.text,t:Date.now()});saveChat(p.id,c2);if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
     else throw{k:(d&&d.error)||(r.status===404?"not_configured":"upstream"),det:(d&&d.detail)||(d&&d.error?"":"HTTP "+r.status)};
   }catch(e){
@@ -3068,7 +3094,7 @@ document.addEventListener("click",e=>{
     case"co-clear-no":S.coachConfirmClear=false;renderCoach();break;
     case"co-clear-yes":{const p=coachPlayer();if(p)saveChat(p.id,[]);S.coachConfirmClear=false;S.coachMenu=false;S.coachErr="";renderCoach();break;}
     case"co-code":{const ci=$("#co-code");lsSet("tdp-coach-code",ci?ci.value.trim():"");S.coachNeedCode=false;S.coachErr="";renderCoach();break;}
-    case"co-open":S.coachOpen=true;S.coachMenu=false;renderCoach();break;
+    case"co-open":S.coachOpen=true;S.coachUnread=false;S.coachMenu=false;renderCoach();break;
     case"co-close":keepCoachDraft();S.coachOpen=false;S.coachMenu=false;S.coachConfirmClear=false;renderCoach();break;
     case"co-menu":S.coachMenu=!S.coachMenu;S.coachConfirmClear=false;renderCoach();break;
     case"co-ctx":lsSet("tdp-coach-ctx",!lsGet("tdp-coach-ctx",true));renderCoach();break;
@@ -3105,6 +3131,7 @@ document.addEventListener("click",e=>{
     case"sa-never":{const p=S.players.find(x=>x.id===v);if(p){p.noAsk=true;savePlayer(p);}lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));render();break;}
     case"co-note":{const p=coachPlayer();if(!p)break;const [mi,j]=v.split("|").map(Number);const c=chatOf(p.id);const m=c[mi];if(!m)break;const txt=coachNotes(m.c)[j];if(!txt)break;
       if(addNote(p.id,txt,true)){m.ns=(m.ns||[]).concat(j);saveChat(p.id,c);toast(t("Įrašyta į užrašus"));}renderCoach();break;}
+    case"nf-coach":S.nf.coach=v==="1";render();break;
     case"pl-more":S.plMore=S.plMore===v?null:v;render();break;
     case"np-open":S.npOpen=S.npOpen===v?null:v;if(S.linkF&&S.linkF.pid==="")S.linkF=null;render();if(S.npOpen)setTimeout(()=>{const e=$("#"+v);if(e)e.focus();},30);break;
     case"sw-add":S.adding=!S.adding;render();break;

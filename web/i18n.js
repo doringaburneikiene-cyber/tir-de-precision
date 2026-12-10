@@ -2,6 +2,13 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Karo peržiūrėjo treniruotę": "Karo reviewed your session",
+  "Su treneriu": "With coach",
+  "Be trenerio": "Without coach",
+  "Baigus treniruotę treneris Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir pasakys, ką treniruoti toliau.": "When you finish, coach Karo will review the session: praise what went well, compare with the previous session and suggest what to train next.",
+  "Pasirinkus „Su treneriu“, baigus treniruotę Karo ją peržiūrės ir pakomentuos.": "Choose “With coach” and Karo will review and comment on the session when you finish.",
+  "Treneris Karo peržiūrėjo treniruotę – atsakymas pokalbyje": "Coach Karo reviewed your session – see the chat",
+  "Peržiūrėk mano treniruotę ({d}) ir pakomentuok.": "Please review my session ({d}).",
   "Įrašyta į užrašus": "Saved to notes",
   "Įrašyti į užrašus": "Save to notes",
   "Įrašyta į užrašus – primins kitos treniruotės pradžioje": "Saved to notes – you'll be reminded at the start of the next session",
@@ -1092,6 +1099,13 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Karo peržiūrėjo treniruotę": "Karo a analysé la séance",
+  "Su treneriu": "Avec le coach",
+  "Be trenerio": "Sans coach",
+  "Baigus treniruotę treneris Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir pasakys, ką treniruoti toliau.": "À la fin, le coach Karo analysera la séance : il soulignera ce qui a marché, comparera avec la séance précédente et proposera la suite.",
+  "Pasirinkus „Su treneriu“, baigus treniruotę Karo ją peržiūrės ir pakomentuos.": "Choisissez « Avec le coach » et Karo commentera la séance à la fin.",
+  "Treneris Karo peržiūrėjo treniruotę – atsakymas pokalbyje": "Le coach Karo a analysé la séance – voir la discussion",
+  "Peržiūrėk mano treniruotę ({d}) ir pakomentuok.": "Analyse ma séance ({d}), s'il te plaît.",
   "Įrašyta į užrašus": "Enregistré dans les notes",
   "Įrašyti į užrašus": "Enregistrer dans les notes",
   "Įrašyta į užrašus – primins kitos treniruotės pradžioje": "Enregistré – rappel au début de la prochaine séance",
