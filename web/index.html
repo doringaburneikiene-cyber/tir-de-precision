@@ -1044,7 +1044,8 @@ function viewNew(){
   const dw=new Date().getDay();const wOff=dw===0?0:dw===1?1:-1;let wrB="";
   if(wOff>=0&&lsGet("tdp-wr-seen","")!==weekRange(wOff)[0]){const wp=pl.find(p=>nf.pids.includes(p.id))||pl[0];if(wp&&weekReport(wp.id,wOff).sh.length)wrB=`<div class="banner backup"><span><b>${t("Savaitės ataskaita paruošta")}</b> – ${t("pažiūrėkite, kas pagerėjo ir ką treniruoti toliau.")}</span><div><button class="btn sm" data-act="wr-open" data-v="${wOff}" data-p="${wp.id}">${t("Peržiūrėti")}</button></div></div>`;}
   return `${wrB}${weekCardHtml(nf.pids.length?nf.pids:pl.slice(0,4).map(p=>p.id))}${gl?`<div class="banner"><span class="stack" style="gap:2px">${gl}</span></div>`:""}<div class="card">
-   <h2>${t("Nauja treniruotė")}</h2>
+   <div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0">${t("Nauja treniruotė")}</h2>${S.nfDate?"":`<button class="btn sm ghost" data-act="nf-date-ed" aria-label="${t("Keisti datą")}">${dateLt(nf.date||today())} ✎</button>`}</div>
+   ${S.nfDate?`<div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date||today())}" max="${today()}"></div>`:""}
    <div class="field"><span class="label">${pl.length>1?t("Kas meta? Galima pasirinkti kelis"):t("Kas meta?")}</span>
      <div class="chips">${pl.map(p=>{const i=nf.pids.indexOf(p.id);return chip("nf-player",p.id,(i>=0&&multi?(i+1)+". ":"")+p.name,i>=0);}).join("")}${addChip("nf-newpl")}</div>
      ${newPlayerRow("nf-newpl")}
@@ -1058,7 +1059,6 @@ function viewNew(){
      ${tasks?`<div class="tasks"><span class="label">${t("Karo pratimai ({d})",{d:dateLt(tasks.date)})}</span><ul>${tasks.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${nf.coach?`<p class="small muted">${t("Po treniruotės Karo įvertins, kaip sekėsi juos atlikti, ir duos naujus.")}</p>`:""}</div>`:""}</div>`:""}
    <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("nf-kind","train",t("Treniruotė"),nf.kind==="train")}${chip("nf-kind","comp",t("Varžybos"),nf.kind==="comp")}</div></div>
    ${nf.mode==="full"?`<div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("nf-timed","1",t("15 min žaidėjui"),nfTimed())}${chip("nf-timed","0",t("Be laikmačio"),!nfTimed())}</div><p class="small muted">${t("Kiekvienam žaidėjui – 15 minučių 20 metimų serijai, kaip varžybose: dviem žaidėjams bendras laikas 30 min., trims – 45 min. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.")}</p></div>`:""}
-   <div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date)}"></div>
    <div class="field"><label class="label" for="nf-note">${t("Pastaba (nebūtina)")}</label><textarea id="nf-note" placeholder="${t("pvz. nauji rutuliai, po darbo, pavargęs")}">${esc(nf.note)}</textarea></div>
    <button class="btn block" data-act="start" ${nf.pids.length?"":"disabled"}>${nf.pids.length>1?t("Pradėti ({n} žaidėjai)",{n:nf.pids.length}):t("Pradėti")}</button>
   </div>
@@ -1265,7 +1265,7 @@ function newSessionFor(pid,base){
 }
 function startSession(){
   const nf=S.nf;const note=$("#nf-note");const dt=$("#nf-date");
-  if(note)nf.note=note.value;if(dt&&dt.value)nf.date=dt.value;
+  if(note)nf.note=note.value;if(dt&&dt.value)nf.date=dt.value;S.nfDate=false;
   if(!nf.pids||!nf.pids.length)return;
   lsSet("tdp-lastps",nf.pids);
   const base={date:nf.date||today(),kind:nf.kind,mode:nf.mode,note:nf.note.trim(),timed:nfTimed()};
@@ -3141,6 +3141,7 @@ document.addEventListener("click",e=>{
     case"sa-never":{const p=S.players.find(x=>x.id===v);if(p){p.noAsk=true;savePlayer(p);}lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));render();break;}
     case"co-note":{const p=coachPlayer();if(!p)break;const [mi,j]=v.split("|").map(Number);const c=chatOf(p.id);const m=c[mi];if(!m)break;const txt=coachNotes(m.c)[j];if(!txt)break;
       if(addNote(p.id,txt,true)){m.ns=(m.ns||[]).concat(j);saveChat(p.id,c);toast(t("Įrašyta į užrašus"));}renderCoach();break;}
+    case"nf-date-ed":S.nfDate=true;render();setTimeout(()=>{const e=$("#nf-date");if(e){e.focus();try{e.showPicker&&e.showPicker();}catch(x){}}},30);break;
     case"nf-coach":S.nf.coach=v==="1";render();break;
     case"pl-more":S.plMore=S.plMore===v?null:v;render();break;
     case"np-open":S.npOpen=S.npOpen===v?null:v;if(S.linkF&&S.linkF.pid==="")S.linkF=null;render();if(S.npOpen)setTimeout(()=>{const e=$("#"+v);if(e)e.focus();},30);break;

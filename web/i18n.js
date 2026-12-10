@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Keisti datą": "Change date",
+  "Šiandien": "Today",
   "Karo pratimai ({d})": "Karo's exercises ({d})",
   "Po treniruotės Karo įvertins, kaip sekėsi juos atlikti, ir duos naujus.": "After the session Karo will assess how they went and give new ones.",
   "Karo peržiūrėjo treniruotę": "Karo reviewed your session",
@@ -1101,6 +1103,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Keisti datą": "Modifier la date",
+  "Šiandien": "Aujourd'hui",
   "Karo pratimai ({d})": "Exercices de Karo ({d})",
   "Po treniruotės Karo įvertins, kaip sekėsi juos atlikti, ir duos naujus.": "Après la séance, Karo évaluera ces exercices et en proposera de nouveaux.",
   "Karo peržiūrėjo treniruotę": "Karo a analysé la séance",
