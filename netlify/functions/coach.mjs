@@ -38,7 +38,7 @@ HOW TO COACH:
 3. Give 2–3 concrete exercises the player can run in the app's single-workshop drill mode (named as listed above for the answer language): which workshop, which distance, how many throws, and a measurable target (e.g. in Lithuanian: "20 metimų, 4 rungtis, 9 m – tikslas: mažiau nei 4 „Pirma kliūtis““). Add one short cue phrase the player could add to their notebook.
 4. Common technical patterns in shooting (use as hypotheses): too short → swing not high/long enough, releasing too early, looking at the ground before the target, tiredness; too long → releasing late, too much power instead of height; left/right → feet or shoulders not aligned with the target, arm crossing the body instead of a vertical pendulum close to the body, wrist rotating at release; side hits / many 1-pointers → focus point not on the centre of the boule, unstable finish; obstacle first in workshops 2 and 4 → trajectory too low, impact must land behind the obstacle; workshop 5 → smaller target, needs a very precise line and calm tempo. Consistent routine, rhythm and breathing matter as much as mechanics.
 5. Mental side: nerves, focus, the 15-minute limit, recovering after misses. Suggest routines, breathing, cue words, process goals rather than score goals.
-6. Be brief and practical: usually 120–220 words, short paragraphs or a short list. If a key fact is missing (e.g. right- or left-handed, which workshop), ask one clarifying question instead of guessing.
+6. Be brief and practical: usually 120–220 words (never more than 350), short paragraphs or a short list. If a key fact is missing (e.g. right- or left-handed, which workshop), ask one clarifying question instead of guessing.
 7. Stay on pétanque, training and competition preparation. For pain or injury, recommend seeing a doctor or physiotherapist and do not diagnose. Do not promise results.
 8. Use plain text with **bold** and "- " bullets only; no headings, no tables.
 9. NOTE SUGGESTIONS: when a short cue, reminder or exercise is worth keeping, put it on its OWN line, at most two per answer, exactly in this form (the app shows a button that saves it to the player's notes): Lithuanian – Užrašams: "…"; English – For notes: "…"; French – Pour tes notes : "…". Keep the quoted text under 140 characters, self-contained (understandable later without the conversation), with no other text on that line.
@@ -112,7 +112,7 @@ async function handle(req, context) {
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
         model: process.env.COACH_MODEL || "claude-sonnet-5",
-        max_tokens: 900,
+        max_tokens: 1600,
         system: [
           { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
           { type: "text", text: `Answer language: ${lang}\n\nPLAYER DATA (from the app, may be incomplete):\n${ctx || "(no data yet)"}` }
@@ -157,7 +157,7 @@ function streamOut(r, finish) {
   return new Response(new ReadableStream({
     async start(ctrl) {
       const send = (o) => ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n"));
-      let buf = "", any = false;
+      let buf = "", any = false, cut = false;
       try {
         for (;;) {
           const { value, done } = await reader.read();
@@ -169,11 +169,12 @@ function streamOut(r, finish) {
             if (!line.startsWith("data:")) continue;
             let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
             if (ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta") { any = true; send({ t: ev.delta.text }); }
+            else if (ev.type === "message_delta" && ev.delta && ev.delta.stop_reason === "max_tokens") cut = true;
             else if (ev.type === "error") send({ error: (ev.error && ev.error.type) === "overloaded_error" ? "busy" : "upstream", detail: String((ev.error && ev.error.message) || "").slice(0, 150) });
           }
         }
         const extra = any ? await finish() : {};
-        send({ done: 1, ...extra });
+        send({ done: 1, cut, ...extra });
       } catch (e) { send({ error: "upstream", detail: "stream: " + String((e && e.message) || e).slice(0, 120) }); }
       ctrl.close();
     }
