@@ -2,6 +2,14 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Netyčia pažymėjote ne tuo atstumu? Paspauskite tašką – galėsite perkelti ar ištrinti.": "Recorded at the wrong distance? Tap a dot to move or delete it.",
+  "Šiuo atstumu ({d} m) dar liko metimų: {n}. Tikrai pereiti į {to} m?": "{n} throws left at this distance ({d} m). Switch to {to} m anyway?",
+  "Taip, pereiti": "Yes, switch",
+  "Ne, likti {d} m": "No, stay at {d} m",
+  "Metimas: {p} taškai – taisyti": "Throw: {p} points – edit",
+  "Pažymėtas metimas: {p} t., {d} m. Perkelti į kitą atstumą arba ištrinti:": "Selected throw: {p} pts, {d} m. Move to another distance or delete:",
+  "Metimas perkeltas į {d} m": "Throw moved to {d} m",
+  "Metimas ištrintas": "Throw deleted",
   "Dabar po {n} metimų kiekvienu atstumu": "Now {n} throws at each distance",
   "Atstumą keisite patys": "You'll change the distance yourself",
   "Ratas baigtas – vėl nuo {d} m. Metimų skaičių galite pakeisti.": "Round finished – back to {d} m. You can change the number of throws.",
@@ -1106,6 +1114,14 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Netyčia pažymėjote ne tuo atstumu? Paspauskite tašką – galėsite perkelti ar ištrinti.": "Mauvaise distance ? Touchez un point pour le déplacer ou le supprimer.",
+  "Šiuo atstumu ({d} m) dar liko metimų: {n}. Tikrai pereiti į {to} m?": "Il reste {n} tirs à cette distance ({d} m). Passer quand même à {to} m ?",
+  "Taip, pereiti": "Oui, changer",
+  "Ne, likti {d} m": "Non, rester à {d} m",
+  "Metimas: {p} taškai – taisyti": "Tir : {p} points – modifier",
+  "Pažymėtas metimas: {p} t., {d} m. Perkelti į kitą atstumą arba ištrinti:": "Tir sélectionné : {p} pts, {d} m. Déplacer vers une autre distance ou supprimer :",
+  "Metimas perkeltas į {d} m": "Tir déplacé à {d} m",
+  "Metimas ištrintas": "Tir supprimé",
   "Dabar po {n} metimų kiekvienu atstumu": "Maintenant {n} tirs à chaque distance",
   "Atstumą keisite patys": "Vous changerez la distance vous-même",
   "Ratas baigtas – vėl nuo {d} m. Metimų skaičių galite pakeisti.": "Tour terminé – retour à {d} m. Vous pouvez changer le nombre de tirs.",

@@ -139,6 +139,7 @@ button.status{position:relative;border:0;background:none;padding:4px 2px;margin:
 .blk-left{font-size:15px;font-weight:700}.blk-left b{font-size:34px;line-height:1;margin-left:4px;color:var(--accent);font-family:var(--f-num,inherit)}
 .fab-dot::after{content:"";position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#E5484D;border:2px solid var(--surface)}
 .tasks{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:8px}.tasks ul{margin:6px 0 0;padding-left:18px}.tasks li{margin:3px 0}
+.dots .sdot{border:0;cursor:pointer;padding:0}.sdot.sel{outline:3px solid var(--ink);outline-offset:1px}.dotedit{margin-top:8px;display:flex;flex-direction:column;gap:6px}.chip.danger{color:var(--bad)}
 .cp-save{margin-top:8px;display:flex;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .keep-card{border:2px solid var(--accent)}
@@ -1109,7 +1110,10 @@ function viewActive(s){
         <div class="field"><span class="label">${t("Metimų kiekvienu atstumu")}</span><div class="chips">${[5,10,15,20].map(n=>chip("dr-blk",n,String(n),S.group.blk===n)).join("")}${chip("dr-blk",0,t("Rankiniu būdu"),!S.group.blk)}</div></div>
         <div class="meta"><span>${t("{name} šiame pratime",{name:esc(playerName(s.playerId))})}<br><b>${same.length}</b> ${t("metimai")}</span><span>${t("Vid. taškai")}<br><b>${fmt1(avg(same.map(x=>x.p)))}</b></span><span>${t("Pataikymas")}<br><b>${same.length?pct(same.filter(x=>x.p>0).length,same.length)+" %":"—"}</b></span></div>
         ${S.group.blk?`<div class="blk"><span class="blk-left">${t("Liko")} <b class="num">${Math.max(0,S.group.blk-blkCount(s))}</b></span><span>${t("Šiuo atstumu: <b>{c}/{n}</b>",{c:Math.min(blkCount(s),S.group.blk),n:S.group.blk})}</span>${groupSessions().length>1&&S.group.rot!=="line"?`<span class="small muted">${groupSessions().map(x=>esc(playerName(x.playerId))+" "+Math.min(blkCount(x),S.group.blk)).join(" · ")}</span>`:""}<span class="small muted">${DIST.indexOf(S.cur.d)<DIST.length-1?t("Toliau: {d} m",{d:DIST[DIST.indexOf(S.cur.d)+1]}):t("Paskutinis atstumas")}</span></div>`:""}
-        ${same.length?`<div class="dots">${same.slice(-30).map(x=>`<span class="sdot p${x.p}">${x.p}</span>`).join("")}</div>`:""}`;
+        ${S.drConfirm!=null?`<div class="confirm"><span>${t("Šiuo atstumu ({d} m) dar liko metimų: {n}. Tikrai pereiti į {to} m?",{d:S.cur.d,n:Math.max(0,S.group.blk-blkCount(s)),to:S.drConfirm})}</span><div class="row"><button class="btn sm" data-act="dr-d-yes">${t("Taip, pereiti")}</button><button class="btn ghost sm" data-act="dr-d-no">${t("Ne, likti {d} m",{d:S.cur.d})}</button></div></div>`:""}
+        ${same.length?`<div class="dots">${same.slice(-30).map(x=>{const i=s.shots.indexOf(x);return `<button class="sdot p${x.p} ${S.dotEdit===i?"sel":""}" data-act="dot" data-v="${i}" aria-label="${t("Metimas: {p} taškai – taisyti",{p:x.p})}">${x.p}</button>`;}).join("")}</div>
+          ${S.dotEdit!=null&&s.shots[S.dotEdit]&&same.includes(s.shots[S.dotEdit])?`<div class="dotedit"><span class="small">${t("Pažymėtas metimas: {p} t., {d} m. Perkelti į kitą atstumą arba ištrinti:",{p:s.shots[S.dotEdit].p,d:s.shots[S.dotEdit].d})}</span>
+            <div class="chips">${DIST.filter(d=>d!==s.shots[S.dotEdit].d).map(d=>chip("dot-mv",d,"→ "+d+" m",false)).join("")}<button class="chip danger" data-act="dot-del">${t("Ištrinti")}</button><button class="chip" data-act="dot-x">${t("Uždaryti")}</button></div></div>`:`<p class="small muted" style="margin:4px 0 0">${t("Netyčia pažymėjote ne tuo atstumu? Paspauskite tašką – galėsite perkelti ar ištrinti.")}</p>`}`:""}`;
   }
   h+=`</div>`;
   if(s.mode==="full"&&seriesShots(s,k).length>=20&&S.pending==null&&!S.editing){
@@ -3207,7 +3211,14 @@ document.addEventListener("click",e=>{
     case"next":advance();break;
     case"cell":{S.closePop=false;const s=active();S.cur={a:+b.dataset.a,d:+b.dataset.d};S.pending=null;S.editing=s?findShot(s,curSeries(s),S.cur.a,S.cur.d)>=0:false;render();break;}
     case"dr-a":S.cur.a=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;
-    case"dr-d":S.cur.d=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;
+    case"dr-d":{const s=active();if(+v!==S.cur.d&&S.group.blk&&s&&blkCount(s)<S.group.blk){S.drConfirm=+v;render();break;}
+      S.drConfirm=null;S.cur.d=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;}
+    case"dr-d-yes":S.cur.d=S.drConfirm;S.drConfirm=null;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;
+    case"dr-d-no":S.drConfirm=null;render();break;
+    case"dot":S.dotEdit=S.dotEdit===+v?null:+v;render();break;
+    case"dot-x":S.dotEdit=null;render();break;
+    case"dot-mv":{const s=active();const sh=s&&s.shots[S.dotEdit];if(sh){sh.d=+v;persistSession(s);toast(t("Metimas perkeltas į {d} m",{d:+v}));}S.dotEdit=null;render();break;}
+    case"dot-del":{const s=active();if(s&&s.shots[S.dotEdit]){s.shots.splice(S.dotEdit,1);S.pending=null;persistSession(s);toast(t("Metimas ištrintas"));}S.dotEdit=null;render();break;}
     case"undo":undo();break;
     case"end":endSession();break;
     case"series-new":{const g=groupSessions();const cur=active();const list=g.length?g:(cur?[cur]:[]);
