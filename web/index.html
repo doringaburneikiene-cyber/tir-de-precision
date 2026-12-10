@@ -2252,7 +2252,11 @@ function renderCoach(){
   if(S.coachErr)body+=`<div class="cp-err" role="alert">${S.coachErr}</div>`;
   if(S.coachNeedCode)body+=`<div class="cp-code"><label class="label" for="co-code">${t("Prieigos kodas")}</label><p class="small ink2">${t("Treneris kol kas veikia tik su prieigos kodu. Jį gausite iš programėlės savininko.")}</p><div class="row"><input type="text" id="co-code" value="${esc(lsGet("tdp-coach-code",""))}" style="flex:1;min-width:0" autocomplete="off"><button class="btn sm" data-act="co-code">${t("Išsaugoti")}</button></div></div>`;
   const lf=lsGet("tdp-coach-left",null);
-  if(lf&&lf.m===new Date().toISOString().slice(0,7)&&lf.n>0&&lf.n<=20)body+=`<p class="cp-note cp-left">${t("Šį mėnesį liko {n} klausimų iš {l}.",{n:lf.n,l:lf.l})}</p>`;
+  /* limitas rodomas tik kai aktualu: vieną kartą – kai išnaudota pusė, nuolat – kai liko 10 ar mažiau */
+  if(lf&&lf.m===new Date().toISOString().slice(0,7)&&lf.l){
+    if(lf.n>0&&lf.n<=10)body+=`<p class="cp-note cp-left">${t("Šį mėnesį liko {n} klausimų iš {l}.",{n:lf.n,l:lf.l})}</p>`;
+    else if(lf.n>0&&lf.l-lf.n>=lf.l/2&&lsGet("tdp-coach-half","")!==lf.m){body+=`<p class="cp-note cp-left">${t("Šį mėnesį jau išnaudojote pusę klausimų limito ({u} iš {l}). Limitas atsinaujins kito mėnesio 1 d.",{u:lf.l-lf.n,l:lf.l})}</p>`;S.halfShown=lf.m;}
+    else if(lf.n===0)body+=`<p class="cp-note cp-left">${t("Šio mėnesio klausimų limitas išnaudotas. Jis atsinaujins kito mėnesio 1 d.")}</p>`;}
   if(p&&!busy)body+=`<div class="chips cp-quick">${(chat.length?COACH_PROMPTS.slice(0,3):COACH_PROMPTS).map((q,i)=>`<button class="chip" data-act="co-quick" data-v="${i}">${esc(t(q))}</button>`).join("")}</div>`;
   const pl=activePlayers();
   const menu=S.coachMenu?`<div class="cp-menu" role="menu">
@@ -3174,7 +3178,7 @@ document.addEventListener("click",e=>{
     case"co-clear-yes":{const p=coachPlayer();if(p)saveChat(p.id,[]);S.coachConfirmClear=false;S.coachMenu=false;S.coachErr="";renderCoach();break;}
     case"co-code":{const ci=$("#co-code");lsSet("tdp-coach-code",ci?ci.value.trim():"");S.coachNeedCode=false;S.coachErr="";renderCoach();break;}
     case"co-open":S.coachOpen=true;S.coachUnread=false;S.coachMenu=false;renderCoach();break;
-    case"co-close":keepCoachDraft();S.coachOpen=false;S.coachMenu=false;S.coachConfirmClear=false;renderCoach();break;
+    case"co-close":keepCoachDraft();if(S.halfShown){lsSet("tdp-coach-half",S.halfShown);S.halfShown=null;}S.coachOpen=false;S.coachMenu=false;S.coachConfirmClear=false;renderCoach();break;
     case"co-menu":S.coachMenu=!S.coachMenu;S.coachConfirmClear=false;renderCoach();break;
     case"co-ctx":lsSet("tdp-coach-ctx",!lsGet("tdp-coach-ctx",true));renderCoach();break;
     case"co-showcode":S.coachNeedCode=true;S.coachMenu=false;renderCoach();break;

@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Šį mėnesį jau išnaudojote pusę klausimų limito ({u} iš {l}). Limitas atsinaujins kito mėnesio 1 d.": "You've used half of this month's question limit ({u} of {l}). It renews on the 1st of next month.",
+  "Šio mėnesio klausimų limitas išnaudotas. Jis atsinaujins kito mėnesio 1 d.": "This month's question limit is used up. It renews on the 1st of next month.",
   "Užduotis kitai savaitei rasite skiltyje „Treniruotė“.": "You'll find next week's tasks in the “Training” tab.",
   "Šios savaitės užduotys": "This week's tasks",
   "Kita: {n}": "Other: {n}",
@@ -1141,6 +1143,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Šį mėnesį jau išnaudojote pusę klausimų limito ({u} iš {l}). Limitas atsinaujins kito mėnesio 1 d.": "Vous avez utilisé la moitié de la limite de questions du mois ({u} sur {l}). Elle se renouvelle le 1er du mois prochain.",
+  "Šio mėnesio klausimų limitas išnaudotas. Jis atsinaujins kito mėnesio 1 d.": "La limite de questions du mois est atteinte. Elle se renouvelle le 1er du mois prochain.",
   "Užduotis kitai savaitei rasite skiltyje „Treniruotė“.": "Les exercices de la semaine sont dans l'onglet « Entraînement ».",
   "Šios savaitės užduotys": "Exercices de la semaine",
   "Kita: {n}": "Autre : {n}",
