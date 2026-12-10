@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Signalas, kai atlikti visi metimai atstumu": "Signal when all throws at a distance are done",
+  "Įjungtas": "On",
+  "Išjungtas": "Off",
+  "Telefonas suvibruoja ir pyptelėja. iPhone tylos režime garso nebus.": "The phone vibrates and beeps. No sound on iPhone in silent mode.",
   "Nusiųsti rezultatus žaidėjui {n}?": "Send the results to {n}?",
   "Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir kitos treniruotės, kurias pažymėsite, atsiras ir žaidėjo programėlėje.": "If {n} uses the app, enter their e-mail. Once they accept, this and future sessions you record for them will appear in their app.",
   "Siųsti pagal el. paštą": "Send by e-mail",
@@ -1085,6 +1089,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Signalas, kai atlikti visi metimai atstumu": "Signal quand tous les tirs à une distance sont faits",
+  "Įjungtas": "Activé",
+  "Išjungtas": "Désactivé",
+  "Telefonas suvibruoja ir pyptelėja. iPhone tylos režime garso nebus.": "Le téléphone vibre et émet un bip. Pas de son sur iPhone en mode silencieux.",
   "Nusiųsti rezultatus žaidėjui {n}?": "Envoyer les résultats à {n} ?",
   "Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir kitos treniruotės, kurias pažymėsite, atsiras ir žaidėjo programėlėje.": "Si {n} utilise l'application, saisissez son e-mail. Une fois accepté, cette séance et les suivantes que vous enregistrez pour lui apparaîtront dans son application.",
   "Siųsti pagal el. paštą": "Envoyer par e-mail",
