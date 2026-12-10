@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Anonimiška naudojimo statistika": "Anonymous usage statistics",
+  "Nesiųsti": "Don't send",
+  "Padeda mums suprasti, kaip naudojama programėlė (pvz., kiek kartų atidaroma, kokia tema). Siunčiami tik skaičiai – be vardo, el. pašto ar jūsų rezultatų.": "Helps us understand how the app is used (e.g. how often it is opened, which theme). Only counts are sent – no name, e-mail or results.",
   "Ar Karo gali matyti tavo rezultatus?": "Can Karo see your results?",
   "Kad galėtų patarti, Karo gauna tavo vardą ir treniruočių suvestinę: taškus, klaidų kryptis, tikslus ir užrašus. El. pašto nesiunčiame. Suvestinė perduodama dirbtinio intelekto paslaugai (Anthropic Claude) tik atsakymui sukurti ir nenaudojama jai mokyti.": "To give advice, Karo receives your name and a summary of your training: points, miss directions, goals and notes. Your e-mail is never sent. The summary goes to an AI service (Anthropic Claude) only to create the answer and is not used to train it.",
   "Sutinku – Karo gali matyti mano rezultatus": "I agree – Karo can see my results",
@@ -1152,6 +1155,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Anonimiška naudojimo statistika": "Statistiques d'utilisation anonymes",
+  "Nesiųsti": "Ne pas envoyer",
+  "Padeda mums suprasti, kaip naudojama programėlė (pvz., kiek kartų atidaroma, kokia tema). Siunčiami tik skaičiai – be vardo, el. pašto ar jūsų rezultatų.": "Nous aide à comprendre l'usage de l'application (p. ex. fréquence d'ouverture, thème). Seuls des chiffres sont envoyés – ni nom, ni e-mail, ni résultats.",
   "Ar Karo gali matyti tavo rezultatus?": "Karo peut-il voir tes résultats ?",
   "Kad galėtų patarti, Karo gauna tavo vardą ir treniruočių suvestinę: taškus, klaidų kryptis, tikslus ir užrašus. El. pašto nesiunčiame. Suvestinė perduodama dirbtinio intelekto paslaugai (Anthropic Claude) tik atsakymui sukurti ir nenaudojama jai mokyti.": "Pour te conseiller, Karo reçoit ton prénom et un résumé de tes entraînements : points, directions des erreurs, objectifs et notes. Ton e-mail n'est jamais envoyé. Le résumé est transmis à un service d'IA (Anthropic Claude) uniquement pour créer la réponse et n'est pas utilisé pour l'entraîner.",
   "Sutinku – Karo gali matyti mano rezultatus": "J'accepte – Karo peut voir mes résultats",

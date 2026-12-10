@@ -31,6 +31,8 @@ td input{min-height:34px;padding:5px 7px}
 .lic{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid #E3E7EA}
 .lic .acts{display:flex;gap:6px;flex-wrap:wrap}
 [hidden]{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}.kpis div{border:1px solid #ddd;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column}.kpis b{font-size:22px}.kpis span{font-size:12px;color:#666}
+#stats table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:8px}#stats td,#stats th{padding:4px 6px;border-bottom:1px solid #eee;text-align:left}#stats h3{margin:14px 0 4px;font-size:15px}#stats table{table-layout:fixed}#stats tbody td:first-child{width:55%}
 </style>
 </head>
 <body>
@@ -85,6 +87,11 @@ td input{min-height:34px;padding:5px 7px}
       <button id="save">Išsaugoti nustatymus</button>
       <p class="muted" id="saved"></p>
     </section>
+    <section class="card">
+      <div class="row" style="align-items:center"><h2 style="flex:3">Naudojimo statistika</h2><select id="stDays" style="flex:1"><option value="7">7 d.</option><option value="30" selected>30 d.</option><option value="90">90 d.</option><option value="365">Metai</option></select></div>
+      <p class="muted">Anonimiška: tik dienos skaičiai. „Atidarymai“ – kiek telefonų tą dieną atidarė programėlę (vienas telefonas skaičiuojamas kartą per dieną).</p>
+      <div id="stats"><p class="muted">Kraunama…</p></div>
+    </section>
     <button class="ghost" id="out" style="align-self:flex-start">Atsijungti</button>
   </div>
 </main>
@@ -100,7 +107,7 @@ async function load(){
     $("#app").hidden=true;$("#login").hidden=false;
     const m={auth:"Neteisingas slaptažodis.",no_admin_password:"Netlify nenustatytas ADMIN_PASSWORD (bent 6 simboliai)."}[e.code]||("Klaida: "+e.message);
     if(PW){$("#lerr").textContent=m;$("#lerr").hidden=false;}return;}
-  sessionStorage.setItem("tdp-admin",PW);$("#login").hidden=true;$("#app").hidden=false;render();
+  sessionStorage.setItem("tdp-admin",PW);$("#login").hidden=true;$("#app").hidden=false;render();loadStats();
 }
 function render(){
   const s=ST.settings;
@@ -142,6 +149,29 @@ $("#lics").onclick=async e=>{const b=e.target.closest("button");if(!b)return;try
   renderLics();}catch(er){alert("Nepavyko: "+er.message);}};
 $("#lics").onchange=async e=>{const s=e.target.closest("[data-plan]");if(!s)return;try{const l=ST.licenses.find(x=>x.key===s.dataset.plan);const d=await api("admin/lic",{key:l.key,plan:s.value});Object.assign(l,d.license);renderLics();}catch(er){alert("Nepavyko: "+er.message);}};
 $("#whurl").textContent=location.origin+"/api/lic/webhook";
+async function loadStats(){const el=$("#stats");try{
+  const r=await fetch("/api/stats?days="+$("#stDays").value,{headers:{"x-admin":PW}});if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();
+  const days=d.days||[];if(!days.length){el.innerHTML='<p class="muted">Duomenų dar nėra. Jie atsiras, kai žmonės atidarys naują programėlės versiją.</p>';return;}
+  const tot={};days.forEach(x=>Object.entries(x.counts).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));
+  const g=k=>tot[k]||0,pct=(a,b)=>b?Math.round(a/b*100)+" %":"–";
+  const share=(pre,names)=>{const ks=Object.keys(tot).filter(k=>k.startsWith(pre));const sum=ks.reduce((a,k)=>a+tot[k],0);
+    return ks.sort((a,b)=>tot[b]-tot[a]).map(k=>{const v=k.slice(pre.length);return `<tr><td>${esc((names&&names[v])||v)}</td><td>${tot[k]}</td><td>${pct(tot[k],sum)}</td></tr>`;}).join("");};
+  const tbl=(title,rows)=>rows?`<h3>${title}</h3><table><tbody>${rows}</tbody></table>`:"";
+  const open=g("open"),avg=Math.round(open/days.length*10)/10;
+  let h=`<div class="kpis"><div><b>${open}</b><span>atidarymų (dienų × telefonų)</span></div><div><b>${avg}</b><span>vidutiniškai per dieną</span></div><div><b>${g("full")}</b><span>pilnų serijų</span></div><div><b>${g("drill")}</b><span>pratimų</span></div><div><b>${g("coach_msg")+g("review")}</b><span>klausimų Karo</span></div><div><b>${g("review")}</b><span>treniruočių peržiūrų</span></div><div><b>${g("reg")}</b><span>prisijungimų / registracijų</span></div><div><b>${g("link")}</b><span>susiejimo prašymų</span></div></div>`;
+  h+=tbl("Versija",share("open.ed.",{pro:"Pro",free:"Nemokama",none:"Nepasirinkta"}));
+  h+=tbl("Tema (spalvos)",share("open.pal.",{steel:"Plienas",rose:"Rožė",sailor:"Jūrininkas"}));
+  h+=tbl("Šviesi / tamsi",share("open.th.",{auto:"Automatiškai",light:"Šviesi",dark:"Tamsi"}));
+  h+=tbl("Kalba",share("open.lang."));
+  h+=tbl("Įrenginys",share("open.plat.",{"android-app":"Android programėlė","ios-app":"iPhone programėlė","android-web":"Android naršyklė","ios-web":"iPhone naršyklė",desktop:"Kompiuteris"}));
+  h+=tbl("Prisijungę (debesis)",share("open.cloud.",{"1":"Taip","0":"Ne"}));
+  h+=tbl("Teksto dydis",share("open.fz.",{"1":"Įprastas","1.12":"Didesnis","1.25":"Didžiausias"}));
+  h+=`<h3>Treneris ir treniruotės</h3><table><tbody><tr><td>Treniruočių su treneriu</td><td>${g("coach_on")}</td><td>${pct(g("coach_on"),g("full")+g("drill"))} visų</td></tr><tr><td>Varžybų įrašų</td><td>${g("comp")}</td><td></td></tr></tbody></table>`;
+  const steps=[["onb.reg","Paskyra"],["onb.look","Tema"],["onb.shot","Kaip žymėti"],["onb.tour","Kas kur"],["onb.me","Sveiki atvykę"],["onb.free","Nemokama"],["onb.finish","Baigė"]].filter(([k])=>g(k));
+  if(steps.length)h+=`<h3>Supažindinimas (kiek pasiekė žingsnį)</h3><table><tbody>${steps.map(([k,n])=>`<tr><td>${n}</td><td>${g(k)}</td><td>${pct(g(k),g(steps[0][0]))}</td></tr>`).join("")}</tbody></table>`;
+  h+=`<h3>Pagal dienas</h3><table><thead><tr><th>Diena</th><th>Atid.</th><th>Serijos</th><th>Pratimai</th><th>Karo</th></tr></thead><tbody>${days.map(x=>{const c=x.counts;return `<tr><td>${x.date}</td><td>${c.open||0}</td><td>${c.full||0}</td><td>${c.drill||0}</td><td>${(c.coach_msg||0)+(c.review||0)}</td></tr>`;}).join("")}</tbody></table>`;
+  el.innerHTML=h;}catch(e){el.innerHTML='<p class="muted">Nepavyko įkelti: '+esc(e.message)+'</p>';}}
+$("#stDays").onchange=loadStats;
 if(PW)load();
 </script>
 </body>

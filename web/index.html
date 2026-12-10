@@ -1321,6 +1321,7 @@ function startSession(){
   const base={date:nf.date||today(),kind:nf.kind,mode:nf.mode,note:nf.note.trim(),timed:nfTimed()};
   const made=nf.pids.map(pid=>newSessionFor(pid,base));
   if(nf.coach)made.forEach(x=>{if(isMe(x.playerId))x.coachRev=true;});lsSet("tdp-nf-coach",!!nf.coach);
+  track(nf.mode==="full"?"full":"drill");if(nf.kind==="comp")track("comp");if(made.some(x=>x.coachRev))track("coach_on");
   made.forEach(x=>{S.sessions.push(x);persistSession(x);});
   S.group.ids=made.map(x=>x.id);S.group.blk=nf.mode==="drill"?(nf.blk||0):0;S.group.blkStart=Date.now();S.group.lineDone=[];saveGroup();S.curs={};
   setActive(made[0].id);S.cur=nf.preCur||{a:1,d:6};nf.preCur=null;S.editing=false;nf.note="";S.qn=null;
@@ -1595,7 +1596,7 @@ const AIMS=["Pasiruošti varžyboms","Pagerinti vidurkį","Patekti į rinktinę"
 function meKnown(){const L=S.players.length?S.players:((lsGet("tdp-data",{})||{}).players||[]);const id=lsGet("tdp-me","");return lsGet("tdp-me-set",false)&&L.some(p=>p.id===id&&!p.archived);}
 const cloudable=()=>!window.claude;
 /* Pro: paskyra → instrukcija → „Sveiki atvykę“ (vardas privalomas). Jau prisijungusiam / jau žinomam savininkui tie žingsniai praleidžiami. */
-function onbStart(){S.onbSt=isFree()?["look","shot","free","done"]:[...(clOn()||!cloudable()?[]:["reg"]),"look","shot","tour",...(meKnown()?[]:["me"])];S.onb=0;S.onbNew=null;S.onbErr="";}
+function onbStart(){setTimeout(()=>{const k=onbSteps()[0];if(k)track("onb."+k);},0);S.onbSt=isFree()?["look","shot","free","done"]:[...(clOn()||!cloudable()?[]:["reg"]),"look","shot","tour",...(meKnown()?[]:["me"])];S.onb=0;S.onbNew=null;S.onbErr="";}
 function onbSteps(){return S.onbSt||(isFree()?["look","shot","free","done"]:["look","shot","tour","me"]);}
 function onbKeep(){const ce=$("#cl-email");if(ce)CL.email=ce.value;const o=S.onbNew;if(!o)return;const g=id=>{const e=$("#"+id);return e?e.value:null;};
   const n=g("onb-name");if(n!=null)o.name=n;const a=g("onb-aim");if(a!=null)o.aimText=a;
@@ -2315,12 +2316,12 @@ function coachReview(s){
   const ctx=`SESSION REVIEW REQUEST. The player just finished this ${s.kind==="comp"?"competition":"training"} session (${s.date}, ${s.mode==="full"?"full series 5×4":"single-workshop drill"}${s.note?`, player's note: "${s.note}"`:""}):\n${sessDigest(s)}\n\n`+
     (prev?`PREVIOUS COMPARABLE SESSION (${prev.date}):\n${sessDigest(prev)}\n\n`+distCmp(s,prev):"No previous comparable session.\n\n")+
     extraInfo+`\nHOW TO REVIEW: do NOT just restate scores or averages – mention the total score at most once. Analyse the throws DISTANCE BY DISTANCE (6, 7, 8, 9 m, only those thrown): what went well there (carreaux, direct hits au fer, hits devant), what the misses show (short / long / sideways – and what that likely means technically), and what changed versus the previous session at that same distance (e.g. "at 9 m one carreau straight on, and only 1 short miss instead of 4"). Start with sincere, specific praise – find positives even where the percentage is low. Then give 1–2 concrete things to work on next time as exercises (each on its own "Pratimas:" line), chosen with the whole session, the trend and the player's goal in mind. 150–280 words. If something is worth keeping, add one note suggestion line.`;
-  coachSend(t("Peržiūrėk mano treniruotę ({d}) ir pakomentuok.",{d:dateLt(s.date)}),ctx);}
+  track("review");coachSend(t("Peržiūrėk mano treniruotę ({d}) ir pakomentuok.",{d:dateLt(s.date)}),ctx);}
 async function coachSend(text,extra){
   keepCoachDraft();const p=coachPlayer();if(!p)return;text=String(text||"").trim();if(!text||S.coachBusy)return;
   const ciEl=$("#co-in");if(ciEl)ciEl.value="";
   const ctxOn=$("#co-ctx")?$("#co-ctx").checked:lsGet("tdp-coach-ctx",true);lsSet("tdp-coach-ctx",ctxOn);
-  const chat=chatOf(p.id);chat.push({r:"u",c:text,t:Date.now()});saveChat(p.id,chat);
+  const chat=chatOf(p.id);chat.push({r:"u",c:text,t:Date.now()});saveChat(p.id,chat);if(!extra)track("coach_msg");
   S.coachDraft="";S.coachErr="";S.coachBusy=p.id;
   try{document.activeElement&&document.activeElement.blur();}catch(e){}
   renderCoach();
@@ -2708,6 +2709,7 @@ function themeCard(){
   const cur=curPalette();
   return `<div class="card"><h2>${t("Spalvos")}</h2><div class="pals">${PALETTES.map(([k,l,c])=>`<button class="pal" data-act="pal" data-v="${k}" aria-pressed="${cur===k}"><span class="sw" aria-hidden="true">${c.map(x=>`<i style="background:${x}"></i>`).join("")}</span>${t(l)}</button>`).join("")}</div>
    <div class="field"><span class="label">${t("Šviesi ar tamsi")}</span><div class="chips">${[["auto",t("Pagal telefoną")],["light",t("Šviesi")],["dark",t("Tamsi")]].map(([v,l])=>chip("theme",v,l,lsGet("tdp-theme","auto")===v)).join("")}</div></div>
+   <div class="field"><span class="label">${t("Anonimiška naudojimo statistika")}</span><div class="chips">${chip("stats-opt","1",t("Siųsti"),lsGet("tdp-stats",true)!==false)}${chip("stats-opt","0",t("Nesiųsti"),lsGet("tdp-stats",true)===false)}</div><p class="small muted">${t("Padeda mums suprasti, kaip naudojama programėlė (pvz., kiek kartų atidaroma, kokia tema). Siunčiami tik skaičiai – be vardo, el. pašto ar jūsų rezultatų.")}</p></div>
    <div class="field"><span class="label">${t("Signalas, kai atlikti visi metimai atstumu")}</span><div class="chips">${chip("sig","1",t("Įjungtas"),lsGet("tdp-sig",true)!==false)}${chip("sig","0",t("Išjungtas"),lsGet("tdp-sig",true)===false)}</div><p class="small muted">${t("Telefonas suvibruoja ir pyptelėja. iPhone tylos režime garso nebus.")}</p></div>
    <div class="field"><span class="label">${t("Teksto dydis")}</span><div class="chips">${[["1",t("Įprastas")],["1.12",t("Didesnis")],["1.25",t("Didžiausias")]].map(([v,l])=>chip("fz",v,l,String(lsGet("tdp-fz",1))===v)).join("")}</div></div></div>`;
 }
@@ -2901,7 +2903,7 @@ async function clSendCode(){const el=$("#cl-email");const email=(el?el.value:CL.
 async function clVerify(){const el=$("#cl-code");const code=(el?el.value:"").replace(/\D/g,"");if(code.length<6){CL.err=t("Įveskite kodą iš laiško.");render();return;}
   CL.busy=true;CL.err="";render();
   try{const{r,d}=await sbAuth("verify",{type:"email",email:CL.email,token:code});
-    if(r.ok&&d.access_token){clSetSess(d);CL.step=null;CL.busy=false;toast(t("Prisijungėte"));render();if(S.onb!=null){await onbAfterReg();render();}else clSyncNow();return;}
+    if(r.ok&&d.access_token){clSetSess(d);CL.step=null;CL.busy=false;track("reg");toast(t("Prisijungėte"));render();if(S.onb!=null){await onbAfterReg();render();}else clSyncNow();return;}
     CL.err=t("Neteisingas arba nebegaliojantis kodas.");}
   catch(e){CL.err=t("Nėra interneto ryšio.");}
   CL.busy=false;render();}
@@ -2982,7 +2984,7 @@ async function lkSend(){const F=S.linkF;if(!F||!F.found)return;F.busy=true;F.err
     p={id:uid("p"),name:String(F.found.display_name||F.email.split("@")[0]).slice(0,30),createdAt:Date.now(),archived:false};if(F.found.gender)p.g=F.found.gender;if(F.found.avatar)p.av=F.found.avatar;S.players.push(p);}
   p.link={email:F.email,name:F.found.display_name||"",uid:F.found.id,status:"pending"};await savePlayer(p);
   try{await clSyncNow();await sbRest("rpc/request_link","POST",{p_player:p.id,p_target:F.found.id});S.linkF=null;lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==p.id));
-    toast(t("Prašymas išsiųstas: {n}",{n:F.found.display_name||F.email}));}
+    track("link");toast(t("Prašymas išsiųstas: {n}",{n:F.found.display_name||F.email}));}
   catch(e){console.warn("link",e);const m=String(e&&e.message||"");
     F.err=t("Nepavyko išsiųsti prašymo. Pabandykite vėliau.")+(CL.st==="pro"?" "+t("Debesiui reikia Pro plano."):CL.st==="err"?" "+CL.err:"")+` (${/not_owner/.test(m)?t("žaidėjas dar neišsaugotas debesyje"):esc(m.slice(0,120))})`;}
   if(S.linkF)S.linkF.busy=false;render();}
@@ -3017,6 +3019,14 @@ function keepCards(){if(S.view==="settings")return "";let h=linkReqCards();
     ${linkForm(p.id)}
     <div class="row" style="gap:8px;flex-wrap:wrap">${clOn()&&!p.link&&!(S.linkF&&S.linkF.pid===p.id)?`<button class="btn sm" data-act="lk-open" data-v="${p.id}">${t("Siųsti žaidėjui")}</button>`:""}<button class="btn sm ghost" data-act="keep-yes" data-v="${p.id}">${t("Išsaugoti")}</button>${p.link&&p.link.status==="pending"?"":`<button class="btn sm ghost" data-act="temp-del" data-v="${p.id}">${t("Ištrinti")}</button>`}</div></div>`;});
   return h;}
+/* ---- anonimiška naudojimo statistika (tik dienos skaičiai; išjungiama Nustatymuose) ---- */
+const STQ=[];let stT=null;
+function track(ev,props){try{if(lsGet("tdp-stats",true)===false||window.claude)return;STQ.push(props?[ev,props]:[ev]);clearTimeout(stT);stT=setTimeout(stFlush,4000);}catch(e){}}
+function stFlush(){if(!STQ.length)return;const b=JSON.stringify({ev:STQ.splice(0,20)});
+  try{if(navigator.sendBeacon&&!NATIVE&&navigator.sendBeacon(api("/api/stats"),new Blob([b],{type:"text/plain"})))return;fetch(api("/api/stats"),{method:"POST",body:b,keepalive:true,headers:{"content-type":"text/plain"}}).catch(()=>{});}catch(e){}}
+function stDaily(){if(lsGet("tdp-st-day","")===today())return;lsSet("tdp-st-day",today());const ua=navigator.userAgent||"";
+  const plat=NATIVE?(/iphone|ipad/i.test(ua)?"ios-app":"android-app"):(/iphone|ipad/i.test(ua)?"ios-web":/android/i.test(ua)?"android-web":"desktop");
+  track("open",{ed:S.ed||"none",pal:lsGet("tdp-palette","steel"),th:lsGet("tdp-theme","auto"),lang:LANG,plat,cloud:clOn()?1:0,fz:lsGet("tdp-fz",1)});}
 /* ---- planai ir licencijos ---- */
 let PRO_MAX=4;
 function licCfg(){return S.cfg||(S.cfg=lsGet("tdp-cfg",{paywall:false,plans:{},howToBuy:""}));}
@@ -3206,6 +3216,7 @@ document.addEventListener("click",e=>{
     case"ask-coach":S.coachOpen=true;S.coachMenu=false;if(v)S.coachP=v;S.coachDraft=t("Paaiškink mano pastebėjimus ir ką man treniruoti pirmiausia.");renderCoach();break;
     case"pal":setPalette(v);break;
     case"theme":lsSet("tdp-theme",v);if(v==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",v);render();break;
+    case"stats-opt":lsSet("tdp-stats",v==="1");render();break;
     case"sig":lsSet("tdp-sig",v==="1");if(v==="1")doneSignal(false);render();break;
     case"fz":lsSet("tdp-fz",+v);document.documentElement.style.setProperty("--fz",v);render();break;
     case"bdg-all":S.badgesAll=!S.badgesAll;render();break;
@@ -3345,11 +3356,11 @@ document.addEventListener("click",e=>{
     case"pl-del":S.confirmPl=v;render();break;
     case"pl-del-no":S.confirmPl=null;render();break;
     case"pl-del-yes":{const nm=playerName(v);S.confirmPl=null;deletePlayer(v).then(()=>{toast(t("Ištrinta: {n}",{n:nm}));render();});break;}
-    case"onb":onbKeep();S.onb=+v;render();window.scrollTo(0,0);break;
+    case"onb":onbKeep();S.onb=+v;{const k=onbSteps()[S.onb];if(k)track("onb."+k);}render();window.scrollTo(0,0);break;
     case"onb-ed":S.onb=null;S.onbSt=null;S.ed=null;lsSet("tdp-edition",null);render();break;
     case"onb-skip":{const st=onbSteps();
       if(st[Math.min(S.onb||0,st.length-1)]==="me"){onbKeep();const o=S.onbNew;if(!o||!o.name.trim()){S.onbErr=t("Įveskite savo vardą – su juo bus susietas jūsų el. paštas.");render();const n=$("#onb-name");if(n){n.focus();n.scrollIntoView({block:"center"});}break;}}
-      S.onbErr="";onbFinish();
+      S.onbErr="";onbFinish();track("onb.finish");
       S.onbNew=null;S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);render();window.scrollTo(0,0);break;}
     case"onb-g":{onbKeep();const o=S.onbNew;if(!o)break;o.g=o.g===v?null:v;render();break;}
     case"onb-av":{onbKeep();const o=S.onbNew;if(!o)break;avApply(o,b);render();break;}
@@ -3373,6 +3384,7 @@ let rsT;window.addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout((
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.view==="stats")render();});}catch(e){}
 new MutationObserver(()=>{if(S.view==="stats")render();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
+setTimeout(stDaily,3000);window.addEventListener("pagehide",stFlush);
 {const la=lsGet("tdp-last-at",0);if(la&&Date.now()-la>4*36e5&&S.view!=="rec"){S.view="rec";lsSet("tdp-view","rec");}} /* po ilgesnės pertraukos – į pradžią */
 licBoot();clBoot();render();initStore();
 if(location.hostname==="localhost"&&location.port==="8765")window.__t={S,CL,clSyncNow,deleteSession,savePlayer,render}; /* tik vietiniams testams */
