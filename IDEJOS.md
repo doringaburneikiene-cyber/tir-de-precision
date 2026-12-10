@@ -23,3 +23,9 @@ Siūlyta tvarka: 1 → išbandyti 2–3 Samsung telefone → 4.
 - Jei Karo atsakymai dažnai nutrūksta – perkelti trenerį į Netlify Edge funkciją (be laiko ribos).
 - Google prisijungimas Android programėlėje (deep link) – kartu su Google Play mokėjimais.
 - Google Play Data safety: pažymėti anonimišką statistiką (App interactions, analytics, optional).
+
+## Reklama nemokamoje versijoje (aptarta 2026-12-10)
+- Vieta: nemokamos versijos pradžioje virš žalio „Pro“ mygtuko; taip pat rezultatų lange po varžybų.
+- Siūlyta: **savi rėmėjai** (rutulių gamintojai / parduotuvės, klubai, turnyrai, federacija) – kortelė su logotipu, tekstu, nuoroda;
+  valdoma admin puslapyje (rėmėjas, tekstas, nuoroda, kalba / šalis, tik nemokamoje versijoje). Be sekimo – privatumo politikoje 1 sakinys.
+- Alternatyva: Google AdMob / AdSense – mažos pajamos nišinei auditorijai, reikia sutikimo lango (CMP), Data safety „Advertising ID“, mažai kontrolės dėl turinio.
