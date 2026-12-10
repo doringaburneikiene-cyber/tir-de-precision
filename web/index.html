@@ -163,6 +163,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 :root[data-theme="dark"] .maker-logo{filter:invert(1)}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .maker-logo{filter:invert(1)}}
 .tag.me{background:var(--accent-soft);color:var(--accent-strong)}
 .onb-comp summary{cursor:pointer;font-weight:600;padding:6px 0}.onb-comp[open]{display:flex;flex-direction:column;gap:10px}
+details.card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}details.card>summary::-webkit-details-marker{display:none}details.card>summary::after{content:"▾";color:var(--muted);font-size:18px}details.card[open]>summary::after{content:"▴"}details.card[open]{display:flex;flex-direction:column;gap:10px}
 .onb-dots{display:flex;gap:6px;justify-content:center;margin:2px 0}
 .onb-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
 .onb-dots i.on{width:22px;border-radius:9px;background:var(--accent)}
@@ -701,6 +702,10 @@ const saveQ=new Map();
 function setStatus(s){S.status=s;const el=$("#st");if(el)el.outerHTML=statusHtml();}
 function statusHtml(){
   const m={ok:["ok",S.store==="db"?t("Išsaugota"):typeof clOn==="function"&&clOn()&&CL.st==="ok"?t("Išsaugota debesyje"):t("Išsaugota įrenginyje")],saving:["saving",t("Saugoma…")],err:["err",t("Nepavyko išsaugoti – bandoma dar")],ro:["err",t("Tik peržiūra")]};
+  /* viršuje rodoma tik kai kas nors negerai (nepavyko išsaugoti / sinchronizuoti, tik peržiūra) */
+  const cloudErr=typeof clOn==="function"&&clOn()&&CL.st==="err";
+  if(!S.ro&&S.status!=="err"&&!cloudErr)return `<span id="st" hidden></span>`;
+  if(cloudErr&&!S.ro&&S.status!=="err")m.ok=["err",CL.err||t("Nepavyko sinchronizuoti. Bandysime vėliau.")];
   const [c,txt]=S.ro?m.ro:(m[S.status]||m.ok);
   /* tik ikonėlė (debesis / telefonas) – paspaudus parodomas tekstas */
   const cloud=typeof clOn==="function"&&clOn();
@@ -2782,12 +2787,12 @@ function viewSettings(){
   let h=langCard()+themeCard();
   if(isFree())return h+aboutCard();
   h+=planCard()+cloudCard();
-  h+=`<div class="card"><h2>${t("Duomenys")}</h2>
+  h+=`<details class="card"${S.store==="local"&&!clOn()?" open":""}><summary><h2 style="display:inline">${t("Duomenys ir atsarginė kopija")}</h2></summary>
    <p class="small ink2">${S.store==="db"?t("Duomenys saugomi šios programėlės bendroje duomenų bazėje – juos mato ir gali pildyti visi, kuriems pasidalinta programėle (su „Contributor“ ar aukštesne teise)."):(clOn()?t("Duomenys saugomi šiame telefone ir debesyje, todėl atsarginė kopija nebūtina. Ją (JSON) galite pasidaryti bet kada, pvz., norėdami turėti duomenis savo kompiuteryje."):t("Duomenys saugomi tik šiame telefone. Prisijunkite (Paskyra ir debesis), ir jie bus saugomi debesyje. Arba kartais pasidarykite atsarginę kopiją (JSON) ir išsisaugokite ją, pvz., el. pašte. Tą patį failą galite įkelti kitame telefone."))}</p>
    ${S.store==="local"&&!clOn()?`<p class="small">${backupStatusText()}</p>`:""}
    <div class="row"><button class="btn sm ghost" data-act="exp-json">${t("Atsarginė kopija (JSON)")}</button><button class="btn sm ghost" data-act="exp-csv">${t("Visi metimai (CSV)")}</button><button class="btn sm ghost" data-act="imp">${t("Įkelti iš kopijos")}</button></div>
    ${S.msg?`<p class="small">${esc(S.msg)}</p>`:""}
-  </div>`;
+  </details>`;
   h+=`<div class="card"><h2>${t("Pristatymas")}</h2><p class="small ink2">${t("Trumpai apie tai, kaip naudotis programėle.")}</p><button class="btn ghost" data-act="onb-show">${t("Peržiūrėti pristatymą")}</button></div>`;
   h+=`<div class="card"><h2>${t("Taisyklės")}</h2><p class="small ink2">${t("Kaip išdėstomos rungtys ir kaip skaičiuojami taškai – su paveikslėliais.")}</p><button class="btn ghost" data-act="rules">${t("Taisyklės ir taškų skaičiavimas")}</button></div>`;
   return h+aboutCard();

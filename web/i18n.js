@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Duomenys ir atsarginė kopija": "Data and backup",
   "Pasiūlymai": "Suggestions",
   "Nepavyko rasti": "Not found",
   "Jūsų vardas, avataras, rekordai, ženkliukai ir draugai. Kitus žaidėjus pridėsite pradėdami treniruotę.": "Your name, avatar, records, badges and friends. Add other players when you start a session.",
@@ -1231,6 +1232,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Duomenys ir atsarginė kopija": "Données et sauvegarde",
   "Pasiūlymai": "Suggestions",
   "Nepavyko rasti": "Introuvable",
   "Jūsų vardas, avataras, rekordai, ženkliukai ir draugai. Kitus žaidėjus pridėsite pradėdami treniruotę.": "Votre prénom, avatar, records, badges et amis. Ajoutez d'autres joueurs en commençant une séance.",
