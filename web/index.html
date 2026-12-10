@@ -147,6 +147,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .bigb b{font-size:19px;font-weight:800}.bigb span{font-size:13px;font-weight:500;opacity:.85}
 .bigb.acc{background:var(--accent);color:#0B2B2A;border-color:var(--accent)}
 .onb-ic.onb-karo{background:none!important;padding:0}.onb-ic.onb-karo svg{width:40px!important;height:40px!important}
+.wcount{white-space:nowrap;display:inline-flex;align-items:center;gap:3px}.wcount small{font-size:12px;font-weight:600}.wbadge{display:inline-flex;width:18px;height:18px;color:var(--accent-strong)}.wbadge svg{width:18px;height:18px}
 .cp-consent{border:2px solid var(--accent);border-radius:14px;padding:12px 14px;margin:6px 0;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
 .cp-save{margin-top:8px;display:flex;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -940,19 +941,28 @@ function weekDays(pid){
   return{days,set,n:set.size,key:days[0]};
 }
 const WEEK_GOAL=4;
+/* žaidėjo pasirinktas treniruočių dažnumas: {n, per:"w"|"m"} (numatytasis – 4 kartai per savaitę) */
+const FREQS=[[1,"m","Kartą per mėnesį"],[2,"m","2 kartus per mėnesį"],[1,"w","Kartą per savaitę"],[2,"w","2 kartus per savaitę"],[3,"w","3 kartus per savaitę"],[4,"w","4 kartus per savaitę"],[5,"w","5 ir daugiau kartų per savaitę"]];
+function freqOf(pid){const p=S.players.find(x=>x.id===pid);const f=p&&p.freq;return f&&f.n&&(f.per==="w"||f.per==="m")?f:{n:WEEK_GOAL,per:"w"};}
+function freqLabel(f){const x=FREQS.find(q=>q[0]===f.n&&q[1]===f.per);return x?t(x[2]):t("{n} kartus per savaitę",{n:f.n});}
+const weekTarget=pid=>{const f=freqOf(pid);return f.per==="w"?f.n:1;};
+function monthDays(pid){const m=today().slice(0,7);return new Set(S.sessions.filter(x=>x.playerId===pid&&x.shots&&x.shots.length&&String(x.date).slice(0,7)===m).map(x=>x.date)).size;}
+/* tikslo būsena šiam laikotarpiui: kiek padaryta ir ar pasiekta */
+function freqProg(pid){const f=freqOf(pid);const n=f.per==="w"?weekDays(pid).n:monthDays(pid);return{f,n,ok:n>=f.n,key:f.per==="w"?weekDays(pid).key:today().slice(0,7)};}
 function checkWeek(pid){
-  const w=weekDays(pid);if(w.n<WEEK_GOAL)return;
-  if(celDone("wk:"+pid+":"+w.key+":"+w.n))return;
-  if(w.n>WEEK_GOAL&&w.n<7)return;
-  const name=esc(playerName(pid));
-  celebrate("star",w.n>=7?t("Visa savaitė!"):t("Šaunuolis, {name}!",{name}),w.n>=7?t("{name}, treniravaisi kiekvieną šios savaitės dieną. Įspūdingas atsidavimas!",{name}):t("Šią savaitę treniravaisi jau <b>{n}</b> dienas. Toks reguliarumas ir atneša rezultatus – taip ir toliau!",{n:w.n}));
+  const w=weekDays(pid),fp=freqProg(pid),name=esc(playerName(pid));
+  if(w.n>=7&&!celDone("wk:"+pid+":"+w.key+":7")){celebrate("star",t("Visa savaitė!"),t("{name}, treniravaisi kiekvieną šios savaitės dieną. Įspūdingas atsidavimas!",{name}));return;}
+  if(!fp.ok||fp.n!==fp.f.n)return;
+  if(celDone("fq:"+pid+":"+fp.key))return;
+  celebrate("star",t("Tikslas pasiektas, {name}!",{name}),fp.f.per==="w"?t("Šią savaitę treniravaisi tiek, kiek užsibrėžei: <b>{n}</b>. Toks reguliarumas ir atneša rezultatus!",{n:fp.n}):t("Šį mėnesį treniravaisi tiek, kiek užsibrėžei: <b>{n}</b>. Taip ir toliau!",{n:fp.n}));
 }
 function weekCardHtml(pids){
   if(!S.sessions.some(x=>x.shots&&x.shots.length))return"";
   const letters=t("P A T K P Š S").split(" ");const td=today();
   const rows=pids.map(pid=>{const w=weekDays(pid);
-    return `<div class="week-row"><span class="nm">${esc(playerName(pid))}</span><span class="wdots">${w.days.map((d,i)=>`<span class="wdot ${w.set.has(d)?"on":""} ${d===td?"today":""}">${letters[i]||""}</span>`).join("")}</span><span class="wcount ${w.n>=WEEK_GOAL?"goal":""}">${w.n}/${WEEK_GOAL}</span></div>`;}).join("");
-  return `<div class="card week"><div class="row between"><h3>${t("Ši savaitė")}</h3><span class="small muted">${t("Tikslas – bent {g} treniruočių dienos",{g:WEEK_GOAL})}</span></div>${rows}</div>`;
+    return `<div class="week-row"><span class="nm">${esc(playerName(pid))}</span><span class="wdots">${w.days.map((d,i)=>`<span class="wdot ${w.set.has(d)?"on":""} ${d===td?"today":""}">${letters[i]||""}</span>`).join("")}</span>${(()=>{const fp=freqProg(pid);return `<span class="wcount ${fp.ok?"goal":""}" title="${esc(freqLabel(fp.f))}">${fp.n}/${fp.f.n}${fp.ok?`<span class="wbadge" aria-label="${t("Tikslas pasiektas")}">${CEL_ICON.star}</span>`:""}</span>`;})()}</div>`;}).join("");
+  const f0=freqOf(pids[0]);
+  return `<div class="card week"><div class="row between"><h3>${t("Ši savaitė")}</h3><span class="small muted">${t("Tikslas – {f}",{f:freqLabel(f0).toLowerCase()})}</span></div>${rows}</div>`;
 }
 
 /* ---------- Backup reminder ---------- */
@@ -1612,6 +1622,7 @@ function onbMe(){const o=S.onbNew=S.onbNew||{name:"",g:null,av:null,aims:[],aimT
      ${S.onbErr?`<p class="small" style="color:var(--bad)">${esc(S.onbErr)}</p>`:clOn()?`<p class="small muted">${t("Jūsų el. paštas {e} bus susietas su šiuo vardu.",{e:esc(CL.s.email||"")})}</p>`:""}
      <div class="field"><span class="label">${t("Lytis (neprivaloma)")}</span><div class="chips">${chip("onb-g","m",t("Vyras"),o.g==="m")}${chip("onb-g","f",t("Moteris"),o.g==="f")}</div><p class="small muted">${t("Pagal ją programėlė palygins jūsų rezultatus su vyrų ar moterų rekordais.")}</p></div>
      <div class="field"><span class="label">${t("Pasirinkite avatarą (neprivaloma)")}</span>${avPicker(o.av,"onb-av","new")}</div></div>`;
+  h+=`<div class="card"><span class="label">${t("Kaip dažnai norite treniruotis?")}</span><div class="chips">${FREQS.map(([n,per,l])=>chip("onb-fq",n+per,t(l),o.fq===n+per)).join("")}</div><p class="small ink2">${t("Pasiekus tikslą, savaitės kortelėje atsiras ženkliukas.")}</p></div>`;
   h+=`<div class="card"><span class="label">${t("Kokių tikslų siekiate? (neprivaloma)")}</span><div class="chips">${AIMS.map(a=>chip("onb-aim",a,t(a),o.aims.includes(a))).join("")}</div>
      <div class="field"><label class="label" for="onb-aim">${t("Savais žodžiais")}</label><input type="text" id="onb-aim" value="${esc(o.aimText)}" maxlength="140" placeholder="${t("pvz. 60 taškų iki vasaros")}"></div>
      <details class="onb-comp" ${o.cname||o.cdate?"open":""}><summary>${t("Artimiausios svarbios varžybos (neprivaloma)")}</summary>
@@ -1619,7 +1630,7 @@ function onbMe(){const o=S.onbNew=S.onbNew||{name:"",g:null,av:null,aims:[],aimT
       <div class="row"><div class="field" style="flex:1"><label class="label" for="onb-cdate">${t("Data")}</label><input type="date" id="onb-cdate" value="${esc(o.cdate)}" min="${today()}"></div>
       <div class="field" style="flex:1"><label class="label" for="onb-ctarget">${t("Tikslas, taškai")}</label><input type="number" id="onb-ctarget" inputmode="numeric" min="1" max="100" value="${esc(o.ctarget)}" placeholder="50"></div></div></details></div>`;
   return h;}
-function onbLoad(o,p){o.pick=p.id;o.name=p.name||"";o.g=p.g||null;o.av=p.av||null;const A=p.aims||{tags:[],text:""};o.aims=(A.tags||[]).slice();o.aimText=A.text||"";}
+function onbLoad(o,p){if(p.freq)o.fq=p.freq.n+p.freq.per;o.pick=p.id;o.name=p.name||"";o.g=p.g||null;o.av=p.av||null;const A=p.aims||{tags:[],text:""};o.aims=(A.tags||[]).slice();o.aimText=A.text||"";}
 /* registracija sveikinimo lange: el. paštas susiejamas su šiuo žaidėju (telefono savininku) */
 function onbReg(){let h=`<div class="card reg-card">`;
   if(CL.step==="code")h+=`<p class="small">${t("Įveskite kodą, kurį išsiuntėme į {e}.",{e:esc(CL.email)})}</p>
@@ -1635,6 +1646,7 @@ function onbFinish(){onbKeep();const o=S.onbNew;if(!o||isFree())return;
   else if(o.name.trim()&&!plFull()){p={id:uid("p"),name:o.name.trim(),createdAt:Date.now(),archived:false};if(o.g)p.g=o.g;if(o.av)p.av=o.av;S.players.push(p);S.nf.pids=[p.id];}
   if(!p)return;
   S.onbNew=null;
+  if(o.fq){const m=String(o.fq).match(/^(\d+)([wm])$/);if(m)p.freq={n:+m[1],per:m[2]};}
   if(o.aims.length||o.aimText.trim())p.aims={tags:o.aims.slice(),text:o.aimText.trim().slice(0,140)};
   const tg=Math.round(+o.ctarget);if(o.cdate&&o.cdate>=today()&&tg>0&&tg<=100)p.goal={name:o.cname.trim()||t("Varžybos"),date:o.cdate,target:tg,set:today(),base:null};
   S.players.forEach(x=>{if(x!==p&&x.isMe){delete x.isMe;savePlayer(x);}});p.isMe=true;
@@ -1740,9 +1752,9 @@ const BADGES=[
  {k:"str3",ic:"flame",n:"3 dienos iš eilės",d:"Treniruotės 3 dienas iš eilės",m:"streak",v:3},
  {k:"str7",ic:"flame",n:"7 dienos iš eilės",d:"Visa savaitė be pertraukos",m:"streak",v:7},
  {k:"str14",ic:"flame",n:"14 dienų iš eilės",d:"Dvi savaitės be pertraukos",m:"streak",v:14},
- {k:"wk2",ic:"star",n:"2 savaitės po 4",d:"2 savaites iš eilės bent 4 treniruočių dienos",m:"wks",v:2},
- {k:"wk4",ic:"star",n:"Mėnuo po 4",d:"4 savaites iš eilės bent 4 treniruočių dienos",m:"wks",v:4},
- {k:"wk8",ic:"star",n:"8 savaitės po 4",d:"8 savaites iš eilės bent 4 treniruočių dienos",m:"wks",v:8},
+ {k:"wk2",ic:"star",n:"2 savaitės su tikslu",d:"2 savaites iš eilės pasiektas treniruočių tikslas",m:"wks",v:2},
+ {k:"wk4",ic:"star",n:"Mėnuo su tikslu",d:"4 savaites iš eilės pasiektas treniruočių tikslas",m:"wks",v:4},
+ {k:"wk8",ic:"star",n:"8 savaitės su tikslu",d:"8 savaites iš eilės pasiektas treniruočių tikslas",m:"wks",v:8},
  {k:"s30",ic:"trophy",n:"Pirmas 30+",d:"Pilna serija – 30 taškų ar daugiau",m:"best",v:30},
  {k:"s40",ic:"trophy",n:"Pirmas 40+",d:"Pilna serija – 40 taškų ar daugiau",m:"best",v:40},
  {k:"s50",ic:"trophy",n:"Pirmas 50+",d:"Pilna serija – 50 taškų ar daugiau",m:"best",v:50},
@@ -1767,7 +1779,7 @@ function badgeStats(pid){
   let streak=0,run=0,prev=null;days.forEach(d=>{run=prev!=null&&d===prev+1?run+1:1;streak=Math.max(streak,run);prev=d;});
   const tn=dayNum(today());let cur=0;if(days.length){const last=days[days.length-1];if(last>=tn-1){cur=1;for(let i=days.length-2;i>=0&&days[i]===days[i+1]-1;i--)cur++;}}
   const wk={};ss.forEach(s=>{const d=new Date(s.date+"T12:00:00");d.setDate(d.getDate()-((d.getDay()+6)%7));const k=dayNum(ymd(d));(wk[k]=wk[k]||new Set()).add(s.date);});
-  const goodW=Object.keys(wk).filter(k=>wk[k].size>=WEEK_GOAL).map(Number).sort((a,b)=>a-b);
+  const goodW=Object.keys(wk).filter(k=>wk[k].size>=weekTarget(pid)).map(Number).sort((a,b)=>a-b);
   let wks=0,wr=0,pw=null;goodW.forEach(w=>{wr=pw!=null&&w===pw+7?wr+1:1;wks=Math.max(wks,wr);pw=w;});
   let best=0,perf=0,timed=0;ss.filter(s=>s.mode==="full").forEach(s=>seriesTotals(s).forEach(tt=>{if(tt.n!==20)return;best=Math.max(best,tt.sum);
     const sh=seriesShots(s,tt.k);if(AT.some(a=>sh.filter(x=>x.a===a.n).reduce((q,y)=>q+y.p,0)===20))perf=1;
@@ -1817,7 +1829,7 @@ function weekReportCard(p){
    <p class="small muted">${dateLt(r.a)} – ${dateLt(ymd(e))}</p>`;
   if(!r.sh.length)return h+`<p class="empty">${off?t("Tą savaitę treniruočių nebuvo."):t("Šią savaitę treniruočių dar nebuvo.")}</p></div>`;
   const avgS=r.ser.length?avg(r.ser):null,pAvg=r.pser.length?avg(r.pser):null;
-  h+=`<div class="kpis in"><div class="kpi"><span class="label">${t("Treniruočių dienos")}</span><span class="v num">${r.days}<small> / ${WEEK_GOAL}</small></span><span class="delta flat">${t("{n} metimai",{n:r.sh.length})}</span></div>
+  h+=`<div class="kpis in"><div class="kpi"><span class="label">${t("Treniruočių dienos")}</span><span class="v num">${r.days}<small> / ${weekTarget(p.id)}</small></span><span class="delta flat">${t("{n} metimai",{n:r.sh.length})}</span></div>
    <div class="kpi"><span class="label">${t("Serijų vidurkis")}</span><span class="v num">${avgS==null?"—":fmt1(avgS)}</span>${avgS!=null&&pAvg!=null?`<span class="delta ${avgS-pAvg>=1?"up":avgS-pAvg<=-1?"down":"flat"}">${avgS-pAvg>0?"+":""}${fmt1(avgS-pAvg)} ${t("nuo ankstesnės sav.")}</span>`:`<span class="delta flat">${r.ser.length?t("geriausia {b}",{b:Math.max(...r.ser)}):t("pilnų serijų nebuvo")}</span>`}</div></div>`;
   const li=(arr,cls)=>arr.map(x=>`<li><b>${x.lab}</b> <span class="delta ${cls}">${x.d>0?"+":""}${fmt1(x.d)}</span> <span class="muted small">(${fmt0(x.c)}/100)</span></li>`).join("");
   if(r.up.length)h+=`<div><h3>${t("Pagerėjo")}</h3><ul class="insight">${li(r.up,"up")}</ul></div>`;
@@ -1907,7 +1919,7 @@ function goalCard(p){
    <p class="small"><span class="delta ${cls}">${cls==="up"?"▲":cls==="down"?"▼":"■"}</span> ${msg}${c.lv&&c.lv.slope!=null?` <span class="muted">${t("(dabartinis tempas {v} per savaitę)",{v:(c.lv.slope>0?"+":"")+fmt1(c.lv.slope)})}</span>`:""}</p>
    ${c.st!=="past"?goalChart(p,c):""}
    <h3>${t("Ši savaitė")}</h3>
-   <p class="small">${t("Treniruočių dienų: <b>{n}</b> iš {g}.",{n:wd.n,g:WEEK_GOAL})}</p>`;
+   <p class="small">${t("Treniruočių dienų: <b>{n}</b> iš {g}.",{n:wd.n,g:weekTarget(p.id)})}</p>`;
   if(wf.cells.length){h+=`<p class="small ink2">${t("Daugiausia taškų prarandate čia – skirkite joms bent pusę šios savaitės pratimų:")}</p><div class="stack">${wf.cells.map(x=>`<div class="erow"><span><b>${t("{a} rungtis, {d} m",{a:x.a,d:x.d})}</b> <span class="small muted">${t("vid. {v} t./met.",{v:fmt1(x.v)})}</span></span><button class="btn sm" data-act="g-drill" data-v="${p.id}" data-a="${x.a}" data-d="${x.d}">${t("Pradėti pratimą")}</button></div>`).join("")}</div>`;}
   else h+=`<p class="small muted">${t("Kai per 30 dienų sukaupsite daugiau metimų, čia pasiūlysiu, ką treniruoti.")}</p>`;
   return h+`</div>`;
@@ -2747,6 +2759,7 @@ function viewPlayers(){
     <div class="stack" style="gap:2px;min-width:0"><h2 style="margin:0">${esc(me.name)}</h2>
      <span class="small muted">${t("{n} treniruotės",{n})}</span>${clOn()?`<span class="small muted">${esc(CL.s.email||"")}</span>`:""}</div></div>
    <div class="field"><span class="label">${t("Lytis")}</span><div class="chips">${chip("pl-g",me.id+"|m",t("Vyras"),me.g==="m")}${chip("pl-g",me.id+"|f",t("Moteris"),me.g==="f")}</div></div>
+   <div class="field"><span class="label">${t("Kaip dažnai norite treniruotis?")}</span><div class="chips">${(()=>{const f=freqOf(me.id);return FREQS.map(([n,per,l])=>chip("pl-fq",n+per,t(l),f.n===n&&f.per===per)).join("");})()}</div></div>
    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1" aria-expanded="${S.avEdit===me.id}">${me.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${me.id}">${t("Pakeisti vardą")}</button><button class="btn sm ghost" data-act="settings">${t("Paskyra ir nustatymai")}</button></div>
    ${plActions(me,n)}</div>`;
   h+=recordsCard(me)+badgesCard(me);
@@ -3278,6 +3291,7 @@ document.addEventListener("click",e=>{
     case"nf-coach":S.nf.coach=v==="1";render();break;
     case"free-pro":S.freePro=true;render();break;
     case"free-pro-x":S.freePro=false;render();break;
+    case"pl-fq":{const me=mePlayer();const m=String(v).match(/^(\d+)([wm])$/);if(me&&m){me.freq={n:+m[1],per:m[2]};savePlayer(me);toast(t("Tikslas: {f}",{f:freqLabel(me.freq).toLowerCase()}));}render();break;}
     case"pl-more":S.plMore=S.plMore===v?null:v;render();break;
     case"np-open":S.npOpen=S.npOpen===v?null:v;if(S.linkF&&S.linkF.pid==="")S.linkF=null;render();if(S.npOpen)setTimeout(()=>{const e=$("#"+v);if(e)e.focus();},30);break;
     case"sw-add":S.adding=!S.adding;render();break;
@@ -3377,6 +3391,7 @@ document.addEventListener("click",e=>{
       S.onbNew=null;S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);if(!isFree())lsSet("tdp-onb-pro",true);render();window.scrollTo(0,0);break;}
     case"onb-g":{onbKeep();const o=S.onbNew;if(!o)break;o.g=o.g===v?null:v;render();break;}
     case"onb-av":{onbKeep();const o=S.onbNew;if(!o)break;avApply(o,b);render();break;}
+    case"onb-fq":{onbKeep();const o=S.onbNew;if(!o)break;o.fq=o.fq===v?null:v;render();break;}
     case"onb-aim":{onbKeep();const o=S.onbNew;if(!o)break;const i=o.aims.indexOf(v);if(i>=0)o.aims.splice(i,1);else o.aims.push(v);render();break;}
     case"onb-pick":{onbKeep();const o=S.onbNew;if(!o)break;if(v==="new"){o.pick=o.pick==="new"?null:"new";o.name="";o.g=null;o.av=null;}else{const p=S.players.find(x=>x.id===v);if(o.pick===v)o.pick=null;else if(p)onbLoad(o,p);}render();break;}
     case"pl-av":{const p=S.players.find(x=>x.id===v);if(!p)break;if(b.dataset.open){S.avEdit=S.avEdit===v?null:v;render();break;}avApply(p,b);if(!p.av)delete p.av;savePlayer(p);render();break;}
