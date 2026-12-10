@@ -2,6 +2,11 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Jūsų vardas, avataras, rekordai, ženkliukai ir draugai. Kitus žaidėjus pridėsite pradėdami treniruotę.": "Your name, avatar, records, badges and friends. Add other players when you start a session.",
+  "Lyginkitės su draugais": "Compare with friends",
+  "Profilis → „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, matysite vienas kito vidurkį, rekordą ir progresą bendroje lentelėje. Ką rodyti draugams, nusprendžiate patys.": "Profile → “Friends”: invite a friend by e-mail. Once they accept, you'll see each other's average, record and progress in a shared table. You decide what friends can see.",
+  "Jūsų užrašai, tikslai ir atskiros treniruotės matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Draugai mato tik tai, ką leidžiate. Jei kas nors norės žymėti jūsų rezultatus savo telefone, gausite prašymą ir spręsite patys.": "Your notes, goals and individual sessions are visible only to you. Karo sees your results only if you agree. Friends see only what you allow. If someone wants to record your results on their phone, you'll get a request and decide yourself.",
+  "Treniruojatės kartu?": "Training together?",
   "Vid. (30 d.):": "Avg (30 d):",
   "Rekordas:": "Record:",
   "Treniruotės (30 d.):": "Sessions (30 d):",
@@ -68,7 +73,7 @@ en: {
   "Treniruotė su treneriu Karo": "Session with coach Karo",
   "Pradėdami treniruotę pasirinkite „Su treneriu“. Pabaigoje Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir duos pratimų kitam kartui. Jie bus parodyti, kai pradėsite kitą treniruotę.": "When starting a session, choose “With coach”. At the end Karo will review it: praise what went well, compare with the previous session and give exercises for next time. They'll be shown when you start your next session.",
   "Treniruojatės su draugu?": "Training with a friend?",
-  "Pridėkite jį per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, jo rezultatai patys atsiras jo programėlėje.": "Add them with “+ Player” and record both of you on one phone. If your friend also uses the app, find them by e-mail – once they accept, their results will appear in their own app.",
+  "Pridėkite draugą per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, jo rezultatai patys atsiras jo programėlėje.": "Add them with “+ Player” and record both of you on one phone. If your friend also uses the app, find them by e-mail – once they accept, their results will appear in their own app.",
   "Kas ką mato": "Who sees what",
   "Jūsų užrašai ir tikslai matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Jei kas nors norės žymėti jūsų rezultatus savo telefone, gausite prašymą ir spręsite patys.": "Your notes and goals are visible only to you. Karo sees your results only if you agree. If someone wants to record your results on their phone, you'll get a request and decide yourself.",
   "Anonimiška naudojimo statistika": "Anonymous usage statistics",
@@ -1224,6 +1229,11 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Jūsų vardas, avataras, rekordai, ženkliukai ir draugai. Kitus žaidėjus pridėsite pradėdami treniruotę.": "Votre prénom, avatar, records, badges et amis. Ajoutez d'autres joueurs en commençant une séance.",
+  "Lyginkitės su draugais": "Comparez-vous avec vos amis",
+  "Profilis → „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, matysite vienas kito vidurkį, rekordą ir progresą bendroje lentelėje. Ką rodyti draugams, nusprendžiate patys.": "Profil → « Amis » : invitez un ami par e-mail. Une fois accepté, vous verrez la moyenne, le record et la progression de l'autre dans un tableau commun. Vous décidez ce que vos amis voient.",
+  "Jūsų užrašai, tikslai ir atskiros treniruotės matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Draugai mato tik tai, ką leidžiate. Jei kas nors norės žymėti jūsų rezultatus savo telefone, gausite prašymą ir spręsite patys.": "Vos notes, objectifs et séances détaillées ne sont visibles que par vous. Karo ne voit vos résultats qu'avec votre accord. Vos amis ne voient que ce que vous autorisez. Si quelqu'un veut noter vos résultats sur son téléphone, vous recevrez une demande et déciderez vous-même.",
+  "Treniruojatės kartu?": "Vous vous entraînez ensemble ?",
   "Vid. (30 d.):": "Moy. (30 j) :",
   "Rekordas:": "Record :",
   "Treniruotės (30 d.):": "Séances (30 j) :",
@@ -1290,7 +1300,7 @@ fr: {
   "Treniruotė su treneriu Karo": "Séance avec le coach Karo",
   "Pradėdami treniruotę pasirinkite „Su treneriu“. Pabaigoje Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir duos pratimų kitam kartui. Jie bus parodyti, kai pradėsite kitą treniruotę.": "En commençant une séance, choisissez « Avec le coach ». À la fin, Karo l'analysera : il soulignera ce qui a marché, comparera avec la séance précédente et proposera des exercices, affichés au début de la séance suivante.",
   "Treniruojatės su draugu?": "Vous vous entraînez avec un ami ?",
-  "Pridėkite jį per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, jo rezultatai patys atsiras jo programėlėje.": "Ajoutez-le avec « + Joueur » et notez vos tirs à tous les deux sur un seul téléphone. S'il utilise aussi l'application, trouvez-le par e-mail – une fois accepté, ses résultats apparaîtront dans son application.",
+  "Pridėkite draugą per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, jo rezultatai patys atsiras jo programėlėje.": "Ajoutez-le avec « + Joueur » et notez vos tirs à tous les deux sur un seul téléphone. S'il utilise aussi l'application, trouvez-le par e-mail – une fois accepté, ses résultats apparaîtront dans son application.",
   "Kas ką mato": "Qui voit quoi",
   "Jūsų užrašai ir tikslai matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Jei kas nors norės žymėti jūsų rezultatus savo telefone, gausite prašymą ir spręsite patys.": "Vos notes et objectifs ne sont visibles que par vous. Karo ne voit vos résultats qu'avec votre accord. Si quelqu'un veut noter vos résultats sur son téléphone, vous recevrez une demande et déciderez vous-même.",
   "Anonimiška naudojimo statistika": "Statistiques d'utilisation anonymes",
