@@ -1668,7 +1668,7 @@ function viewOnb(){
      <div class="onb-r"><span class="onb-ic">${IC.note}</span><div><b>${t("Kas ką mato")}</b><br><span class="small ink2">${t("Jūsų užrašai ir tikslai matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Jei kas nors norės žymėti jūsų rezultatus savo telefone, gausite prašymą ir spręsite patys.")}</span></div></div>
     </div></div>`;
   else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
-     <li>${t("Žymite vienas varžybų serijas po 20 metimų.")}</li><li>${t("Pabaigoje matote statistiką: kur prarandate taškus ir kur krenta klaidos.")}</li><li>${t("Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo.")}</li></ul>
+     <li>${t("Žymite vieną varžybų seriją po 20 metimų.")}</li><li>${t("Pabaigoje matote statistiką: kur prarandate taškus ir kur dažniausiai daromos klaidos.")}</li><li>${t("Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo.")}</li></ul>
      <p class="small ink2">${t("Pro versijoje – keli žaidėjai, istorija, progreso grafikai, užrašai ir treneris Karo. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;
   else b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspauskite „Pradėti varžybas“ ir žymėkite pirmą metimą."):t("Sėkmės ruošiantis!")}</p></div>`;
   return `<div class="onb-dots" aria-label="${t("Žingsnis {n} iš {m}",{n:i+1,m:st.length})}">${st.map((_,j)=>`<i class="${j===i?"on":j<i?"done":""}"></i>`).join("")}</div>${b}
