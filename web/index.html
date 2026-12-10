@@ -1451,7 +1451,9 @@ function endSession(){
   {const L=podiumList(g);if(L.length>=2){CEL.push({podium:L});if(!celOpen)nextCel();}}
   [...new Set(g.filter(x=>x.shots.length).map(x=>x.playerId))].forEach(pid=>{checkWeek(pid);checkBadges(pid);});
   /* treniravosi kartu su kitais – pasiūlysime nusiųsti jiems rezultatus */
-  {const ask=[...new Set(g.filter(x=>x.shots.length&&!isMe(x.playerId)).map(x=>x.playerId))];if(ask.length)lsSet("tdp-sendask",[...new Set(lsGet("tdp-sendask",[]).concat(ask))]);}
+  {const ask=[...new Set(g.filter(x=>x.shots.length&&!isMe(x.playerId)).map(x=>x.playerId))];if(ask.length)lsSet("tdp-sendask",[...new Set(lsGet("tdp-sendask",[]).concat(ask))]);
+   /* su paskyra susietiems žaidėjams treniruotė nusiunčiama – parodysime, kam */
+   const sent=ask.filter(id=>{const p=S.players.find(x=>x.id===id);return p&&p.link&&p.link.status==="ok";});if(sent.length&&clOn())lsSet("tdp-sentnote",sent);}
   setActive(null);S.view=focus?"stats":"rec";lsSet("tdp-view",S.view);
   if(focus){S.f.player=g.filter(s=>s.shots.length).length>1?"":focus.playerId;lsSet("tdp-f",S.f);}
   const doneIds=g.filter(x=>x.shots.length&&isMe(x.playerId)).map(x=>x.id);
@@ -3125,6 +3127,8 @@ function keepCards(){if(S.view==="settings")return "";let h=linkReqCards();
     <p class="small ink2">${t("Jei {n} dažnai treniruojasi su jumis šiuo telefonu – išsaugokite. Jei tik šį kartą – pabaigoje galėsite persiųsti jam rezultatus, o po to jie bus ištrinti.",{n:esc(ask.name)})}</p>
     <div class="row" style="gap:8px"><button class="btn" data-act="keep-yes" data-v="${ask.id}" style="flex:1">${t("Taip, išsaugoti")}</button><button class="btn ghost" data-act="keep-temp" data-v="${ask.id}" style="flex:1">${t("Tik šiai treniruotei")}</button></div></div>`;
   const busy=new Set(groupSessions().map(x=>x.playerId));
+  {const sn=lsGet("tdp-sentnote",[]).map(id=>S.players.find(p=>p.id===id)).filter(p=>p&&!busy.has(p.id));
+   if(sn.length&&clOn())h+=`<div class="card keep-card"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:center"><div class="stack" style="gap:2px"><b>✓ ${t("Treniruotė nusiųsta: {n}",{n:sn.map(p=>esc(p.name)).join(", ")})}</b><span class="small ink2">${sn.length>1?t("Ją matys ir žaidėjai savo programėlėse."):t("Ją matys ir žaidėjas savo programėlėje.")}${CL.st==="err"?" "+t("Bus išsiųsta, kai atsiras internetas."):""}</span></div><button class="btn sm ghost" data-act="sent-ok">${t("Gerai")}</button></div></div>`;}
   if(clOn())lsGet("tdp-sendask",[]).forEach(id=>{const p=S.players.find(x=>x.id===id);
     if(!p||p.temp||p.noAsk||busy.has(id)||(p.link&&(p.link.status==="ok"||p.link.status==="pending")))return;
     const open=S.linkF&&S.linkF.pid===id;
@@ -3380,6 +3384,7 @@ document.addEventListener("click",e=>{
     case"rot":S.group.rot=v;saveGroup();render();break;
     case"sw":S.pending=null;switchTo(v,false);render();break;
     case"st-info":{const el=$("#st");toast(el?el.getAttribute("aria-label"):"");break;}
+    case"sent-ok":lsSet("tdp-sentnote",[]);render();break;
     case"sa-skip":lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));if(S.linkF&&S.linkF.pid===v)S.linkF=null;render();break;
     case"sa-never":{const p=S.players.find(x=>x.id===v);if(p){p.noAsk=true;savePlayer(p);}lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));render();break;}
     case"co-ok":{const yes=v==="1";lsSet("tdp-coach-ok",yes?1:0);lsSet("tdp-coach-ctx",yes);renderCoach();
@@ -3527,7 +3532,7 @@ if(lsGet("tdp-onb-pro",null)==null&&lsGet("tdp-onb-done",false)&&lsGet("tdp-edit
 setTimeout(stDaily,3000);window.addEventListener("pagehide",stFlush);
 {const la=lsGet("tdp-last-at",0);if(la&&Date.now()-la>4*36e5&&S.view!=="rec"){S.view="rec";lsSet("tdp-view","rec");}} /* po ilgesnės pertraukos – į pradžią */
 licBoot();clBoot();render();initStore();
-if(location.hostname==="localhost"&&location.port==="8765")window.__t={S,CL,clSyncNow,deleteSession,savePlayer,render}; /* tik vietiniams testams */
+if(location.hostname==="localhost"&&location.port==="8765")window.__t={S,CL,clSyncNow,deleteSession,savePlayer,render,endSession,saveGroup,setActive}; /* tik vietiniams testams */
 if(!NATIVE&&"serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
 })();

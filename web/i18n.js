@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Ją matys ir žaidėjai savo programėlėse.": "The players will see it in their apps too.",
+  "Ją matys ir žaidėjas savo programėlėje.": "The player will see it in their app too.",
+  "Bus išsiųsta, kai atsiras internetas.": "It will be sent once you're online.",
+  "Treniruotė nusiųsta: {n}": "Session sent to: {n}",
   "Siųsti treniruotes žaidėjui": "Send sessions to player",
   "Ištrinti iš telefono": "Delete from phone",
   "Treniruotės siunčiamos: {e}": "Sessions sent to: {e}",
@@ -1245,6 +1249,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Ją matys ir žaidėjai savo programėlėse.": "Les joueurs le verront aussi dans leur application.",
+  "Ją matys ir žaidėjas savo programėlėje.": "Le joueur le verra aussi dans son application.",
+  "Bus išsiųsta, kai atsiras internetas.": "Il sera envoyé dès que vous serez en ligne.",
+  "Treniruotė nusiųsta: {n}": "Entraînement envoyé à : {n}",
   "Siųsti treniruotes žaidėjui": "Envoyer les entraînements au joueur",
   "Ištrinti iš telefono": "Supprimer du téléphone",
   "Treniruotės siunčiamos: {e}": "Entraînements envoyés à : {e}",
