@@ -1625,10 +1625,10 @@ function onbReg(){let h=`<div class="card reg-card">`;
   if(CL.step==="code")h+=`<p class="small">${t("Įveskite kodą, kurį išsiuntėme į {e}.",{e:esc(CL.email)})}</p>
     <div class="row"><label for="cl-code" class="sr">${t("Kodas")}</label><input type="text" id="cl-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="flex:1;min-width:0;letter-spacing:4px;font-size:20px"><button class="btn" data-act="cl-verify" ${CL.busy?"disabled":""}>${t("Patvirtinti")}</button></div>
     <div class="row" style="gap:14px"><button class="linkb" data-act="cl-send">${t("Siųsti kodą dar kartą")}</button><button class="linkb" data-act="cl-back">${t("Kitas el. paštas")}</button></div>`;
-  else{if(!NATIVE)h+=`<button class="btn ghost block gbtn" data-act="cl-google">${G_ICON}${t("Registruotis su Google")}</button><p class="small muted" style="text-align:center;margin:2px 0">${t("arba el. pašto kodu")}</p>`;
+  else{if(!NATIVE)h+=`<button class="btn ghost block gbtn" data-act="cl-google">${G_ICON}${t("Registruotis su Google")}</button><p class="small muted" style="text-align:center;margin:2px 0">${t("arba prisijungimo kodu el. paštu")}</p>`;
     h+=`<div class="row"><label for="cl-email" class="sr">${t("El. paštas")}</label><input type="email" id="cl-email" value="${esc(CL.email)}" autocomplete="email" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn" data-act="cl-send" ${CL.busy?"disabled":""}>${t("Gauti kodą")}</button></div>`;}
   if(CL.err)h+=`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`;
-  return h+`<p class="small muted">${t("Registruodamiesi sutinkate su")} <a href="privacy.html" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
+  return h+`<p class="small ink2" style="margin:2px 0 0">${t("Atsiųsime 6 skaitmenų prisijungimo kodą – jį įvesite čia. Slaptažodžio kurti nereikia.")}</p><p class="small muted">${t("Registruodamiesi sutinkate su")} <a href="privacy.html" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
 function onbFinish(){onbKeep();const o=S.onbNew;if(!o||isFree())return;
   let p=null;
   if(o.pick&&o.pick!=="new"){p=S.players.find(x=>x.id===o.pick);if(p){if(o.name.trim())p.name=o.name.trim();if(o.g)p.g=o.g;else delete p.g;if(o.av)p.av=o.av;else delete p.av;}}
@@ -2960,7 +2960,7 @@ function cloudCard(){
       <div class="row" style="gap:14px"><button class="linkb" data-act="cl-send">${t("Siųsti kodą dar kartą")}</button><button class="linkb" data-act="cl-back">${t("Kitas el. paštas")}</button></div></div>`;
   else{
     if(!NATIVE)h+=`<button class="btn ghost block gbtn" data-act="cl-google">${G_ICON}${t("Prisijungti su Google")}</button>
-      <p class="small muted" style="text-align:center;margin:2px 0">${t("arba el. pašto kodu")}</p>`;
+      <p class="small muted" style="text-align:center;margin:2px 0">${t("arba prisijungimo kodu el. paštu")}</p>`;
     h+=`<div class="row"><label for="cl-email" class="sr">${t("El. paštas")}</label><input type="email" id="cl-email" value="${esc(CL.email)}" autocomplete="email" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn" data-act="cl-send" ${CL.busy?"disabled":""}>${t("Gauti kodą")}</button></div>`;}
   h+=CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:"";
   return h+`<p class="small muted">${t("Prisijungdami sutinkate su")} <a href="privacy.html" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
