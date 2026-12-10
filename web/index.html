@@ -2921,7 +2921,7 @@ async function onbAfterReg(){if(S.onb==null)return;CL.busy=true;
   /* jau anksčiau registravęsis (kitame telefone) – vardo antrą kartą neklausiame */
   if(S.onbSt&&meKnown())S.onbSt=S.onbSt.filter(x=>x!=="me");
   const st=onbSteps(),i=S.onb||0;
-  if(i+1>=st.length){S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);}else S.onb=i+1;window.scrollTo(0,0);}
+  if(i+1>=st.length){S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);if(!isFree())lsSet("tdp-onb-pro",true);}else S.onb=i+1;window.scrollTo(0,0);}
 function clMeFromCloud(){const p=S.players.find(x=>x.isMe&&!x.archived);if(!p)return;
   if(!meKnown()||lsGet("tdp-me","")!==p.id){lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);}}
 function clGoogle(){const back=location.origin+location.pathname;lsSet("tdp-sb-back",S.view);
@@ -3238,7 +3238,10 @@ document.addEventListener("click",e=>{
     case"g-drill":{if(active()){toast(t("Pirmiausia baikite dabartinę treniruotę"));S.view="rec";lsSet("tdp-view","rec");render();break;}
       const nf=S.nf;nf.pids=[v];nf.mode="drill";nf.kind="train";nf.timed=false;nf.blk=lsGet("tdp-blk",10)||10;nf.preCur={a:+b.dataset.a,d:+b.dataset.d};
       const me=mePlayer();nf.coach=isMe(v)&&(me&&tasksOf(me.id)?true:lsGet("tdp-drill-coach",false));S.view="rec";lsSet("tdp-view","rec");startSession();window.scrollTo(0,0);break;}
-    case"ed-pick":S.ed=v;lsSet("tdp-edition",v);if(!lsGet("tdp-onb-done",false)&&(v==="free"||proOk()))onbStart();S.pending=null;S.editing=false;S.coachOpen=false;
+    case"ed-pick":S.ed=v;lsSet("tdp-edition",v);
+      /* Pro pristatymas (paskyra, treneris, draugai, vardas) rodomas ir tiems, kurie anksčiau matė tik nemokamos versijos pristatymą */
+      if(v==="pro"&&proOk()){if(!lsGet("tdp-onb-pro",false))onbStart();else if(!clOn()&&cloudable()){S.onbSt=["reg",...(meKnown()?[]:["me"])];S.onb=0;}}
+      else if(v==="free"&&!lsGet("tdp-onb-done",false))onbStart();S.pending=null;S.editing=false;S.coachOpen=false;
       if(v==="pro"&&S.activeId){const a=S.sessions.find(x=>x.id===S.activeId);if(a&&a.mode==="full"){S.cur=nextEmpty(a,curSeries(a),null)||{a:1,d:6};}}
       if(v==="free"&&S.fs&&!S.fs.done){S.cur=nextEmpty(S.fs,curSeries(S.fs),null)||{a:1,d:6};}
       render();window.scrollTo(0,0);break;
@@ -3371,7 +3374,7 @@ document.addEventListener("click",e=>{
     case"onb-skip":{const st=onbSteps();
       if(st[Math.min(S.onb||0,st.length-1)]==="me"){onbKeep();const o=S.onbNew;if(!o||!o.name.trim()){S.onbErr=t("Įveskite savo vardą – su juo bus susietas jūsų el. paštas.");render();const n=$("#onb-name");if(n){n.focus();n.scrollIntoView({block:"center"});}break;}}
       S.onbErr="";onbFinish();track("onb.finish");
-      S.onbNew=null;S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);render();window.scrollTo(0,0);break;}
+      S.onbNew=null;S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);if(!isFree())lsSet("tdp-onb-pro",true);render();window.scrollTo(0,0);break;}
     case"onb-g":{onbKeep();const o=S.onbNew;if(!o)break;o.g=o.g===v?null:v;render();break;}
     case"onb-av":{onbKeep();const o=S.onbNew;if(!o)break;avApply(o,b);render();break;}
     case"onb-aim":{onbKeep();const o=S.onbNew;if(!o)break;const i=o.aims.indexOf(v);if(i>=0)o.aims.splice(i,1);else o.aims.push(v);render();break;}
@@ -3394,6 +3397,7 @@ let rsT;window.addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout((
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.view==="stats")render();});}catch(e){}
 new MutationObserver(()=>{if(S.view==="stats")render();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
+if(lsGet("tdp-onb-pro",null)==null&&lsGet("tdp-onb-done",false)&&lsGet("tdp-edition",null)==="pro")lsSet("tdp-onb-pro",true);
 setTimeout(stDaily,3000);window.addEventListener("pagehide",stFlush);
 {const la=lsGet("tdp-last-at",0);if(la&&Date.now()-la>4*36e5&&S.view!=="rec"){S.view="rec";lsSet("tdp-view","rec");}} /* po ilgesnės pertraukos – į pradžią */
 licBoot();clBoot();render();initStore();
