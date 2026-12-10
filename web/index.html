@@ -1686,7 +1686,7 @@ function viewOnb(){
     </div></div><div class="banner"><span>${t("Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.")}</span></div>`;
   else if(k==="share")b=`<h2>${t("Treneris ir draugai")}</h2>
     <div class="card"><div class="onb-t"><div class="onb-r"><span class="onb-ic onb-karo">${COACH_AV}</span><div><b>${t("Treniruotė su treneriu Karo")}</b><br><span class="small ink2">${t("Pradėdami treniruotę pasirinkite „Su treneriu“. Pabaigoje Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir duos pratimų kitam kartui. Jie bus parodyti, kai pradėsite kitą treniruotę.")}</span></div></div>
-     <div class="onb-r"><span class="onb-ic">${IC.players}</span><div><b>${t("Treniruojatės kartu?")}</b><br><span class="small ink2">${t("Pridėkite draugą per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, jo rezultatai patys atsiras jo programėlėje.")}</span></div></div>
+     <div class="onb-r"><span class="onb-ic">${IC.players}</span><div><b>${t("Treniruojatės kartu?")}</b><br><span class="small ink2">${t("Pridėkite draugą per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, visos jo treniruotės, kurias žymėsite, bus automatiškai nusiunčiamos į jo programėlę.")}</span></div></div>
      <div class="onb-r"><span class="onb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>${t("Lyginkitės su draugais")}</b><br><span class="small ink2">${t("Profilis → „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, matysite vienas kito vidurkį, rekordą ir progresą bendroje lentelėje. Ką rodyti draugams, nusprendžiate patys.")}</span></div></div>
      <div class="onb-r"><span class="onb-ic">${IC.note}</span><div><b>${t("Kas ką mato")}</b><br><span class="small ink2">${t("Jūsų užrašai, tikslai ir atskiros treniruotės matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Draugai mato tik tai, ką leidžiate. Jei kas nors norės žymėti jūsų rezultatus savo telefone, gausite prašymą ir spręsite patys.")}</span></div></div>
     </div></div>`;
@@ -2984,7 +2984,7 @@ function cloudCard(){
 function linkForm(pid){const F=S.linkF;if(!F||F.pid!==pid)return "";
   let h=`<div class="linkf stack" style="gap:8px">`;
   if(F.found)h+=`<div class="row" style="gap:10px;align-items:center">${avatarHtml({name:F.found.display_name||"?",av:F.found.avatar},40)}<div><b>${esc(F.found.display_name||F.email)}</b><br><span class="small muted">${esc(F.email)}</span></div></div>
-    <p class="small ink2">${t("{n} gaus prašymą. Kai patvirtins, tai, ką pažymėsite jam šiame telefone, atsiras jo programėlėje.",{n:esc(F.found.display_name||F.email)})}</p>
+    <p class="small ink2">${t("{n} gaus prašymą. Kai patvirtins, ši ir visos kitos treniruotės, kurias jam pažymėsite šiame telefone, bus nusiunčiamos automatiškai – kiekvieną kartą siųsti nereikės.",{n:esc(F.found.display_name||F.email)})}</p>
     <div class="row" style="gap:8px"><button class="btn sm" data-act="lk-send" ${F.busy?"disabled":""}>${t("Siųsti prašymą")}</button><button class="btn sm ghost" data-act="lk-cancel">${t("Atšaukti")}</button></div>`;
   else h+=`<label class="label" for="lk-email">${t("Žaidėjo el. paštas")}</label><div class="row"><input type="email" id="lk-email" value="${esc(F.email||"")}" autocomplete="off" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn sm" data-act="lk-find" ${F.busy?"disabled":""}>${t("Ieškoti")}</button></div>
     <button class="linkb" data-act="lk-cancel">${t("Atšaukti")}</button>`;
@@ -3065,7 +3065,7 @@ function personRow(o){/* o: {key,name,av,sub,tags[],btn,menu,p,rank,me} */
     ${o.p?plActions(o.p,S.sessions.filter(x=>x.playerId===o.p.id).length):""}</div>`;}
 function plTags(p){const tg=[];if(!p)return tg;
   if(p.temp)tg.push([t("tik šiai treniruotei")]);
-  else if(clOn()&&p.link&&p.link.status==="ok")tg.push(["✓ "+t("Treniruotės siunčiamos: {e}",{e:esc(p.link.email)}),"good"]);
+  else if(clOn()&&p.link&&p.link.status==="ok")tg.push(["✓ "+t("Treniruotės siunčiamos automatiškai: {e}",{e:esc(p.link.email)}),"good"]);
   else if(clOn()&&p.link&&p.link.status==="pending")tg.push([t("Laukiama patvirtinimo: {e}",{e:esc(p.link.email)})]);
   else if(clOn()&&p.link&&p.link.status==="no")tg.push([t("{e} prašymo nepatvirtino",{e:esc(p.link.email)})]);
   else tg.push([t("Treniruotės lieka šiame telefone")]);
@@ -3103,7 +3103,7 @@ function friendsCard(){
   if(rest.length)h+=`<span class="label">${acc.length?t("Kiti"):t("Treniruojasi su jumis")}</span><div class="stack" style="gap:0">${rest.join("")}</div>`;
   if(out.length){const o2=out.filter(f=>!others.some(p=>p.link&&p.link.uid===f.uid));if(o2.length)h+=`<p class="small muted">${t("Laukiama patvirtinimo:")} ${o2.map(f=>esc(f.display_name||"?")).join(", ")}</p>`;}
   if(!acc.length&&!rest.length&&!inc.length)h+=`<p class="small ink2">${cl?t("Pridėkite draugą pagal el. paštą – kai jis sutiks, matysite vienas kito vidurkį, rekordą ir progresą ir galėsite lygintis."):t("Kad matytumėte draugų rezultatus ir galėtumėte su jais lygintis, prisijunkite (Nustatymai → Paskyra ir debesis).")}</p>`;
-  if(rest.length||acc.length)h+=`<p class="small muted">${t("Draugai mato vienas kito rezultatus. Žaidėjų treniruotes žymite šiame telefone ir galite jas siųsti jiems. Naujus žaidėjus pridėsite pradėdami treniruotę.")}</p>`;
+  if(rest.length||acc.length)h+=`<p class="small muted">${t("Draugai mato vienas kito rezultatus. Žaidėjams, susietiems su paskyra, treniruotės, kurias žymite šiame telefone, nusiunčiamos automatiškai. Naujus žaidėjus pridėsite pradėdami treniruotę.")}</p>`;
   if(!cl)return h+`</div>`;
   const A=S.frAdd;
   h+=A?`<div class="stack" style="gap:6px">${A.found?`<div class="row" style="gap:10px;align-items:center">${avatarHtml({name:A.found.display_name||"?",av:A.found.avatar},36)}<b>${esc(A.found.display_name||A.email)}</b></div><div class="row" style="gap:8px"><button class="btn sm" data-act="fr-send">${t("Siųsti draugystės prašymą")}</button><button class="btn sm ghost" data-act="fr-x">${t("Atšaukti")}</button></div>`
@@ -3133,7 +3133,7 @@ function keepCards(){if(S.view==="settings")return "";let h=linkReqCards();
     if(!p||p.temp||p.noAsk||busy.has(id)||(p.link&&(p.link.status==="ok"||p.link.status==="pending")))return;
     const open=S.linkF&&S.linkF.pid===id;
     h+=`<div class="card keep-card"><h2>${t("Nusiųsti rezultatus žaidėjui {n}?",{n:esc(p.name)})}</h2>
-    <p class="small ink2">${t("Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir kitos treniruotės, kurias pažymėsite, atsiras ir žaidėjo programėlėje.",{n:esc(p.name)})}</p>
+    <p class="small ink2">${t("Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir visos kitos treniruotės, kurias pažymėsite, bus nusiunčiamos jam automatiškai.",{n:esc(p.name)})}</p>
     ${linkForm(id)}
     ${open?"":`<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="lk-open" data-v="${id}">${t("Siųsti pagal el. paštą")}</button><button class="btn sm ghost" data-act="sa-skip" data-v="${id}">${t("Ne dabar")}</button><button class="btn sm ghost" data-act="sa-never" data-v="${id}">${t("Nebeklausti")}</button></div>`}</div>`;});
   S.players.filter(p=>p.temp&&!p.archived&&!busy.has(p.id)&&S.sessions.some(x=>x.playerId===p.id&&x.done)).forEach(p=>{
