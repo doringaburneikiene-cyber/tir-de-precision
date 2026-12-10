@@ -1646,6 +1646,8 @@ function chipAv(act,id,p,on,k){return `<button class="avb" data-act="${act}" dat
 /* ----- Onboarding ----- */
 const PAD_SVG='<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">'+[["↖",0,0],["↑",1,0],["↗",2,0],["←",0,1],["",1,1],["→",2,1],["↙",0,2],["↓",1,2],["↘",2,2]].map(([a,x,y])=>`<rect x="${x*32+2}" y="${y*32+2}" width="28" height="28" rx="7" fill="${a?"var(--surface-2)":"var(--accent-soft)"}" stroke="var(--line-2)"/>${a?`<text x="${x*32+16}" y="${y*32+22}" text-anchor="middle" font-size="16" fill="var(--ink)">${a}</text>`:`<circle cx="48" cy="48" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`}`).join("")+'</svg>';
 const AIMS=["Pasiruošti varžyboms","Pagerinti vidurkį","Patekti į rinktinę","Treniruotis reguliariai","Pramogai"];
+/* ar žinome, kuris žaidėjas – telefono savininkas (pažymėtas isMe, pasirinktas ar prisijungus) */
+function meSure(){if(lsGet("tdp-me-set",false))return true;const m=S.players.find(p=>p.isMe&&!p.archived);if(m){lsSet("tdp-me",m.id);lsSet("tdp-me-set",true);return true;}return false;}
 function meKnown(){const L=S.players.length?S.players:((lsGet("tdp-data",{})||{}).players||[]);const id=lsGet("tdp-me","");return lsGet("tdp-me-set",false)&&L.some(p=>p.id===id&&!p.archived);}
 const cloudable=()=>!window.claude;
 /* Pro: paskyra → instrukcija → „Sveiki atvykę“ (vardas privalomas). Jau prisijungusiam / jau žinomam savininkui tie žingsniai praleidžiami. */
@@ -2042,7 +2044,7 @@ function viewNote(){
   if(!p)return `<div class="card"><p class="empty">${t("Pirmiausia pridėkite žaidėją skiltyje „Treniruotė“.")}</p></div>`;
   const tab=S.noteTab||"plan";
   let h=`<div class="seg" role="tablist">${[["plan",t("Mano planas")],["log",t("Pastabos")],["pre",t("Prieš varžybas")]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="nt-tab" data-v="${k}">${l}</button>`).join("")}</div>`;
-  if(activePlayers().length>1&&!lsGet("tdp-me-set",false))return h.replace(/<div class="seg"[\s\S]*$/,"")+meAsk();
+  if(activePlayers().length>1&&!meSure())return h.replace(/<div class="seg"[\s\S]*$/,"")+meAsk();
   if(tab==="plan")h+=planView(p);
   else if(tab==="log")h+=logView(p);
   else h+=preView(p);
@@ -2311,7 +2313,7 @@ function renderCoach(){
   document.body.classList.toggle("cp-lock",!!S.coachOpen);
   if(!S.coachOpen){root.innerHTML=hideFab?"":`<button class="fab ${S.coachUnread||S.coachBusy?"fab-dot":""}" data-act="co-open" aria-label="${t("Virtualus treneris")}">${COACH_AV}</button>`;return;}
   const p=coachPlayer();const busy=p&&S.coachBusy===p.id;const chat=p?chatOf(p.id):[];
-  if(activePlayers().length>1&&!lsGet("tdp-me-set",false)){root.innerHTML=`<div class="cp-back" data-act="co-close"></div><section class="cp" role="dialog" aria-modal="true" aria-label="${t("Virtualus treneris")}"><header class="cp-h"><span class="cp-av">${COACH_AV}</span><div class="cp-t"><b>Karo</b><span>${t("DI treneris")}</span></div><button class="cp-ib" data-act="co-close" aria-label="${t("Uždaryti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header><div class="cp-body">${meAsk()}</div></section>`;return;}
+  if(activePlayers().length>1&&!meSure()){root.innerHTML=`<div class="cp-back" data-act="co-close"></div><section class="cp" role="dialog" aria-modal="true" aria-label="${t("Virtualus treneris")}"><header class="cp-h"><span class="cp-av">${COACH_AV}</span><div class="cp-t"><b>Karo</b><span>${t("DI treneris")}</span></div><button class="cp-ib" data-act="co-close" aria-label="${t("Uždaryti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header><div class="cp-body">${meAsk()}</div></section>`;return;}
   let body=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Labas! Aš Karo, tavo DI treneris. Pažiūriu į tavo statistiką ir užrašus ir padedu suprasti, kas nesiseka ir ką treniruoti. Kuo galiu padėti?")}<p class="cp-note">${t("Atsakymus kuria dirbtinis intelektas – vertink juos kritiškai. Tavo metimų jis nemato.")}</p></div></div>`;
   const needOk=lsGet("tdp-coach-ok",null)==null;
   if(needOk)body+=`<div class="cp-consent"><b>${t("Ar Karo gali matyti tavo rezultatus?")}</b>
