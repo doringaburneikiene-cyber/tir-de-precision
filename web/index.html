@@ -1081,7 +1081,7 @@ function viewNew(){
    <div class="startbtns">
      <button class="btn bigb" data-act="go-full" ${nf.pids.length?"":"disabled"}><b>${t("Pilna serija 5×4")}</b><span>${fpTxt||t("20 metimų kaip varžybose")}</span></button>
      ${FP?`<button class="linkb" data-act="full-setup" style="align-self:center">${t("Keisti pilnos serijos nustatymus")}</button>`:""}
-     <button class="btn bigb acc" data-act="go-drill" ${nf.pids.length?"":"disabled"}><b>${t("Pratimas: viena rungtis")}</b><span>${t("Kartojate rungtį ir atstumą – po {n} metimų",{n:lsGet("tdp-blk",10)||10})}</span></button>
+     <button class="btn bigb acc" data-act="go-drill" ${nf.pids.length?"":"disabled"}><b>${t("Pratimas: viena rungtis")}</b><span>${t("Viena rungtis iš 6–9 m – metimų skaičių pasirinksite eigoje")}</span></button>
    </div>
    ${weekTasksHtml(meP)}
    ${tasks&&nf.pids.some(isMe)?`<div class="tasks"><span class="label">${t("Karo pratimai ({d})",{d:dateLt(tasks.date)})}</span><ul>${tasks.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}

@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Viena rungtis iš 6–9 m – metimų skaičių pasirinksite eigoje": "One workshop from 6–9 m – choose the number of throws as you go",
   "Tęsti atsakymą": "Continue the answer",
   "Tęsk, kur nutrūko.": "Please continue where you stopped.",
   "Šį mėnesį jau išnaudojote pusę klausimų limito ({u} iš {l}). Limitas atsinaujins kito mėnesio 1 d.": "You've used half of this month's question limit ({u} of {l}). It renews on the 1st of next month.",
@@ -1145,6 +1146,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Viena rungtis iš 6–9 m – metimų skaičių pasirinksite eigoje": "Un atelier de 6 à 9 m – nombre de tirs au choix en cours de route",
   "Tęsti atsakymą": "Continuer la réponse",
   "Tęsk, kur nutrūko.": "Continue là où tu t'es arrêté.",
   "Šį mėnesį jau išnaudojote pusę klausimų limito ({u} iš {l}). Limitas atsinaujins kito mėnesio 1 d.": "Vous avez utilisé la moitié de la limite de questions du mois ({u} sur {l}). Elle se renouvelle le 1er du mois prochain.",
