@@ -138,6 +138,7 @@ button.status{position:relative;border:0;background:none;padding:4px 2px;margin:
 .plrow2{padding:10px 0;border-top:1px solid var(--line)}.plrow2:first-of-type{border-top:0}.chip.addp{border-style:dashed}
 .blk-left{font-size:15px;font-weight:700}.blk-left b{font-size:34px;line-height:1;margin-left:4px;color:var(--accent);font-family:var(--f-num,inherit)}
 .fab-dot::after{content:"";position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#E5484D;border:2px solid var(--surface)}
+.tasks{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:8px}.tasks ul{margin:6px 0 0;padding-left:18px}.tasks li{margin:3px 0}
 .cp-save{margin-top:8px;display:flex;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .keep-card{border:2px solid var(--accent)}
@@ -1032,7 +1033,7 @@ function viewNew(){
     ${isDemo()?`<div class="banner"><span>${t("Skiltyse „Statistika“ ir „Istorija“ kol kas rodomi <b>pavyzdiniai duomenys</b>, kad matytumėte, kaip atrodys analizė. Pridėjus pirmą žaidėją jie dings.")}</span></div>`:""}
     ${langCard()}`;
   }
-  const nf=S.nf;const meP=mePlayer();if(nf.coach==null)nf.coach=lsGet("tdp-nf-coach",false);
+  const nf=S.nf;const meP=mePlayer();const tasks=meP&&tasksOf(meP.id);if(nf.coach==null)nf.coach=tasks?true:lsGet("tdp-nf-coach",false);
   if(meP)pl.sort((a,b)=>(b.id===meP.id)-(a.id===meP.id)); /* savininkas – pirmas ir pažymėtas pagal nutylėjimą */
   if(!nf.pids){const last=lsGet("tdp-lastps",[]);nf.pids=last.filter(id=>pl.some(p=>p.id===id));if(!nf.pids.length)nf.pids=[pl[0].id];}
   nf.pids=nf.pids.filter(id=>pl.some(p=>p.id===id));
@@ -1053,7 +1054,8 @@ function viewNew(){
    ${nf.mode==="drill"?`<div class="field"><span class="label">${t("Metimų kiekvienu atstumu")}</span><div class="chips">${[5,10,15,20].map(n=>chip("nf-blk",n,String(n),nf.blk===n)).join("")}${chip("nf-blk",0,t("Rankiniu būdu"),!nf.blk)}</div>
      <p class="small muted">${nf.blk?(multi?t("Kiekvienas meta po {n} kartų iš to paties atstumo, tada atstumas pasikeičia: 6 → 7 → 8 → 9 m.",{n:nf.blk}):t("Po {n} metimų atstumas pasikeis automatiškai: 6 → 7 → 8 → 9 m.",{n:nf.blk})):t("Atstumą keisite patys eigoje.")}</p></div>`:""}
    ${multi?`<div class="field"><span class="label">${t("Kada keičiatės?")}</span><div class="chips">${rotChips(nf.mode,nf.mode==="drill"?nf.blk:0)}</div></div>`:""}
-   ${nf.pids&&nf.pids.some(isMe)?`<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("nf-coach","1",t("Su treneriu"),!!nf.coach)}${chip("nf-coach","0",t("Be trenerio"),!nf.coach)}</div><p class="small muted">${nf.coach?t("Baigus treniruotę treneris Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir pasakys, ką treniruoti toliau."):t("Pasirinkus „Su treneriu“, baigus treniruotę Karo ją peržiūrės ir pakomentuos.")}</p></div>`:""}
+   ${nf.pids&&nf.pids.some(isMe)?`<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("nf-coach","1",t("Su treneriu"),!!nf.coach)}${chip("nf-coach","0",t("Be trenerio"),!nf.coach)}</div><p class="small muted">${nf.coach?t("Baigus treniruotę treneris Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir pasakys, ką treniruoti toliau."):t("Pasirinkus „Su treneriu“, baigus treniruotę Karo ją peržiūrės ir pakomentuos.")}</p>
+     ${tasks?`<div class="tasks"><span class="label">${t("Karo pratimai ({d})",{d:dateLt(tasks.date)})}</span><ul>${tasks.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${nf.coach?`<p class="small muted">${t("Po treniruotės Karo įvertins, kaip sekėsi juos atlikti, ir duos naujus.")}</p>`:""}</div>`:""}</div>`:""}
    <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("nf-kind","train",t("Treniruotė"),nf.kind==="train")}${chip("nf-kind","comp",t("Varžybos"),nf.kind==="comp")}</div></div>
    ${nf.mode==="full"?`<div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("nf-timed","1",t("15 min žaidėjui"),nfTimed())}${chip("nf-timed","0",t("Be laikmačio"),!nfTimed())}</div><p class="small muted">${t("Kiekvienam žaidėjui – 15 minučių 20 metimų serijai, kaip varžybose: dviem žaidėjams bendras laikas 30 min., trims – 45 min. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.")}</p></div>`:""}
    <div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date)}"></div>
@@ -2165,6 +2167,10 @@ function buildCoachContext(p){
 }
 /* trenerio pasiūlymai užrašams: eilutė „Užrašams: "…"“ (EN „For notes:“, FR „Pour tes notes :“) */
 const NOTE_RE=/^\s*(?:\*\*)?(?:Užrašams|Į užrašus|For (?:your )?notes|Pour (?:tes|vos|les) notes)\s*:?(?:\*\*)?\s*:?\s*[„"“”«»']\s*(.+?)\s*[“"”»„']\s*\.?\s*$/i;
+/* trenerio paskirti pratimai: eilutės „Pratimas: …“ (EN „Drill:“, FR „Exercice :“) */
+const TASK_RE=/^\s*(?:[-•*]|\d+[.)])?\s*(?:\*\*)?(?:Pratimas|Drill|Exercice)\s*\d*\s*(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.{8,})$/i;
+function coachTasks(txt){return String(txt).split("\n").map(l=>{const m=l.match(TASK_RE);return m?m[1].replace(/\*\*/g,"").trim():null;}).filter(Boolean).slice(0,5);}
+function tasksOf(pid){const x=lsGet("tdp-coach-tasks-"+pid,null);return x&&x.list&&x.list.length&&Date.now()-x.t<21*864e5?x:null;}
 function coachNotes(txt){return String(txt).split("\n").map(l=>{const m=l.match(NOTE_RE);return m?m[1].trim():null;}).filter(Boolean).slice(0,3);}
 function fmtCoach(txt){
   const blocks=String(txt).split(/\n{2,}/);
@@ -2227,9 +2233,12 @@ function coachReview(s){
   const p=S.players.find(x=>x.id===s.playerId);if(!p)return;
   const as=new Set(s.shots.map(x=>x.a));
   const prev=S.sessions.filter(x=>x.id!==s.id&&x.playerId===s.playerId&&x.mode===s.mode&&x.shots&&x.shots.length>=5&&(x.createdAt||0)<(s.createdAt||Date.now())&&x.shots.some(y=>as.has(y.a))).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+  const tk=tasksOf(p.id);const gc=goalCalc(p);
+  const extraInfo=(tk?`EXERCISES YOU ASSIGNED on ${tk.date}:\n${tk.list.map((x,i)=>`${i+1}) ${x}`).join("\n")}\nEvaluate each against this session (done? target met? how close?).\n\n`:"")+
+    (gc&&gc.st!=="past"?`PLAYER'S GOAL: ${gc.g.name} on ${gc.g.date}, target ${gc.g.target}/100.\n`:"")+(p.aims&&(p.aims.tags.length||p.aims.text)?`PLAYER'S AIMS: ${p.aims.tags.join(", ")}${p.aims.text?"; "+p.aims.text:""}\n`:"");
   const ctx=`SESSION REVIEW REQUEST. The player just finished this ${s.kind==="comp"?"competition":"training"} session (${s.date}, ${s.mode==="full"?"full series 5×4":"single-workshop drill"}${s.note?`, player's note: "${s.note}"`:""}):\n${sessDigest(s)}\n\n`+
     (prev?`PREVIOUS COMPARABLE SESSION (${prev.date}):\n${sessDigest(prev)}\n\n`:"No previous comparable session.\n\n")+
-    `HOW TO REVIEW: start with sincere, specific praise from these numbers – look for positives even where the percentage is low (e.g. carreaux or direct hits at 9 m). Then compare with the previous comparable session with concrete numbers (what improved, what dropped). Then give 1–2 concrete things to work on next time, with a short drill. 150–250 words. If something is worth keeping, add one note suggestion line.`;
+    extraInfo+`\nHOW TO REVIEW: start with sincere, specific praise from these numbers – look for positives even where the percentage is low (e.g. carreaux or direct hits at 9 m). Then compare with the previous comparable session with concrete numbers (what improved, what dropped). Then give 1–2 concrete things to work on next time as exercises (each on its own "Pratimas:" line), chosen with the whole session, the trend and the player's goal in mind. 150–280 words. If something is worth keeping, add one note suggestion line.`;
   coachSend(t("Peržiūrėk mano treniruotę ({d}) ir pakomentuok.",{d:dateLt(s.date)}),ctx);}
 async function coachSend(text,extra){
   keepCoachDraft();const p=coachPlayer();if(!p)return;text=String(text||"").trim();if(!text||S.coachBusy)return;
@@ -2244,7 +2253,8 @@ async function coachSend(text,extra){
     if(!navigator.onLine)throw{k:"offline"};
     const r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))})});
     let d={};try{d=await r.json();}catch(e){}
-    if(r.ok&&d.text){const c2=chatOf(p.id);c2.push({r:"a",c:d.text,t:Date.now()});saveChat(p.id,c2);if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
+    if(r.ok&&d.text){const c2=chatOf(p.id);c2.push({r:"a",c:d.text,t:Date.now()});saveChat(p.id,c2);{const tk=coachTasks(d.text);if(tk.length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk});}
+      if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
     else throw{k:(d&&d.error)||(r.status===404?"not_configured":"upstream"),det:(d&&d.detail)||(d&&d.error?"":"HTTP "+r.status)};
   }catch(e){
