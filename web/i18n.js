@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Įrašyta į užrašus": "Saved to notes",
+  "Įrašyti į užrašus": "Save to notes",
+  "Įrašyta į užrašus – primins kitos treniruotės pradžioje": "Saved to notes – you'll be reminded at the start of the next session",
   "Signalas, kai atlikti visi metimai atstumu": "Signal when all throws at a distance are done",
   "Įjungtas": "On",
   "Išjungtas": "Off",
@@ -1089,6 +1092,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Įrašyta į užrašus": "Enregistré dans les notes",
+  "Įrašyti į užrašus": "Enregistrer dans les notes",
+  "Įrašyta į užrašus – primins kitos treniruotės pradžioje": "Enregistré – rappel au début de la prochaine séance",
   "Signalas, kai atlikti visi metimai atstumu": "Signal quand tous les tirs à une distance sont faits",
   "Įjungtas": "Activé",
   "Išjungtas": "Désactivé",

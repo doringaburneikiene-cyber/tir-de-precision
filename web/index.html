@@ -137,6 +137,7 @@ button.status{position:relative;border:0;background:none;padding:4px 2px;margin:
 .cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
 .plrow2{padding:10px 0;border-top:1px solid var(--line)}.plrow2:first-of-type{border-top:0}.chip.addp{border-style:dashed}
 .blk-left{font-size:15px;font-weight:700}.blk-left b{font-size:34px;line-height:1;margin-left:4px;color:var(--accent);font-family:var(--f-num,inherit)}
+.cp-save{margin-top:8px;display:flex;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .keep-card{border:2px solid var(--accent)}
 .reg-card{border:2px solid var(--accent,var(--ink))}
@@ -2158,6 +2159,9 @@ function buildCoachContext(p){
   {const ns=notesOf(p).slice(0,8);if(ns.length)L.push("Player's own notes (newest first): "+ns.map(n=>`${n.date}: ${n.text.slice(0,160)}`).join(" | "));}
   return L.join("\n").slice(0,7800);
 }
+/* trenerio pasiūlymai užrašams: eilutė „Užrašams: "…"“ (EN „For notes:“, FR „Pour tes notes :“) */
+const NOTE_RE=/^\s*(?:\*\*)?(?:Užrašams|Į užrašus|For (?:your )?notes|Pour (?:tes|vos|les) notes)\s*:?(?:\*\*)?\s*:?\s*[„"“”«»']\s*(.+?)\s*[“"”»„']\s*\.?\s*$/i;
+function coachNotes(txt){return String(txt).split("\n").map(l=>{const m=l.match(NOTE_RE);return m?m[1].trim():null;}).filter(Boolean).slice(0,3);}
 function fmtCoach(txt){
   const blocks=String(txt).split(/\n{2,}/);
   return blocks.map(b=>{const lines=b.split("\n");const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
@@ -2178,7 +2182,7 @@ function renderCoach(){
   if(activePlayers().length>1&&!lsGet("tdp-me-set",false)){root.innerHTML=`<div class="cp-back" data-act="co-close"></div><section class="cp" role="dialog" aria-modal="true" aria-label="${t("Virtualus treneris")}"><header class="cp-h"><span class="cp-av">${COACH_AV}</span><div class="cp-t"><b>Karo</b><span>${t("DI treneris")}</span></div><button class="cp-ib" data-act="co-close" aria-label="${t("Uždaryti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header><div class="cp-body">${meAsk()}</div></section>`;return;}
   let body=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Labas! Aš Karo, tavo DI treneris. Pažiūriu į tavo statistiką ir užrašus ir padedu suprasti, kas nesiseka ir ką treniruoti. Kuo galiu padėti?")}<p class="cp-note">${t("Atsakymus kuria dirbtinis intelektas – vertink juos kritiškai. Tavo metimų jis nemato.")}</p></div></div>`;
   if(!p)body+=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Pirmiausia pridėk žaidėją skiltyje „Treniruotė“ – tada galėsiu pažiūrėti į tavo rezultatus.")}</div></div>`;
-  body+=chat.map(m=>m.r==="u"?`<div class="cm me"><div class="msg me">${esc(m.c).replace(/\n/g,"<br>")}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${fmtCoach(m.c)}</div></div>`).join("");
+  body+=chat.map(m=>m.r==="u"?`<div class="cm me"><div class="msg me">${esc(m.c).replace(/\n/g,"<br>")}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${fmtCoach(m.c)}${coachNotes(m.c).map((n,j)=>{const done=(m.ns||[]).includes(j);return `<button class="btn sm ${done?"ghost":""} cp-save" data-act="co-note" data-v="${chat.indexOf(m)}|${j}" ${done?"disabled":""}>${done?"✓ "+t("Įrašyta į užrašus"):"＋ "+t("Įrašyti į užrašus")}</button>`;}).join("")}</div></div>`).join("");
   if(busy)body+=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co typing"><span></span><span></span><span></span><span class="sr">${t("Treneris rašo…")}</span></div></div>`;
   if(S.coachErr)body+=`<div class="cp-err" role="alert">${S.coachErr}</div>`;
   if(S.coachNeedCode)body+=`<div class="cp-code"><label class="label" for="co-code">${t("Prieigos kodas")}</label><p class="small ink2">${t("Treneris kol kas veikia tik su prieigos kodu. Jį gausite iš programėlės savininko.")}</p><div class="row"><input type="text" id="co-code" value="${esc(lsGet("tdp-coach-code",""))}" style="flex:1;min-width:0" autocomplete="off"><button class="btn sm" data-act="co-code">${t("Išsaugoti")}</button></div></div>`;
@@ -3099,6 +3103,8 @@ document.addEventListener("click",e=>{
     case"st-info":{const el=$("#st");toast(el?el.getAttribute("aria-label"):"");break;}
     case"sa-skip":lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));if(S.linkF&&S.linkF.pid===v)S.linkF=null;render();break;
     case"sa-never":{const p=S.players.find(x=>x.id===v);if(p){p.noAsk=true;savePlayer(p);}lsSet("tdp-sendask",lsGet("tdp-sendask",[]).filter(x=>x!==v));render();break;}
+    case"co-note":{const p=coachPlayer();if(!p)break;const [mi,j]=v.split("|").map(Number);const c=chatOf(p.id);const m=c[mi];if(!m)break;const txt=coachNotes(m.c)[j];if(!txt)break;
+      if(addNote(p.id,txt,true)){m.ns=(m.ns||[]).concat(j);saveChat(p.id,c);toast(t("Įrašyta į užrašus"));}renderCoach();break;}
     case"pl-more":S.plMore=S.plMore===v?null:v;render();break;
     case"np-open":S.npOpen=S.npOpen===v?null:v;if(S.linkF&&S.linkF.pid==="")S.linkF=null;render();if(S.npOpen)setTimeout(()=>{const e=$("#"+v);if(e)e.focus();},30);break;
     case"sw-add":S.adding=!S.adding;render();break;
