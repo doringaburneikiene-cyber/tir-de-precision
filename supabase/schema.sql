@@ -282,3 +282,45 @@ $$;
 
 revoke execute on function public.find_user(text), public.request_link(text, uuid), public.my_links(), public.answer_link(text, boolean), public.unlink_me(text) from public, anon;
 grant execute on function public.find_user(text), public.request_link(text, uuid), public.my_links(), public.answer_link(text, boolean), public.unlink_me(text) to authenticated;
+
+-- ---------- Draugai: kas ką mato ----------
+-- Suvestinėje programėlė įrašo tik tai, ką žmogus leido rodyti draugams (kas neleista – null).
+alter table public.summaries add column if not exists share jsonb;
+alter table public.summaries add column if not exists prog jsonb;          -- [{m:"2026-07", v:54.2}, …] pilnų serijų vidurkis per mėnesį
+alter table public.summaries add column if not exists sessions30 int;      -- treniruočių dienų per 30 d.
+alter table public.summaries add column if not exists comp_best int;
+alter table public.summaries add column if not exists best_date date;
+
+create or replace function public.request_friend_uid(p_target uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_target is null or p_target = auth.uid() then raise exception 'self'; end if;
+  if exists(select 1 from grants where role = 'friend' and owner = auth.uid() and viewer = p_target) then
+    update grants set status = 'accepted' where role = 'friend' and owner = auth.uid() and viewer = p_target;   -- abu paprašė – iškart draugai
+  else
+    insert into grants(owner, viewer, role, status) values (p_target, auth.uid(), 'friend', 'pending') on conflict do nothing;
+  end if;
+end $$;
+
+create or replace function public.my_friends() returns table(uid uuid, display_name text, avatar jsonb, gender text, status text, incoming boolean)
+language sql stable security definer set search_path = public as $$
+  select case when g.owner = auth.uid() then g.viewer else g.owner end,
+         coalesce(p.display_name, ''), p.avatar, p.gender, g.status, (g.owner = auth.uid() and g.status = 'pending')
+  from grants g join profiles p on p.id = (case when g.owner = auth.uid() then g.viewer else g.owner end)
+  where g.role = 'friend' and (g.owner = auth.uid() or g.viewer = auth.uid());
+$$;
+
+create or replace function public.answer_friend(p_uid uuid, p_accept boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if p_accept then update grants set status = 'accepted' where role = 'friend' and owner = auth.uid() and viewer = p_uid;
+  else delete from grants where role = 'friend' and owner = auth.uid() and viewer = p_uid; end if;
+end $$;
+
+create or replace function public.remove_friend(p_uid uuid) returns void
+language sql security definer set search_path = public as $$
+  delete from grants where role = 'friend' and ((owner = auth.uid() and viewer = p_uid) or (owner = p_uid and viewer = auth.uid()));
+$$;
+
+revoke execute on function public.request_friend_uid(uuid), public.my_friends(), public.answer_friend(uuid, boolean), public.remove_friend(uuid) from public, anon;
+grant execute on function public.request_friend_uid(uuid), public.my_friends(), public.answer_friend(uuid, boolean), public.remove_friend(uuid) to authenticated;
