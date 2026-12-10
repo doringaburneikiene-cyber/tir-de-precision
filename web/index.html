@@ -1694,7 +1694,7 @@ function viewEdition(){
    <div class="about-by foot"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="120" height="55"></div>
    <p class="small" style="text-align:center"><a href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></p>`;
 }
-function freeReset(){S.fs=null;lsSet("tdp-free-cur",null);S.pending=null;S.editing=false;S.ff={a:0,d:0};S.freeConfirm=false;render();window.scrollTo(0,0);}
+function freeReset(){S.freePro=false;S.fs=null;lsSet("tdp-free-cur",null);S.pending=null;S.editing=false;S.ff={a:0,d:0};S.freeConfirm=false;render();window.scrollTo(0,0);}
 function freeStart(){
   S.fs={id:"free",playerId:FREE_ID,date:today(),kind:"comp",mode:"full",series:1,note:"",shots:[],createdAt:Date.now(),updatedAt:Date.now(),done:false};
   lsSet("tdp-free-cur",S.fs);S.cur={a:1,d:6};S.pending=null;S.editing=false;render();window.scrollTo(0,0);
@@ -1707,7 +1707,7 @@ function viewFree(){
      <div class="banner"><span>${t("Nemokamoje versijoje rezultatai neišsaugomi: pradėjus naujas varžybas ankstesnės ištrinamos.")}</span></div>
      <button class="btn block" data-act="free-start">${t("Pradėti varžybas")}</button>${rulesBtn("block")}</div>
    ${S.freePro?`<div class="card"><h3>${t("Pro versijoje taip pat:")}</h3><ul class="edl">${ED_PRO.map(i=>`<li>${t(i)}</li>`).join("")}</ul>
-     <button class="btn block" data-act="ed-pick" data-v="pro">${t("Išbandyti Pro")}</button></div>`:`<button class="btn bigb acc" data-act="free-pro"><b style="font-size:17px">${t("Nori stebėti savo progresą, turėti asmeninį trenerį ir išsaugoti rezultatus?")}</b><span>${t("Sužinok apie Pro versiją →")}</span></button>`}`;
+     <div class="row" style="gap:8px"><button class="btn" data-act="ed-pick" data-v="pro" style="flex:2">${t("Išbandyti Pro")}</button><button class="btn ghost" data-act="free-pro-x" style="flex:1">${t("Suskleisti")}</button></div></div>`:`<button class="btn bigb acc" data-act="free-pro"><b style="font-size:17px">${t("Nori stebėti savo progresą, turėti asmeninį trenerį ir išsaugoti rezultatus?")}</b><span>${t("Sužinok apie Pro versiją →")}</span></button>`}`;
   if(!s.done)return viewActive(s);
   return freeResult(s);
 }
@@ -3243,7 +3243,7 @@ document.addEventListener("click",e=>{
       if(v==="free"&&S.fs&&!S.fs.done){S.cur=nextEmpty(S.fs,curSeries(S.fs),null)||{a:1,d:6};}
       render();window.scrollTo(0,0);break;
     case"ed-change":S.ed=null;lsSet("tdp-edition",null);S.coachOpen=false;render();window.scrollTo(0,0);break;
-    case"free-start":freeStart();break;
+    case"free-start":S.freePro=false;freeStart();break;
     case"free-new":S.freeConfirm=true;render();break;
     case"free-new-no":S.freeConfirm=false;render();break;
     case"free-new-yes":freeReset();break;
@@ -3274,6 +3274,7 @@ document.addEventListener("click",e=>{
     case"nf-date-ed":S.nfDate=true;render();setTimeout(()=>{const e=$("#nf-date");if(e){e.focus();try{e.showPicker&&e.showPicker();}catch(x){}}},30);break;
     case"nf-coach":S.nf.coach=v==="1";render();break;
     case"free-pro":S.freePro=true;render();break;
+    case"free-pro-x":S.freePro=false;render();break;
     case"pl-more":S.plMore=S.plMore===v?null:v;render();break;
     case"np-open":S.npOpen=S.npOpen===v?null:v;if(S.linkF&&S.linkF.pid==="")S.linkF=null;render();if(S.npOpen)setTimeout(()=>{const e=$("#"+v);if(e)e.focus();},30);break;
     case"sw-add":S.adding=!S.adding;render();break;

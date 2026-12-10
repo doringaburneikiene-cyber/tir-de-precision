@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Suskleisti": "Collapse",
   "Nori stebėti savo progresą, turėti asmeninį trenerį ir išsaugoti rezultatus?": "Want to track your progress, have a personal coach and keep your results?",
   "Sužinok apie Pro versiją →": "Discover the Pro version →",
   "Treniruokis, žymėk taškus ir tobulėk!": "Train, record your points and improve!",
@@ -1169,6 +1170,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Suskleisti": "R\u00e9duire",
   "Nori stebėti savo progresą, turėti asmeninį trenerį ir išsaugoti rezultatus?": "Tu veux suivre tes progrès, avoir un coach personnel et garder tes résultats ?",
   "Sužinok apie Pro versiją →": "Découvrir la version Pro →",
   "Treniruokis, žymėk taškus ir tobulėk!": "Entraîne-toi, note tes points et progresse !",
