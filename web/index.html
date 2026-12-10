@@ -610,7 +610,39 @@ const LANGS=[["lt","Lietuvių"],["en","English"],["fr","Français"]];
 let LANG=(function(){let v=null;try{v=JSON.parse(localStorage.getItem("tdp-lang"));}catch(e){}
   if(v&&LANGS.some(l=>l[0]===v))return v;const n=String(navigator.language||"en").slice(0,2).toLowerCase();return n==="lt"?"lt":n==="fr"?"fr":"en";})();
 function t(str,vars){let r=LANG==="lt"?str:((I18N[LANG]&&I18N[LANG][str]!=null)?I18N[LANG][str]:str);
-  if(vars)r=r.replace(/\{(\w+)\}/g,(m,k)=>vars[k]!=null?vars[k]:m);return r;}
+  if(vars){r=r.replace(/\{(\w+)\}/g,(m,k)=>vars[k]!=null?vars[k]:m);r=plFix(r);}return r;}
+/* skaičiaus ir daiktavardžio derinimas: 1 treniruotė, 2 treniruotės, 10 treniruočių, 21 treniruotė */
+const PL_LT=[/* [vardininkas: 1, 2–9, 10–20/0], [galininkas] */
+ [["treniruočių diena","treniruočių dienos","treniruočių dienų"]],
+ [["pilna serija","pilnos serijos","pilnų serijų"]],
+ [["treniruotė","treniruotės","treniruočių"],["treniruotę","treniruotes","treniruočių"]],
+ [["metimas","metimai","metimų"],["metimą","metimus","metimų"]],
+ [["serija","serijos","serijų"],["seriją","serijas","serijų"]],
+ [["įrašas","įrašai","įrašų"],["įrašą","įrašus","įrašų"]],
+ [["pataikymas","pataikymai","pataikymų"],["pataikymą","pataikymus","pataikymų"]],
+ [["žaidėjas","žaidėjai","žaidėjų"],["žaidėją","žaidėjus","žaidėjų"]],
+ [["klausimas","klausimai","klausimų"],["klausimą","klausimus","klausimų"]],
+ [["pastaba","pastabos","pastabų"],["pastabą","pastabas","pastabų"]],
+ [["diena","dienos","dienų"],["dieną","dienas","dienų"]],
+ [["savaitė","savaitės","savaičių"],["savaitę","savaites","savaičių"]],
+ [["žinutė","žinutės","žinučių"],["žinutę","žinutes","žinučių"]],
+ [["kartas","kartai","kartų"],["kartą","kartus","kartų"]]];
+function plForm(n){n=Math.abs(n);const a=n%10,b=n%100;return a===1&&b!==11?0:(a>=2&&b<10||a>=2&&b>20)?1:2;}
+const PL_EN={session:"sessions",throw:"throws",entry:"entries",player:"players",day:"days",series:"series",question:"questions",note:"notes",time:"times",message:"messages",week:"weeks",hit:"hits"};
+let PL_RE=null;
+function plFix(r){
+  if(LANG==="lt"){
+    if(!PL_RE){const all=[];PL_LT.forEach(cs=>cs.forEach(f=>f.forEach(w=>all.push(w))));all.sort((x,y)=>y.length-x.length);
+      PL_RE=new RegExp("(^|[^\\d.,]|\\bpo |\\biki )?(\\d+)((?:</b>)?\\s)("+all.join("|")+")(?![\\wąčęėįšųūž])","giu");}
+    return r.replace(PL_RE,(m,pre,num,sp,w)=>{if(pre&&/^(po|iki) $/i.test(pre))return m;
+      const lw=w.toLowerCase();let out=w;
+      for(const cs of PL_LT){const ci=cs.findIndex(f=>f.includes(lw));if(ci<0)continue;
+        /* jei forma tik daugiskaitos kilmininkas – laikome vardininku */
+        let c=ci;if(cs.length>1&&cs[0].includes(lw)&&cs[1].includes(lw))c=0;
+        out=cs[c][plForm(+num)];break;}
+      return (pre||"")+num+sp+out;});}
+  if(LANG==="en")return r.replace(/(^|[^\d.,])1((?:<\/b>)?\s)(sessions|throws|entries|players|days|questions|notes|times|messages|weeks|hits)\b/g,(m,pre,sp,w)=>pre+"1"+sp+(Object.keys(PL_EN).find(k=>PL_EN[k]===w)||w));
+  return r;}
 document.documentElement.lang=LANG;
 try{document.title=t("Tir de précision dienynas");}catch(e){}
 
@@ -1172,7 +1204,7 @@ function viewActive(s){
         ${!isFree()&&groupSessions().some(x=>isMe(x.playerId))?(()=>{const on=groupSessions().some(x=>isMe(x.playerId)&&x.coachRev);const me=mePlayer();const tk=me&&tasksOf(me.id);
           return `<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("dr-coach","1",t("Su treneriu"),on)}${chip("dr-coach","0",t("Be trenerio"),!on)}</div>${on?`<p class="small muted">${t("Baigus treniruotę Karo ją peržiūrės ir pakomentuos.")}</p>`:""}
             ${tk?`<details class="tasks"><summary class="label" style="cursor:pointer">${t("Karo pratimai ({d})",{d:dateLt(tk.date)})}</summary><ul>${tk.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}</div>`;})():""}
-        <div class="meta"><span>${t("{name} šiame pratime",{name:esc(playerName(s.playerId))})}<br><b>${same.length}</b> ${t("metimai")}</span><span>${t("Vid. taškai")}<br><b>${fmt1(avg(same.map(x=>x.p)))}</b></span><span>${t("Pataikymas")}<br><b>${same.length?pct(same.filter(x=>x.p>0).length,same.length)+" %":"—"}</b></span></div>
+        <div class="meta"><span>${t("{name} šiame pratime",{name:esc(playerName(s.playerId))})}<br>${t("{n} metimai",{n:"<b>"+same.length+"</b>"})}</span><span>${t("Vid. taškai")}<br><b>${fmt1(avg(same.map(x=>x.p)))}</b></span><span>${t("Pataikymas")}<br><b>${same.length?pct(same.filter(x=>x.p>0).length,same.length)+" %":"—"}</b></span></div>
         ${S.group.blk?`<div class="blk"><span class="blk-left">${t("Liko")} <b class="num">${Math.max(0,S.group.blk-blkCount(s))}</b></span><span>${t("Šiuo atstumu: <b>{c}/{n}</b>",{c:Math.min(blkCount(s),S.group.blk),n:S.group.blk})}</span>${groupSessions().length>1&&S.group.rot!=="line"?`<span class="small muted">${groupSessions().map(x=>esc(playerName(x.playerId))+" "+Math.min(blkCount(x),S.group.blk)).join(" · ")}</span>`:""}<span class="small muted">${DIST.indexOf(S.cur.d)<DIST.length-1?t("Toliau: {d} m",{d:DIST[DIST.indexOf(S.cur.d)+1]}):t("Paskutinis atstumas")}</span></div>`:""}
         ${S.drConfirm!=null?`<div class="confirm"><span>${t("Šiuo atstumu ({d} m) dar liko metimų: {n}. Tikrai pereiti į {to} m?",{d:S.cur.d,n:Math.max(0,S.group.blk-blkCount(s)),to:S.drConfirm})}</span><div class="row"><button class="btn sm" data-act="dr-d-yes">${t("Taip, pereiti")}</button><button class="btn ghost sm" data-act="dr-d-no">${t("Ne, likti {d} m",{d:S.cur.d})}</button></div></div>`:""}
         ${same.length?`<div class="dots">${same.slice(-30).map(x=>{const i=s.shots.indexOf(x);return `<button class="sdot p${x.p} ${S.dotEdit===i?"sel":""}" data-act="dot" data-v="${i}" aria-label="${t("Metimas: {p} taškai – taisyti",{p:x.p})}">${x.p}</button>`;}).join("")}</div>
@@ -2510,7 +2542,7 @@ function insightsHtml(ss,f,shots){
       const cs=M.cShort+M.cLong;if(cs>=3&&Math.max(M.cShort,M.cLong)/cs>=0.7)x+=" "+t(M.cShort>M.cLong?"Dažniausiai – <b>vos per trumpai</b> ({p} %).":"Dažniausiai – <b>vos per toli</b> ({p} %).",{p:pct(Math.max(M.cShort,M.cLong),cs)});
       items.push(x);
     }
-    const ob=M.c.OB||0;if(ob>=2)items.push(t("Pirma pataikyta į kliūtį: <b>{n}</b> kartus(-ų) ({p} % nepataikymų).",{n:ob,p:pct(ob,M.miss.length)}));
+    const ob=M.c.OB||0;if(ob>=2)items.push(t("Pirma pataikyta į kliūtį: <b>{n}</b> kartus ({p} % nepataikymų).",{n:ob,p:pct(ob,M.miss.length)}));
   }
   const ts=shots.filter(x=>x.p>0&&x.h);if(ts.length>=6){const side=ts.filter(x=>x.h!=="C").length;if(pct(side,ts.length)>=40)items.push(t("{p} % pataikymų – į rutulio šoną, ne į centrą. Iš šono dažniau gaunamas 1 taškas vietoj karo.",{p:pct(side,ts.length)}));}
   {const di=dominantIssue(shots);if(di&&di.length&&TIP_DEEP[di[0].k])items.push(`<b>${t("Ką stebėti:")}</b> ${esc(t(TIP_DEEP[di[0].k]))}`);}
@@ -2722,7 +2754,7 @@ function viewHist(){
         if(S.confirmDel!==s.id)body+=`<div class="row"><button class="btn sm" data-act="h-resume" data-v="${s.id}">${s.done?t("Redaguoti / tęsti"):t("Tęsti")}</button><button class="btn sm ghost" data-act="h-del" data-v="${s.id}">${t("Ištrinti")}</button></div>`;
       }
     }
-    return `<div class="card hist-item"><div class="hh"><button class="hist-head" data-act="h-open" data-v="${s.id}" aria-expanded="${open}"><div class="stack" style="gap:3px"><span><b>${dateLt(s.date)}</b> · ${esc(playerName(s.playerId))}</span><span class="row" style="gap:6px"><span class="tag ${s.kind==="comp"?"comp":""}">${KIND[s.kind]||""}</span><span class="small muted">${s.mode==="full"?t("{n} serija(-os)",{n:tots.length}):t("Pratimas")} · ${t("{n} met.",{n:s.shots.length})}${s.done?"":" · "+t("nebaigta")}</span></span></div><span class="sc">${scoreHtml(s)}</span></button>${isDemo()?"":`<button class="hdel" data-act="h-del" data-v="${s.id}" aria-label="${t("Ištrinti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}</div>${body}</div>`;
+    return `<div class="card hist-item"><div class="hh"><button class="hist-head" data-act="h-open" data-v="${s.id}" aria-expanded="${open}"><div class="stack" style="gap:3px"><span><b>${dateLt(s.date)}</b> · ${esc(playerName(s.playerId))}</span><span class="row" style="gap:6px"><span class="tag ${s.kind==="comp"?"comp":""}">${KIND[s.kind]||""}</span><span class="small muted">${s.mode==="full"?t("{n} serijos",{n:tots.length}):t("Pratimas")} · ${t("{n} met.",{n:s.shots.length})}${s.done?"":" · "+t("nebaigta")}</span></span></div><span class="sc">${scoreHtml(s)}</span></button>${isDemo()?"":`<button class="hdel" data-act="h-del" data-v="${s.id}" aria-label="${t("Ištrinti")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}</div>${body}</div>`;
   }).join("");
   h+=`<p class="small muted">${t("Pilnos serijos rodomos taškais iš 100. Pratimai ir nebaigtos serijos – vidutiniais taškais už metimą (iš 5, „t./met.“) ir pataikymo procentu.")}</p>`;
   return h;
