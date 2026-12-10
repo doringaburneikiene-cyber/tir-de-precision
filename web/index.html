@@ -140,6 +140,11 @@ button.status{position:relative;border:0;background:none;padding:4px 2px;margin:
 .fab-dot::after{content:"";position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#E5484D;border:2px solid var(--surface)}
 .tasks{background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin-top:8px}.tasks ul{margin:6px 0 0;padding-left:18px}.tasks li{margin:3px 0}
 .dots .sdot{border:0;cursor:pointer;padding:0}.sdot.sel{outline:3px solid var(--ink);outline-offset:1px}.dotedit{margin-top:8px;display:flex;flex-direction:column;gap:6px}.chip.danger{color:var(--bad)}
+.greet{background:var(--accent-soft);border-color:transparent}
+.startbtns{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.bigb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:16px 18px;min-height:72px;text-align:left;border-radius:16px}
+.bigb b{font-size:19px;font-weight:800}.bigb span{font-size:13px;font-weight:500;opacity:.85}
+.bigb.acc{background:var(--accent);color:#0B2B2A;border-color:var(--accent)}
 .cp-save{margin-top:8px;display:flex;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .keep-card{border:2px solid var(--accent)}
@@ -1049,27 +1054,50 @@ function viewNew(){
   const gl=pl.filter(p=>p.goal&&nf.pids.includes(p.id)).map(p=>{const c=goalCalc(p);if(!c||c.st==="past")return"";return `<div class="gl"><b>${esc(p.name)}</b> · ${esc(c.g.name)}: ${t("liko {n} sav.",{n:Math.max(0,Math.ceil(c.weeks))})} · ${c.now==null?"":fmt0(c.now)+" → "}${c.g.target}</div>`;}).join("");
   const dw=new Date().getDay();const wOff=dw===0?0:dw===1?1:-1;let wrB="";
   if(wOff>=0&&lsGet("tdp-wr-seen","")!==weekRange(wOff)[0]){const wp=pl.find(p=>nf.pids.includes(p.id))||pl[0];if(wp&&weekReport(wp.id,wOff).sh.length)wrB=`<div class="banner backup"><span><b>${t("Savaitės ataskaita paruošta")}</b> – ${t("pažiūrėkite, kas pagerėjo ir ką treniruoti toliau.")}</span><div><button class="btn sm" data-act="wr-open" data-v="${wOff}" data-p="${wp.id}">${t("Peržiūrėti")}</button></div></div>`;}
-  return `${wrB}${weekCardHtml(nf.pids.length?nf.pids:pl.slice(0,4).map(p=>p.id))}${gl?`<div class="banner"><span class="stack" style="gap:2px">${gl}</span></div>`:""}<div class="card">
+  const FP=lsGet("tdp-full-prefs",null);
+  /* pilnos serijos nustatymai – atskirame lange */
+  if(S.nfStep==="full")return `<div class="card">
+   <div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0">${t("Pilna serija 5×4")}</h2>${S.nfDate?"":`<button class="btn sm ghost" data-act="nf-date-ed" aria-label="${t("Keisti datą")}">${dateLt(nf.date||today())} ✎</button>`}</div>
+   ${S.nfDate?`<div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date||today())}" max="${today()}"></div>`:""}
+   <p class="small muted">${t("20 metimų kaip varžybose: kiekviena rungtis iš 6, 7, 8 ir 9 m. Serijų galima daryti kelias.")}</p>
+   <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("nf-kind","train",t("Treniruotė"),nf.kind==="train")}${chip("nf-kind","comp",t("Varžybos"),nf.kind==="comp")}</div></div>
+   ${nf.pids&&nf.pids.some(isMe)?`<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("nf-coach","1",t("Su treneriu"),!!nf.coach)}${chip("nf-coach","0",t("Be trenerio"),!nf.coach)}</div><p class="small muted">${nf.coach?t("Baigus treniruotę treneris Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir pasakys, ką treniruoti toliau."):t("Pasirinkus „Su treneriu“, baigus treniruotę Karo ją peržiūrės ir pakomentuos.")}</p>
+     ${tasks?`<div class="tasks"><span class="label">${t("Karo pratimai ({d})",{d:dateLt(tasks.date)})}</span><ul>${tasks.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${nf.coach?`<p class="small muted">${t("Po treniruotės Karo įvertins, kaip sekėsi juos atlikti, ir duos naujus.")}</p>`:""}</div>`:""}</div>`:""}
+   ${nf.mode==="full"?`<div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("nf-timed","1",t("15 min žaidėjui"),nfTimed())}${chip("nf-timed","0",t("Be laikmačio"),!nfTimed())}</div><p class="small muted">${t("Kiekvienam žaidėjui – 15 minučių 20 metimų serijai, kaip varžybose: dviem žaidėjams bendras laikas 30 min., trims – 45 min. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.")}</p></div>`:""}
+   ${multi?`<div class="field"><span class="label">${t("Kada keičiatės?")}</span><div class="chips">${rotChips("full",0)}</div></div>`:""}
+   <div class="field"><label class="label" for="nf-note">${t("Pastaba (nebūtina)")}</label><textarea id="nf-note" placeholder="${t("pvz. nauji rutuliai, po darbo, pavargęs")}">${esc(nf.note)}</textarea></div>
+   <label class="row" style="gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="full-save" ${FP?"checked":""} style="width:22px;height:22px"><span>${t("Išsaugoti šiuos nustatymus ateičiai")}</span></label>
+   <div class="row" style="gap:8px"><button class="btn ghost" data-act="full-back">← ${t("Atgal")}</button><button class="btn" data-act="full-start" style="flex:1">${nf.pids.length>1?t("Pradėti ({n} žaidėjai)",{n:nf.pids.length}):t("Pradėti")}</button></div>
+  </div>`;
+  const fpTxt=FP?[FP.kind==="comp"?t("Varžybos"):t("Treniruotė"),nf.pids.some(isMe)?(FP.coach?t("su treneriu"):t("be trenerio")):"",FP.timed?t("15 min"):t("be laikmačio")].filter(Boolean).join(" · "):"";
+  return `${greetHtml(meP)}${wrB}${weekCardHtml(nf.pids.length?nf.pids:pl.slice(0,4).map(p=>p.id))}${gl?`<div class="banner"><span class="stack" style="gap:2px">${gl}</span></div>`:""}<div class="card">
    <div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0">${t("Nauja treniruotė")}</h2>${S.nfDate?"":`<button class="btn sm ghost" data-act="nf-date-ed" aria-label="${t("Keisti datą")}">${dateLt(nf.date||today())} ✎</button>`}</div>
    ${S.nfDate?`<div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date||today())}" max="${today()}"></div>`:""}
    <div class="field"><span class="label">${pl.length>1?t("Kas meta? Galima pasirinkti kelis"):t("Kas meta?")}</span>
      <div class="chips">${pl.filter(p=>(meP&&p.id===meP.id)||nf.pids.includes(p.id)).map(p=>{const i=nf.pids.indexOf(p.id);return chip("nf-player",p.id,(i>=0&&multi?(i+1)+". ":"")+p.name,i>=0);}).join("")}${addChip("nf-newpl")}</div>
      ${newPlayerRow("nf-newpl")}
      ${multi?`<p class="small muted">${t("Skaičius rodo metimo eilę. Kiekvienam žaidėjui rezultatai saugomi atskirai.")}</p>`:""}</div>
-   <div class="field"><span class="label">${t("Režimas")}</span><div class="chips">${chip("nf-mode","full",t("Pilna serija 5×4"),nf.mode==="full")}${chip("nf-mode","drill",t("Pratimas: viena rungtis"),nf.mode==="drill")}</div>
-     <p class="small muted">${nf.mode==="full"?t("20 metimų kaip varžybose: kiekviena rungtis iš 6, 7, 8 ir 9 m. Serijų galima daryti kelias."):t("Kartojate vieną rungtį ir atstumą tiek kartų, kiek norite. Rungtį ir atstumą galima keisti eigoje.")}</p></div>
-   ${nf.mode==="drill"?`<div class="field"><span class="label">${t("Metimų kiekvienu atstumu")}</span><div class="chips">${[5,10,15,20].map(n=>chip("nf-blk",n,String(n),nf.blk===n)).join("")}${chip("nf-blk",0,t("Rankiniu būdu"),!nf.blk)}</div>
-     <p class="small muted">${nf.blk?(multi?t("Kiekvienas meta po {n} kartų iš to paties atstumo, tada atstumas pasikeičia: 6 → 7 → 8 → 9 m.",{n:nf.blk}):t("Po {n} metimų atstumas pasikeis automatiškai: 6 → 7 → 8 → 9 m.",{n:nf.blk})):t("Atstumą keisite patys eigoje.")}</p></div>`:""}
-   ${multi?`<div class="field"><span class="label">${t("Kada keičiatės?")}</span><div class="chips">${rotChips(nf.mode,nf.mode==="drill"?nf.blk:0)}</div></div>`:""}
-   ${nf.pids&&nf.pids.some(isMe)?`<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("nf-coach","1",t("Su treneriu"),!!nf.coach)}${chip("nf-coach","0",t("Be trenerio"),!nf.coach)}</div><p class="small muted">${nf.coach?t("Baigus treniruotę treneris Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir pasakys, ką treniruoti toliau."):t("Pasirinkus „Su treneriu“, baigus treniruotę Karo ją peržiūrės ir pakomentuos.")}</p>
-     ${tasks?`<div class="tasks"><span class="label">${t("Karo pratimai ({d})",{d:dateLt(tasks.date)})}</span><ul>${tasks.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${nf.coach?`<p class="small muted">${t("Po treniruotės Karo įvertins, kaip sekėsi juos atlikti, ir duos naujus.")}</p>`:""}</div>`:""}</div>`:""}
-   <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("nf-kind","train",t("Treniruotė"),nf.kind==="train")}${chip("nf-kind","comp",t("Varžybos"),nf.kind==="comp")}</div></div>
-   ${nf.mode==="full"?`<div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("nf-timed","1",t("15 min žaidėjui"),nfTimed())}${chip("nf-timed","0",t("Be laikmačio"),!nfTimed())}</div><p class="small muted">${t("Kiekvienam žaidėjui – 15 minučių 20 metimų serijai, kaip varžybose: dviem žaidėjams bendras laikas 30 min., trims – 45 min. Laikas prasideda paspaudus „Paleisti laiką“ arba po pirmo metimo.")}</p></div>`:""}
-   <div class="field"><label class="label" for="nf-note">${t("Pastaba (nebūtina)")}</label><textarea id="nf-note" placeholder="${t("pvz. nauji rutuliai, po darbo, pavargęs")}">${esc(nf.note)}</textarea></div>
-   <button class="btn block" data-act="start" ${nf.pids.length?"":"disabled"}>${nf.pids.length>1?t("Pradėti ({n} žaidėjai)",{n:nf.pids.length}):t("Pradėti")}</button>
+   <div class="startbtns">
+     <button class="btn bigb" data-act="go-full" ${nf.pids.length?"":"disabled"}><b>${t("Pilna serija 5×4")}</b><span>${fpTxt||t("20 metimų kaip varžybose")}</span></button>
+     ${FP?`<button class="linkb" data-act="full-setup" style="align-self:center">${t("Keisti pilnos serijos nustatymus")}</button>`:""}
+     <button class="btn bigb acc" data-act="go-drill" ${nf.pids.length?"":"disabled"}><b>${t("Pratimas: viena rungtis")}</b><span>${t("Kartojate rungtį ir atstumą – po {n} metimų",{n:lsGet("tdp-blk",10)||10})}</span></button>
+   </div>
+   ${tasks&&nf.pids.some(isMe)?`<div class="tasks"><span class="label">${t("Karo pratimai ({d})",{d:dateLt(tasks.date)})}</span><ul>${tasks.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
   </div>
   ${openSessionsHtml()}${rulesBtn("block")}`;
 }
+/* pasisveikinimas: po dienos – „Sveiki sugrįžę“, po ilgesnės pertraukos – įkvepiantis */
+function greetHtml(me){if(!me)return "";
+  const ds=S.sessions.filter(x=>x.playerId===me.id&&x.shots&&x.shots.length).map(x=>x.date).sort();const nm=esc(me.name);
+  let msg="";
+  if(!ds.length)msg=t("Sveiki, {n}! Pradėkime pirmą treniruotę – pasirinkite pilną seriją arba pratimą.",{n:nm});
+  else{const d=dayNum(today())-dayNum(ds[ds.length-1]);
+    if(d<=0)return "";
+    if(d===1)msg=t("Sveiki sugrįžę, {n}! Ar pasiruošę treniruotis šiandien?",{n:nm});
+    else if(d<7)msg=t("Sveiki sugrįžę, {n}! Paskutinė treniruotė buvo prieš {d} d. Ar pasiruošę šiandien?",{n:nm,d});
+    else if(d<30){const L=[t("Seniai matėmės, {n}! Rutuliai jau pasiilgo – pradėkime nuo kelių metimų."),t("Kiekviena serija – žingsnis arčiau tikslo. Grįžkime į lankelį, {n}!"),t("Čempionai irgi daro pertraukas, {n} – svarbiausia sugrįžti. Šiandien puiki diena!")];msg=L[dayNum(today())%L.length].replace("{n}",nm);}
+    else msg=t("Sveiki sugrįžę po ilgesnės pertraukos, {n}! Pradėkite nuo pratimo – greitai sugrįš ir ritmas, ir pasitikėjimas.",{n:nm});}
+  return `<div class="card greet"><div class="row" style="gap:12px;align-items:center;flex-wrap:nowrap">${avatarHtml(me,48)}<p style="margin:0;font-size:17px;font-weight:600">${msg}</p></div></div>`;}
 function nfTimed(){return S.nf.timed==null?S.nf.kind==="comp":!!S.nf.timed;}
 function rotChips(mode,blk){
   const r=S.group.rot;const o=[["shot",t("Po kiekvieno metimo")]];if(mode!=="drill")o.push(["task",t("Po kiekvienos rungties")]);if(mode==="drill"&&blk){o.push(["block",t("Po {n} metimų",{n:blk})]);o.push(["line",t("Po visos linijos (6–9 m)")]);}o.push(["manual",t("Rankiniu būdu")]);
@@ -1115,6 +1143,9 @@ function viewActive(s){
     h+=`<div class="field"><span class="label">${t("Rungtis")}${groupSessions().length>1?t(" (visiems)"):""}</span><div class="chips">${AT.map(a=>chip("dr-a",a.n,a.n+". "+a.name,S.cur.a===a.n)).join("")}</div></div>
         <div class="field"><span class="label">${t("Atstumas")}</span><div class="chips">${DIST.map(d=>chip("dr-d",d,d+" m",S.cur.d===d)).join("")}</div></div>
         <div class="field"><span class="label">${t("Metimų kiekvienu atstumu")}</span><div class="chips">${[5,10,15,20].map(n=>chip("dr-blk",n,String(n),S.group.blk===n)).join("")}${chip("dr-blk",0,t("Rankiniu būdu"),!S.group.blk)}</div></div>
+        ${!isFree()&&groupSessions().some(x=>isMe(x.playerId))?(()=>{const on=groupSessions().some(x=>isMe(x.playerId)&&x.coachRev);const me=mePlayer();const tk=me&&tasksOf(me.id);
+          return `<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("dr-coach","1",t("Su treneriu"),on)}${chip("dr-coach","0",t("Be trenerio"),!on)}</div>${on?`<p class="small muted">${t("Baigus treniruotę Karo ją peržiūrės ir pakomentuos.")}</p>`:""}
+            ${tk?`<details class="tasks"><summary class="label" style="cursor:pointer">${t("Karo pratimai ({d})",{d:dateLt(tk.date)})}</summary><ul>${tk.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}</div>`;})():""}
         <div class="meta"><span>${t("{name} šiame pratime",{name:esc(playerName(s.playerId))})}<br><b>${same.length}</b> ${t("metimai")}</span><span>${t("Vid. taškai")}<br><b>${fmt1(avg(same.map(x=>x.p)))}</b></span><span>${t("Pataikymas")}<br><b>${same.length?pct(same.filter(x=>x.p>0).length,same.length)+" %":"—"}</b></span></div>
         ${S.group.blk?`<div class="blk"><span class="blk-left">${t("Liko")} <b class="num">${Math.max(0,S.group.blk-blkCount(s))}</b></span><span>${t("Šiuo atstumu: <b>{c}/{n}</b>",{c:Math.min(blkCount(s),S.group.blk),n:S.group.blk})}</span>${groupSessions().length>1&&S.group.rot!=="line"?`<span class="small muted">${groupSessions().map(x=>esc(playerName(x.playerId))+" "+Math.min(blkCount(x),S.group.blk)).join(" · ")}</span>`:""}<span class="small muted">${DIST.indexOf(S.cur.d)<DIST.length-1?t("Toliau: {d} m",{d:DIST[DIST.indexOf(S.cur.d)+1]}):t("Paskutinis atstumas")}</span></div>`:""}
         ${S.drConfirm!=null?`<div class="confirm"><span>${t("Šiuo atstumu ({d} m) dar liko metimų: {n}. Tikrai pereiti į {to} m?",{d:S.cur.d,n:Math.max(0,S.group.blk-blkCount(s)),to:S.drConfirm})}</span><div class="row"><button class="btn sm" data-act="dr-d-yes">${t("Taip, pereiti")}</button><button class="btn ghost sm" data-act="dr-d-no">${t("Ne, likti {d} m",{d:S.cur.d})}</button></div></div>`:""}
@@ -1277,7 +1308,7 @@ function newSessionFor(pid,base){
 }
 function startSession(){
   const nf=S.nf;const note=$("#nf-note");const dt=$("#nf-date");
-  if(note)nf.note=note.value;if(dt&&dt.value)nf.date=dt.value;S.nfDate=false;
+  if(note)nf.note=note.value;if(dt&&dt.value)nf.date=dt.value;S.nfDate=false;S.nfStep=null;
   if(!nf.pids||!nf.pids.length)return;
   lsSet("tdp-lastps",nf.pids);
   const base={date:nf.date||today(),kind:nf.kind,mode:nf.mode,note:nf.note.trim(),timed:nfTimed()};
@@ -3152,6 +3183,17 @@ document.addEventListener("click",e=>{
     case"free-new":S.freeConfirm=true;render();break;
     case"free-new-no":S.freeConfirm=false;render();break;
     case"free-new-yes":freeReset();break;
+    case"go-full":{keepForm();S.nf.mode="full";const FP=lsGet("tdp-full-prefs",null);
+      if(FP){S.nf.kind=FP.kind||"train";S.nf.coach=!!FP.coach;S.nf.timed=!!FP.timed;if((S.nf.pids||[]).length>1&&FP.rot)S.group.rot=FP.rot;startSession();}
+      else{S.nfStep="full";render();window.scrollTo(0,0);}break;}
+    case"full-setup":{keepForm();S.nf.mode="full";const FP=lsGet("tdp-full-prefs",null);if(FP){S.nf.kind=FP.kind||"train";S.nf.coach=!!FP.coach;S.nf.timed=!!FP.timed;}S.nfStep="full";render();window.scrollTo(0,0);break;}
+    case"full-back":keepForm();S.nfStep=null;render();break;
+    case"full-start":{const sv=$("#full-save");if(sv&&sv.checked)lsSet("tdp-full-prefs",{kind:S.nf.kind,coach:!!S.nf.coach,timed:nfTimed(),rot:S.group.rot});else if(sv)try{localStorage.removeItem("tdp-full-prefs");}catch(e){}
+      S.nf.mode="full";startSession();break;}
+    case"go-drill":{keepForm();const nf=S.nf;nf.mode="drill";nf.kind="train";nf.timed=false;const b=lsGet("tdp-blk",10);nf.blk=b==null?10:b;
+      const me=mePlayer();nf.coach=me&&tasksOf(me.id)?true:lsGet("tdp-drill-coach",false);
+      if((nf.pids||[]).length>1){S.group.rot=nf.blk?"block":"shot";saveGroup();}startSession();break;}
+    case"dr-coach":{const on=v==="1";groupSessions().forEach(x=>{if(isMe(x.playerId)){if(on)x.coachRev=true;else delete x.coachRev;persistSession(x);}});lsSet("tdp-drill-coach",on);render();break;}
     case"stale-ok":S.staleOk=true;render();break;
     case"nf-pick":{const p=S.nf.pids||[];if(!p.includes(v))p.push(v);S.nf.pids=p;S.npOpen=null;keepForm();render();break;}
     case"nf-player":{const p=S.nf.pids||[];const i=p.indexOf(v);if(i>=0)p.splice(i,1);else p.push(v);S.nf.pids=p;keepForm();render();break;}
