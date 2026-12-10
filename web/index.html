@@ -1707,7 +1707,7 @@ function viewFree(){
      <div class="banner"><span>${t("Nemokamoje versijoje rezultatai neišsaugomi: pradėjus naujas varžybas ankstesnės ištrinamos.")}</span></div>
      <button class="btn block" data-act="free-start">${t("Pradėti varžybas")}</button>${rulesBtn("block")}</div>
    ${S.freePro?`<div class="card"><h3>${t("Pro versijoje taip pat:")}</h3><ul class="edl">${ED_PRO.map(i=>`<li>${t(i)}</li>`).join("")}</ul>
-     <button class="btn block" data-act="ed-pick" data-v="pro">${t("Išbandyti Pro")}</button></div>`:`<button class="linkb" data-act="free-pro" style="align-self:center">${t("Ką dar gali Pro versija? →")}</button>`}`;
+     <button class="btn block" data-act="ed-pick" data-v="pro">${t("Išbandyti Pro")}</button></div>`:`<button class="btn bigb acc" data-act="free-pro"><b style="font-size:17px">${t("Nori stebėti savo progresą, turėti asmeninį trenerį ir išsaugoti rezultatus?")}</b><span>${t("Sužinok apie Pro versiją →")}</span></button>`}`;
   if(!s.done)return viewActive(s);
   return freeResult(s);
 }
