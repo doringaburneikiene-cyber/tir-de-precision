@@ -135,7 +135,7 @@ button.status{position:relative;border:0;background:none;padding:4px 2px;margin:
 .nrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ntx{white-space:pre-wrap;overflow-wrap:anywhere}
 .remind{border:2px solid var(--accent-strong)}.rm-blk{display:flex;flex-direction:column;gap:6px}.rm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
-.plrow2{padding:10px 0;border-top:1px solid var(--line)}.plrow2:first-of-type{border-top:0}.chip.addp{border-style:dashed}
+.plrow2{padding:10px 0;border-top:1px solid var(--line)}.plrow2:first-child{border-top:0}.plrow2.frme{background:var(--surface-2);margin:0 -10px;padding:10px;border-radius:10px;border-top:0}.small.good{color:var(--good,inherit)}.chip.addp{border-style:dashed}
 .blk-left{font-size:15px;font-weight:700}.blk-left b{font-size:34px;line-height:1;margin-left:4px;color:var(--accent);font-family:var(--f-num,inherit)}
 button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflow:visible}
 .fab-dot::after{content:"";position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#E5484D;border:2px solid var(--surface)}
@@ -2768,19 +2768,10 @@ function viewPlayers(){
     <div class="stack" style="gap:2px;min-width:0"><h2 style="margin:0">${esc(me.name)}</h2>
      <span class="small muted">${t("{n} treniruotės",{n})}</span>${clOn()?`<span class="small muted">${esc(CL.s.email||"")}</span>`:""}</div></div>
    <div class="field"><span class="label">${t("Lytis")}</span><div class="chips">${chip("pl-g",me.id+"|m",t("Vyras"),me.g==="m")}${chip("pl-g",me.id+"|f",t("Moteris"),me.g==="f")}</div></div>
-   <div class="field"><span class="label">${t("Kaip dažnai norite treniruotis?")}</span><div class="chips">${(()=>{const f=freqOf(me.id);return FREQS.map(([n,per,l])=>chip("pl-fq",n+per,t(l),f.n===n&&f.per===per)).join("");})()}</div></div>
    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1" aria-expanded="${S.avEdit===me.id}">${me.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${me.id}">${t("Pakeisti vardą")}</button><button class="btn sm ghost" data-act="settings">${t("Paskyra ir nustatymai")}</button></div>
    ${plActions(me,n)}</div>`;
+  h+=`<div class="card"><h2>${t("Kaip dažnai norite treniruotis?")}</h2><div class="chips">${(()=>{const f=freqOf(me.id);return FREQS.map(([n,per,l])=>chip("pl-fq",n+per,t(l),f.n===n&&f.per===per)).join("");})()}</div></div>`;
   h+=friendsCard()+recordsCard(me)+badgesCard(me);
-  const others=activePlayers().filter(p=>p.id!==me.id);
-  if(others.length){
-    h+=`<div class="card"><h2>${t("Kiti žaidėjai šiame telefone")}</h2><p class="small muted">${t("Tie, kurie treniravosi su jumis. Naujus pridėsite pradėdami treniruotę.")}</p>`;
-    h+=others.map(p=>{const k=S.sessions.filter(s=>s.playerId===p.id).length;const ll=linkLine(p);
-      return `<div class="plrow2"><div class="row between" style="flex-wrap:nowrap;gap:8px"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center;min-width:0"><button class="avb" data-act="pl-av" data-v="${p.id}" data-open="1" aria-label="${t("Keisti avatarą")}">${avatarHtml(p,36)}</button><div class="stack" style="gap:0;min-width:0"><b>${esc(p.name)}</b><span class="small muted">${t("{n} treniruotės",{n:k})}${p.temp?" · "+t("tik šiai treniruotei"):""}</span>${ll?`<span>${ll}</span>`:""}</div></div>
-        <button class="btn sm ghost" data-act="pl-more" data-v="${p.id}" aria-expanded="${S.plMore===p.id}" aria-label="${t("Daugiau")}">⋯</button></div>
-        ${S.plMore===p.id?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${clOn()?(p.link&&p.link.status!=="no"?"":`<button class="btn sm ghost" data-act="lk-open" data-v="${p.id}">${t("Susieti su paskyra")}</button>`):`<button class="btn sm ghost" data-act="pl-send" data-v="${p.id}">${t("Perkelti į savo telefoną")}</button>`}<button class="btn sm ghost" data-act="pl-rename" data-v="${p.id}">${t("Pervadinti")}</button><button class="btn sm ghost danger" data-act="pl-del" data-v="${p.id}">${t("Ištrinti")}</button></div>`:""}
-        ${plActions(p,k)}</div>`;}).join("");
-    h+=`</div>`;}
   return h;
 }
 function viewSettings(){
@@ -3059,26 +3050,57 @@ function frStats(sm){if(!sm)return `<span class="small muted">${t("Dar nėra duo
   if(sm.trend!=null)b.push(`<span class="delta ${sm.trend>=1?"up":sm.trend<=-1?"down":"flat"}">${sm.trend>0?"+":""}${fmt1(sm.trend)}</span>`);
   const sp=sparkline(sm.prog);
   return b.length||sp?`<div class="frs">${b.join("")}${sp}</div>`:`<span class="small muted">${t("Rezultatų nerodo")}</span>`;}
+/* Draugai ir žaidėjai: viena vieta visiems žmonėms – draugams (lyginatės), žaidėjams šiame telefone (žymite jų treniruotes) ir tiems, kurie žymi jūsų */
+function plMenu(p,extra){if(!p)return extra||"";
+  return `${clOn()?(p.link&&p.link.status!=="no"?"":`<button class="btn sm ghost" data-act="lk-open" data-v="${p.id}">${t("Siųsti treniruotes žaidėjui")}</button>`):`<button class="btn sm ghost" data-act="pl-send" data-v="${p.id}">${t("Perkelti į savo telefoną")}</button>`}<button class="btn sm ghost" data-act="pl-av" data-v="${p.id}" data-open="1">${t("Keisti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${p.id}">${t("Pervadinti")}</button>${extra||""}<button class="btn sm ghost danger" data-act="pl-del" data-v="${p.id}">${t("Ištrinti iš telefono")}</button>`;}
+function personRow(o){/* o: {key,name,av,sub,tags[],btn,menu,p,rank,me} */
+  const open=S.plMore===o.key;
+  return `<div class="plrow2 ${o.me?"frme":""}"><div class="row between" style="flex-wrap:nowrap;gap:8px"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center;min-width:0">${o.rank?`<span class="frn">${o.rank}</span>`:""}${avatarHtml({name:o.name,av:o.av},36)}<div class="stack" style="gap:0;min-width:0"><b>${esc(o.name)}${o.me?` <span class="small muted" style="font-weight:400">(${t("jūs")})</span>`:""}</b>${o.sub||""}${(o.tags||[]).map(x=>`<span class="small ${x[1]||"muted"}">${x[0]}</span>`).join("")}</div></div>
+    <div class="row" style="gap:6px;flex-wrap:nowrap">${o.btn||""}${o.menu?`<button class="btn sm ghost" data-act="pl-more" data-v="${o.key}" aria-expanded="${open}" aria-label="${t("Daugiau")}">⋯</button>`:""}</div></div>
+    ${open&&o.menu?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${o.menu}</div>`:""}
+    ${o.p?plActions(o.p,S.sessions.filter(x=>x.playerId===o.p.id).length):""}</div>`;}
+function plTags(p){const tg=[];if(!p)return tg;
+  if(p.temp)tg.push([t("tik šiai treniruotei")]);
+  else if(clOn()&&p.link&&p.link.status==="ok")tg.push(["✓ "+t("Treniruotės siunčiamos: {e}",{e:esc(p.link.email)}),"good"]);
+  else if(clOn()&&p.link&&p.link.status==="pending")tg.push([t("Laukiama patvirtinimo: {e}",{e:esc(p.link.email)})]);
+  else if(clOn()&&p.link&&p.link.status==="no")tg.push([t("{e} prašymo nepatvirtino",{e:esc(p.link.email)})]);
+  else tg.push([t("Treniruotės lieka šiame telefone")]);
+  return tg;}
 function friendsCard(){
-  let h=`<div class="card" id="fr-card"><h2>${t("Draugai")}</h2>`;
-  if(!clOn())return h+`<p class="small ink2">${t("Kad matytumėte draugų rezultatus ir galėtumėte su jais lygintis, prisijunkite (Nustatymai → Paskyra ir debesis).")}</p></div>`;
-  const F=CL.friends||[],acc=F.filter(f=>f.status==="accepted"),inc=F.filter(f=>f.status==="pending"&&f.incoming),out=F.filter(f=>f.status==="pending"&&!f.incoming);
+  const me=mePlayer(),cl=clOn();
+  const F=cl?(CL.friends||[]):[],acc=F.filter(f=>f.status==="accepted"),inc=F.filter(f=>f.status==="pending"&&f.incoming),out=F.filter(f=>f.status==="pending"&&!f.incoming);
+  const known=new Set(F.map(f=>f.uid));
   const sm=uid=>(CL.fsum||[]).find(x=>x.user_id===uid);
+  const others=activePlayers().filter(p=>!me||p.id!==me.id);
+  const plOf=uid=>others.find(p=>p.link&&p.link.status==="ok"&&p.link.uid===uid);
+  let h=`<div class="card" id="fr-card"><h2>${t("Draugai ir žaidėjai")}</h2>`;
   if(inc.length)h+=inc.map(f=>`<div class="frrow"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:f.display_name||"?",av:f.avatar},36)}<div><b>${esc(f.display_name||"?")}</b><br><span class="small ink2">${t("nori būti jūsų draugas")}</span></div></div><div class="row" style="gap:6px"><button class="btn sm" data-act="fr-yes" data-v="${f.uid}">${t("Leisti")}</button><button class="btn sm ghost" data-act="fr-no" data-v="${f.uid}">${t("Atmesti")}</button></div></div>`).join("");
+  const used=new Set();
   if(acc.length){
-    const me=mePlayer(),mine=mySummary();
+    const mine=mySummary();
     const rows=[{me:true,name:me?me.name:t("Jūs"),av:me&&me.av,s:mine}].concat(acc.map(f=>({uid:f.uid,name:f.display_name||"?",av:f.avatar,s:sm(f.uid)})));
     rows.sort((a,b)=>((b.s&&b.s.avg30)||-1)-((a.s&&a.s.avg30)||-1));
-    h+=`<div class="stack" style="gap:0">${rows.map((r,i)=>`<div class="frrow ${r.me?"me":""}"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap;min-width:0"><span class="frn">${i+1}</span>${avatarHtml({name:r.name,av:r.av},36)}<div style="min-width:0"><b>${esc(r.name)}</b>${r.me?` <span class="small muted">(${t("jūs")})</span>`:""}${frStats(r.s)}</div></div>${r.me?"":`<button class="btn sm ghost" data-act="fr-del" data-v="${r.uid}" aria-label="${t("Pašalinti draugą")}">✕</button>`}</div>`).join("")}</div>
+    h+=`<span class="label">${t("Draugai – lyginatės rezultatais")}</span><div class="stack" style="gap:0">${rows.map((r,i)=>{
+      if(r.me)return personRow({key:"me",me:true,rank:i+1,name:r.name,av:r.av,sub:frStats(r.s)});
+      const p=plOf(r.uid);if(p)used.add(p.id);
+      const tg=p?plTags(p):[];
+      const del=`<button class="btn sm ghost danger" data-act="fr-del" data-v="${r.uid}">${t("Pašalinti iš draugų")}</button>`;
+      return personRow({key:p?p.id:"f:"+r.uid,rank:i+1,name:r.name,av:(p&&p.av)||r.av,sub:frStats(r.s),tags:tg,p,menu:p?plMenu(p,del):del});}).join("")}</div>
     <p class="small muted">${t("Rikiuojama pagal pilnų serijų vidurkį per 30 dienų.")}</p>`;}
-  else if(!inc.length)h+=`<p class="small ink2">${t("Pridėkite draugą pagal el. paštą – kai jis sutiks, matysite vienas kito vidurkį, rekordą ir progresą ir galėsite lygintis.")}</p>`;
-  if(out.length)h+=`<p class="small muted">${t("Laukiama patvirtinimo:")} ${out.map(f=>esc(f.display_name||"?")).join(", ")}</p>`;
-  /* pasiūlymai: žaidėjai, susieti su paskyromis, ir tie, kurie žymi mano rezultatus */
-  const known=new Set(F.map(f=>f.uid));const sug=[];
-  S.players.forEach(pl=>{if(pl.link&&pl.link.status==="ok"&&pl.link.uid&&!known.has(pl.link.uid)&&!sug.some(x=>x.uid===pl.link.uid))sug.push({uid:pl.link.uid,name:pl.link.name||pl.name,av:pl.av});});
-  (CL.links||[]).filter(l=>l.status==="accepted"&&l.owner_email).forEach(l=>{if(!sug.some(x=>x.email===l.owner_email))sug.push({email:l.owner_email,name:l.owner_name||l.owner_email});});
-  const sugF=sug.filter(x=>!x.email||!F.some(f=>(f.display_name||"")===x.name));
-  if(sugF.length)h+=`<div class="stack" style="gap:6px"><span class="label">${t("Pasiūlymai")}</span>${sugF.map(x=>`<div class="frrow"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:x.name,av:x.av},32)}<b>${esc(x.name)}</b></div><button class="btn sm" data-act="fr-sug" data-v="${esc(x.uid||"")}" data-e="${esc(x.email||"")}" data-n="${esc(x.name)}">+ ${t("Pridėti")}</button></div>`).join("")}</div>`;
+  /* kiti: žaidėjai šiame telefone + tie, kurie žymi mano rezultatus */
+  const rest=[];
+  others.filter(p=>!used.has(p.id)).forEach(p=>{const uid=p.link&&p.link.status==="ok"&&p.link.uid;
+    const pend=uid&&out.some(f=>f.uid===uid);
+    rest.push(personRow({key:p.id,name:p.name,av:p.av,sub:`<span class="small muted">${t("{n} treniruotės",{n:S.sessions.filter(x=>x.playerId===p.id).length})}</span>`,tags:plTags(p).concat(pend?[[t("Draugystės prašymas išsiųstas")]]:[]),p,menu:plMenu(p),
+      btn:uid&&!known.has(uid)?`<button class="btn sm" data-act="fr-sug" style="white-space:nowrap" data-v="${esc(uid)}" data-n="${esc(p.name)}">+ ${t("Draugas")}</button>`:""}));});
+  if(cl)(CL.links||[]).filter(l=>l.status==="accepted"&&l.owner_email).forEach(l=>{
+    const nm=l.owner_name||l.owner_email;if(acc.some(f=>(f.display_name||"")===nm)||out.some(f=>(f.display_name||"")===nm))return;
+    rest.push(personRow({key:"r:"+l.owner_email,name:nm,tags:[[t("Žymi jūsų treniruotes savo telefone")]],btn:`<button class="btn sm" data-act="fr-sug" style="white-space:nowrap" data-v="" data-e="${esc(l.owner_email)}" data-n="${esc(nm)}">+ ${t("Draugas")}</button>`}));});
+  if(rest.length)h+=`<span class="label">${acc.length?t("Kiti"):t("Treniruojasi su jumis")}</span><div class="stack" style="gap:0">${rest.join("")}</div>`;
+  if(out.length){const o2=out.filter(f=>!others.some(p=>p.link&&p.link.uid===f.uid));if(o2.length)h+=`<p class="small muted">${t("Laukiama patvirtinimo:")} ${o2.map(f=>esc(f.display_name||"?")).join(", ")}</p>`;}
+  if(!acc.length&&!rest.length&&!inc.length)h+=`<p class="small ink2">${cl?t("Pridėkite draugą pagal el. paštą – kai jis sutiks, matysite vienas kito vidurkį, rekordą ir progresą ir galėsite lygintis."):t("Kad matytumėte draugų rezultatus ir galėtumėte su jais lygintis, prisijunkite (Nustatymai → Paskyra ir debesis).")}</p>`;
+  if(rest.length||acc.length)h+=`<p class="small muted">${t("Draugai mato vienas kito rezultatus. Žaidėjų treniruotes žymite šiame telefone ir galite jas siųsti jiems. Naujus žaidėjus pridėsite pradėdami treniruotę.")}</p>`;
+  if(!cl)return h+`</div>`;
   const A=S.frAdd;
   h+=A?`<div class="stack" style="gap:6px">${A.found?`<div class="row" style="gap:10px;align-items:center">${avatarHtml({name:A.found.display_name||"?",av:A.found.avatar},36)}<b>${esc(A.found.display_name||A.email)}</b></div><div class="row" style="gap:8px"><button class="btn sm" data-act="fr-send">${t("Siųsti draugystės prašymą")}</button><button class="btn sm ghost" data-act="fr-x">${t("Atšaukti")}</button></div>`
       :`<div class="row"><label for="fr-email" class="sr">${t("Draugo el. paštas")}</label><input type="email" id="fr-email" value="${esc(A.email||"")}" placeholder="${t("Draugo el. paštas")}" style="flex:1;min-width:0"><button class="btn sm" data-act="fr-find" ${A.busy?"disabled":""}>${t("Ieškoti")}</button></div><button class="linkb" data-act="fr-x">${t("Atšaukti")}</button>`}
