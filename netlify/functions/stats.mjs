@@ -3,7 +3,7 @@
 import { adminOk, json, cors, preflight } from "../lib/plans.mjs";
 
 const EVENTS = new Set(["open", "full", "drill", "coach_on", "review", "coach_msg", "reg", "link", "comp", "note", "export",
-  "onb.reg", "onb.look", "onb.shot", "onb.tour", "onb.me", "onb.free", "onb.done", "onb.finish"]);
+  "onb.reg", "onb.look", "onb.shot", "onb.tour", "onb.share", "onb.me", "onb.free", "onb.done", "onb.finish"]);
 const PROPS = { ed: 12, pal: 16, th: 8, lang: 4, plat: 14, cloud: 2, fz: 5 };
 const clean = (v, n) => String(v == null ? "" : v).toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, n);
 const day = () => new Date().toISOString().slice(0, 10);

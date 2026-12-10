@@ -146,6 +146,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .bigb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:16px 18px;min-height:72px;text-align:left;border-radius:16px}
 .bigb b{font-size:19px;font-weight:800}.bigb span{font-size:13px;font-weight:500;opacity:.85}
 .bigb.acc{background:var(--accent);color:#0B2B2A;border-color:var(--accent)}
+.onb-ic.onb-karo{background:none!important;padding:0}.onb-ic.onb-karo svg{width:40px!important;height:40px!important}
 .cp-consent{border:2px solid var(--accent);border-radius:14px;padding:12px 14px;margin:6px 0;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
 .cp-save{margin-top:8px;display:flex;width:100%;justify-content:center;white-space:normal;text-align:center}
 .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -1596,8 +1597,8 @@ const AIMS=["Pasiruošti varžyboms","Pagerinti vidurkį","Patekti į rinktinę"
 function meKnown(){const L=S.players.length?S.players:((lsGet("tdp-data",{})||{}).players||[]);const id=lsGet("tdp-me","");return lsGet("tdp-me-set",false)&&L.some(p=>p.id===id&&!p.archived);}
 const cloudable=()=>!window.claude;
 /* Pro: paskyra → instrukcija → „Sveiki atvykę“ (vardas privalomas). Jau prisijungusiam / jau žinomam savininkui tie žingsniai praleidžiami. */
-function onbStart(){setTimeout(()=>{const k=onbSteps()[0];if(k)track("onb."+k);},0);S.onbSt=isFree()?["look","shot","free","done"]:[...(clOn()||!cloudable()?[]:["reg"]),"look","shot","tour",...(meKnown()?[]:["me"])];S.onb=0;S.onbNew=null;S.onbErr="";}
-function onbSteps(){return S.onbSt||(isFree()?["look","shot","free","done"]:["look","shot","tour","me"]);}
+function onbStart(){setTimeout(()=>{const k=onbSteps()[0];if(k)track("onb."+k);},0);S.onbSt=isFree()?["look","shot","free","done"]:[...(clOn()||!cloudable()?[]:["reg"]),"look","shot","tour","share",...(meKnown()?[]:["me"])];S.onb=0;S.onbNew=null;S.onbErr="";}
+function onbSteps(){return S.onbSt||(isFree()?["look","shot","free","done"]:["look","shot","tour","share","me"]);}
 function onbKeep(){const ce=$("#cl-email");if(ce)CL.email=ce.value;const o=S.onbNew;if(!o)return;const g=id=>{const e=$("#"+id);return e?e.value:null;};
   const n=g("onb-name");if(n!=null)o.name=n;const a=g("onb-aim");if(a!=null)o.aimText=a;
   const cn=g("onb-cname");if(cn!=null)o.cname=cn;const cd=g("onb-cdate");if(cd!=null)o.cdate=cd;const ct=g("onb-ctarget");if(ct!=null)o.ctarget=ct;}
@@ -1654,13 +1655,18 @@ function viewOnb(){
      <li><b>${t("Nepataikius – kur nukrito rutulys")}</b><div class="row" style="gap:12px;align-items:center;margin-top:6px">${PAD_SVG}<span class="small ink2">${t("Viršus – per toli, apačia – per trumpai. Centras – „Arti“ (iki 10 cm).")}</span></div></li>
     </ol></div>${rulesBtn("block")}`;
   else if(k==="tour")b=`<h2>${t("Kas kur yra")}</h2><div class="card"><div class="onb-t">
-     ${[["rec",t("Treniruotė"),t("Žymite metimus. Galite treniruotis keliese ir keistis po metimo, rungties ar linijos.")],
+     ${[["rec",t("Treniruotė"),t("Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą.")],
        ["stats",t("Statistika"),t("Progresas, silpniausios vietos, klaidų kryptys, tikslas ir savaitės ataskaita.")],
        ["note",t("Užrašai"),t("Raktiniai žodžiai, ritualas, planas „jei nesiseka“ ir įrašai po treniruočių.")],
        ["hist",t("Istorija"),t("Visos treniruotės ir varžybos – galite peržiūrėti, tęsti ar ištrinti.")],
        ["players",t("Profilis"),t("Jūsų vardas, avataras ir paskyra. Kitus žaidėjus pridėsite pradėdami treniruotę.")]].map(([ic,n,d])=>`<div class="onb-r"><span class="onb-ic">${IC[ic]}</span><div><b>${n}</b><br><span class="small ink2">${d}</span></div></div>`).join("")}
-     <div class="onb-r"><span class="onb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/></svg></span><div><b>${t("Treneris Karo")}</b><br><span class="small ink2">${t("Burbuliukas apačioje dešinėje – paklauskite, kas nesiseka ir ką treniruoti.")}</span></div></div>
+     <div class="onb-r"><span class="onb-ic onb-karo">${COACH_AV}</span><div><b>${t("Treneris Karo")}</b><br><span class="small ink2">${t("Rutulys-nindzė apačioje dešinėje – paklauskite, kas nesiseka ir ką treniruoti.")}</span></div></div>
     </div></div><div class="banner"><span>${t("Duomenys saugomi telefone ir debesyje – prisijungę kitame telefone tuo pačiu el. paštu, matysite viską.")}</span></div>`;
+  else if(k==="share")b=`<h2>${t("Treneris ir draugai")}</h2>
+    <div class="card"><div class="onb-t"><div class="onb-r"><span class="onb-ic onb-karo">${COACH_AV}</span><div><b>${t("Treniruotė su treneriu Karo")}</b><br><span class="small ink2">${t("Pradėdami treniruotę pasirinkite „Su treneriu“. Pabaigoje Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir duos pratimų kitam kartui. Jie bus parodyti, kai pradėsite kitą treniruotę.")}</span></div></div>
+     <div class="onb-r"><span class="onb-ic">${IC.players}</span><div><b>${t("Treniruojatės su draugu?")}</b><br><span class="small ink2">${t("Pridėkite jį per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, jo rezultatai patys atsiras jo programėlėje.")}</span></div></div>
+     <div class="onb-r"><span class="onb-ic">${IC.note}</span><div><b>${t("Kas ką mato")}</b><br><span class="small ink2">${t("Jūsų užrašai ir tikslai matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Jei kas nors norės žymėti jūsų rezultatus savo telefone, gausite prašymą ir spręsite patys.")}</span></div></div>
+    </div></div>`;
   else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
      <li>${t("Žymite vienas varžybų serijas po 20 metimų.")}</li><li>${t("Pabaigoje matote statistiką: kur prarandate taškus ir kur krenta klaidos.")}</li><li>${t("Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo.")}</li></ul>
      <p class="small ink2">${t("Pro versijoje – keli žaidėjai, istorija, progreso grafikai, užrašai ir treneris Karo. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;

@@ -167,7 +167,7 @@ async function loadStats(){const el=$("#stats");try{
   h+=tbl("Prisijungę (debesis)",share("open.cloud.",{"1":"Taip","0":"Ne"}));
   h+=tbl("Teksto dydis",share("open.fz.",{"1":"Įprastas","1.12":"Didesnis","1.25":"Didžiausias"}));
   h+=`<h3>Treneris ir treniruotės</h3><table><tbody><tr><td>Treniruočių su treneriu</td><td>${g("coach_on")}</td><td>${pct(g("coach_on"),g("full")+g("drill"))} visų</td></tr><tr><td>Varžybų įrašų</td><td>${g("comp")}</td><td></td></tr></tbody></table>`;
-  const steps=[["onb.reg","Paskyra"],["onb.look","Tema"],["onb.shot","Kaip žymėti"],["onb.tour","Kas kur"],["onb.me","Sveiki atvykę"],["onb.free","Nemokama"],["onb.finish","Baigė"]].filter(([k])=>g(k));
+  const steps=[["onb.reg","Paskyra"],["onb.look","Tema"],["onb.shot","Kaip žymėti"],["onb.tour","Kas kur"],["onb.share","Treneris ir draugai"],["onb.me","Sveiki atvykę"],["onb.free","Nemokama"],["onb.finish","Baigė"]].filter(([k])=>g(k));
   if(steps.length)h+=`<h3>Supažindinimas (kiek pasiekė žingsnį)</h3><table><tbody>${steps.map(([k,n])=>`<tr><td>${n}</td><td>${g(k)}</td><td>${pct(g(k),g(steps[0][0]))}</td></tr>`).join("")}</tbody></table>`;
   h+=`<h3>Pagal dienas</h3><table><thead><tr><th>Diena</th><th>Atid.</th><th>Serijos</th><th>Pratimai</th><th>Karo</th></tr></thead><tbody>${days.map(x=>{const c=x.counts;return `<tr><td>${x.date}</td><td>${c.open||0}</td><td>${c.full||0}</td><td>${c.drill||0}</td><td>${(c.coach_msg||0)+(c.review||0)}</td></tr>`;}).join("")}</tbody></table>`;
   el.innerHTML=h;}catch(e){el.innerHTML='<p class="muted">Nepavyko įkelti: '+esc(e.message)+'</p>';}}
