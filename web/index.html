@@ -2290,6 +2290,13 @@ function sessDigest(s){
   DIST.forEach(d=>{const x=sh.filter(y=>y.d===d);if(x.length>=4){const h=Math.floor(x.length/2);L.push(`${d} m first half ${fmt1(avg(x.slice(0,h).map(y=>y.p))*20)}/100 → second half ${fmt1(avg(x.slice(h).map(y=>y.p))*20)}/100`);}});
   if(s.mode==="full")L.push("Full series totals: "+seriesTotals(s).map(x=>`${x.sum}/100 (${x.n} throws)`).join(", "));
   return L.join("\n");}
+/* atstumų palyginimas su ankstesne treniruote – kad Karo kalbėtų apie konkrečius dalykus, ne tik taškus */
+function distCmp(s,prev){if(!prev)return "";const L=[];
+  const st=x=>{const hit=x.filter(y=>y.p>0),ms=x.filter(y=>y.p===0);return{n:x.length,hit:x.length?Math.round(hit.length/x.length*100):0,car:x.filter(y=>y.p===5).length,fer:hit.filter(y=>y.c==="F").length,dev:hit.filter(y=>y.c==="B").length,
+    sh:ms.filter(y=>["S","SW","SE","XS"].includes(y.m)).length,lo:ms.filter(y=>["N","NW","NE","XL"].includes(y.m)).length,lr:ms.filter(y=>["W","E","NW","NE","SW","SE"].includes(y.m)).length};};
+  DIST.forEach(d=>{const a=s.shots.filter(x=>x.d===d),b=prev.shots.filter(x=>x.d===d);if(!a.length||!b.length)return;const A=st(a),B=st(b);
+    L.push(`${d} m: hit rate ${A.hit}% (was ${B.hit}%), carreaux ${A.car}/${A.n} (was ${B.car}/${B.n}), direct au fer ${A.fer} (was ${B.fer}), devant ${A.dev} (was ${B.dev}), short misses ${A.sh} (was ${B.sh}), long misses ${A.lo} (was ${B.lo}), side misses ${A.lr} (was ${B.lr})`);});
+  return L.length?"DISTANCE BY DISTANCE vs previous session:\n"+L.join("\n")+"\n\n":"";}
 function coachReview(s){
   const p=S.players.find(x=>x.id===s.playerId);if(!p)return;
   const as=new Set(s.shots.map(x=>x.a));
@@ -2298,8 +2305,8 @@ function coachReview(s){
   const extraInfo=(tk?`EXERCISES YOU ASSIGNED on ${tk.date}:\n${tk.list.map((x,i)=>`${i+1}) ${x}`).join("\n")}\nEvaluate each against this session (done? target met? how close?).\n\n`:"")+
     (gc&&gc.st!=="past"?`PLAYER'S GOAL: ${gc.g.name} on ${gc.g.date}, target ${gc.g.target}/100.\n`:"")+(p.aims&&(p.aims.tags.length||p.aims.text)?`PLAYER'S AIMS: ${p.aims.tags.join(", ")}${p.aims.text?"; "+p.aims.text:""}\n`:"");
   const ctx=`SESSION REVIEW REQUEST. The player just finished this ${s.kind==="comp"?"competition":"training"} session (${s.date}, ${s.mode==="full"?"full series 5×4":"single-workshop drill"}${s.note?`, player's note: "${s.note}"`:""}):\n${sessDigest(s)}\n\n`+
-    (prev?`PREVIOUS COMPARABLE SESSION (${prev.date}):\n${sessDigest(prev)}\n\n`:"No previous comparable session.\n\n")+
-    extraInfo+`\nHOW TO REVIEW: start with sincere, specific praise from these numbers – look for positives even where the percentage is low (e.g. carreaux or direct hits at 9 m). Then compare with the previous comparable session with concrete numbers (what improved, what dropped). Then give 1–2 concrete things to work on next time as exercises (each on its own "Pratimas:" line), chosen with the whole session, the trend and the player's goal in mind. 150–280 words. If something is worth keeping, add one note suggestion line.`;
+    (prev?`PREVIOUS COMPARABLE SESSION (${prev.date}):\n${sessDigest(prev)}\n\n`+distCmp(s,prev):"No previous comparable session.\n\n")+
+    extraInfo+`\nHOW TO REVIEW: do NOT just restate scores or averages – mention the total score at most once. Analyse the throws DISTANCE BY DISTANCE (6, 7, 8, 9 m, only those thrown): what went well there (carreaux, direct hits au fer, hits devant), what the misses show (short / long / sideways – and what that likely means technically), and what changed versus the previous session at that same distance (e.g. "at 9 m one carreau straight on, and only 1 short miss instead of 4"). Start with sincere, specific praise – find positives even where the percentage is low. Then give 1–2 concrete things to work on next time as exercises (each on its own "Pratimas:" line), chosen with the whole session, the trend and the player's goal in mind. 150–280 words. If something is worth keeping, add one note suggestion line.`;
   coachSend(t("Peržiūrėk mano treniruotę ({d}) ir pakomentuok.",{d:dateLt(s.date)}),ctx);}
 async function coachSend(text,extra){
   keepCoachDraft();const p=coachPlayer();if(!p)return;text=String(text||"").trim();if(!text||S.coachBusy)return;
