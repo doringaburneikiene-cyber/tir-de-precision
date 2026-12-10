@@ -2,6 +2,12 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Kita: {n}": "Other: {n}",
+  "Kita": "Other",
+  "Metimų skaičius": "Number of throws",
+  "pvz. 4": "e.g. 4",
+  "Gerai": "OK",
+  "Įveskite skaičių nuo 1 iki 50": "Enter a number from 1 to 50",
   "Išsaugoti šiuos nustatymus ateičiai": "Save these settings for next time",
   "su treneriu": "with coach",
   "be trenerio": "without coach",
@@ -1133,6 +1139,12 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Kita: {n}": "Autre : {n}",
+  "Kita": "Autre",
+  "Metimų skaičius": "Nombre de tirs",
+  "pvz. 4": "ex. 4",
+  "Gerai": "OK",
+  "Įveskite skaičių nuo 1 iki 50": "Saisissez un nombre de 1 à 50",
   "Išsaugoti šiuos nustatymus ateičiai": "Enregistrer ces réglages pour la prochaine fois",
   "su treneriu": "avec le coach",
   "be trenerio": "sans coach",

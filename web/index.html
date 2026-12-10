@@ -1142,7 +1142,8 @@ function viewActive(s){
     const sh=s.shots;const same=sh.filter(x=>x.a===S.cur.a&&x.d===S.cur.d);
     h+=`<div class="field"><span class="label">${t("Rungtis")}${groupSessions().length>1?t(" (visiems)"):""}</span><div class="chips">${AT.map(a=>chip("dr-a",a.n,a.n+". "+a.name,S.cur.a===a.n)).join("")}</div></div>
         <div class="field"><span class="label">${t("Atstumas")}</span><div class="chips">${DIST.map(d=>chip("dr-d",d,d+" m",S.cur.d===d)).join("")}</div></div>
-        <div class="field"><span class="label">${t("Metimų kiekvienu atstumu")}</span><div class="chips">${[5,10,15,20].map(n=>chip("dr-blk",n,String(n),S.group.blk===n)).join("")}${chip("dr-blk",0,t("Rankiniu būdu"),!S.group.blk)}</div></div>
+        <div class="field"><span class="label">${t("Metimų kiekvienu atstumu")}</span><div class="chips">${[5,10,15,20].map(n=>chip("dr-blk",n,String(n),S.group.blk===n&&!S.blkEdit)).join("")}${(()=>{const cu=S.group.blk&&![5,10,15,20].includes(S.group.blk);return `<button class="chip" data-act="dr-blk-other" aria-pressed="${!!(cu||S.blkEdit)}">${cu?t("Kita: {n}",{n:S.group.blk}):t("Kita")}</button>`;})()}</div>
+          ${S.blkEdit?`<div class="row" style="margin-top:6px"><label for="blk-n" class="sr">${t("Metimų skaičius")}</label><input type="number" id="blk-n" inputmode="numeric" min="1" max="50" value="${S.group.blk&&![5,10,15,20].includes(S.group.blk)?S.group.blk:""}" placeholder="${t("pvz. 4")}" style="flex:1;min-width:0"><button class="btn sm" data-act="dr-blk-set">${t("Gerai")}</button></div>`:""}</div>
         ${!isFree()&&groupSessions().some(x=>isMe(x.playerId))?(()=>{const on=groupSessions().some(x=>isMe(x.playerId)&&x.coachRev);const me=mePlayer();const tk=me&&tasksOf(me.id);
           return `<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("dr-coach","1",t("Su treneriu"),on)}${chip("dr-coach","0",t("Be trenerio"),!on)}</div>${on?`<p class="small muted">${t("Baigus treniruotę Karo ją peržiūrės ir pakomentuos.")}</p>`:""}
             ${tk?`<details class="tasks"><summary class="label" style="cursor:pointer">${t("Karo pratimai ({d})",{d:dateLt(tk.date)})}</summary><ul>${tk.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}</div>`;})():""}
@@ -1368,6 +1369,11 @@ function advance(){
   render();
 }
 function blkCount(x){const t0=S.group.blkStart||0;return x.shots.filter(y=>y.a===S.cur.a&&y.d===S.cur.d&&(y.t||0)>=t0).length;}
+function setBlk(v){S.blkEdit=false;const N=+v;const g=groupSessions();S.group.blk=N;if(N&&g.length>1&&S.group.rot==="shot")S.group.rot="block";if(!N&&(S.group.rot==="block"||S.group.rot==="line"))S.group.rot="shot";
+      if(!S.group.blkStart)S.group.blkStart=Date.now();lsSet("tdp-blk",N);saveGroup();
+      /* jei šiuo atstumu jau išmesta tiek ar daugiau – iškart pereinama prie kito atstumo */
+      const s=active();if(N&&s&&g.length&&g.every(x=>blkCount(x)>=N))blockStep(s);
+      toast(N?t("Dabar po {n} metimų kiekvienu atstumu",{n:N}):t("Atstumą keisite patys"));render();}
 /* signalas, kai atlikti visi metimai šiuo atstumu: vibracija (Android) ir pyptelėjimas (ir iPhone) */
 let AC=null;
 function beep(n){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
@@ -3190,7 +3196,7 @@ document.addEventListener("click",e=>{
     case"full-back":keepForm();S.nfStep=null;render();break;
     case"full-start":{const sv=$("#full-save");if(sv&&sv.checked)lsSet("tdp-full-prefs",{kind:S.nf.kind,coach:!!S.nf.coach,timed:nfTimed(),rot:S.group.rot});else if(sv)try{localStorage.removeItem("tdp-full-prefs");}catch(e){}
       S.nf.mode="full";startSession();break;}
-    case"go-drill":{keepForm();const nf=S.nf;nf.mode="drill";nf.kind="train";nf.timed=false;const b=lsGet("tdp-blk",10);nf.blk=b==null?10:b;
+    case"go-drill":{keepForm();const nf=S.nf;nf.mode="drill";nf.kind="train";nf.timed=false;nf.blk=lsGet("tdp-blk",10)||10;
       const me=mePlayer();nf.coach=me&&tasksOf(me.id)?true:lsGet("tdp-drill-coach",false);
       if((nf.pids||[]).length>1){S.group.rot=nf.blk?"block":"shot";saveGroup();}startSession();break;}
     case"dr-coach":{const on=v==="1";groupSessions().forEach(x=>{if(isMe(x.playerId)){if(on)x.coachRev=true;else delete x.coachRev;persistSession(x);}});lsSet("tdp-drill-coach",on);render();break;}
@@ -3212,11 +3218,9 @@ document.addEventListener("click",e=>{
     case"sw-join":addToGroup(v);break;
     case"resume-all":{const open=S.sessions.filter(x=>!x.done).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));if(!open.length)break;S.group.ids=open.map(x=>x.id);saveGroup();S.curs={};S.activeId=null;switchTo(open[0].id,false);S.view="rec";lsSet("tdp-view","rec");render();window.scrollTo(0,0);break;}
     case"nf-mode":S.nf.mode=v;keepForm();render();break;
-    case"dr-blk":{const N=+v;const g=groupSessions();S.group.blk=N;if(N&&g.length>1&&S.group.rot==="shot")S.group.rot="block";if(!N&&(S.group.rot==="block"||S.group.rot==="line"))S.group.rot="shot";
-      if(!S.group.blkStart)S.group.blkStart=Date.now();lsSet("tdp-blk",N);saveGroup();
-      /* jei šiuo atstumu jau išmesta tiek ar daugiau – iškart pereinama prie kito atstumo */
-      const s=active();if(N&&s&&g.length&&g.every(x=>blkCount(x)>=N))blockStep(s);
-      toast(N?t("Dabar po {n} metimų kiekvienu atstumu",{n:N}):t("Atstumą keisite patys"));render();break;}
+    case"dr-blk-other":S.blkEdit=!S.blkEdit;render();if(S.blkEdit)setTimeout(()=>{const e=$("#blk-n");if(e)e.focus();},30);break;
+    case"dr-blk-set":{const e=$("#blk-n");const N=Math.round(+(e&&e.value));if(!(N>=1&&N<=50)){toast(t("Įveskite skaičių nuo 1 iki 50"));break;}setBlk(N);break;}
+    case"dr-blk":setBlk(v);break;
     case"nf-blk":{S.nf.blk=+v;lsSet("tdp-blk",+v);const multi=(S.nf.pids||[]).length>1;if(+v&&multi&&S.group.rot==="shot")S.group.rot="block";if(!+v&&(S.group.rot==="block"||S.group.rot==="line"))S.group.rot="shot";saveGroup();keepForm();render();break;}
     case"nf-kind":S.nf.kind=v;S.nf.timed=null;keepForm();render();break;
     case"nf-timed":S.nf.timed=v==="1";keepForm();render();break;
