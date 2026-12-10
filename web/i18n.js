@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Treniruokis, žymėk taškus ir tobulėk!": "Train, record your points and improve!",
+  "Pažymėk kiekvieną metimą – pabaigoje pamatysi, kur prarandi taškus ir ką verta treniruoti. Tobulėkime kartu!": "Record every throw – at the end you'll see where you lose points and what to train. Let's improve together!",
+  "Ką dar gali Pro versija? →": "What else can Pro do? →",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą.": "Two ways: “Full series 5×4” – like in competition, or “Drill” – a workshop and distances you choose. You record every throw.",
   "Rutulys-nindzė apačioje dešinėje – paklauskite, kas nesiseka ir ką treniruoti.": "The ninja boule at the bottom right – ask what isn't working and what to train.",
   "Treneris ir draugai": "Coach and friends",
@@ -1164,6 +1167,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Treniruokis, žymėk taškus ir tobulėk!": "Entraîne-toi, note tes points et progresse !",
+  "Pažymėk kiekvieną metimą – pabaigoje pamatysi, kur prarandi taškus ir ką verta treniruoti. Tobulėkime kartu!": "Note chaque tir – à la fin tu verras où tu perds des points et quoi travailler. Progressons ensemble !",
+  "Ką dar gali Pro versija? →": "Que propose la version Pro ? →",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą.": "Deux façons : « Série complète 5×4 » – comme en compétition, ou « Exercice » – un atelier et des distances au choix. Vous notez chaque tir.",
   "Rutulys-nindzė apačioje dešinėje – paklauskite, kas nesiseka ir ką treniruoti.": "La boule ninja en bas à droite – demandez ce qui ne va pas et quoi travailler.",
   "Treneris ir draugai": "Coach et amis",

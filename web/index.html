@@ -987,17 +987,17 @@ let lastAtW=0;
 function render(){
   if(Date.now()-lastAtW>60000){lastAtW=Date.now();lsSet("tdp-last-at",lastAtW);}
   const app=$("#app");if(S.onb!=null&&S.onbNew)onbKeep();
-  if(S.onb!=null&&!S.rules&&S.ed){document.body.classList.add("no-nav");app.innerHTML=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${S.ed==="pro"?"Pro":t("Nemokama")}</h1></div><div class="top-r">${langSw()}</div></header>`+viewOnb();$("#nav").innerHTML="";const cr=$("#coach-root");if(cr)cr.innerHTML="";return;}
-  if(S.rules){document.body.classList.add("no-nav");app.innerHTML=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${t("Taisyklės")}</h1></div><div class="top-r">${langSw()}</div></header>`+viewRules();$("#nav").innerHTML="";const cr=$("#coach-root");if(cr)cr.innerHTML="";return;}
+  if(S.onb!=null&&!S.rules&&S.ed){document.body.classList.add("no-nav");app.innerHTML=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${S.ed==="pro"?"Pro":t("Nemokama")}</h1></div><div class="top-r"></div></header>`+viewOnb();$("#nav").innerHTML="";const cr=$("#coach-root");if(cr)cr.innerHTML="";return;}
+  if(S.rules){document.body.classList.add("no-nav");app.innerHTML=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${t("Taisyklės")}</h1></div><div class="top-r"></div></header>`+viewRules();$("#nav").innerHTML="";const cr=$("#coach-root");if(cr)cr.innerHTML="";return;}
   document.body.classList.toggle("no-nav",S.ed!=="pro");
   if(S.ed!=="pro"){
     let h="";
-    if(!S.ed){h+=`<header class="top"><div class="brand"><span class="label">${t("Petankės precizinio išmušinėjimo programėlė")}</span><h1>Tir de précision</h1></div><div class="top-r">${langSw()}</div></header>`+viewEdition();}
-    else{h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${S.freeSet?t("Nustatymai"):t("Varžybos")}</h1></div><div class="top-r"><div class="row" style="gap:6px">${langSw()}${gearBtn(S.freeSet)}</div>${edBadge()}</div></header>`+(S.freeSet?`<button class="btn ghost sm" data-act="settings" style="align-self:flex-start">← ${t("Atgal")}</button>`+viewSettings():viewFree());}
+    if(!S.ed){h+=`<header class="top"><div class="brand"><span class="label">${t("Petankės precizinio išmušinėjimo programėlė")}</span><h1>Tir de précision</h1></div><div class="top-r"></div></header>`+viewEdition();}
+    else{h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${S.freeSet?t("Nustatymai"):t("Varžybos")}</h1></div><div class="top-r"><div class="row" style="gap:6px">${gearBtn(S.freeSet)}</div>${edBadge()}</div></header>`+(S.freeSet?`<button class="btn ghost sm" data-act="settings" style="align-self:flex-start">← ${t("Atgal")}</button>`+viewSettings():viewFree());}
     app.innerHTML=h;$("#nav").innerHTML="";tickTimer();renderCoach();return;
   }
   let h="";
-  h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Profilis"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:6px">${langSw()}${gearBtn(S.view==="settings")}</div><div class="row" style="gap:6px">${edBadge()}${S.store==="pending"?"":statusHtml()}</div></div></header>`;
+  h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Profilis"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:6px">${gearBtn(S.view==="settings")}</div><div class="row" style="gap:6px">${edBadge()}${S.store==="pending"?"":statusHtml()}</div></div></header>`;
   if(S.store!=="pending"&&S.view!=="players"&&S.view!=="settings"&&S.view!=="note"&&!(S.view==="rec"&&active()))h+=backupBanner();
   if(S.store!=="pending"&&proOk())h+=keepCards();
   if(S.store==="pending"){h+=`<div class="card"><p class="muted">${t("Kraunami duomenys…")}</p></div>`;}
@@ -1689,6 +1689,7 @@ function viewEdition(){
    ${edCard("free",t("Nemokama"),"0 €",ED_FREE,t("Pradėti nemokamai"))}
    ${edCard("pro",firstPlan()&&licCfg().paywall?esc(firstPlan().name):"Pro",licCfg().paywall?esc((firstPlan()||{}).price||""):`${t("testuojant – 0 €")}`,ED_PRO,t("Naudoti Pro"))}
    ${rulesBtn("block")}
+   <div class="row" style="justify-content:center;gap:10px;align-items:center;margin-top:4px"><span class="small muted">${t("Kalba")}</span>${langSw()}</div>
    <p class="small muted">${licCfg().paywall?esc(licCfg().howToBuy||""):t("Kol programėlė testuojama, abi versijos nemokamos.")}</p>
    <div class="about-by foot"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="120" height="55"></div>
    <p class="small" style="text-align:center"><a href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></p>`;
@@ -1700,12 +1701,13 @@ function freeStart(){
 }
 function viewFree(){
   const s=S.fs;
-  if(!s)return `<div class="card"><h2>${t("Naujos varžybos")}</h2>
+  if(!s)return `<div class="card greet"><h2 style="margin:0 0 4px">${t("Treniruokis, žymėk taškus ir tobulėk!")}</h2><p class="ink2" style="margin:0">${t("Pažymėk kiekvieną metimą – pabaigoje pamatysi, kur prarandi taškus ir ką verta treniruoti. Tobulėkime kartu!")}</p></div>
+   <div class="card"><h2>${t("Naujos varžybos")}</h2>
      <p class="ink2">${t("Žymėkite kiekvieną metimą: taškus, o nepataikius – kur nuėjo rutulys. Varžybų pabaigoje pamatysite savo statistiką.")}</p>
      <div class="banner"><span>${t("Nemokamoje versijoje rezultatai neišsaugomi: pradėjus naujas varžybas ankstesnės ištrinamos.")}</span></div>
      <button class="btn block" data-act="free-start">${t("Pradėti varžybas")}</button>${rulesBtn("block")}</div>
-   <div class="card"><h3>${t("Pro versijoje taip pat:")}</h3><ul class="edl">${ED_PRO.map(i=>`<li>${t(i)}</li>`).join("")}</ul>
-     <button class="btn ghost block" data-act="ed-pick" data-v="pro">${t("Išbandyti Pro")}</button></div>`;
+   ${S.freePro?`<div class="card"><h3>${t("Pro versijoje taip pat:")}</h3><ul class="edl">${ED_PRO.map(i=>`<li>${t(i)}</li>`).join("")}</ul>
+     <button class="btn block" data-act="ed-pick" data-v="pro">${t("Išbandyti Pro")}</button></div>`:`<button class="linkb" data-act="free-pro" style="align-self:center">${t("Ką dar gali Pro versija? →")}</button>`}`;
   if(!s.done)return viewActive(s);
   return freeResult(s);
 }
@@ -3271,6 +3273,7 @@ document.addEventListener("click",e=>{
       if(addNote(p.id,txt,true)){m.ns=(m.ns||[]).concat(j);saveChat(p.id,c);toast(t("Įrašyta į užrašus"));}renderCoach();break;}
     case"nf-date-ed":S.nfDate=true;render();setTimeout(()=>{const e=$("#nf-date");if(e){e.focus();try{e.showPicker&&e.showPicker();}catch(x){}}},30);break;
     case"nf-coach":S.nf.coach=v==="1";render();break;
+    case"free-pro":S.freePro=true;render();break;
     case"pl-more":S.plMore=S.plMore===v?null:v;render();break;
     case"np-open":S.npOpen=S.npOpen===v?null:v;if(S.linkF&&S.linkF.pid==="")S.linkF=null;render();if(S.npOpen)setTimeout(()=>{const e=$("#"+v);if(e)e.focus();},30);break;
     case"sw-add":S.adding=!S.adding;render();break;
