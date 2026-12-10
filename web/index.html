@@ -1015,7 +1015,7 @@ function render(){
     app.innerHTML=h;$("#nav").innerHTML="";tickTimer();renderCoach();return;
   }
   let h="";
-  h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Profilis"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:6px">${gearBtn(S.view==="settings")}</div><div class="row" style="gap:6px">${edBadge()}${S.store==="pending"?"":statusHtml()}</div></div></header>`;
+  h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Profilis"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${S.store==="pending"?"":statusHtml()}${edBadge()}${gearBtn(S.view==="settings")}</div></div></header>`;
   if(S.store!=="pending"&&S.view!=="players"&&S.view!=="settings"&&S.view!=="note"&&!(S.view==="rec"&&active()))h+=backupBanner();
   if(S.store!=="pending"&&proOk())h+=keepCards();
   if(S.store==="pending"){h+=`<div class="card"><p class="muted">${t("Kraunami duomenys…")}</p></div>`;}
