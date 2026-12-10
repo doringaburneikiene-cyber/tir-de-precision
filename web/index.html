@@ -1106,6 +1106,7 @@ function viewActive(s){
     const sh=s.shots;const same=sh.filter(x=>x.a===S.cur.a&&x.d===S.cur.d);
     h+=`<div class="field"><span class="label">${t("Rungtis")}${groupSessions().length>1?t(" (visiems)"):""}</span><div class="chips">${AT.map(a=>chip("dr-a",a.n,a.n+". "+a.name,S.cur.a===a.n)).join("")}</div></div>
         <div class="field"><span class="label">${t("Atstumas")}</span><div class="chips">${DIST.map(d=>chip("dr-d",d,d+" m",S.cur.d===d)).join("")}</div></div>
+        <div class="field"><span class="label">${t("Metimų kiekvienu atstumu")}</span><div class="chips">${[5,10,15,20].map(n=>chip("dr-blk",n,String(n),S.group.blk===n)).join("")}${chip("dr-blk",0,t("Rankiniu būdu"),!S.group.blk)}</div></div>
         <div class="meta"><span>${t("{name} šiame pratime",{name:esc(playerName(s.playerId))})}<br><b>${same.length}</b> ${t("metimai")}</span><span>${t("Vid. taškai")}<br><b>${fmt1(avg(same.map(x=>x.p)))}</b></span><span>${t("Pataikymas")}<br><b>${same.length?pct(same.filter(x=>x.p>0).length,same.length)+" %":"—"}</b></span></div>
         ${S.group.blk?`<div class="blk"><span class="blk-left">${t("Liko")} <b class="num">${Math.max(0,S.group.blk-blkCount(s))}</b></span><span>${t("Šiuo atstumu: <b>{c}/{n}</b>",{c:Math.min(blkCount(s),S.group.blk),n:S.group.blk})}</span>${groupSessions().length>1&&S.group.rot!=="line"?`<span class="small muted">${groupSessions().map(x=>esc(playerName(x.playerId))+" "+Math.min(blkCount(x),S.group.blk)).join(" · ")}</span>`:""}<span class="small muted">${DIST.indexOf(S.cur.d)<DIST.length-1?t("Toliau: {d} m",{d:DIST[DIST.indexOf(S.cur.d)+1]}):t("Paskutinis atstumas")}</span></div>`:""}
         ${same.length?`<div class="dots">${same.slice(-30).map(x=>`<span class="sdot p${x.p}">${x.p}</span>`).join("")}</div>`:""}`;
@@ -1348,7 +1349,7 @@ function blockStep(s){
   if(g.every(x=>blkCount(x)>=N)){
     const i=DIST.indexOf(S.cur.d);const nd=DIST[(i+1)%DIST.length];
     S.cur.d=nd;S.group.blkStart=Date.now();saveGroup();
-    let msg=i===DIST.length-1?t("Visi atstumai baigti – vėl nuo {d} m",{d:nd}):t("Dabar {d} m",{d:nd});
+    let msg=i===DIST.length-1?t("Ratas baigtas – vėl nuo {d} m. Metimų skaičių galite pakeisti.",{d:nd}):t("Dabar {d} m",{d:nd});
     if(g.length>1&&S.group.rot!=="manual"){switchTo(g[0].id,false);msg+=" · "+t("Dabar meta: {name}",{name:playerName(g[0].playerId)});}
     setTimeout(()=>toast(msg),0);return;
   }
@@ -3156,6 +3157,11 @@ document.addEventListener("click",e=>{
     case"sw-join":addToGroup(v);break;
     case"resume-all":{const open=S.sessions.filter(x=>!x.done).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));if(!open.length)break;S.group.ids=open.map(x=>x.id);saveGroup();S.curs={};S.activeId=null;switchTo(open[0].id,false);S.view="rec";lsSet("tdp-view","rec");render();window.scrollTo(0,0);break;}
     case"nf-mode":S.nf.mode=v;keepForm();render();break;
+    case"dr-blk":{const N=+v;const g=groupSessions();S.group.blk=N;if(N&&g.length>1&&S.group.rot==="shot")S.group.rot="block";if(!N&&(S.group.rot==="block"||S.group.rot==="line"))S.group.rot="shot";
+      if(!S.group.blkStart)S.group.blkStart=Date.now();lsSet("tdp-blk",N);saveGroup();
+      /* jei šiuo atstumu jau išmesta tiek ar daugiau – iškart pereinama prie kito atstumo */
+      const s=active();if(N&&s&&g.length&&g.every(x=>blkCount(x)>=N))blockStep(s);
+      toast(N?t("Dabar po {n} metimų kiekvienu atstumu",{n:N}):t("Atstumą keisite patys"));render();break;}
     case"nf-blk":{S.nf.blk=+v;lsSet("tdp-blk",+v);const multi=(S.nf.pids||[]).length>1;if(+v&&multi&&S.group.rot==="shot")S.group.rot="block";if(!+v&&(S.group.rot==="block"||S.group.rot==="line"))S.group.rot="shot";saveGroup();keepForm();render();break;}
     case"nf-kind":S.nf.kind=v;S.nf.timed=null;keepForm();render();break;
     case"nf-timed":S.nf.timed=v==="1";keepForm();render();break;

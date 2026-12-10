@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Dabar po {n} metimų kiekvienu atstumu": "Now {n} throws at each distance",
+  "Atstumą keisite patys": "You'll change the distance yourself",
+  "Ratas baigtas – vėl nuo {d} m. Metimų skaičių galite pakeisti.": "Round finished – back to {d} m. You can change the number of throws.",
   "Keisti datą": "Change date",
   "Šiandien": "Today",
   "Karo pratimai ({d})": "Karo's exercises ({d})",
@@ -1103,6 +1106,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Dabar po {n} metimų kiekvienu atstumu": "Maintenant {n} tirs à chaque distance",
+  "Atstumą keisite patys": "Vous changerez la distance vous-même",
+  "Ratas baigtas – vėl nuo {d} m. Metimų skaičių galite pakeisti.": "Tour terminé – retour à {d} m. Vous pouvez changer le nombre de tirs.",
   "Keisti datą": "Modifier la date",
   "Šiandien": "Aujourd'hui",
   "Karo pratimai ({d})": "Exercices de Karo ({d})",
