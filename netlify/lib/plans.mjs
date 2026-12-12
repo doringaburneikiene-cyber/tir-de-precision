@@ -5,6 +5,7 @@ export const DEFAULT_SETTINGS = {
   paywall: false,          // true – Pro funkcijos tik su galiojančiu raktu
   freeCoach: 100,          // trenerio klausimų per mėnesį be rakto (kol paywall išjungtas)
   total: 0,                // bendras mėnesio limitas visiems (0 – nėra)
+  devices: 2,              // kiek įrenginių gali naudoti viena paskyra
   howToBuy: "Pro planas – 10 € metams. Sumokėkite PayPal arba pavedimu ir parašykite mums – atsiųsime licencijos raktą.",
   plans: {
     pro: { name: "Pro", price: "10 € / metus", coach: 100, players: 4 },

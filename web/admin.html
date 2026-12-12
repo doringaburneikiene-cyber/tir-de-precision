@@ -83,6 +83,8 @@ td input{min-height:34px;padding:5px 7px}
         <div class="f"><label for="total">Bendras mėnesio limitas visiems (0 – nėra)</label><input id="total" type="number" min="0"></div>
       </div>
       <p class="muted" id="totalUsed"></p>
+      <div class="f"><label for="devices">Kiek įrenginių gali naudoti viena paskyra</label><input id="devices" type="number" min="1" max="10"></div>
+      <p class="muted">Prisijungus daugiau įrenginių, programėlė paprašo atjungti vieną iš senųjų. Pakeitimas paskyrai pritaikomas, kai ji kitą kartą prisijungia ar atnaujina planą (ne vėliau kaip per parą).</p>
       <div class="f"><label for="howToBuy">Kaip įsigyti (rodoma programėlėje)</label><textarea id="howToBuy"></textarea></div>
       <button id="save">Išsaugoti nustatymus</button>
       <p class="muted" id="saved"></p>
@@ -111,7 +113,7 @@ async function load(){
 }
 function render(){
   const s=ST.settings;
-  $("#paywall").checked=!!s.paywall;$("#freeCoach").value=s.freeCoach||0;$("#total").value=s.total||0;$("#howToBuy").value=s.howToBuy||"";
+  $("#paywall").checked=!!s.paywall;$("#freeCoach").value=s.freeCoach||0;$("#total").value=s.total||0;$("#devices").value=s.devices||2;$("#howToBuy").value=s.howToBuy||"";
   $("#totalUsed").textContent="Šį mėnesį treneris iš viso atsakė: "+(ST.totalUsed||0)+" kartų"+(s.total?" (iš "+s.total+").":".");
   $("#plans").innerHTML=Object.entries(s.plans).map(([k,p])=>`<tr data-id="${esc(k)}"><td class="key">${esc(k)}</td><td><input data-f="name" value="${esc(p.name)}"></td><td><input data-f="price" value="${esc(p.price)}"></td><td><input data-f="stripePrice" value="${esc(p.stripePrice||"")}" placeholder="price_…"></td><td><input data-f="coach" type="number" min="0" value="${p.coach}"></td><td><input data-f="players" type="number" min="1" max="50" value="${p.players}"></td><td><button class="ghost sm danger" data-del="${esc(k)}" aria-label="Pašalinti planą">✕</button></td></tr>`).join("");
   $("#nPlan").innerHTML=Object.entries(s.plans).map(([k,p])=>`<option value="${esc(k)}">${esc(p.name)}</option>`).join("");
@@ -137,7 +139,7 @@ $("#out").onclick=()=>{sessionStorage.removeItem("tdp-admin");PW="";location.rel
 $("#q").oninput=renderLics;
 $("#addPlan").onclick=()=>{const id=prompt("Plano ID (lotyniškos raidės, pvz. klubas):");if(!id)return;const k=id.toLowerCase().replace(/[^a-z0-9_-]/g,"");if(!k||ST.settings.plans[k])return;ST.settings.plans=collectPlans();ST.settings.plans[k]={name:id,price:"",coach:100,players:4};render();};
 $("#plans").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;const k=b.dataset.del;if(ST.licenses.some(l=>l.plan===k)&&!confirm("Šį planą turi licencijų. Jos nustos galioti. Tęsti?"))return;ST.settings.plans=collectPlans();delete ST.settings.plans[k];render();};
-$("#save").onclick=async()=>{try{const d=await api("admin/settings",{paywall:$("#paywall").checked,freeCoach:$("#freeCoach").value,total:$("#total").value,howToBuy:$("#howToBuy").value,plans:collectPlans()});ST.settings=d.settings;render();$("#saved").textContent="Išsaugota "+new Date().toLocaleTimeString("lt-LT");}catch(e){alert("Nepavyko: "+e.message);}};
+$("#save").onclick=async()=>{try{const d=await api("admin/settings",{paywall:$("#paywall").checked,freeCoach:$("#freeCoach").value,total:$("#total").value,devices:$("#devices").value,howToBuy:$("#howToBuy").value,plans:collectPlans()});ST.settings=d.settings;render();$("#saved").textContent="Išsaugota "+new Date().toLocaleTimeString("lt-LT");}catch(e){alert("Nepavyko: "+e.message);}};
 $("#create").onclick=async()=>{try{const d=await api("admin/lic",{name:$("#nName").value,note:$("#nNote").value,plan:$("#nPlan").value,until:$("#nUntil").value});ST.licenses.unshift(Object.assign(d.license,{used:0}));
   $("#newKey").textContent=d.license.key;$("#newBox").hidden=false;$("#nName").value="";$("#nNote").value="";renderLics();}catch(e){alert("Nepavyko: "+e.message);}};
 const copy=t=>navigator.clipboard.writeText(t).then(()=>{},()=>prompt("Nukopijuokite:",t));

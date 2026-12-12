@@ -123,7 +123,7 @@ async function handleLic(req) {
         plans[id] = { name: clean(v.name, 40) || id, price: clean(v.price, 40), stripePrice: clean(v.stripePrice, 80).replace(/[^A-Za-z0-9_]/g, ""), coach: Math.max(0, Math.floor(Number(v.coach) || 0)), players: Math.min(50, Math.max(1, Math.floor(Number(v.players) || 4))) };
       }
       if (!Object.keys(plans).length) return json(400, { error: "no_plans" });
-      const s = { paywall: !!body.paywall, freeCoach: Math.max(0, Math.floor(Number(body.freeCoach) || 0)), total: Math.max(0, Math.floor(Number(body.total) || 0)), howToBuy: clean(body.howToBuy, 600), plans };
+      const s = { paywall: !!body.paywall, freeCoach: Math.max(0, Math.floor(Number(body.freeCoach) || 0)), total: Math.max(0, Math.floor(Number(body.total) || 0)), devices: Math.min(10, Math.max(1, Math.floor(Number(body.devices) || 2))), howToBuy: clean(body.howToBuy, 600), plans };
       await saveSettings(s);
       return json(200, { ok: true, settings: s });
     }
@@ -212,11 +212,14 @@ async function cloudGrant(body) {
   }
   if (!plan && !s.paywall) { plan = "beta"; until = plusDays(30); }   // kol testuojama – Pro visiems, atnaujinama kas kartą
   if (!plan) return json(402, { error: "pro" });
-  const r = await fetch(SB_URL + "/rest/v1/entitlements?on_conflict=user_id", {
+  const up = (row) => fetch(SB_URL + "/rest/v1/entitlements?on_conflict=user_id", {
     method: "POST",
     headers: { apikey: sk, "content-type": "application/json", prefer: "resolution=merge-duplicates,return=minimal" },
-    body: JSON.stringify([{ user_id: user.id, plan, until, license_key: key, updated_at: new Date().toISOString() }]),
+    body: JSON.stringify([row]),
   });
+  const row = { user_id: user.id, plan, until, license_key: key, updated_at: new Date().toISOString() };
+  let r = await up({ ...row, devices: Math.max(1, Number(s.devices) || 2) });
+  if (!r.ok && r.status === 400) r = await up(row);   // duomenų bazė dar be stulpelio „devices“
   if (!r.ok) { console.error("entitlements", r.status, await r.text()); return json(502, { error: "db" }); }
   return json(200, { ok: true, plan, until });
 }

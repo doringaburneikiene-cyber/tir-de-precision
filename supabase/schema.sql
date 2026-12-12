@@ -324,3 +324,77 @@ $$;
 
 revoke execute on function public.request_friend_uid(uuid), public.my_friends(), public.answer_friend(uuid, boolean), public.remove_friend(uuid) from public, anon;
 grant execute on function public.request_friend_uid(uuid), public.my_friends(), public.answer_friend(uuid, boolean), public.remove_friend(uuid) to authenticated;
+
+
+-- ---------- Įrenginiai: viena paskyra – ne daugiau kaip N įrenginių (numatyta 2) ----------
+-- Programėlė kiekvienoje užklausoje siunčia antraštę x-device. Žaidėjus, treniruotes ir suvestines
+-- skaityti ir rašyti galima tik iš užregistruoto (neatjungto) įrenginio.
+alter table public.entitlements add column if not exists devices int;   -- įrenginių riba (nustatoma administravimo puslapyje)
+
+create table if not exists public.devices (
+  user_id    uuid not null references auth.users(id) on delete cascade,
+  device_id  text not null,
+  name       text,
+  created_at timestamptz not null default now(),
+  last_seen  timestamptz not null default now(),
+  revoked    boolean not null default false,
+  primary key (user_id, device_id)
+);
+alter table public.devices enable row level security;
+drop policy if exists dev_sel on public.devices;
+create policy dev_sel on public.devices for select using (user_id = auth.uid());
+grant select on public.devices to authenticated;
+
+create or replace function public.req_device() returns text
+language sql stable as $$
+  select coalesce(nullif(current_setting('request.headers', true), '')::json->>'x-device', '');
+$$;
+
+create or replace function public.dev_ok() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from devices where user_id = auth.uid() and device_id = req_device() and not revoked);
+$$;
+
+create or replace function public.register_device(p_name text, p_fresh boolean default false) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare d text := req_device(); lim int; n int; r devices%rowtype;
+begin
+  if auth.uid() is null then raise exception 'auth'; end if;
+  if length(d) < 16 then raise exception 'device'; end if;
+  select coalesce((select e.devices from entitlements e where e.user_id = auth.uid()), 2) into lim;
+  if lim < 1 then lim := 2; end if;
+  delete from devices where user_id = auth.uid() and revoked and last_seen < now() - interval '60 days';
+  select * into r from devices where user_id = auth.uid() and device_id = d;
+  if found and r.revoked and p_fresh then delete from devices where user_id = auth.uid() and device_id = d; found := false;
+  elsif found and r.revoked then return jsonb_build_object('ok', false, 'revoked', true);
+  elsif found then
+    update devices set last_seen = now(), name = coalesce(nullif(left(p_name, 60), ''), name) where user_id = auth.uid() and device_id = d;
+    return jsonb_build_object('ok', true, 'limit', lim);
+  end if;
+  select count(*) into n from devices where user_id = auth.uid() and not revoked;
+  if n >= lim then
+    return jsonb_build_object('ok', false, 'full', true, 'limit', lim, 'devices',
+      (select coalesce(jsonb_agg(jsonb_build_object('id', x.device_id, 'name', x.name, 'last_seen', x.last_seen) order by x.last_seen desc), '[]'::jsonb)
+       from devices x where x.user_id = auth.uid() and not x.revoked));
+  end if;
+  insert into devices(user_id, device_id, name) values (auth.uid(), d, left(p_name, 60));
+  return jsonb_build_object('ok', true, 'limit', lim);
+end $$;
+
+-- kito įrenginio atjungimas (jis sužinos, kai kitą kartą jungsis); savo – atsijungiant (vieta atlaisvinama)
+create or replace function public.remove_device(p_id text) returns void
+language sql security definer set search_path = public as $$
+  delete from devices where user_id = auth.uid() and device_id = p_id and device_id = req_device();
+  update devices set revoked = true, last_seen = now() where user_id = auth.uid() and device_id = p_id and device_id <> req_device();
+$$;
+
+revoke execute on function public.register_device(text, boolean), public.remove_device(text), public.dev_ok() from public, anon;
+grant execute on function public.register_device(text, boolean), public.remove_device(text), public.dev_ok() to authenticated;
+
+-- papildomos (ribojančios) taisyklės: be užregistruoto įrenginio duomenų nei matyti, nei keisti negalima
+drop policy if exists pl_dev on public.players;
+create policy pl_dev on public.players as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
+drop policy if exists se_dev on public.sessions;
+create policy se_dev on public.sessions as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
+drop policy if exists su_dev on public.summaries;
+create policy su_dev on public.summaries as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
