@@ -607,9 +607,9 @@ body.cp-lock{overflow:hidden}
 
 /* ---------- i18n ---------- */
 const I18N=window.TDP_I18N||{};
-const LANGS=[["lt","Lietuvių"],["en","English"],["fr","Français"]];
+const LANGS=[["lt","Lietuvių"],["en","English"],["fr","Français"],["it","Italiano"],["es","Español"],["de","Deutsch"]];
 let LANG=(function(){let v=null;try{v=JSON.parse(localStorage.getItem("tdp-lang"));}catch(e){}
-  if(v&&LANGS.some(l=>l[0]===v))return v;const n=String(navigator.language||"en").slice(0,2).toLowerCase();return n==="lt"?"lt":n==="fr"?"fr":"en";})();
+  if(v&&LANGS.some(l=>l[0]===v))return v;const n=String(navigator.language||"en").slice(0,2).toLowerCase();return LANGS.some(l=>l[0]===n)?n:"en";})();
 function t(str,vars){let r=LANG==="lt"?str:((I18N[LANG]&&I18N[LANG][str]!=null)?I18N[LANG][str]:str);
   if(vars){r=r.replace(/\{(\w+)\}/g,(m,k)=>vars[k]!=null?vars[k]:m);r=plFix(r);}return r;}
 /* skaičiaus ir daiktavardžio derinimas: 1 treniruotė, 2 treniruotės, 10 treniruočių, 21 treniruotė */
@@ -631,6 +631,11 @@ const PL_LT=[/* [vardininkas: 1, 2–9, 10–20/0], [galininkas] */
 function plForm(n){n=Math.abs(n);const a=n%10,b=n%100;return a===1&&b!==11?0:(a>=2&&b<10||a>=2&&b>20)?1:2;}
 const PL_EN={session:"sessions",throw:"throws",entry:"entries",player:"players",day:"days",series:"series",question:"questions",note:"notes",time:"times",message:"messages",week:"weeks",hit:"hits"};
 let PL_RE=null;
+/* it/es/de: „1 …“ – vienaskaita */
+const PL_1={it:{allenamenti:"allenamento",tiri:"tiro",serie:"serie",voci:"voce",giocatori:"giocatore",giorni:"giorno",domande:"domanda",settimane:"settimana",centri:"centro",volte:"volta"},
+ es:{entrenamientos:"entrenamiento",tiros:"tiro",series:"serie",entradas:"entrada",jugadores:"jugador",días:"día",preguntas:"pregunta",semanas:"semana",aciertos:"acierto",veces:"vez"},
+ de:{Trainings:"Training",Würfe:"Wurf",Würfen:"Wurf",Serien:"Serie",Einträge:"Eintrag",Spieler:"Spieler",Tage:"Tag",Tagen:"Tag",Fragen:"Frage",Wochen:"Woche",Trainingstage:"Trainingstag",Treffer:"Treffer",Fünfer:"Fünfer"}};
+const PL_1RE={};
 function plFix(r){
   if(LANG==="lt"){
     if(!PL_RE){const all=[];PL_LT.forEach(cs=>cs.forEach(f=>f.forEach(w=>all.push(w))));all.sort((x,y)=>y.length-x.length);
@@ -642,6 +647,7 @@ function plFix(r){
         let c=ci;if(cs.length>1&&cs[0].includes(lw)&&cs[1].includes(lw))c=0;
         out=cs[c][plForm(+num)];break;}
       return (pre||"")+num+sp+out;});}
+  if(PL_1[LANG]){const M=PL_1[LANG];return r.replace(PL_1RE[LANG]||(PL_1RE[LANG]=new RegExp("(^|[^\\d.,])1((?:</b>)?\\s)("+Object.keys(M).join("|")+")(?![\\wàèéìòùáíóúñäöüß])","g")),(m,pre,sp,w)=>pre+"1"+sp+M[w]);}
   if(LANG==="en")return r.replace(/(^|[^\d.,])1((?:<\/b>)?\s)(sessions|throws|entries|players|days|questions|notes|times|messages|weeks|hits)\b/g,(m,pre,sp,w)=>pre+"1"+sp+(Object.keys(PL_EN).find(k=>PL_EN[k]===w)||w));
   return r;}
 document.documentElement.lang=LANG;
@@ -1691,7 +1697,7 @@ function onbReg(){let h=`<div class="card reg-card">`;
   else{if(!NATIVE)h+=`<button class="btn ghost block gbtn" data-act="cl-google">${G_ICON}${t("Registruotis su Google")}</button><p class="small muted" style="text-align:center;margin:2px 0">${t("arba prisijungimo kodu el. paštu")}</p>`;
     h+=`<div class="row"><label for="cl-email" class="sr">${t("El. paštas")}</label><input type="email" id="cl-email" value="${esc(CL.email)}" autocomplete="email" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn" data-act="cl-send" ${CL.busy?"disabled":""}>${t("Gauti kodą")}</button></div>`;}
   if(CL.err)h+=`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`;
-  return h+`<p class="small ink2" style="margin:2px 0 0">${t("Atsiųsime 6 skaitmenų prisijungimo kodą – jį įvesite čia. Slaptažodžio kurti nereikia.")}</p><p class="small muted">${t("Registruodamiesi sutinkate su")} <a href="privacy.html" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
+  return h+`<p class="small ink2" style="margin:2px 0 0">${t("Atsiųsime 6 skaitmenų prisijungimo kodą – jį įvesite čia. Slaptažodžio kurti nereikia.")}</p><p class="small muted">${t("Registruodamiesi sutinkate su")} <a href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
 function onbFinish(){onbKeep();const o=S.onbNew;if(!o||isFree())return;
   let p=null;
   if(o.pick&&o.pick!=="new"){p=S.players.find(x=>x.id===o.pick);if(p){if(o.name.trim())p.name=o.name.trim();if(o.g)p.g=o.g;else delete p.g;if(o.av)p.av=o.av;else delete p.av;}}
@@ -2307,9 +2313,9 @@ function buildCoachContext(p){
   return L.join("\n").slice(0,7800);
 }
 /* trenerio pasiūlymai užrašams: eilutė „Užrašams: "…"“ (EN „For notes:“, FR „Pour tes notes :“) */
-const NOTE_RE=/^\s*(?:\*\*)?(?:Užrašams|Į užrašus|For (?:your )?notes|Pour (?:tes|vos|les) notes)\s*:?(?:\*\*)?\s*:?\s*[„"“”«»']\s*(.+?)\s*[“"”»„']\s*\.?\s*$/i;
+const NOTE_RE=/^\s*(?:\*\*)?(?:Užrašams|Į užrašus|For (?:your )?notes|Pour (?:tes|vos|les) notes|Per (?:gli|i tuoi) appunti|Para (?:tus|las) notas|Für (?:die|deine) Notizen)\s*:?(?:\*\*)?\s*:?\s*[„"“”«»']\s*(.+?)\s*[“"”»„']\s*\.?\s*$/i;
 /* trenerio paskirti pratimai: eilutės „Pratimas: …“ (EN „Drill:“, FR „Exercice :“) */
-const TASK_RE=/^\s*(?:[-•*]|\d+[.)])?\s*(?:\*\*)?(?:Pratimas|Drill|Exercice)\s*\d*\s*(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.{8,})$/i;
+const TASK_RE=/^\s*(?:[-•*]|\d+[.)])?\s*(?:\*\*)?(?:Pratimas|Drill|Exercice|Esercizio|Ejercicio|Übung)\s*\d*\s*(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.{8,})$/i;
 function coachTasks(txt){return String(txt).split("\n").map(l=>{const m=l.match(TASK_RE);return m?m[1].replace(/\*\*/g,"").trim():null;}).filter(Boolean).slice(0,5);}
 function tasksOf(pid){const x=lsGet("tdp-coach-tasks-"+pid,null);return x&&x.list&&x.list.length&&Date.now()-x.t<21*864e5?x:null;}
 function coachNotes(txt){return String(txt).split("\n").map(l=>{const m=l.match(NOTE_RE);return m?m[1].trim():null;}).filter(Boolean).slice(0,3);}
@@ -2343,7 +2349,7 @@ function renderCoach(){
   if(needOk)body+=`<div class="cp-consent"><b>${t("Ar Karo gali matyti tavo rezultatus?")}</b>
     <p class="small">${t("Kad galėtų patarti, Karo gauna tavo vardą ir treniruočių suvestinę: taškus, klaidų kryptis, tikslus ir užrašus. El. pašto nesiunčiame. Suvestinė perduodama dirbtinio intelekto paslaugai (Anthropic Claude) tik atsakymui sukurti ir nenaudojama jai mokyti.")}</p>
     <div class="stack" style="gap:6px"><button class="btn" data-act="co-ok" data-v="1">${t("Sutinku – Karo gali matyti mano rezultatus")}</button><button class="btn ghost" data-act="co-ok" data-v="0">${t("Tik pokalbis, be mano rezultatų")}</button></div>
-    <p class="small muted">${t("Pasirinkimą galėsi pakeisti trenerio meniu (⋮).")} <a href="privacy.html" target="_blank" rel="noopener">${t("Privatumo politika")}</a></p></div>`;
+    <p class="small muted">${t("Pasirinkimą galėsi pakeisti trenerio meniu (⋮).")} <a href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></p></div>`;
   if(!p)body+=`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${t("Pirmiausia pridėk žaidėją skiltyje „Treniruotė“ – tada galėsiu pažiūrėti į tavo rezultatus.")}</div></div>`;
   body+=chat.map(m=>m.r==="u"?`<div class="cm me"><div class="msg me">${esc(m.c).replace(/\n/g,"<br>")}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co">${fmtCoach(m.c+(m.cut?" …":""))}${m.cut&&m===chat[chat.length-1]&&!busy?`<button class="btn sm ghost cp-save" data-act="co-cont">${t("Tęsti atsakymą")}</button>`:""}${coachNotes(m.c).map((n,j)=>{const done=(m.ns||[]).includes(j);return `<button class="btn sm ${done?"ghost":""} cp-save" data-act="co-note" data-v="${chat.indexOf(m)}|${j}" ${done?"disabled":""}>${done?"✓ "+t("Įrašyta į užrašus"):"＋ "+t("Įrašyti į užrašus")}</button>`;}).join("")}</div></div>`).join("");
   if(busy)body+=S.coachLive?`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co" id="co-live">${fmtCoach(S.coachLive)}</div></div>`:`<div class="cm co"><span class="cp-av sm">${COACH_AV}</span><div class="msg co typing" id="co-live"><span></span><span></span><span></span><span class="sr">${t("Treneris rašo…")}</span></div></div>`;
@@ -3084,7 +3090,7 @@ function cloudCard(){
       <p class="small muted" style="text-align:center;margin:2px 0">${t("arba prisijungimo kodu el. paštu")}</p>`;
     h+=`<div class="row"><label for="cl-email" class="sr">${t("El. paštas")}</label><input type="email" id="cl-email" value="${esc(CL.email)}" autocomplete="email" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn" data-act="cl-send" ${CL.busy?"disabled":""}>${t("Gauti kodą")}</button></div>`;}
   h+=CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:"";
-  return h+`<p class="small muted">${t("Prisijungdami sutinkate su")} <a href="privacy.html" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
+  return h+`<p class="small muted">${t("Prisijungdami sutinkate su")} <a href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
 /* ---- susiejimas su kito žmogaus paskyra (pagal el. paštą, su jo sutikimu) ---- */
 function linkForm(pid){const F=S.linkF;if(!F||F.pid!==pid)return "";
   let h=`<div class="linkf stack" style="gap:8px">`;
@@ -3648,12 +3654,13 @@ new MutationObserver(()=>{if(S.view==="stats")render();}).observe(document.docum
 if(lsGet("tdp-onb-pro",null)==null&&lsGet("tdp-onb-done",false)&&lsGet("tdp-edition",null)==="pro")lsSet("tdp-onb-pro",true);
 setTimeout(stDaily,3000);window.addEventListener("pagehide",stFlush);
 {const la=lsGet("tdp-last-at",0);if(la&&Date.now()-la>4*36e5&&S.view!=="rec"){S.view="rec";lsSet("tdp-view","rec");}} /* po ilgesnės pertraukos – į pradžią */
+const GEO_LANG={LT:"lt",FR:"fr",MC:"fr",IT:"it",SM:"it",VA:"it",DE:"de",AT:"de",LI:"de",ES:"es",AD:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",VE:"es",EC:"es",GT:"es",CU:"es",BO:"es",DO:"es",HN:"es",PY:"es",SV:"es",NI:"es",CR:"es",PA:"es",UY:"es"};
 /* pirmą kartą atidarius: kalba pagal šalį (Lietuva – lietuvių, Prancūzija/Monakas – prancūzų), kitur – pagal įrenginio kalbą */
 function geoLang(){let st=null;try{st=localStorage.getItem("tdp-lang");}catch(e){}if(st)return;
   const ctl=typeof AbortController!=="undefined"?new AbortController():null;if(ctl)setTimeout(()=>ctl.abort(),2500);
   fetch(api("/api/geo"),{cache:"no-store",signal:ctl&&ctl.signal}).then(r=>r.ok?r.json():null).then(d=>{
     let cur=null;try{cur=localStorage.getItem("tdp-lang");}catch(e){}if(cur||!d)return;
-    const c=d.c||"",L=c==="LT"?"lt":(c==="FR"||c==="MC")?"fr":null;
+    const c=d.c||"",L=GEO_LANG[c]||null;
     const lg=L||LANG;PREF_APPLY=true;lsSet("tdp-lang",lg);PREF_APPLY=false;
     if(lg!==LANG){LANG=lg;document.documentElement.lang=lg;render();}}).catch(()=>{});}
 licBoot();clBoot();render();initStore();geoLang();

@@ -19,7 +19,7 @@ a{color:#0A6E6B}
 <body>
 <main>
 <h1>Tir de précision</h1>
-<nav aria-label="Kalba / Language / Langue"><a href="#lt" hreflang="lt">LT</a><a href="#en" hreflang="en">EN</a><a href="#fr" hreflang="fr">FR</a></nav>
+<nav aria-label="Kalba / Language / Langue / Lingua / Idioma / Sprache"><a href="#lt" hreflang="lt">LT</a><a href="#en" hreflang="en">EN</a><a href="#fr" hreflang="fr">FR</a><a href="#it" hreflang="it">IT</a><a href="#es" hreflang="es">ES</a><a href="#de" hreflang="de">DE</a></nav>
 
 <section id="lt" lang="lt">
 <h2>Privatumo politika</h2>
@@ -32,7 +32,7 @@ a{color:#0A6E6B}
 <p>Jei prisijungiate (el. pašto kodu arba su Google paskyra), jūsų žaidėjai, treniruotės, užrašai, tikslai, programėlės nustatymai ir pokalbis su treneriu Karo taip pat saugomi debesyje, kad nedingtų pakeitus telefoną ir būtų matomi kituose jūsų įrenginiuose. Saugome: el. pašto adresą, prisijungimo būdą, vardą, lytį ir avatarą (jei nurodėte) bei treniruočių duomenis. Duomenis saugo paslaugų teikėjas <b>Supabase</b> serveriuose <b>Europos Sąjungoje</b>; prisijungimo kodai siunčiami per <b>Resend</b>; prisijungus su Google, Google mums perduoda tik jūsų vardą ir el. pašto adresą. Jūsų duomenis matote tik jūs – kitiems (treneriui, draugams) prieigą galėsite suteikti tik patys. Atsijungus duomenys lieka telefone; norėdami ištrinti paskyrą ir visus debesies duomenis, parašykite mums – ištrinsime per 30 dienų.</p>
 
 <h3>Virtualus treneris Karo</h3>
-<p>Kai užduodate klausimą treneriui, į mūsų serverį (Netlify) siunčiama: jūsų klausimas ir pokalbio istorija, pasirinkto žaidėjo vardas ir jo treniruočių suvestinė (statistika, klaidų kryptys, užrašai, tikslai), jei nustatymuose leidžiate ją siųsti. Serveris šiuos duomenis perduoda <b>Anthropic</b> (Claude dirbtiniam intelektui), kad būtų sugeneruotas atsakymas. Mes pokalbių nesaugome; pokalbio istorija lieka jūsų telefone. Anthropic duomenis tvarko pagal savo komercines sąlygas ir nenaudoja jų modelių mokymui.</p>
+<p>Kai užduodate klausimą treneriui, į mūsų serverį (Netlify) siunčiama: jūsų klausimas ir pokalbio istorija, pasirinkto žaidėjo vardas ir jo treniruočių suvestinė (statistika, klaidų kryptys, užrašai, tikslai), jei nustatymuose leidžiate ją siųsti. Serveris šiuos duomenis perduoda <b>Anthropic</b> (Claude dirbtiniam intelektui), kad būtų sugeneruotas atsakymas. Trenerio serveris pokalbių nesaugo; pokalbio istorija saugoma jūsų įrenginyje, o prisijungus – ir jūsų paskyroje debesyje. Anthropic duomenis tvarko pagal savo komercines sąlygas ir nenaudoja jų modelių mokymui.</p>
 <p>Kad būtų galima taikyti mėnesio klausimų limitą, programėlė sukuria atsitiktinį įrenginio identifikatorių (nesusijusį su jūsų tapatybe) ir mes saugome tik klausimų skaičių per mėnesį.</p>
 
 <h3>Pro planas ir mokėjimai</h3>
@@ -66,7 +66,7 @@ a{color:#0A6E6B}
 <h3>Account and cloud (optional)</h3>
 <p>If you sign in (with an e-mail code or your Google account), your players, sessions, notes, goals, app settings and your conversation with the coach Karo are also stored in the cloud so they are not lost when you change phones and are available on your other devices. We store: your e-mail address, sign-in method, name, gender and avatar (if given) and your training data. The data is hosted by <b>Supabase</b> on servers in the <b>European Union</b>; sign-in codes are sent via <b>Resend</b>; with Google sign-in, Google only shares your name and e-mail address with us. Only you can see your data – you alone decide whether to give access to others (coach, friends). Signing out keeps the data on your phone; to delete your account and all cloud data, write to us – we delete it within 30 days.</p>
 <h3>Virtual coach Karo</h3>
-<p>When you ask the coach a question, the following is sent to our server (Netlify): your question and the conversation history, the selected player's name and a summary of their training (statistics, miss directions, notes, goals) if you allow it in the settings. The server passes this to <b>Anthropic</b> (Claude AI) to generate the answer. We do not store conversations; the history stays on your phone. Anthropic processes the data under its commercial terms and does not use it to train its models.</p>
+<p>When you ask the coach a question, the following is sent to our server (Netlify): your question and the conversation history, the selected player's name and a summary of their training (statistics, miss directions, notes, goals) if you allow it in the settings. The server passes this to <b>Anthropic</b> (Claude AI) to generate the answer. The coach server does not store conversations; the history is kept on your device and, if you sign in, in your account in the cloud. Anthropic processes the data under its commercial terms and does not use it to train its models.</p>
 <p>To apply the monthly question limit, the app creates a random device identifier (not linked to your identity) and we only store the number of questions per month.</p>
 <h3>Pro plan and payments</h3>
 <p>If you buy the Pro plan, the payment is handled by a payment provider (Google Play or Stripe) – we never receive your card details. We keep a licence record: licence key, plan, expiry date and your e-mail address (if given at purchase) so that you can restore the purchase on another phone. Recovery codes are sent by e-mail via an e-mail service (Resend).</p>
@@ -94,7 +94,7 @@ a{color:#0A6E6B}
 <h3>Compte et cloud (facultatif)</h3>
 <p>Si vous vous connectez (avec un code par e-mail ou votre compte Google), vos joueurs, séances, notes, objectifs, réglages de l’application et votre conversation avec le coach Karo sont aussi stockés dans le cloud afin de ne pas les perdre en changeant de téléphone et de les retrouver sur vos autres appareils. Nous conservons : votre adresse e-mail, le mode de connexion, le prénom, le sexe et l’avatar (si indiqués) et vos données d’entraînement. Les données sont hébergées par <b>Supabase</b> sur des serveurs situés dans l’<b>Union européenne</b> ; les codes de connexion sont envoyés via <b>Resend</b> ; avec Google, seuls votre nom et votre e-mail nous sont transmis. Vous seul voyez vos données – vous seul décidez d’y donner accès (entraîneur, amis). La déconnexion laisse les données sur le téléphone ; pour supprimer votre compte et toutes les données du cloud, écrivez-nous – suppression sous 30 jours.</p>
 <h3>Coach virtuel Karo</h3>
-<p>Lorsque vous posez une question au coach, sont envoyés à notre serveur (Netlify) : votre question et l’historique de la conversation, le prénom du joueur choisi et un résumé de ses entraînements (statistiques, directions des tirs manqués, notes, objectifs) si vous l’autorisez dans les réglages. Le serveur les transmet à <b>Anthropic</b> (IA Claude) pour générer la réponse. Nous ne conservons pas les conversations ; l’historique reste sur votre téléphone. Anthropic traite les données selon ses conditions commerciales et ne les utilise pas pour entraîner ses modèles.</p>
+<p>Lorsque vous posez une question au coach, sont envoyés à notre serveur (Netlify) : votre question et l’historique de la conversation, le prénom du joueur choisi et un résumé de ses entraînements (statistiques, directions des tirs manqués, notes, objectifs) si vous l’autorisez dans les réglages. Le serveur les transmet à <b>Anthropic</b> (IA Claude) pour générer la réponse. Le serveur du coach ne conserve pas les conversations ; l’historique est conservé sur votre appareil et, si vous êtes connecté, dans votre compte dans le cloud. Anthropic traite les données selon ses conditions commerciales et ne les utilise pas pour entraîner ses modèles.</p>
 <p>Pour appliquer la limite mensuelle de questions, l’application crée un identifiant d’appareil aléatoire (sans lien avec votre identité) et nous ne conservons que le nombre de questions par mois.</p>
 <h3>Formule Pro et paiements</h3>
 <p>Si vous achetez la formule Pro, le paiement est traité par un prestataire (Google Play ou Stripe) – nous ne recevons jamais vos données de carte. Nous conservons un enregistrement de licence : clé, formule, date d’expiration et votre adresse e-mail (si indiquée lors de l’achat) afin de pouvoir restaurer l’achat sur un autre téléphone. Les codes de récupération sont envoyés par e-mail via un service d’e-mail (Resend).</p>
@@ -111,6 +111,89 @@ a{color:#0A6E6B}
 <p>L’application est destinée aux sportifs de 13 ans et plus. Les plus jeunes ne l’utilisent que sous la surveillance d’un parent ou d’un entraîneur ; n’envoyez pas leurs données au coach sans l’accord des parents.</p>
 <h3>Modifications</h3>
 <p>Nous annoncerons dans l’application toute modification importante de cette politique.</p>
+</section>
+<section id="it" lang="it">
+<h2>Informativa sulla privacy</h2>
+<p class="muted">In vigore dall'8 dicembre 2026.</p>
+<p>L'app «Tir de précision» è sviluppata e gestita da <b>Doringa Burneikienė, imprenditrice individuale (certificato di attività individuale lituano n. 1343069)</b> («burnArt»). Domande sui tuoi dati: <b><a href="mailto:doringa.burneikiene@gmail.com">doringa.burneikiene@gmail.com</a></b>.</p>
+<h3>Dove sono salvati i dati dei tuoi allenamenti</h3>
+<p>Giocatori, allenamenti, tiri, statistiche, appunti e impostazioni sono salvati <b>sul tuo dispositivo</b> (memoria locale del browser/dell'app). Se non accedi, non li riceviamo né li salviamo sui nostri server. Se elimini l'app o i suoi dati, vanno persi – per questo l'app offre un file di backup che conservi tu.</p>
+<h3>Account e cloud (facoltativo)</h3>
+<p>Se accedi (con un codice via e-mail o con il tuo account Google), i tuoi giocatori, allenamenti, appunti, obiettivi, le impostazioni dell'app e la conversazione con il coach Karo vengono salvati anche nel cloud, così non vanno persi se cambi telefono e sono disponibili sugli altri tuoi dispositivi. Salviamo: indirizzo e-mail, metodo di accesso, nome, genere e avatar (se indicati) e i dati degli allenamenti. I dati sono ospitati da <b>Supabase</b> su server nell'<b>Unione Europea</b>; i codici di accesso sono inviati tramite <b>Resend</b>; con l'accesso Google, Google ci comunica solo il tuo nome e indirizzo e-mail. Solo tu vedi i tuoi dati – decidi tu se dare accesso ad altri (coach, amici). Uscendo dall'account i dati restano sul dispositivo; per eliminare l'account e tutti i dati nel cloud, scrivici – li eliminiamo entro 30 giorni.</p>
+<h3>Coach virtuale Karo</h3>
+<p>Quando fai una domanda al coach, al nostro server (Netlify) vengono inviati: la tua domanda e la cronologia della conversazione, il nome del giocatore selezionato e un riepilogo dei suoi allenamenti (statistiche, direzioni degli errori, appunti, obiettivi), se lo consenti nelle impostazioni. Il server li trasmette ad <b>Anthropic</b> (IA Claude) per generare la risposta. Il server del coach non salva le conversazioni; la cronologia è conservata sul tuo dispositivo e, se accedi, nel tuo account nel cloud. Anthropic tratta i dati secondo le sue condizioni commerciali e non li usa per addestrare i suoi modelli.</p>
+<p>Per applicare il limite mensile di domande, l'app crea un identificativo casuale del dispositivo (non collegato alla tua identità) e salviamo solo il numero di domande al mese.</p>
+<h3>Piano Pro e pagamenti</h3>
+<p>Se acquisti il piano Pro, il pagamento è gestito da un fornitore di pagamenti (Google Play o Stripe) – non riceviamo mai i dati della tua carta. Conserviamo un record della licenza: chiave di licenza, piano, data di scadenza e indirizzo e-mail (se indicato all'acquisto), così puoi ripristinare l'acquisto su un altro dispositivo. I codici di recupero sono inviati via e-mail tramite un servizio di posta (Resend).</p>
+<h3>Altri dati tecnici</h3>
+<p>Il nostro fornitore di hosting (Netlify) può conservare per breve tempo i normali log tecnici (ad es. l'indirizzo IP) per motivi di sicurezza. I caratteri sono caricati da Google Fonts. L'app <b>non usa pubblicità né strumenti di tracciamento o analisi di terze parti</b> (come Google Analytics) e non vende dati.</p>
+<p>Alla prima apertura dell'app, il nostro server determina il tuo paese dall'indirizzo IP – solo per scegliere la lingua iniziale. Non salviamo né il paese né l'indirizzo IP.</p>
+<h3>Statistiche d'uso anonime</h3>
+<p>Per migliorare l'app, una volta al giorno e in occasione di alcune azioni invia al nostro server solo dei conteggi: che l'app è stata aperta, la versione (gratuita / Pro), il tema, la lingua, il tipo di dispositivo (Android / iPhone / computer), se è stata iniziata una serie completa o un esercizio, se è stato usato il coach e quali passi dell'introduzione sono stati raggiunti. <b>Non</b> invia nomi, e-mail, identificativi del dispositivo o dell'utente, risultati o appunti; gli indirizzi IP non vengono salvati. Si conservano solo totali giornalieri, che non permettono di identificare nessuno. Puoi disattivarle: Impostazioni → «Statistiche d'uso anonime» → «Non inviare».</p>
+<h3>Base giuridica e conservazione</h3>
+<p>Trattiamo i dati per fornire il servizio che usi (contratto) e per proteggerlo da abusi (legittimo interesse). I record delle licenze sono conservati finché il piano è attivo e fino a 3 anni dopo (contabilità e controversie); i contatori delle domande fino a 12 mesi.</p>
+<h3>I tuoi diritti</h3>
+<p>Hai il diritto di accedere ai tuoi dati, rettificarli, cancellarli, limitarne il trattamento e trasferirli. Scrivi a <b><a href="mailto:doringa.burneikiene@gmail.com">doringa.burneikiene@gmail.com</a></b>. Puoi anche presentare un reclamo all'autorità per la protezione dei dati (in Italia: Garante per la protezione dei dati personali; in Lituania: Ispettorato statale per la protezione dei dati, vdai.lrv.lt).</p>
+<h3>Minori</h3>
+<p>L'app è destinata ad atleti dai 13 anni in su. I bambini più piccoli possono usarla solo sotto la supervisione di un genitore o di un allenatore; non inviare i loro dati al coach senza il consenso dei genitori.</p>
+<h3>Modifiche</h3>
+<p>Comunicheremo nell'app le modifiche sostanziali a questa informativa.</p>
+</section>
+
+<section id="es" lang="es">
+<h2>Política de privacidad</h2>
+<p class="muted">En vigor desde el 8 de diciembre de 2026.</p>
+<p>La app «Tir de précision» la desarrolla y gestiona <b>Doringa Burneikienė, empresaria individual (certificado lituano de actividad individual n.º 1343069)</b> («burnArt»). Preguntas sobre tus datos: <b><a href="mailto:doringa.burneikiene@gmail.com">doringa.burneikiene@gmail.com</a></b>.</p>
+<h3>Dónde se guardan los datos de tus entrenamientos</h3>
+<p>Jugadores, entrenamientos, tiros, estadísticas, notas y ajustes se guardan <b>en tu dispositivo</b> (almacenamiento local del navegador o de la app). Si no inicias sesión, no los recibimos ni los guardamos en nuestros servidores. Si borras la app o sus datos, se pierden – por eso la app ofrece un archivo de copia de seguridad que guardas tú.</p>
+<h3>Cuenta y nube (opcional)</h3>
+<p>Si inicias sesión (con un código por correo o con tu cuenta de Google), tus jugadores, entrenamientos, notas, objetivos, los ajustes de la app y tu conversación con el entrenador Karo también se guardan en la nube, para que no se pierdan al cambiar de teléfono y estén disponibles en tus otros dispositivos. Guardamos: tu dirección de correo, el método de acceso, nombre, género y avatar (si los indicas) y los datos de tus entrenamientos. Los datos se alojan en <b>Supabase</b>, en servidores de la <b>Unión Europea</b>; los códigos de acceso se envían mediante <b>Resend</b>; con el acceso de Google, Google solo nos facilita tu nombre y tu dirección de correo. Solo tú ves tus datos – tú decides si das acceso a otros (entrenador, amigos). Al cerrar sesión los datos se quedan en tu dispositivo; para borrar tu cuenta y todos los datos de la nube, escríbenos – los borramos en un plazo de 30 días.</p>
+<h3>Entrenador virtual Karo</h3>
+<p>Cuando haces una pregunta al entrenador, se envía a nuestro servidor (Netlify): tu pregunta y el historial de la conversación, el nombre del jugador seleccionado y un resumen de sus entrenamientos (estadísticas, direcciones de los fallos, notas, objetivos), si lo permites en los ajustes. El servidor lo transmite a <b>Anthropic</b> (IA Claude) para generar la respuesta. El servidor del entrenador no guarda las conversaciones; el historial se conserva en tu dispositivo y, si inicias sesión, en tu cuenta en la nube. Anthropic trata los datos según sus condiciones comerciales y no los usa para entrenar sus modelos.</p>
+<p>Para aplicar el límite mensual de preguntas, la app crea un identificador aleatorio del dispositivo (no vinculado a tu identidad) y solo guardamos el número de preguntas al mes.</p>
+<h3>Plan Pro y pagos</h3>
+<p>Si compras el plan Pro, el pago lo gestiona un proveedor de pagos (Google Play o Stripe) – nunca recibimos los datos de tu tarjeta. Guardamos un registro de la licencia: clave de licencia, plan, fecha de caducidad y tu dirección de correo (si la indicaste al comprar), para que puedas restaurar la compra en otro dispositivo. Los códigos de recuperación se envían por correo mediante un servicio de correo (Resend).</p>
+<h3>Otros datos técnicos</h3>
+<p>Nuestro proveedor de alojamiento (Netlify) puede conservar durante poco tiempo registros técnicos habituales (p. ej. la dirección IP) por seguridad. Las fuentes se cargan desde Google Fonts. La app <b>no usa publicidad ni herramientas de seguimiento o analítica de terceros</b> (como Google Analytics) y no vende datos.</p>
+<p>La primera vez que abres la app, nuestro servidor determina tu país a partir de tu dirección IP – solo para elegir el idioma inicial. No guardamos ni el país ni la dirección IP.</p>
+<h3>Estadísticas de uso anónimas</h3>
+<p>Para mejorar la app, una vez al día y con algunas acciones envía a nuestro servidor solo recuentos: que se abrió la app, la versión (gratuita / Pro), el tema, el idioma, el tipo de dispositivo (Android / iPhone / ordenador), si se empezó una serie completa o un ejercicio, si se usó el entrenador y a qué pasos de la introducción se llegó. <b>No</b> envía nombres, correos, identificadores del dispositivo o del usuario, resultados ni notas; las direcciones IP no se guardan. Solo se conservan totales diarios, que no permiten identificar a nadie. Puedes desactivarlo: Ajustes → «Estadísticas de uso anónimas» → «No enviar».</p>
+<h3>Base jurídica y conservación</h3>
+<p>Tratamos los datos para prestar el servicio que usas (contrato) y para protegerlo de abusos (interés legítimo). Los registros de licencias se conservan mientras el plan esté activo y hasta 3 años después (contabilidad y reclamaciones); los contadores de preguntas, hasta 12 meses.</p>
+<h3>Tus derechos</h3>
+<p>Tienes derecho a acceder a tus datos, rectificarlos, suprimirlos, limitar su tratamiento y a su portabilidad. Escribe a <b><a href="mailto:doringa.burneikiene@gmail.com">doringa.burneikiene@gmail.com</a></b>. También puedes presentar una reclamación ante tu autoridad de protección de datos (en España: Agencia Española de Protección de Datos; en Lituania: Inspección Estatal de Protección de Datos, vdai.lrv.lt).</p>
+<h3>Menores</h3>
+<p>La app está pensada para deportistas a partir de 13 años. Los niños más pequeños solo pueden usarla bajo la supervisión de un padre, madre o entrenador; no envíes sus datos al entrenador sin el consentimiento de sus padres.</p>
+<h3>Cambios</h3>
+<p>Anunciaremos en la app los cambios importantes de esta política.</p>
+</section>
+
+<section id="de" lang="de">
+<h2>Datenschutzerklärung</h2>
+<p class="muted">Gültig ab 8. Dezember 2026.</p>
+<p>Die App „Tir de précision“ wird von <b>Doringa Burneikienė, Einzelunternehmerin (litauische Bescheinigung über eine individuelle Tätigkeit Nr. 1343069)</b> („burnArt“) entwickelt und betrieben. Fragen zu deinen Daten: <b><a href="mailto:doringa.burneikiene@gmail.com">doringa.burneikiene@gmail.com</a></b>.</p>
+<h3>Wo deine Trainingsdaten gespeichert werden</h3>
+<p>Spieler, Trainings, Würfe, Statistiken, Notizen und Einstellungen werden <b>auf deinem Gerät</b> gespeichert (lokaler Speicher des Browsers/der App). Solange du dich nicht anmeldest, erhalten und speichern wir sie nicht auf unseren Servern. Löschst du die App oder ihre Daten, gehen sie verloren – deshalb bietet die App eine Sicherungsdatei an, die du selbst aufbewahrst.</p>
+<h3>Konto und Cloud (optional)</h3>
+<p>Wenn du dich anmeldest (mit einem E-Mail-Code oder deinem Google-Konto), werden deine Spieler, Trainings, Notizen, Ziele, App-Einstellungen und deine Unterhaltung mit Trainer Karo auch in der Cloud gespeichert, damit sie beim Handywechsel nicht verloren gehen und auf deinen anderen Geräten verfügbar sind. Wir speichern: deine E-Mail-Adresse, die Anmeldemethode, Name, Geschlecht und Avatar (falls angegeben) sowie deine Trainingsdaten. Die Daten werden bei <b>Supabase</b> auf Servern in der <b>Europäischen Union</b> gespeichert; Anmeldecodes werden über <b>Resend</b> versendet; bei der Google-Anmeldung teilt Google uns nur deinen Namen und deine E-Mail-Adresse mit. Nur du siehst deine Daten – du allein entscheidest, ob du anderen (Trainer, Freunden) Zugriff gibst. Beim Abmelden bleiben die Daten auf deinem Gerät; um dein Konto und alle Cloud-Daten zu löschen, schreib uns – wir löschen sie innerhalb von 30 Tagen.</p>
+<h3>Virtueller Trainer Karo</h3>
+<p>Wenn du dem Trainer eine Frage stellst, wird an unseren Server (Netlify) gesendet: deine Frage und der Gesprächsverlauf, der Name des gewählten Spielers und eine Zusammenfassung seiner Trainings (Statistik, Fehlerrichtungen, Notizen, Ziele), sofern du das in den Einstellungen erlaubst. Der Server leitet dies an <b>Anthropic</b> (KI Claude) weiter, um die Antwort zu erstellen. Der Trainer-Server speichert keine Unterhaltungen; der Verlauf wird auf deinem Gerät und, wenn du angemeldet bist, in deinem Konto in der Cloud gespeichert. Anthropic verarbeitet die Daten nach seinen gewerblichen Bedingungen und verwendet sie nicht zum Training seiner Modelle.</p>
+<p>Um das monatliche Fragelimit anzuwenden, erstellt die App eine zufällige Gerätekennung (nicht mit deiner Identität verknüpft); wir speichern nur die Anzahl der Fragen pro Monat.</p>
+<h3>Pro-Plan und Zahlungen</h3>
+<p>Wenn du den Pro-Plan kaufst, wird die Zahlung von einem Zahlungsanbieter (Google Play oder Stripe) abgewickelt – deine Kartendaten erhalten wir nie. Wir speichern einen Lizenzdatensatz: Lizenzschlüssel, Plan, Ablaufdatum und deine E-Mail-Adresse (falls beim Kauf angegeben), damit du den Kauf auf einem anderen Gerät wiederherstellen kannst. Wiederherstellungscodes werden per E-Mail über einen E-Mail-Dienst (Resend) versendet.</p>
+<h3>Weitere technische Daten</h3>
+<p>Unser Hosting-Anbieter (Netlify) kann aus Sicherheitsgründen für kurze Zeit übliche technische Protokolle (z. B. die IP-Adresse) speichern. Schriftarten werden von Google Fonts geladen. Die App verwendet <b>keine Werbung und keine Tracking- oder Analysewerkzeuge Dritter</b> (wie Google Analytics) und verkauft keine Daten.</p>
+<p>Beim ersten Öffnen der App ermittelt unser Server dein Land anhand deiner IP-Adresse – nur um die Anfangssprache festzulegen. Wir speichern weder das Land noch die IP-Adresse.</p>
+<h3>Anonyme Nutzungsstatistik</h3>
+<p>Um die App zu verbessern, sendet sie einmal täglich und bei einigen Aktionen nur Zählwerte an unseren Server: dass die App geöffnet wurde, die Version (kostenlos / Pro), das Design, die Sprache, den Gerätetyp (Android / iPhone / Computer), ob eine komplette Serie oder eine Übung gestartet wurde, ob der Trainer genutzt wurde und welche Schritte der Einführung erreicht wurden. Sie sendet <b>keine</b> Namen, E-Mails, Geräte- oder Nutzerkennungen, Ergebnisse oder Notizen; IP-Adressen werden nicht gespeichert. Es werden nur Tagessummen aufbewahrt, die keine Person identifizieren können. Du kannst das ausschalten: Einstellungen → „Anonyme Nutzungsstatistik“ → „Nicht senden“.</p>
+<h3>Rechtsgrundlage und Speicherdauer</h3>
+<p>Wir verarbeiten Daten, um den von dir genutzten Dienst bereitzustellen (Vertrag) und ihn vor Missbrauch zu schützen (berechtigtes Interesse). Lizenzdatensätze werden aufbewahrt, solange der Plan aktiv ist, und bis zu 3 Jahre danach (Buchhaltung und Streitfälle); Fragezähler bis zu 12 Monate.</p>
+<h3>Deine Rechte</h3>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Schreib an <b><a href="mailto:doringa.burneikiene@gmail.com">doringa.burneikiene@gmail.com</a></b>. Du kannst dich auch bei deiner Datenschutzbehörde beschweren (in Litauen: Staatliche Datenschutzinspektion, vdai.lrv.lt).</p>
+<h3>Kinder</h3>
+<p>Die App richtet sich an Sportler ab 13 Jahren. Jüngere Kinder dürfen sie nur unter Aufsicht eines Elternteils oder Trainers nutzen; sende ihre Daten nicht ohne Zustimmung der Eltern an den Trainer.</p>
+<h3>Änderungen</h3>
+<p>Wesentliche Änderungen dieser Erklärung geben wir in der App bekannt.</p>
 </section>
 <p class="muted"><a href="./">← Tir de précision</a></p>
 </main>

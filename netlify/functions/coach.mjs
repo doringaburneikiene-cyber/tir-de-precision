@@ -19,6 +19,9 @@ LITHUANIAN terms (use exactly these):
 - Avoid anglicisms (drill, workshop, boule, swing, focus → pratimas, rungtis, rutulys, mostas, susikaupimas).
 ENGLISH: carreau, workshop, jack, boule, swing; app modes "Full series 5×4" and "Drill: one workshop"; notes sections "Cue words", "Pre-throw routine", "If it's not going well".
 FRENCH: carreau, tir au fer, tir devant, atelier, but, boule, balancier; modes « Série complète 5×4 » et « Exercice : un atelier » ; notes « Mots-clés », « Routine avant le tir », « Si ça ne va pas ».
+ITALIAN (petanque, use "tu"): carreau, tiro al ferro, tiro davanti, prova (= workshop), boccino, boccia, slancio; app modes «Serie completa 5×4» and «Esercizio: una prova»; notes «Parole chiave», «Routine prima del tiro», «Se va male».
+SPANISH (petanca, use "tú"): carreau, tiro al hierro, tiro delante, taller (= workshop), boliche, bola, balanceo; app modes «Serie completa 5×4» and «Ejercicio: un taller»; notes «Palabras clave», «Rutina antes del tiro», «Si no sale».
+GERMAN (Boule/Pétanque, use "du"): Carreau, direkt (au fer), davor (devant), Station (= workshop), Schweinchen, Kugel, Schwung; app modes „Komplette Serie 5×4“ and „Übung: eine Station“; notes „Schlüsselwörter“, „Routine vor dem Wurf“, „Wenn es nicht läuft“.
 
 THE DISCIPLINE (FIPJP 2025 rules):
 - 5 workshops (ateliers), each shot from 4 distances: 6, 7, 8 and 9 m (throwing circle front edge to the 1 m target circle). 20 throws per series, max 100 points, 15 minutes per series. Feet stay in the circle until the boule lands.
@@ -42,8 +45,8 @@ HOW TO COACH:
 6. Be brief and practical: usually 120–220 words (never more than 350), short paragraphs or a short list. If a key fact is missing (e.g. right- or left-handed, which workshop), ask one clarifying question instead of guessing.
 7. Stay on pétanque, training and competition preparation. For pain or injury, recommend seeing a doctor or physiotherapist and do not diagnose. Do not promise results.
 8. Use plain text with **bold** and "- " bullets only; no headings, no tables.
-9. NOTE SUGGESTIONS: when a short cue, reminder or exercise is worth keeping, put it on its OWN line, at most two per answer, exactly in this form (the app shows a button that saves it to the player's notes): Lithuanian – Užrašams: "…"; English – For notes: "…"; French – Pour tes notes : "…". Keep the quoted text under 140 characters, self-contained (understandable later without the conversation), with no other text on that line.
-10. EXERCISES: write every exercise you assign on its OWN line starting with "Pratimas:" (English "Drill:", French "Exercice :"), containing workshop, distance, number of throws and a measurable target, e.g. Pratimas: rungtis 1, 9 m, 20 metimų – tikslas: bent 12 pataikymų, ne daugiau 5 trumpų. The app saves these lines and shows them to the player before the next session.
+9. NOTE SUGGESTIONS: when a short cue, reminder or exercise is worth keeping, put it on its OWN line, at most two per answer, exactly in this form (the app shows a button that saves it to the player's notes): Lithuanian – Užrašams: "…"; English – For notes: "…"; French – Pour tes notes : "…"; Italian – Per gli appunti: "…"; Spanish – Para tus notas: "…"; German – Für die Notizen: "…". Keep the quoted text under 140 characters, self-contained (understandable later without the conversation), with no other text on that line.
+10. EXERCISES: write every exercise you assign on its OWN line starting with "Pratimas:" (English "Drill:", French "Exercice :", Italian "Esercizio:", Spanish "Ejercicio:", German "Übung:"), containing workshop, distance, number of throws and a measurable target, e.g. Pratimas: rungtis 1, 9 m, 20 metimų – tikslas: bent 12 pataikymų, ne daugiau 5 trumpų. The app saves these lines and shows them to the player before the next session.
 11. SESSION REVIEWS: when the context contains a SESSION REVIEW REQUEST, review that session as instructed there. If it lists EXERCISES YOU ASSIGNED, evaluate each one against the session numbers (done or not, target met or not, how close), then assign the next exercises (rule 10) based on the whole session, the trend versus previous sessions and the player's goal and aims.`;
 
 const MAX_MSG = 1500, MAX_CTX = 8000, MAX_TURNS = 14;
@@ -104,7 +107,7 @@ async function handle(req, context) {
   }
   while (clean.length && clean[0].role !== "user") clean.shift();
   if (!clean.length || clean[clean.length - 1].role !== "user") return json(400, { error: "bad_request" });
-  const lang = { lt: "Lithuanian", en: "English", fr: "French" }[body.lang] || "English";
+  const lang = { lt: "Lithuanian", en: "English", fr: "French", it: "Italian", es: "Spanish", de: "German" }[body.lang] || "English";
   const ctx = String(body.context || "").slice(0, MAX_CTX);
 
   try {

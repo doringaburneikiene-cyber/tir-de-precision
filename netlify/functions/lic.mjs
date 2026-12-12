@@ -46,7 +46,7 @@ async function handleLic(req) {
         client_reference_id: String(body.dev || "").replace(/[^a-z0-9]/gi, "").slice(0, 60) || undefined,
         metadata: { plan: body.plan },
         subscription_data: { metadata: { plan: body.plan } },
-        locale: { lt: "lt", en: "en", fr: "fr" }[body.lang] || "auto",
+        locale: { lt: "lt", en: "en", fr: "fr", it: "it", es: "es", de: "de" }[body.lang] || "auto",
       };
       if (process.env.STRIPE_MANAGED !== "0") params.managed_payments = { enabled: true };
       const ses = await stripe("POST", "checkout/sessions", params);
@@ -83,7 +83,7 @@ async function handleLic(req) {
         if (!prev || Date.now() - (prev.sent || 0) > 60e3) {
           const code = String(randomInt(0, 1e6)).padStart(6, "0");
           await kvSet("otp/" + h, { code, exp: Date.now() + 15 * 60e3, tries: 0, sent: Date.now() });
-          const L = { lt: ["Tir de précision – atkūrimo kodas", `Jūsų kodas: ${code}\n\nĮveskite jį programėlėje. Kodas galioja 15 minučių.`], en: ["Tir de précision – recovery code", `Your code: ${code}\n\nEnter it in the app. The code is valid for 15 minutes.`], fr: ["Tir de précision – code de récupération", `Votre code : ${code}\n\nSaisissez-le dans l'application. Il est valable 15 minutes.`] }[body.lang] || null;
+          const L = { lt: ["Tir de précision – atkūrimo kodas", `Jūsų kodas: ${code}\n\nĮveskite jį programėlėje. Kodas galioja 15 minučių.`], en: ["Tir de précision – recovery code", `Your code: ${code}\n\nEnter it in the app. The code is valid for 15 minutes.`], fr: ["Tir de précision – code de récupération", `Votre code : ${code}\n\nSaisissez-le dans l'application. Il est valable 15 minutes.`], it: ["Tir de précision – codice di recupero", `Il tuo codice: ${code}\n\nInseriscilo nell'app. Il codice è valido 15 minuti.`], es: ["Tir de précision – código de recuperación", `Tu código: ${code}\n\nIntrodúcelo en la app. El código es válido durante 15 minutos.`], de: ["Tir de précision – Wiederherstellungscode", `Dein Code: ${code}\n\nGib ihn in der App ein. Der Code ist 15 Minuten gültig.`] }[body.lang] || null;
           const [subj, txt] = L || ["Tir de précision – code", `Code: ${code}`];
           await sendMail(email, subj, txt);
         }
