@@ -712,7 +712,12 @@ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const dateLt=s=>{if(!s)return"";const[y,m,d]=s.split("-");return d+"."+m+"."+y.slice(2)};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function lsGet(k,def){try{const v=localStorage.getItem(k);return v==null?def:JSON.parse(v)}catch(e){return def}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+/* nustatymai, kurie keliauja su paskyra į kitus įrenginius (žr. prefsMerge) */
+const PREF_KEYS=["tdp-palette","tdp-theme","tdp-fz","tdp-lang","tdp-sig","tdp-stats","tdp-share","tdp-full-prefs","tdp-blk","tdp-drill-coach","tdp-reflect-off","tdp-remind","tdp-nf-coach"];
+let PREF_APPLY=false;
+function lsSet(k,v){try{const j=JSON.stringify(v);
+  if(!PREF_APPLY&&PREF_KEYS.includes(k)&&localStorage.getItem(k)!==j){localStorage.setItem("tdp-prefs-at",String(Date.now()));if(typeof clSchedule==="function")setTimeout(()=>clSchedule(1500),0);}
+  localStorage.setItem(k,j)}catch(e){}}
 
 /* ---------- State ---------- */
 const S={
@@ -2941,6 +2946,7 @@ async function clSyncNow(){
       for(const id of gP){try{await sbRest("players?id=eq."+encodeURIComponent(id),"PATCH",{deleted:true},"return=minimal");delete M.p[id];}catch(e){if(e.status===401||!e.status)throw e;delete M.p[id];}}
       lsSet("tdp-sb-sent-"+uid,M);lsSet(curK,cur);if(forget.size)lsSet("tdp-sb-forget",[]);
       try{await clProfile();}catch(e){}
+      if(S.prefsChanged){S.prefsChanged=false;setTimeout(render,0);}
       try{await frSync();}catch(e){console.warn("friends",e);}
       CL.at=Date.now();lsSet("tdp-sb-at",CL.at);CL.err=badP.length+badS.length?t("Kai kurių įrašų nepavyko išsaugoti debesyje: {n}.",{n:badP.length+badS.length}):"";CL.st="ok";
       if(changed)scheduleRender();
@@ -2977,7 +2983,19 @@ async function onbAfterReg(){if(S.onb==null)return;CL.busy=true;
   if(S.onbSt&&meKnown())S.onbSt=S.onbSt.filter(x=>x!=="me");
   const st=onbSteps(),i=S.onb||0;
   if(i+1>=st.length){S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);if(!isFree())lsSet("tdp-onb-pro",true);}else S.onb=i+1;window.scrollTo(0,0);}
-function clMeFromCloud(){const p=S.players.find(x=>x.isMe&&!x.archived);if(!p)return;coachOk();
+/* nustatymų sinchronizavimas per savininko žaidėjo įrašą: naujesni laimi; naujame įrenginyje pirmą kartą – debesies */
+function prefsCollect(){const v={};PREF_KEYS.forEach(k=>{const x=localStorage.getItem(k);if(x!=null)v[k]=x;});return v;}
+function prefsApply(v){PREF_APPLY=true;try{PREF_KEYS.forEach(k=>{if(v[k]!=null)localStorage.setItem(k,v[k]);});}catch(e){}PREF_APPLY=false;
+  const de=document.documentElement,pal=lsGet("tdp-palette","steel"),th=lsGet("tdp-theme","auto"),fz=lsGet("tdp-fz",null),lg=lsGet("tdp-lang",null);
+  if(pal&&pal!=="steel")de.setAttribute("data-palette",pal);else de.removeAttribute("data-palette");
+  if(th==="light"||th==="dark")de.setAttribute("data-theme",th);else de.removeAttribute("data-theme");
+  if(fz)de.style.setProperty("--fz",fz);
+  if(lg&&LANGS.some(l=>l[0]===lg)&&lg!==LANG){LANG=lg;de.lang=lg;}}
+function prefsMerge(p){if(!CL.s)return;const R=p.prefs,la=+(localStorage.getItem("tdp-prefs-at")||0),seen=lsGet("tdp-prefs-uid","")===CL.s.uid;
+  if(R&&R.at&&R.v&&(!seen||R.at>la)){if(JSON.stringify(R.v)!==JSON.stringify(prefsCollect())){prefsApply(R.v);S.prefsChanged=true;}localStorage.setItem("tdp-prefs-at",String(R.at));}
+  else if(!R||la>R.at){p.prefs={at:la||Date.now(),v:prefsCollect()};CL.quiet=true;saveLocalAll();CL.quiet=false;}
+  lsSet("tdp-prefs-uid",CL.s.uid);}
+function clMeFromCloud(){const p=S.players.find(x=>x.isMe&&!x.archived);if(!p)return;coachOk();prefsMerge(p);
   if(!meKnown()||lsGet("tdp-me","")!==p.id){lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);}}
 function clGoogle(){const back=location.origin+location.pathname;lsSet("tdp-sb-back",S.view);
   if(S.onb!=null)lsSet("tdp-onb-resume",{st:S.onbSt,i:S.onb});
