@@ -2255,7 +2255,18 @@ function openBreath(){
 /* ----- Virtual coach ----- */
 const COACH_PROMPTS=["Krenta per trumpai – ką daryti?","Daug klaidų į kairę","Kaip treniruoti 4 rungtį?","Jaudinuosi varžybose","Sudaryk man savaitės treniruočių planą","Kur mano silpniausia vieta?"];
 function chatOf(pid){return lsGet("tdp-chat-"+pid,[]);}
-function saveChat(pid,c){lsSet("tdp-chat-"+pid,c.slice(-40));}
+function saveChat(pid,c){c=c.slice(-40);lsSet("tdp-chat-"+pid,c);
+  /* savininko pokalbis su Karo keliauja su paskyra į kitus įrenginius */
+  const p=S.players.find(x=>x.id===pid);if(p&&p.isMe){if(!c.length)p.chatClr=Date.now();p.chat=c;p.ctasks=lsGet("tdp-coach-tasks-"+pid,null)||undefined;if(!p.ctasks)delete p.ctasks;savePlayer(p);}}
+function chatMerge(p){const loc=lsGet("tdp-chat-"+p.id,[]),rem=Array.isArray(p.chat)?p.chat:[];
+  const clr=Math.max(+p.chatClr||0,+lsGet("tdp-chat-clr-"+p.id,0));lsSet("tdp-chat-clr-"+p.id,clr);
+  const seen=new Set(),all=[];loc.concat(rem).forEach(m=>{if(!m||(m.t||0)<=clr&&clr)return;const k=m.r+"|"+(m.t||0)+"|"+String(m.c).slice(0,40);if(seen.has(k))return;seen.add(k);all.push(m);});
+  all.sort((a,b)=>(a.t||0)-(b.t||0));const out=all.slice(-40);
+  if(JSON.stringify(out)!==JSON.stringify(loc)){try{localStorage.setItem("tdp-chat-"+p.id,JSON.stringify(out));}catch(e){}S.prefsChanged=true;}
+  const lt=lsGet("tdp-coach-tasks-"+p.id,null),rt=p.ctasks;
+  if(rt&&rt.t&&(!lt||rt.t>lt.t)){try{localStorage.setItem("tdp-coach-tasks-"+p.id,JSON.stringify(rt));}catch(e){}S.prefsChanged=true;}
+  const nt=lsGet("tdp-coach-tasks-"+p.id,null);
+  if(JSON.stringify(out)!==JSON.stringify(rem)||(p.chatClr||0)!==clr||JSON.stringify(nt)!==JSON.stringify(p.ctasks||null)){p.chat=out;if(clr)p.chatClr=clr;if(nt)p.ctasks=nt;CL.quiet=true;saveLocalAll();CL.quiet=false;}}
 function pctS(a,b){return b?Math.round(a/b*100)+"%":"–";}
 function buildCoachContext(p){
   const L=[];const ss=S.sessions.filter(s=>s.playerId===p.id&&s.shots&&s.shots.length);
@@ -2416,7 +2427,7 @@ async function coachSend(text,extra){
       /* ryšys nutrūko anksčiau laiko – išsaugome, kas spėjo atkeliauti, ir leidžiame paprašyti tęsti */
       if(!d.text&&!d.error)d=txt.trim()?{text:txt.trim(),cut:true}:{error:"upstream",detail:"empty"};
     }else{try{d=await r.json();}catch(e){}}
-    if(r.ok&&d.text){const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);{const tk=coachTasks(d.text);if(tk.length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk});}
+    if(r.ok&&d.text){{const tk=coachTasks(d.text);if(tk.length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk});}const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
       if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
     else throw{k:(d&&d.error)||(r.status===404?"not_configured":"upstream"),det:(d&&d.detail)||(d&&d.error?"":"HTTP "+r.status)};
@@ -2995,7 +3006,7 @@ function prefsMerge(p){if(!CL.s)return;const R=p.prefs,la=+(localStorage.getItem
   if(R&&R.at&&R.v&&(!seen||R.at>la)){if(JSON.stringify(R.v)!==JSON.stringify(prefsCollect())){prefsApply(R.v);S.prefsChanged=true;}localStorage.setItem("tdp-prefs-at",String(R.at));}
   else if(!R||la>R.at){p.prefs={at:la||Date.now(),v:prefsCollect()};CL.quiet=true;saveLocalAll();CL.quiet=false;}
   lsSet("tdp-prefs-uid",CL.s.uid);}
-function clMeFromCloud(){const p=S.players.find(x=>x.isMe&&!x.archived);if(!p)return;coachOk();prefsMerge(p);
+function clMeFromCloud(){const p=S.players.find(x=>x.isMe&&!x.archived);if(!p)return;coachOk();prefsMerge(p);chatMerge(p);
   if(!meKnown()||lsGet("tdp-me","")!==p.id){lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);}}
 function clGoogle(){const back=location.origin+location.pathname;lsSet("tdp-sb-back",S.view);
   if(S.onb!=null)lsSet("tdp-onb-resume",{st:S.onbSt,i:S.onb});
