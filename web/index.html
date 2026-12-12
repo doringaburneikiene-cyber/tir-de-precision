@@ -2825,7 +2825,7 @@ function viewPlayers(){
     <div class="stack" style="gap:2px;min-width:0"><h2 style="margin:0">${esc(me.name)}</h2>
      <span class="small muted">${t("{n} treniruotės",{n})}</span>${clOn()?`<span class="small muted">${esc(CL.s.email||"")}</span>`:""}</div></div>
    <div class="field"><span class="label">${t("Lytis")}</span><div class="chips">${chip("pl-g",me.id+"|m",t("Vyras"),me.g==="m")}${chip("pl-g",me.id+"|f",t("Moteris"),me.g==="f")}</div></div>
-   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1" aria-expanded="${S.avEdit===me.id}">${me.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${me.id}">${t("Pakeisti vardą")}</button><button class="btn sm ghost" data-act="settings">${t("Paskyra ir nustatymai")}</button></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1" aria-expanded="${S.avEdit===me.id}">${me.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${me.id}">${t("Pakeisti vardą")}</button><button class="btn sm ghost" data-act="settings">${t("Paskyra ir nustatymai")}</button>${clOn()?`<button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button>`:""}</div>
    ${plActions(me,n)}</div>`;
   h+=`<div class="card"><h2>${t("Kaip dažnai norite treniruotis?")}</h2><div class="chips">${(()=>{const f=freqOf(me.id);return FREQS.map(([n,per,l])=>chip("pl-fq",n+per,t(l),f.n===n&&f.per===per)).join("");})()}</div></div>`;
   h+=friendsCard()+recordsCard(me)+badgesCard(me);
@@ -3036,7 +3036,14 @@ function cloudCard(){
       ${CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:""}
       <p class="small muted">${t("Jūsų žaidėjai ir treniruotės saugomi ir debesyje (ES serveriuose). Prisijungę kitame telefone tuo pačiu el. paštu, matysite tuos pačius duomenis.")}</p>
       ${(CL.links||[]).filter(l=>l.status==="accepted").length?`<div class="stack" style="gap:6px"><span class="label">${t("Jūsų rezultatus savo telefone žymi")}</span>${CL.links.filter(l=>l.status==="accepted").map(l=>`<div class="row between" style="flex-wrap:wrap;gap:6px"><span>${esc(l.owner_name||l.owner_email)} <span class="small muted">${esc(l.owner_email)} · ${t("treniruočių: {n}, šiame telefone: {m}",{n:l.sessions||0,m:S.sessions.filter(x=>x.ext&&x.ext.pid===l.player_id).length})}</span></span><button class="btn sm ghost" data-act="lk-unlink" data-v="${esc(l.player_id)}">${t("Atšaukti leidimą")}</button></div>`).join("")}</div>`:""}
-      <div class="row" style="gap:8px"><button class="btn sm" data-act="cl-sync" ${CL.st==="sync"?"disabled":""}>${t("Sinchronizuoti dabar")}</button><button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button></div>`;
+      ${S.outAsk?`<div class="stack out-ask" style="gap:8px;border:2px solid var(--accent);border-radius:12px;padding:12px"><b>${t("Atsijungti nuo {e}?",{e:esc(CL.s.email||"")})}</b>
+        <p class="small ink2">${t("Jūsų duomenys saugomi debesyje – prisijungę vėl (čia ar kitame įrenginyje) juos matysite.")}</p>
+        <button class="btn" data-act="cl-out-keep" ${S.outBusy?"disabled":""}>${t("Atsijungti, duomenis palikti šiame telefone")}</button>
+        <button class="btn ghost" data-act="cl-out-wipe" ${S.outBusy?"disabled":""}>${t("Atsijungti ir ištrinti duomenis iš šio telefono")}</button>
+        <p class="small muted">${t("Ištrinti verta, jei tai ne jūsų telefonas ar kompiuteris.")}</p>
+        ${S.outErr?`<p class="small" style="color:var(--bad)">${esc(S.outErr)}</p>`:""}
+        <button class="linkb" data-act="cl-out-no" style="align-self:flex-start">${t("Atšaukti")}</button></div>`
+      :`<div class="row" style="gap:8px"><button class="btn sm" data-act="cl-sync" ${CL.st==="sync"?"disabled":""}>${t("Sinchronizuoti dabar")}</button><button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button></div>`}`;
     return h+`</div>`;}
   h+=`<p class="small ink2">${t("Prisijunkite, ir treniruotės bus saugomos debesyje: nepradings pametus ar pakeitus telefoną. Galėsite matyti draugų rezultatus ir lygintis su jais.")}</p>`;
   if(CL.step==="code")h+=`<div class="stack" style="gap:8px"><p class="small">${t("Įveskite kodą, kurį išsiuntėme į {e}.",{e:esc(CL.email)})}</p>
@@ -3511,7 +3518,16 @@ document.addEventListener("click",e=>{
     case"cl-back":CL.step=null;CL.err="";render();break;
     case"cl-google":clGoogle();break;
     case"cl-sync":CL.ent=null;clSyncNow();break;
-    case"cl-out":clLogout(false);toast(t("Atsijungėte. Duomenys liko šiame telefone."));break;
+    case"cl-out":S.outAsk=true;S.outErr="";if(S.view!=="settings"){S.view="settings";lsSet("tdp-view","settings");}render();setTimeout(()=>{const c=$("#cl-card");if(c)c.scrollIntoView({block:"center"});},50);break;
+    case"cl-out-no":S.outAsk=false;render();break;
+    case"cl-out-keep":case"cl-out-wipe":{const wipe=act==="cl-out-wipe";S.outBusy=true;S.outErr="";render();
+      (async()=>{let ok=true;try{await clSyncNow();ok=CL.st!=="err";}catch(e){ok=false;}
+        if(wipe&&!ok){S.outBusy=false;S.outErr=t("Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl duomenų netryniau. Patikrinkite interneto ryšį ir bandykite dar kartą.");render();return;}
+        S.outBusy=false;S.outAsk=false;clLogout(false);
+        if(wipe){const keep=new Set(["tdp-edition","tdp-lic","tdp-cfg","tdp-lang","tdp-palette","tdp-theme","tdp-fz","tdp-onb","tdp-onb-done","tdp-onb-pro","tdp-stats","tdp-dev"]);
+          Object.keys(localStorage).filter(k=>k.startsWith("tdp-")&&!keep.has(k)).forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
+          location.reload();return;}
+        toast(t("Atsijungėte. Duomenys liko šiame telefone."));})();break;}
     case"lic-portal":licPortal();break;
     case"key-open":S.keyOpen=true;render();setTimeout(()=>{const e=$("#lic-in");if(e)e.focus();},30);break;
     case"rs-open":S.rst={step:"email",email:(S.rst&&S.rst.email)||""};S.licErr="";render();setTimeout(()=>{const e=$("#rs-email");if(e)e.focus();},30);break;

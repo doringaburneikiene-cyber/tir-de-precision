@@ -2,6 +2,12 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Atsijungti nuo {e}?": "Sign out of {e}?",
+  "Jūsų duomenys saugomi debesyje – prisijungę vėl (čia ar kitame įrenginyje) juos matysite.": "Your data is stored in the cloud – sign in again (here or on another device) to see it.",
+  "Atsijungti, duomenis palikti šiame telefone": "Sign out, keep data on this phone",
+  "Atsijungti ir ištrinti duomenis iš šio telefono": "Sign out and remove data from this phone",
+  "Ištrinti verta, jei tai ne jūsų telefonas ar kompiuteris.": "Remove them if this isn't your own phone or computer.",
+  "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl duomenų netryniau. Patikrinkite interneto ryšį ir bandykite dar kartą.": "Couldn't upload the latest changes to the cloud, so nothing was removed. Check your internet connection and try again.",
   "{n} gaus prašymą. Kai patvirtins, ši ir visos kitos treniruotės, kurias jam pažymėsite šiame telefone, bus nusiunčiamos automatiškai – kiekvieną kartą siųsti nereikės.": "{n} will get a request. Once accepted, this and every future session you record for them on this phone will be sent automatically – no need to send each time.",
   "Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir visos kitos treniruotės, kurias pažymėsite, bus nusiunčiamos jam automatiškai.": "If {n} uses the app, enter the player's email. Once accepted, this and every future session you record will be sent to them automatically.",
   "Pridėkite draugą per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, visos jo treniruotės, kurias žymėsite, bus automatiškai nusiunčiamos į jo programėlę.": "Add a friend with “+ Player” and record both players' throws on one phone. If your friend uses the app too, find them by email – once they accept, every session you record for them is sent to their app automatically.",
@@ -1248,6 +1254,12 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Atsijungti nuo {e}?": "Se déconnecter de {e} ?",
+  "Jūsų duomenys saugomi debesyje – prisijungę vėl (čia ar kitame įrenginyje) juos matysite.": "Vos données sont stockées dans le cloud – reconnectez-vous (ici ou sur un autre appareil) pour les retrouver.",
+  "Atsijungti, duomenis palikti šiame telefone": "Se déconnecter, garder les données sur ce téléphone",
+  "Atsijungti ir ištrinti duomenis iš šio telefono": "Se déconnecter et supprimer les données de ce téléphone",
+  "Ištrinti verta, jei tai ne jūsų telefonas ar kompiuteris.": "Supprimez-les si ce n'est pas votre téléphone ou ordinateur.",
+  "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl duomenų netryniau. Patikrinkite interneto ryšį ir bandykite dar kartą.": "Impossible d'envoyer les dernières modifications dans le cloud, rien n'a donc été supprimé. Vérifiez votre connexion et réessayez.",
   "{n} gaus prašymą. Kai patvirtins, ši ir visos kitos treniruotės, kurias jam pažymėsite šiame telefone, bus nusiunčiamos automatiškai – kiekvieną kartą siųsti nereikės.": "{n} recevra une demande. Une fois acceptée, cet entraînement et tous ceux que vous noterez pour lui sur ce téléphone seront envoyés automatiquement – inutile de les envoyer à chaque fois.",
   "Jei {n} naudoja programėlę, įveskite žaidėjo el. paštą. Kai žaidėjas patvirtins, ši ir visos kitos treniruotės, kurias pažymėsite, bus nusiunčiamos jam automatiškai.": "Si {n} utilise l'application, saisissez l'e-mail du joueur. Une fois acceptée, cet entraînement et tous les suivants que vous noterez lui seront envoyés automatiquement.",
   "Pridėkite draugą per „+ Žaidėjas“ ir žymėkite abiejų metimus viename telefone. Jei draugas irgi naudoja programėlę, suraskite jį pagal el. paštą – jam sutikus, visos jo treniruotės, kurias žymėsite, bus automatiškai nusiunčiamos į jo programėlę.": "Ajoutez un ami avec « + Joueur » et notez les lancers des deux sur un seul téléphone. Si votre ami utilise aussi l'application, trouvez-le par e-mail – une fois accepté, chaque entraînement que vous notez pour lui est envoyé automatiquement dans son application.",
