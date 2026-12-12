@@ -3655,8 +3655,10 @@ if(lsGet("tdp-onb-pro",null)==null&&lsGet("tdp-onb-done",false)&&lsGet("tdp-edit
 setTimeout(stDaily,3000);window.addEventListener("pagehide",stFlush);
 {const la=lsGet("tdp-last-at",0);if(la&&Date.now()-la>4*36e5&&S.view!=="rec"){S.view="rec";lsSet("tdp-view","rec");}} /* po ilgesnės pertraukos – į pradžią */
 const GEO_LANG={LT:"lt",FR:"fr",MC:"fr",IT:"it",SM:"it",VA:"it",DE:"de",AT:"de",LI:"de",ES:"es",AD:"es",MX:"es",AR:"es",CO:"es",CL:"es",PE:"es",VE:"es",EC:"es",GT:"es",CU:"es",BO:"es",DO:"es",HN:"es",PY:"es",SV:"es",NI:"es",CR:"es",PA:"es",UY:"es"};
-/* pirmą kartą atidarius: kalba pagal šalį (Lietuva – lietuvių, Prancūzija/Monakas – prancūzų), kitur – pagal įrenginio kalbą */
+/* pirmą kartą atidarius: pagal įrenginio kalbą; jei ji angliška ar nepalaikoma – pagal šalį */
 function geoLang(){let st=null;try{st=localStorage.getItem("tdp-lang");}catch(e){}if(st)return;
+  /* jei įrenginio kalba palaikoma (ne anglų) – ja ir naudojamės; šalis lemia tik tada, kai įrenginys angliškas ar kalba nepalaikoma */
+  const dl=String(navigator.language||"").slice(0,2).toLowerCase();if(dl!=="en"&&LANGS.some(l=>l[0]===dl))return;
   const ctl=typeof AbortController!=="undefined"?new AbortController():null;if(ctl)setTimeout(()=>ctl.abort(),2500);
   fetch(api("/api/geo"),{cache:"no-store",signal:ctl&&ctl.signal}).then(r=>r.ok?r.json():null).then(d=>{
     let cur=null;try{cur=localStorage.getItem("tdp-lang");}catch(e){}if(cur||!d)return;
