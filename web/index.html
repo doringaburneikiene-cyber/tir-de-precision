@@ -743,7 +743,7 @@ function statusHtml(){
   /* viršuje rodoma tik kai kas nors negerai (nepavyko išsaugoti / sinchronizuoti, tik peržiūra) */
   const cloudErr=typeof clOn==="function"&&clOn()&&CL.st==="err";
   if(!S.ro&&S.status!=="err"&&!cloudErr)return `<span id="st" hidden></span>`;
-  if(cloudErr&&!S.ro&&S.status!=="err")m.ok=["err",CL.err||t("Nepavyko sinchronizuoti. Bandysime vėliau.")];
+  if(cloudErr&&!S.ro&&S.status!=="err")m.ok=["err",CL.err||t("Nepavyko atnaujinti. Bandysime vėliau.")];
   const [c,txt]=S.ro?m.ro:(m[S.status]||m.ok);
   /* tik ikonėlė (debesis / telefonas) – paspaudus parodomas tekstas */
   const cloud=typeof clOn==="function"&&clOn();
@@ -2987,7 +2987,7 @@ async function clSyncNow(){
       try{await frSync();}catch(e){console.warn("friends",e);}
       CL.at=Date.now();lsSet("tdp-sb-at",CL.at);CL.err=badP.length+badS.length?t("Kai kurių įrašų nepavyko išsaugoti debesyje: {n}.",{n:badP.length+badS.length}):"";CL.st="ok";
       if(changed)scheduleRender();
-    }catch(e){console.warn("sync",e);CL.st=clOn()?"err":"idle";CL.err=!e.status?t("Nėra interneto ryšio – sinchronizuosime vėliau."):t("Nepavyko sinchronizuoti. Bandysime vėliau.");}
+    }catch(e){console.warn("sync",e);CL.st=clOn()?"err":"idle";CL.err=!e.status?t("Nėra interneto ryšio – atnaujinsime vėliau."):t("Nepavyko atnaujinti. Bandysime vėliau.");}
     finally{CL.run=null;clPaint();if(CL.again){CL.again=false;clSchedule(3000);}}
   })();
   return CL.run;}
@@ -3059,7 +3059,7 @@ function cloudCard(){
   let h=`<div class="card" id="cl-card"><h2>${t("Paskyra ir debesis")}</h2>`;
   if(S.store!=="local")return h+`<p class="small ink2">${t("Šioje versijoje debesis neveikia.")}</p></div>`;
   if(clOn()){
-    const st=CL.st==="sync"?t("Sinchronizuojama…"):CL.st==="pro"?t("Debesiui reikia Pro plano."):CL.at?t("Paskutinį kartą sinchronizuota: {t}",{t:new Date(CL.at).toLocaleString(LANG==="en"?"en-GB":LANG,{dateStyle:"short",timeStyle:"short"})}):t("Dar nesinchronizuota.");
+    const st=CL.st==="sync"?t("Atnaujinama…"):CL.st==="pro"?t("Debesiui reikia Pro plano."):CL.at?t("Paskutinį kartą atnaujinta: {t}",{t:new Date(CL.at).toLocaleString(LANG==="en"?"en-GB":LANG,{dateStyle:"short",timeStyle:"short"})}):t("Dar neatnaujinta.");
     h+=`<p class="small ink2">${t("Prisijungta kaip")} <b>${esc(CL.s.email||"")}</b></p>
       <p class="small"><span class="dot ${CL.st==="err"||CL.st==="pro"?"err":CL.st==="sync"?"saving":"ok"}" style="display:inline-block;margin-right:6px"></span>${st}</p>
       ${CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:""}
@@ -3073,7 +3073,7 @@ function cloudCard(){
         <p class="small muted">${t("Ištrinti verta, jei tai ne jūsų telefonas ar kompiuteris.")}</p>
         ${S.outErr?`<p class="small" style="color:var(--bad)">${esc(S.outErr)}</p>`:""}
         <button class="linkb" data-act="cl-out-no" style="align-self:flex-start">${t("Atšaukti")}</button></div>`
-      :`<div class="row" style="gap:8px"><button class="btn sm" data-act="cl-sync" ${CL.st==="sync"?"disabled":""}>${t("Sinchronizuoti dabar")}</button><button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button></div>`}`;
+      :`<div class="row" style="gap:8px"><button class="btn sm" data-act="cl-sync" ${CL.st==="sync"?"disabled":""}>${t("Atnaujinti dabar")}</button><button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button></div>`}`;
     return h+`</div>`;}
   h+=`<p class="small ink2">${t("Prisijunkite, ir treniruotės bus saugomos debesyje: nepradings pametus ar pakeitus telefoną. Galėsite matyti draugų rezultatus ir lygintis su jais.")}</p>`;
   if(CL.step==="code")h+=`<div class="stack" style="gap:8px"><p class="small">${t("Įveskite kodą, kurį išsiuntėme į {e}.",{e:esc(CL.email)})}</p>
