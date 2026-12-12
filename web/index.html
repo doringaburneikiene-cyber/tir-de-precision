@@ -3648,7 +3648,15 @@ new MutationObserver(()=>{if(S.view==="stats")render();}).observe(document.docum
 if(lsGet("tdp-onb-pro",null)==null&&lsGet("tdp-onb-done",false)&&lsGet("tdp-edition",null)==="pro")lsSet("tdp-onb-pro",true);
 setTimeout(stDaily,3000);window.addEventListener("pagehide",stFlush);
 {const la=lsGet("tdp-last-at",0);if(la&&Date.now()-la>4*36e5&&S.view!=="rec"){S.view="rec";lsSet("tdp-view","rec");}} /* po ilgesnės pertraukos – į pradžią */
-licBoot();clBoot();render();initStore();
+/* pirmą kartą atidarius: kalba pagal šalį (Lietuva – lietuvių, Prancūzija/Monakas – prancūzų), kitur – pagal įrenginio kalbą */
+function geoLang(){let st=null;try{st=localStorage.getItem("tdp-lang");}catch(e){}if(st)return;
+  const ctl=typeof AbortController!=="undefined"?new AbortController():null;if(ctl)setTimeout(()=>ctl.abort(),2500);
+  fetch(api("/api/geo"),{cache:"no-store",signal:ctl&&ctl.signal}).then(r=>r.ok?r.json():null).then(d=>{
+    let cur=null;try{cur=localStorage.getItem("tdp-lang");}catch(e){}if(cur||!d)return;
+    const c=d.c||"",L=c==="LT"?"lt":(c==="FR"||c==="MC")?"fr":null;
+    const lg=L||LANG;PREF_APPLY=true;lsSet("tdp-lang",lg);PREF_APPLY=false;
+    if(lg!==LANG){LANG=lg;document.documentElement.lang=lg;render();}}).catch(()=>{});}
+licBoot();clBoot();render();initStore();geoLang();
 if(location.hostname==="localhost"&&location.port==="8765")window.__t={S,CL,clSyncNow,deleteSession,savePlayer,render,endSession,saveGroup,setActive}; /* tik vietiniams testams */
 if(!NATIVE&&"serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
