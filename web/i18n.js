@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Sujungti": "Merge",
+  "Sujungta: {n} treniruočių perkelta.": "Merged: {n} trainings moved.",
+  "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "There is already a player “{n}” without an account on this device.",
+  "Susieti": "Link",
   "Atlikta": "Done",
   "atlikta {c} iš {n}": "{c} of {n} done",
   "Puiku, visos treniruotės atliktos!": "Great, all trainings done!",
@@ -1388,6 +1392,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Sujungti": "Fusionner",
+  "Sujungta: {n} treniruočių perkelta.": "Fusionné : {n} entraînements déplacés.",
+  "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "Il y a déjà un joueur « {n} » sans compte sur cet appareil.",
+  "Susieti": "Lier",
   "Atlikta": "Fait",
   "atlikta {c} iš {n}": "{c} sur {n} faits",
   "Puiku, visos treniruotės atliktos!": "Bravo, tous les entraînements sont faits !",
@@ -2764,6 +2772,10 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Sujungti": "Unisci",
+  "Sujungta: {n} treniruočių perkelta.": "Uniti: {n} allenamenti spostati.",
+  "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "Su questo dispositivo c'è già un giocatore «{n}» senza account.",
+  "Susieti": "Collega",
   "Atlikta": "Fatto",
   "atlikta {c} iš {n}": "{c} di {n} fatti",
   "Puiku, visos treniruotės atliktos!": "Ottimo, tutti gli allenamenti completati!",
@@ -4032,6 +4044,10 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Sujungti": "Unir",
+  "Sujungta: {n} treniruočių perkelta.": "Unido: {n} entrenamientos movidos.",
+  "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "En este dispositivo ya hay un jugador «{n}» sin cuenta.",
+  "Susieti": "Vincular",
   "Atlikta": "Hecho",
   "atlikta {c} iš {n}": "{c} de {n} hechos",
   "Puiku, visos treniruotės atliktos!": "¡Genial, todos los entrenamientos hechos!",
@@ -5300,6 +5316,10 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Sujungti": "Zusammenführen",
+  "Sujungta: {n} treniruočių perkelta.": "Zusammengeführt: {n} Trainings verschoben.",
+  "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "Auf diesem Gerät gibt es bereits einen Spieler „{n}“ ohne Konto.",
+  "Susieti": "Verknüpfen",
   "Atlikta": "Erledigt",
   "atlikta {c} iš {n}": "{c} von {n} erledigt",
   "Puiku, visos treniruotės atliktos!": "Super, alle Trainings erledigt!",
