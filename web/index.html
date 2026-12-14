@@ -178,7 +178,8 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .ss-grid .grid .cell{cursor:default}
 #dev-root .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:59}
 .chip.frpill{white-space:nowrap;min-height:36px;padding:6px 12px}
-.hist-month{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--surface);border-radius:14px;padding:14px 16px;margin-top:8px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;color:var(--ink)}.hist-month[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent)}.hm-arr{color:var(--muted)}
+.hist-month{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--surface);border-radius:14px;padding:14px 16px;margin-top:8px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;color:var(--ink)}.hist-year{padding-left:12px;border-left:3px solid var(--accent);margin-left:6px}.hist-month.sub{font-size:15px;padding:11px 14px}
+.hist-month[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent)}.hm-arr{color:var(--muted)}
 details.card>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}details.card>summary::-webkit-details-marker{display:none}details.card>summary::after{content:"▾";color:var(--muted);font-size:18px}details.card[open]>summary::after{content:"▴"}details.card[open]{display:flex;flex-direction:column;gap:10px}
 .onb-dots{display:flex;gap:6px;justify-content:center;margin:2px 0}
 .onb-dots i{width:8px;height:8px;border-radius:50%;background:var(--line-2)}
@@ -2848,10 +2849,16 @@ function viewHist(){
   const byM=new Map();ss.forEach(x=>{const m=String(x.date).slice(0,7);if(!byM.has(m))byM.set(m,[]);byM.get(m).push(x);});
   const first=[...byM.keys()][0];S.histOpenM=S.histOpenM||{};
   const mName=m=>{try{const d=new Date(m+"-15T12:00:00");const r=new Intl.DateTimeFormat(LANG,{month:"long",year:"numeric"}).format(d);return r.charAt(0).toUpperCase()+r.slice(1);}catch(e){return m;}};
-  byM.forEach((list,m)=>{const open=S.histOpenM[m]!=null?S.histOpenM[m]:m===first;
-    const fs=list.filter(x=>x.mode==="full").flatMap(x=>seriesTotals(x).filter(tt=>tt.n===20).map(tt=>tt.sum));
-    h+=`<button class="hist-month" data-act="h-month" data-v="${m}" aria-expanded="${open}"><span><b>${esc(mName(m))}</b> <span class="small muted">· ${t("{n} treniruotės",{n:list.length})}${fs.length?" · "+t("vid. {v}",{v:fmt1(avg(fs))}):""}</span></span><span class="hm-arr">${open?"▴":"▾"}</span></button>`;
-    if(open)h+=list.map(histItem).join("");});
+  const summ=list=>{const fs=list.filter(x=>x.mode==="full").flatMap(x=>seriesTotals(x).filter(tt=>tt.n===20).map(tt=>tt.sum));return t("{n} treniruotės",{n:list.length})+(fs.length?" · "+t("vid. {v}",{v:fmt1(avg(fs))}):"");};
+  const monthHtml=(m,list,ind)=>{const open=S.histOpenM[m]!=null?S.histOpenM[m]:m===first;
+    return `<button class="hist-month${ind?" sub":""}" data-act="h-month" data-v="${m}" aria-expanded="${open}"><span><b>${esc(mName(m))}</b> <span class="small muted">· ${summ(list)}</span></span><span class="hm-arr">${open?"▴":"▾"}</span></button>`+(open?list.map(histItem).join(""):"");};
+  /* paskutiniai 12 mėnesių – po mėnesį; senesni – sugrupuoti pagal metus */
+  const cut=(()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-11);return ymd(d).slice(0,7);})();
+  const byY=new Map();
+  byM.forEach((list,m)=>{if(m>=cut){h+=monthHtml(m,list,false);return;}const y=m.slice(0,4);if(!byY.has(y))byY.set(y,[]);byY.get(y).push([m,list]);});
+  byY.forEach((ms,y)=>{const all=ms.flatMap(x=>x[1]);const open=!!S.histOpenM["y"+y];
+    h+=`<button class="hist-month" data-act="h-month" data-v="y${y}" aria-expanded="${open}"><span><b>${y}</b> <span class="small muted">· ${summ(all)}</span></span><span class="hm-arr">${open?"▴":"▾"}</span></button>`;
+    if(open)h+=`<div class="hist-year">${ms.map(([m,list])=>monthHtml(m,list,true)).join("")}</div>`;});
   h+=`<p class="small muted">${t("Pilnos serijos rodomos taškais iš 100. Pratimai ir nebaigtos serijos – vidutiniais taškais už metimą (iš 5, „t./met.“) ir pataikymo procentu.")}</p>`;
   return h;
 }
