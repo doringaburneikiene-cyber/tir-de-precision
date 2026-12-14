@@ -1194,7 +1194,7 @@ function viewNew(){
   if(nf.mode==="drill"&&S.group.rot==="task"){S.group.rot="shot";saveGroup();}
   if((nf.mode!=="drill"||!nf.blk)&&(S.group.rot==="block"||S.group.rot==="line")){S.group.rot="shot";saveGroup();}
   const multi=nf.pids.length>1;
-  const gl=pl.filter(p=>p.goal&&nf.pids.includes(p.id)).map(p=>{const c=goalCalc(p);if(!c||c.st==="past")return"";return `<div class="gl"><b>${esc(p.name)}</b> · ${esc(c.g.name)}: ${t("liko {n} sav.",{n:Math.max(0,Math.ceil(c.weeks))})} · ${c.now==null?"":fmt0(c.now)+" → "}${c.g.target}</div>`;}).join("");
+  const gl=pl.filter(p=>p.goal&&nf.pids.includes(p.id)).map(p=>{const c=goalCalc(p);if(!c||c.st==="past")return"";return `<div class="gl"><b>${t("Tikslas")}</b> · ${esc(c.g.name)}: ${t("liko {n} sav.",{n:Math.max(0,Math.ceil(c.weeks))})} · ${c.now==null?"":fmt0(c.now)+" → "}${c.g.target}</div>`;}).join("");
   const dw=new Date().getDay();const wOff=dw===0?0:dw===1?1:-1;let wrB="";
   if(wOff>=0&&lsGet("tdp-wr-seen","")!==weekRange(wOff)[0]){const wp=pl.find(p=>nf.pids.includes(p.id))||pl[0];if(wp&&weekReport(wp.id,wOff).sh.length)wrB=`<div class="banner backup"><span><b>${t("Savaitės ataskaita paruošta")}</b> – ${t("pažiūrėkite, kas pagerėjo ir ką treniruoti toliau.")}</span><div><button class="btn sm" data-act="wr-open" data-v="${wOff}" data-p="${wp.id}">${t("Peržiūrėti")}</button></div></div>`;}
   const FP=lsGet("tdp-full-prefs",null);
