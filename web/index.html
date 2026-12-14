@@ -177,6 +177,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .onb-comp summary{cursor:pointer;font-weight:600;padding:6px 0}.onb-comp[open]{display:flex;flex-direction:column;gap:10px}
 .ss-modal{position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:60;max-width:480px;margin:0 auto;max-height:90vh;overflow-y:auto;border:2px solid var(--accent)}
 .ss-grid .grid .cell{cursor:default}
+tr.tap{cursor:pointer}
 .chip.react{font-size:20px;min-width:48px;justify-content:center}.chip.react[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--surface)}
 #dev-root .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:59}
 .chip.frpill{white-space:nowrap;min-height:36px;padding:6px 12px}
@@ -1107,6 +1108,12 @@ function ssModalHtml(){
       <div class="ss-grid">${ssGrid(d)}</div>
       <span class="label">${t("Pasveikinkite draugą")}</span>${reactBar(r.id)}
       <button class="btn block" data-act="ss-close">${t("Uždaryti")}</button></div>`;}
+  if(S.hView){const s=S.sessions.find(x=>x.id===S.hView.sid);if(!s)return "";const tots=seriesTotals(s),k=S.hView.k,cur=tots.find(x=>x.k===k)||tots[0];
+    return `<div class="modal-back" data-act="hv-close"></div><div class="card ss-modal" role="dialog" aria-modal="true">
+      <div class="row between" style="flex-wrap:nowrap;align-items:center"><div class="stack" style="gap:0"><b>${dateLt(s.date)} · ${esc(playerName(s.playerId))}</b><span class="small muted">${t("Serija {n}",{n:cur.k+1})}</span></div><div class="bigscore num">${cur.sum}<small> / 100</small></div></div>
+      ${tots.length>1?`<div class="chips">${tots.map(x=>chip("hv-k",String(x.k),t("Serija {n}",{n:x.k+1}),x.k===cur.k)).join("")}</div>`:""}
+      <div class="ss-grid">${gridHtml(s,cur.k,true)}</div>
+      <button class="btn block" data-act="hv-close">${t("Uždaryti")}</button></div>`;}
   return "";}
 const REACT=[["clap","👏"],["fire","🔥"],["strong","💪"],["wow","😮"]];
 function reactBar(id){const my=(CL.myReact||{})[id];return `<div class="row react-bar" style="gap:6px">${REACT.map(([k,e])=>`<button class="chip react" data-act="ss-react" data-v="${id}" data-e="${k}" aria-pressed="${my===k}" aria-label="${k}">${e}</button>`).join("")}</div>`;}
@@ -2941,7 +2948,7 @@ function histItem(s){{
     let body="";
     if(open){
       if(s.note)body+=`<div class="small ink2">„${esc(s.note)}“</div>`;
-      if(s.mode==="full")body+=`<table class="tbl"><thead><tr><th>${t("Serija")}</th>${AT.map(a=>`<th>${a.n}</th>`).join("")}<th>Σ</th></tr></thead><tbody>${tots.map(t=>{const sh=seriesShots(s,t.k);return `<tr><td>${t.k+1}${t.n<20?` <span class="muted small">(${t.n}/20)</span>`:""}</td>${AT.map(a=>`<td>${sh.filter(x=>x.a===a.n).reduce((q,y)=>q+y.p,0)}</td>`).join("")}<td><b>${t.sum}</b></td></tr>`;}).join("")}</tbody></table>`;
+      if(s.mode==="full")body+=`<table class="tbl"><thead><tr><th>${t("Serija")}</th>${AT.map(a=>`<th>${a.n}</th>`).join("")}<th>Σ</th></tr></thead><tbody>${tots.map(t=>{const sh=seriesShots(s,t.k);return `<tr class="tap" data-act="hv-open" data-v="${s.id}" data-k="${t.k}"><td>${t.k+1}${t.n<20?` <span class="muted small">(${t.n}/20)</span>`:""}</td>${AT.map(a=>`<td>${sh.filter(x=>x.a===a.n).reduce((q,y)=>q+y.p,0)}</td>`).join("")}<td><b>${t.sum}</b></td></tr>`;}).join("")}</tbody></table><button class="btn sm ghost" data-act="hv-open" data-v="${s.id}" data-k="0">${t("Peržiūrėti metimus")}</button>`;
       else{const combos={};s.shots.forEach(x=>{const k=x.a+"|"+x.d;(combos[k]=combos[k]||[]).push(x.p);});body+=`<table class="tbl"><thead><tr><th>${t("Pratimas")}</th><th>${t("Metimai")}</th><th>${t("Vid.")}</th><th>${t("Pataik.")}</th></tr></thead><tbody>${Object.entries(combos).map(([k,v])=>{const[a,d]=k.split("|");return `<tr><td>${t("{a} rungtis, {d} m",{a,d})}</td><td>${v.length}</td><td>${fmt1(avg(v))}</td><td>${pct(v.filter(x=>x>0).length,v.length)} %</td></tr>`;}).join("")}</tbody></table>`;}
       if(!isDemo()){
         if(S.confirmDel===s.id)body+=`<div class="confirm"><span>${t("Ištrinti šią treniruotę ({n} metimai)? To atšaukti negalima.",{n:s.shots.length})}</span><div class="row"><button class="btn warn sm" data-act="h-del-yes" data-v="${s.id}">${t("Taip, ištrinti")}</button><button class="btn ghost sm" data-act="h-del-no">${t("Ne")}</button></div></div>`;
@@ -3731,6 +3738,9 @@ document.addEventListener("click",e=>{
         catch(e){X.busy=false;toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();})();break;}
     case"ss-view":{S.ssView=v;const l=lsGet("tdp-ss-seen",[]);if(!l.includes(v)){l.push(v);lsSet("tdp-ss-seen",l.slice(-200));}render();break;}
     case"ss-close":S.ssView=null;render();break;
+    case"hv-open":S.hView={sid:v,k:+(b.dataset.k||0)};render();break;
+    case"hv-k":S.hView.k=+v;render();break;
+    case"hv-close":S.hView=null;render();break;
     case"sess-set":S.sessSet=!S.sessSet;render();break;
     case"ss-kind":case"ss-timed":case"ss-coach":{const s0=S.sessions.find(x=>x.id===S.activeId);const G=groupSessions().length?groupSessions():(s0?[s0]:[]);
       G.forEach(x=>{if(act==="ss-kind")x.kind=v;else if(act==="ss-timed")x.timed=v==="1";else if(isMe(x.playerId))x.coachRev=v==="1";x.updatedAt=Date.now();});saveLocalAll();render();break;}
