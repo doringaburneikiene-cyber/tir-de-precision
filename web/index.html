@@ -178,6 +178,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .ss-modal{position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:60;max-width:480px;margin:0 auto;max-height:90vh;overflow-y:auto;border:2px solid var(--accent)}
 .ss-grid .grid .cell{cursor:default}
 tr.tap{cursor:pointer}
+.invite{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--line)}.invite-card{border:2px solid var(--accent)}
 .chip.react{font-size:20px;min-width:48px;justify-content:center}.chip.react[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--surface)}
 #dev-root .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:59}
 .chip.frpill{white-space:nowrap;min-height:36px;padding:6px 12px}
@@ -2632,13 +2633,13 @@ function metrics(shots){
   return{n,avg:n?avg(shots.map(x=>x.p)):null,score:n?avg(shots.map(x=>x.p))*20:null,hit:pct(hits,n),car:pct(car,a14.length)};
 }
 function viewStats(){
-  const f=S.f;const pls=dataPlayers();
+  const f=S.f;const me=isDemo()?null:mePlayer();const pls=me?[me]:dataPlayers();
   if(f.player&&!pls.some(p=>p.id===f.player))f.player="";
   if(!f.player&&pls.length===1)f.player=pls[0].id;
   let h="";
   if(isDemo())h+=`<div class="banner"><span>${t("Rodomi <b>pavyzdiniai duomenys</b> – taip atrodys jūsų analizė. Pridėkite žaidėją ir įrašykite treniruotę, tada čia matysite savo rezultatus.")}</span></div>`;
   h+=`<div class="card filters">
-   <div class="field"><span class="label">${t("Žaidėjas")}</span><div class="chips">${pls.length>1?chip("f-player","",t("Visi"),!f.player):""}${pls.map(p=>chip("f-player",p.id,p.name,f.player===p.id)).join("")}</div></div>
+   ${pls.length<2?"":`<div class="field"><span class="label">${t("Žaidėjas")}</span><div class="chips">${pls.length>1?chip("f-player","",t("Visi"),!f.player):""}${pls.map(p=>chip("f-player",p.id,p.name,f.player===p.id)).join("")}</div></div>`}
    <div class="field"><span class="label">${t("Laikotarpis")}</span><div class="chips">${[["7",t("7 d.")],["30",t("30 d.")],["90",t("90 d.")],["365",t("Metai")],["all",t("Viskas")]].map(([v,l])=>chip("f-period",v,l,f.period===v)).join("")}</div></div>
    <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${[["all",t("Visi")],["train",t("Treniruotės")],["comp",t("Varžybos")]].map(([v,l])=>chip("f-kind",v,l,f.kind===v)).join("")}</div></div>
    <div class="field"><span class="label">${t("Rungtis")}</span><div class="chips">${chip("f-a",0,t("Visos"),!f.a)}${AT.map(a=>chip("f-a",a.n,String(a.n),f.a===a.n,` aria-label="${esc(a.name)}"`)).join("")}</div></div>
@@ -2916,13 +2917,23 @@ function drawCharts(){
 }
 
 /* ----- History ----- */
+/* kiti žaidėjai: susietiems treniruotės išsiunčiamos – pas mane jų nerodome; nesusietiems – tik įrašai, be statistikos */
+function linkedOther(pid){const p=S.players.find(x=>x.id===pid);return !!p&&!isMe(pid)&&!!(p.link&&p.link.status==="ok");}
+function inviteHtml(p,compact){if(!p||isDemo())return "";
+  const btn=`<button class="btn sm" data-act="h-invite" data-v="${p.id}">${t("Siųsti treniruotes žaidėjui")}</button>`;
+  if(compact)return `<div class="invite small"><span>${t("{n} savo statistiką matytų savo programoje.",{n:esc(p.name)})}</span><button class="btn sm ghost" style="white-space:nowrap" data-act="h-invite" data-v="${p.id}">${t("Siųsti žaidėjui")}</button></div>`;
+  return `<div class="card invite-card"><b>${t("{n} – tik treniruočių įrašai",{n:esc(p.name)})}</b>
+    <p class="ink2" style="margin:6px 0 10px">${t("Statistika, pažanga ir treneris Karo rodomi tik pačiam žaidėjui. Tegu {n} įsidiegia Tir de précision (nemokamai) ir prisijungia – susieję jūs treniruotes siųsite jam, o jis savo programoje matys istoriją, o su Pro – ir statistiką.",{n:esc(p.name)})}</p>${btn}</div>`;}
 function viewHist(){
-  let ss=dataSessions().slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0));
-  const pls=dataPlayers();const fp=S.f.player;
+  const hide=isDemo()?(()=>false):linkedOther;
+  let ss=dataSessions().filter(s=>!hide(s.playerId)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0));
+  const pls=dataPlayers().filter(p=>!hide(p.id)&&(isMe(p.id)||ss.some(s=>s.playerId===p.id)));let fp=S.histP||"";
+  if(fp&&!pls.some(p=>p.id===fp))fp=S.histP="";
   if(fp)ss=ss.filter(s=>s.playerId===fp);
   let h="";
   if(isDemo())h+=`<div class="banner"><span>${t("Rodomi <b>pavyzdiniai duomenys</b>.")}</span></div>`;
-  if(pls.length>1)h+=`<div class="chips">${chip("f-player","",t("Visi"),!fp)}${pls.map(p=>chip("f-player",p.id,p.name,fp===p.id)).join("")}</div>`;
+  if(pls.length>1)h+=`<div class="chips">${chip("h-player","",t("Visi"),!fp)}${pls.map(p=>chip("h-player",p.id,p.name,fp===p.id)).join("")}</div>`;
+  if(fp&&!isDemo()&&!isMe(fp)&&mePlayer())h+=inviteHtml(S.players.find(x=>x.id===fp));
   if(!ss.length)return h+`<div class="card"><p class="empty">${t("Treniruočių dar nėra.")}</p></div>`;
   const emp=isDemo()?[]:ss.filter(s=>!s.shots.length&&!(S.activeId===s.id));
   if(emp.length)h+=`<div class="banner backup"><span>${t("Rasta treniruočių be metimų: <b>{n}</b>.",{n:emp.length})}</span>${S.confirmDel==="__empty"?`<div class="row"><button class="btn warn sm" data-act="h-del-empty-yes">${t("Taip, ištrinti {n}",{n:emp.length})}</button><button class="btn ghost sm" data-act="h-del-no">${t("Ne")}</button></div>`:`<div><button class="btn sm" data-act="h-del-empty">${t("Ištrinti jas")}</button></div>`}</div>`;
@@ -2930,7 +2941,7 @@ function viewHist(){
   const byM=new Map();ss.forEach(x=>{const m=String(x.date).slice(0,7);if(!byM.has(m))byM.set(m,[]);byM.get(m).push(x);});
   const first=[...byM.keys()][0];S.histOpenM=S.histOpenM||{};
   const mName=m=>{try{const d=new Date(m+"-15T12:00:00");const r=new Intl.DateTimeFormat(LANG,{month:"long",year:"numeric"}).format(d);return r.charAt(0).toUpperCase()+r.slice(1);}catch(e){return m;}};
-  const summ=list=>{const fs=list.filter(x=>x.mode==="full").flatMap(x=>seriesTotals(x).filter(tt=>tt.n===20).map(tt=>tt.sum));return t("{n} treniruotės",{n:list.length})+(fs.length?" · "+t("vid. {v}",{v:fmt1(avg(fs))}):"");};
+  const summ=list=>{const fs=list.filter(x=>x.mode==="full"&&(isDemo()||!mePlayer()||isMe(x.playerId))).flatMap(x=>seriesTotals(x).filter(tt=>tt.n===20).map(tt=>tt.sum));return t("{n} treniruotės",{n:list.length})+(fs.length?" · "+t("vid. {v}",{v:fmt1(avg(fs))}):"");};
   const monthHtml=(m,list,ind)=>{const open=S.histOpenM[m]!=null?S.histOpenM[m]:m===first;
     return `<button class="hist-month${ind?" sub":""}" data-act="h-month" data-v="${m}" aria-expanded="${open}"><span><b>${esc(mName(m))}</b> <span class="small muted">· ${summ(list)}</span></span><span class="hm-arr">${open?"▴":"▾"}</span></button>`+(open?list.map(histItem).join(""):"");};
   /* paskutiniai 12 mėnesių – po mėnesį; senesni – sugrupuoti pagal metus */
@@ -2951,6 +2962,7 @@ function histItem(s){{
       if(s.note)body+=`<div class="small ink2">„${esc(s.note)}“</div>`;
       if(s.mode==="full")body+=`<table class="tbl"><thead><tr><th>${t("Serija")}</th>${AT.map(a=>`<th>${a.n}</th>`).join("")}<th>Σ</th></tr></thead><tbody>${tots.map(t=>{const sh=seriesShots(s,t.k);return `<tr class="tap" data-act="hv-open" data-v="${s.id}" data-k="${t.k}"><td>${t.k+1}${t.n<20?` <span class="muted small">(${t.n}/20)</span>`:""}</td>${AT.map(a=>`<td>${sh.filter(x=>x.a===a.n).reduce((q,y)=>q+y.p,0)}</td>`).join("")}<td><b>${t.sum}</b></td></tr>`;}).join("")}</tbody></table>`;
       else{const combos={};s.shots.forEach(x=>{const k=x.a+"|"+x.d;(combos[k]=combos[k]||[]).push(x.p);});body+=`<table class="tbl"><thead><tr><th>${t("Pratimas")}</th><th>${t("Metimai")}</th><th>${t("Vid.")}</th><th>${t("Pataik.")}</th></tr></thead><tbody>${Object.entries(combos).map(([k,v])=>{const[a,d]=k.split("|");return `<tr><td>${t("{a} rungtis, {d} m",{a,d})}</td><td>${v.length}</td><td>${fmt1(avg(v))}</td><td>${pct(v.filter(x=>x>0).length,v.length)} %</td></tr>`;}).join("")}</tbody></table>`;}
+      if(!isDemo()&&!isMe(s.playerId)&&mePlayer()&&S.histP!==s.playerId)body+=inviteHtml(S.players.find(x=>x.id===s.playerId),true);
       if(!isDemo()){
         if(S.confirmDel===s.id)body+=`<div class="confirm"><span>${t("Ištrinti šią treniruotę ({n} metimai)? To atšaukti negalima.",{n:s.shots.length})}</span><div class="row"><button class="btn warn sm" data-act="h-del-yes" data-v="${s.id}">${t("Taip, ištrinti")}</button><button class="btn ghost sm" data-act="h-del-no">${t("Ne")}</button></div></div>`;
         if(S.confirmDel!==s.id)body+=`<div class="row" style="gap:8px;flex-wrap:nowrap">${s.mode==="full"&&tots.length?`<button class="btn sm" data-act="hv-open" data-v="${s.id}" data-k="${tots[0].k}">${t("Peržiūrėti")}</button>`:""}<button class="btn sm ${s.mode==="full"&&tots.length?"ghost":""}" data-act="h-resume" data-v="${s.id}">${s.done?t("Redaguoti"):t("Tęsti")}</button><button class="btn sm ghost" data-act="h-del" data-v="${s.id}">${t("Ištrinti")}</button></div>`;
@@ -3738,6 +3750,9 @@ document.addEventListener("click",e=>{
         catch(e){X.busy=false;toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();})();break;}
     case"ss-view":{S.ssView=v;const l=lsGet("tdp-ss-seen",[]);if(!l.includes(v)){l.push(v);lsSet("tdp-ss-seen",l.slice(-200));}render();break;}
     case"ss-close":S.ssView=null;render();break;
+    case"h-player":S.histP=v;render();break;
+    case"h-invite":{S.view="players";S.linkF=clOn()?{pid:v,email:"",found:null,err:"",busy:false}:null;if(!clOn())toast(t("Pirmiausia prisijunkite Profilyje – tada galėsite susieti žaidėją."));render();
+      setTimeout(()=>{const e=$("#lk-email")||$("#fr-card");if(e){e.scrollIntoView({block:"center"});if(e.focus)e.focus();}},60);break;}
     case"hv-open":S.hView={sid:v,k:+(b.dataset.k||0)};render();break;
     case"hv-k":S.hView.k=+v;render();break;
     case"hv-close":S.hView=null;render();break;
