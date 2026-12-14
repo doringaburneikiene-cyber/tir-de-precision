@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "vid. {v}": "avg {v}",
   "Išsaugoti visam laikui": "Save for good",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "If you choose “Save for good”, your next full series will start with these settings.",
   "Pakeista tik šiai treniruotei": "Changed for this session only",
@@ -1338,6 +1339,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "vid. {v}": "moy. {v}",
   "Išsaugoti visam laikui": "Enregistrer définitivement",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Avec « Enregistrer définitivement », la prochaine série complète démarrera avec ces réglages.",
   "Pakeista tik šiai treniruotei": "Modifié pour cet entraînement seulement",
@@ -2664,6 +2666,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "vid. {v}": "media {v}",
   "Išsaugoti visam laikui": "Salva per sempre",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Con «Salva per sempre», la prossima serie completa partirà con queste impostazioni.",
   "Pakeista tik šiai treniruotei": "Modificato solo per questo allenamento",
@@ -3882,6 +3885,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "vid. {v}": "media {v}",
   "Išsaugoti visam laikui": "Guardar para siempre",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Con «Guardar para siempre», la próxima serie completa empezará con estos ajustes.",
   "Pakeista tik šiai treniruotei": "Cambiado solo para este entrenamiento",
@@ -5100,6 +5104,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "vid. {v}": "Ø {v}",
   "Išsaugoti visam laikui": "Dauerhaft speichern",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Mit „Dauerhaft speichern“ startet die nächste komplette Serie mit diesen Einstellungen.",
   "Pakeista tik šiai treniruotei": "Nur für dieses Training geändert",
