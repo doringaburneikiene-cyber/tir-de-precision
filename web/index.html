@@ -2350,6 +2350,12 @@ function chatMerge(p){const loc=lsGet("tdp-chat-"+p.id,[]),rem=Array.isArray(p.c
   const nt=lsGet("tdp-coach-tasks-"+p.id,null);
   if(JSON.stringify(out)!==JSON.stringify(rem)||(p.chatClr||0)!==clr||JSON.stringify(nt)!==JSON.stringify(p.ctasks||null)){p.chat=out;if(clr)p.chatClr=clr;if(nt)p.ctasks=nt;CL.quiet=true;saveLocalAll();CL.quiet=false;}}
 function pctS(a,b){return b?Math.round(a/b*100)+"%":"–";}
+/* treniruotės aprašas Karo: pilna serija – taškai iš 100; pratimas – vid. taškai už metimą (iš 5) ir kur mesta */
+function sessForCoach(s){const kind=s.kind==="comp"?"competition":"training";
+  if(s.mode==="full"){const tt=seriesTotals(s);const full=tt.filter(x=>x.n===20);
+    return `${s.date} ${kind}, FULL SERIES: ${tt.map(x=>x.n===20?x.sum+"/100":`${x.sum} pts (unfinished, ${x.n}/20 throws)`).join(", ")}${full.length>1?` (avg ${fmt1(avg(full.map(x=>x.sum)))}/100)`:""}`;}
+  const by={};s.shots.forEach(x=>{const k="W"+x.a+" "+x.d+"m";(by[k]=by[k]||[]).push(x.p);});
+  return `${s.date} ${kind}, DRILL (not a full series, not /100): ${s.shots.length} throws, ${fmt1(avg(s.shots.map(x=>x.p)))} pts/throw of 5, hit rate ${pctS(s.shots.filter(x=>x.p>0).length,s.shots.length)} – ${Object.entries(by).map(([k,v])=>`${k}: ${v.length} throws, ${fmt1(avg(v))} pts/throw`).join("; ")}`;}
 function buildCoachContext(p){
   const L=[];const ss=S.sessions.filter(s=>s.playerId===p.id&&s.shots&&s.shots.length);
   const sh=playerShots(p.id,90);const all=flatShots(ss,{a:0,d:0});
@@ -2358,7 +2364,7 @@ function buildCoachContext(p){
   if(p.aims&&(p.aims.tags.length||p.aims.text))L.push(`Player's own aims: ${p.aims.tags.join(", ")}${p.aims.text?(p.aims.tags.length?"; ":"")+p.aims.text:""}.`);
   L.push(`Player: ${p.name}. Sessions total: ${ss.length}, throws total: ${all.length}. Last 90 days: ${new Set(sh.map(x=>x.sid)).size} sessions, ${sh.length} throws.`);
   if(sh.length){
-    const m=metrics(sh);L.push(`Last 90 days: average ${fmt1(m.score)}/100, hit rate ${m.hit}%, carreau rate in workshops 1-4 ${m.car==null?"–":m.car+"%"}.`);
+    const m=metrics(sh);L.push(`Last 90 days, ALL throws incl. drills (pts per throw ×20, so not the same as a full-series score): ${fmt1(m.score)}/100, hit rate ${m.hit}%, carreau rate in workshops 1-4 ${m.car==null?"–":m.car+"%"}.`);
     L.push("By workshop (avg/100, throws): "+AT.map(a=>{const x=sh.filter(y=>y.a===a.n);return `W${a.n} ${x.length?fmt1(avg(x.map(y=>y.p))*20):"–"} (${x.length})`;}).join("; "));
     L.push("By distance: "+DIST.map(d=>{const x=sh.filter(y=>y.d===d);return `${d}m ${x.length?fmt1(avg(x.map(y=>y.p))*20):"–"} (${x.length})`;}).join("; "));
     const cells=[];AT.forEach(a=>DIST.forEach(d=>{const x=sh.filter(y=>y.a===a.n&&y.d===d);if(x.length>=3)cells.push({a:a.n,d,v:avg(x.map(y=>y.p)),n:x.length});}));
@@ -2373,7 +2379,9 @@ function buildCoachContext(p){
     const half=Math.floor(sh.length/2);if(sh.length>=20)L.push(`Trend in last 90 days: first half ${fmt1(avg(sh.slice(0,half).map(x=>x.p))*20)}/100, second half ${fmt1(avg(sh.slice(half).map(x=>x.p))*20)}/100.`);
   }
   const rec=ss.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,6);
-  if(rec.length)L.push("Recent sessions: "+rec.map(s=>`${s.date} ${s.kind==="comp"?"competition":"training"} ${fmt0(rfScore(s))}/100 (${s.shots.length} throws)`).join("; "));
+  if(rec.length)L.push("Recent sessions (newest first):\n- "+rec.map(sessForCoach).join("\n- "));
+  {const fs=ss.filter(s=>s.mode==="full").flatMap(s=>seriesTotals(s).filter(tt=>tt.n===20).map(tt=>({d:s.date,v:tt.sum}))).sort((a,b)=>a.d<b.d?1:-1).slice(0,10);
+   if(fs.length)L.push("Last full series (only these are comparable /100 scores): "+fs.map(x=>`${x.d} ${x.v}`).join(", "));}
   const best=bestSeries(p.id);if(best)L.push(`Best full series: ${best.sum}/100 on ${best.s.date}.`);
   L.push(`Training days this week: ${weekDays(p.id).n}.`);
   const pl=planOf(p);
@@ -2381,7 +2389,7 @@ function buildCoachContext(p){
   if(pl.ritual.length)L.push("Pre-throw routine: "+pl.ritual.map((r,i)=>`${i+1}) ${r}`).join(" "));
   if(pl.ifs.length)L.push("If-it-goes-wrong plan: "+pl.ifs.map(x=>`${x.w} -> ${x.t}`).join(" | "));
   const rs=reflected(p.id).slice(0,5);
-  if(rs.length)L.push("Recent self-reflections: "+rs.map(s=>{const r=s.reflect;return `${s.date} score ${fmt0(rfScore(s))}: focus ${r.f||"-"}/5, nerves ${r.n||"-"}/5, energy ${r.e||"-"}/5${(r.tags||[]).length?", tags "+r.tags.join(","):""}${r.good?`, went well: "${r.good}"`:""}${r.bad?`, got in the way: "${r.bad}"`:""}${r.next?`, next time: "${r.next}"`:""}`;}).join(" || "));
+  if(rs.length)L.push("Recent self-reflections: "+rs.map(s=>{const r=s.reflect;return `${s.date} ${s.mode==="full"?`full series ${fmt0(rfScore(s))}/100`:`drill ${fmt1(avg(s.shots.map(x=>x.p)))} pts/throw`}: focus ${r.f||"-"}/5, nerves ${r.n||"-"}/5, energy ${r.e||"-"}/5${(r.tags||[]).length?", tags "+r.tags.join(","):""}${r.good?`, went well: "${r.good}"`:""}${r.bad?`, got in the way: "${r.bad}"`:""}${r.next?`, next time: "${r.next}"`:""}`;}).join(" || "));
   {const ns=notesOf(p).slice(0,8);if(ns.length)L.push("Player's own notes (newest first): "+ns.map(n=>`${n.date}: ${n.text.slice(0,160)}`).join(" | "));}
   return L.join("\n").slice(0,7800);
 }
@@ -2456,13 +2464,14 @@ function sessDigest(s){
   const sh=s.shots.slice().sort((a,b)=>(a.t||0)-(b.t||0));const L=[];
   const line=(lab,x)=>{if(!x.length)return null;const hit=x.filter(y=>y.p>0),car=x.filter(y=>y.p===5),fer=hit.filter(y=>y.c==="F").length,dev=hit.filter(y=>y.c==="B").length;
     const ms=x.filter(y=>y.p===0),sh2=ms.filter(y=>["S","SW","SE","XS"].includes(y.m)).length,lo=ms.filter(y=>["N","NW","NE","XL"].includes(y.m)).length,le=ms.filter(y=>["W","NW","SW"].includes(y.m)).length,ri=ms.filter(y=>["E","NE","SE"].includes(y.m)).length;
-    return `${lab}: ${x.length} throws, ${fmt1(avg(x.map(y=>y.p))*20)}/100, hits ${hit.length}/${x.length}, carreaux ${car.length}${fer||dev?`, direct (au fer) ${fer}, in front (devant) ${dev}`:""}${ms.length?`; misses short ${sh2}, long ${lo}, left ${le}, right ${ri}${ms.filter(y=>y.m==="XS").length?`, fell short of the circle ${ms.filter(y=>y.m==="XS").length}`:""}${ms.filter(y=>y.m==="XL").length?`, over the circle ${ms.filter(y=>y.m==="XL").length}`:""}`:""}`;};
+    return `${lab}: ${x.length} throws, ${fmt1(avg(x.map(y=>y.p)))} pts/throw (of 5), hits ${hit.length}/${x.length}, carreaux ${car.length}${fer||dev?`, direct (au fer) ${fer}, in front (devant) ${dev}`:""}${ms.length?`; misses short ${sh2}, long ${lo}, left ${le}, right ${ri}${ms.filter(y=>y.m==="XS").length?`, fell short of the circle ${ms.filter(y=>y.m==="XS").length}`:""}${ms.filter(y=>y.m==="XL").length?`, over the circle ${ms.filter(y=>y.m==="XL").length}`:""}`:""}`;};
   const as=[...new Set(sh.map(x=>x.a))].sort();
   L.push(line("Whole session",sh));
   DIST.forEach(d=>{const r=line(`${d} m`,sh.filter(x=>x.d===d));if(r)L.push(r);});
   if(as.length>1)as.forEach(a=>{const r=line(`Workshop ${a}`,sh.filter(x=>x.a===a));if(r)L.push(r);});
   else L.push(`Workshop: ${as[0]}.`);
-  DIST.forEach(d=>{const x=sh.filter(y=>y.d===d);if(x.length>=4){const h=Math.floor(x.length/2);L.push(`${d} m first half ${fmt1(avg(x.slice(0,h).map(y=>y.p))*20)}/100 → second half ${fmt1(avg(x.slice(h).map(y=>y.p))*20)}/100`);}});
+  DIST.forEach(d=>{const x=sh.filter(y=>y.d===d);if(x.length>=4){const h=Math.floor(x.length/2);L.push(`${d} m first half ${fmt1(avg(x.slice(0,h).map(y=>y.p)))} pts/throw → second half ${fmt1(avg(x.slice(h).map(y=>y.p)))} pts/throw`);}});
+  L.unshift(s.mode==="full"?"Session type: FULL SERIES (scores out of 100 below)":"Session type: DRILL (single workshop / chosen distances – no /100 score; use pts/throw)");
   if(s.mode==="full")L.push("Full series totals: "+seriesTotals(s).map(x=>`${x.sum}/100 (${x.n} throws)`).join(", "));
   return L.join("\n");}
 /* atstumų palyginimas su ankstesne treniruote – kad Karo kalbėtų apie konkrečius dalykus, ne tik taškus */
