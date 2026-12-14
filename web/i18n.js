@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "treniruotės siunčiamos visada": "sessions always sent",
+  "po treniruotės klausiama, ar siųsti": "asked after each session",
   "vid. {v}": "avg {v}",
   "Išsaugoti visam laikui": "Save for good",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "If you choose “Save for good”, your next full series will start with these settings.",
@@ -1339,6 +1341,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "treniruotės siunčiamos visada": "entraînements toujours envoyés",
+  "po treniruotės klausiama, ar siųsti": "demande après chaque entraînement",
   "vid. {v}": "moy. {v}",
   "Išsaugoti visam laikui": "Enregistrer définitivement",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Avec « Enregistrer définitivement », la prochaine série complète démarrera avec ces réglages.",
@@ -2666,6 +2670,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "treniruotės siunčiamos visada": "allenamenti sempre inviati",
+  "po treniruotės klausiama, ar siųsti": "chiesto dopo ogni allenamento",
   "vid. {v}": "media {v}",
   "Išsaugoti visam laikui": "Salva per sempre",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Con «Salva per sempre», la prossima serie completa partirà con queste impostazioni.",
@@ -3885,6 +3891,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "treniruotės siunčiamos visada": "entrenamientos siempre enviados",
+  "po treniruotės klausiama, ar siųsti": "se pregunta tras cada entrenamiento",
   "vid. {v}": "media {v}",
   "Išsaugoti visam laikui": "Guardar para siempre",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Con «Guardar para siempre», la próxima serie completa empezará con estos ajustes.",
@@ -5104,6 +5112,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "treniruotės siunčiamos visada": "Trainings werden immer gesendet",
+  "po treniruotės klausiama, ar siųsti": "nach jedem Training wird gefragt",
   "vid. {v}": "Ø {v}",
   "Išsaugoti visam laikui": "Dauerhaft speichern",
   "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Mit „Dauerhaft speichern“ startet die nächste komplette Serie mit diesen Einstellungen.",
