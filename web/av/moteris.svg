@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+<defs><clipPath id="t"><path d="M28 192C30 160 44 140 68 134H116C134 138 146 150 150 170L156 192Z"/></clipPath>
+<clipPath id="sl"><path d="M124 140C134 128 146 122 154 126L162 146C156 150 146 156 138 162Z"/></clipPath>
+<radialGradient id="kb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8a8790"/><stop offset="1" stop-color="#2a2830"/></radialGradient></defs>
+<rect width="192" height="192" fill="#E3C766"/><g transform="translate(96 120) scale(1.2) translate(-100 -110)">
+<path d="M58 70C46 92 46 124 56 146 64 140 66 120 66 104Z" fill="#F5D77A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/><path d="M116 70C130 92 132 124 124 150 114 144 112 120 112 104Z" fill="#F5D77A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+<!-- liemuo dryžuotais marškiniais -->
+<path d="M28 192C30 160 44 140 68 134H116C134 138 146 150 150 170L156 192Z" fill="#fff"/>
+<g clip-path="url(#t)"><rect x="0" y="128" width="192" height="8" fill="#D9473B"/><rect x="0" y="144" width="192" height="8" fill="#D9473B"/><rect x="0" y="160" width="192" height="8" fill="#D9473B"/><rect x="0" y="176" width="192" height="8" fill="#D9473B"/><rect x="0" y="192" width="192" height="8" fill="#D9473B"/></g>
+<path d="M28 192C30 160 44 140 68 134H116C134 138 146 150 150 170L156 192" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-linejoin="round"/>
+<!-- iškelta ranka su rutuliu -->
+<path d="M140 160C150 140 152 112 150 92" stroke="#1a1a1a" stroke-width="27" stroke-linecap="round" fill="none"/>
+<path d="M140 160C150 140 152 112 150 92" stroke="#F6E3D1" stroke-width="21" stroke-linecap="round" fill="none"/>
+<path d="M144 118c4 6 4 12 2 18" stroke="#1a1a1a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M124 140C134 128 146 122 154 126L162 146C156 150 146 156 138 162Z" fill="#fff" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+<g clip-path="url(#sl)"><path d="M120 134l44-10M122 146l44-10M126 158l44-10" stroke="#D9473B" stroke-width="7"/></g>
+<circle cx="152" cy="70" r="19" fill="url(#kb)" stroke="#1a1a1a" stroke-width="3.2"/>
+<path d="M134 66c10 4 26 4 36 0M136 76c10 4 24 4 34 0" stroke="#111" stroke-width="2.2" fill="none"/>
+<ellipse cx="146" cy="62" rx="5" ry="3" fill="#fff" fill-opacity=".6"/>
+<path d="M138 84c-2-6 2-12 8-12h12c6 0 8 6 6 12-2 6-6 8-12 8h-8c-4 0-6-4-6-8z" fill="#F6E3D1" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M142 80h18M142 86h18" stroke="#1a1a1a" stroke-width="2" stroke-linecap="round"/>
+<!-- kaklas -->
+<path d="M78 118v20h26v-20z" fill="#F6E3D1" stroke="#1a1a1a" stroke-width="3"/>
+<!-- kaklaskarė -->
+<path d="M66 134l26 10 26-10-8 14-18 8-18-8z" fill="#1AAEAF" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M88 148l-8 18 10-4 4 8 2-20z" fill="#1AAEAF" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/>
+<!-- galva -->
+<path d="M60 80C60 58 74 50 90 50s32 8 32 30v18c0 20-14 30-32 30S60 118 60 98z" fill="#F6E3D1" stroke="#1a1a1a" stroke-width="3.2"/>
+<path d="M60 70C64 58 80 52 92 54 104 52 116 58 120 70 112 66 104 72 96 66 90 74 80 68 74 74 68 68 62 74 60 70Z" fill="#F5D77A" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round"/><path d="M70 70l2-8M84 68l1-9M100 68l-1-9M112 70l-2-8" stroke="#C99A1E" stroke-width="2" stroke-linecap="round"/>
+<!-- akys (primerktos), antakiai, nosis -->
+<path d="M68 82c4-3 10-3 14 0M98 82c4-3 10-3 14 0" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M70 90c4 2 9 2 12 0M98 90c4 2 9 2 12 0" stroke="#1a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="77" cy="91" r="2.4" fill="#1a1a1a"/><circle cx="105" cy="91" r="2.4" fill="#1a1a1a"/>
+<path d="M70 86l-4-3M106 86l4-3" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M92 92c-2 8-4 12 0 14" stroke="#1a1a1a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M82 116c4 4 12 4 16 0" stroke="#C0392B" stroke-width="4" fill="none" stroke-linecap="round"/>
+<!-- beretė -->
+<path d="M52 62C52 42 80 30 104 34 128 38 136 52 128 62 116 70 70 72 52 62Z" fill="#22305E" stroke="#1a1a1a" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M60 60c18 6 48 6 64-2" stroke="#1a1a1a" stroke-width="2" fill="none" stroke-opacity=".5"/>
+<path d="M92 34l2-8" stroke="#1a1a1a" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="80" cy="44" rx="10" ry="4" fill="#fff" fill-opacity=".25" transform="rotate(-12 80 44)"/>
+</g></svg>

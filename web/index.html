@@ -1704,7 +1704,10 @@ const AV_IC={
  crown:'<path d="M4 8l4 3.5L12 5l4 6.5L20 8l-1.6 9H5.6z" fill="currentColor"/><path d="M6 20h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
 };
 const AV_BIG={trio:.74,cicada:.72,pastis:.7,measure:.72};
-const AV_IMG={mec:"av/mec.webp",pana:"av/pana.webp",love:"av/love.webp",skelet:"av/skelet.webp",galva:"av/galva.svg",burst:"av/burst.svg"};
+const AV_IMG={mec:"av/mec.webp",pana:"av/pana.webp",vyras:"av/vyras.svg",moteris:"av/moteris.svg",love:"av/love.webp",skelet:"av/skelet.webp",galva:"av/galva.svg",burst:"av/burst.svg",
+ boule:"av/boule.svg",trio:"av/trio.svg",jack:"av/jack.svg",target:"av/target.svg",measure:"av/measure.svg",cicada:"av/cicada.svg",trophy:"av/trophy.svg",star:"av/star.svg",flame:"av/flame.svg",bolt:"av/bolt.svg",crown:"av/crown.svg",
+ pastis:"av/boule.svg"}; /* „pastis“ išimtas – kas jį buvo pasirinkęs, mato rutulį */
+const AV_PICK=Object.keys(AV_IMG).filter(k=>k!=="pastis");
 const AV_COL=["#12A6A1","#C2577F","#4F8A6B","#D49A12","#3B6FD8","#7A5AC8","#D2603A","#5B6773"];
 function avApply(o,b){const c=b.dataset.c,i=b.dataset.i;
   if(c!=null&&c!==undefined&&c!==""){o.av=o.av&&!AV_IMG[o.av.i]?{i:o.av.i,c:+c}:{i:"boule",c:+c};return;}
@@ -1715,7 +1718,7 @@ function avatarHtml(p,sz){sz=sz||32;const a=p&&p.av;
   const inner=a&&a.i&&AV_IC[a.i]?`<svg viewBox="0 0 24 24" width="${Math.round(sz*(AV_BIG[a.i]||.62))}" height="${Math.round(sz*(AV_BIG[a.i]||.62))}" aria-hidden="true">${AV_IC[a.i]}</svg>`:`<span style="font-size:${Math.round(sz*.4)}px">${esc(initials(p&&p.name))}</span>`;
   return `<span class="av" style="width:${sz}px;height:${sz}px;background:${col};color:${a?"#fff":"var(--ink-2)"}" aria-hidden="true">${inner}</span>`;}
 function avPicker(cur,act,id){cur=cur||{};const c=cur.c==null?0:cur.c;
-  return `<div class="avp"><div class="avp-ic">${chipAv(act,id,{name:"",av:null},!cur.i,"")}${[...Object.keys(AV_IMG),...Object.keys(AV_IC)].map(k=>chipAv(act,id,{av:{i:k,c}},cur.i===k,k)).join("")}</div>
+  return `<div class="avp"><div class="avp-ic">${chipAv(act,id,{name:"",av:null},!cur.i,"")}${AV_PICK.map(k=>chipAv(act,id,{av:{i:k,c}},cur.i===k,k)).join("")}</div>
    ${AV_IMG[cur.i]?"":`<div class="avp-col">${AV_COL.map((x,i)=>`<button class="avc" data-act="${act}" data-v="${id}" data-c="${i}" aria-pressed="${c===i}" aria-label="${t("Spalva")} ${i+1}" style="background:${x}"></button>`).join("")}</div>`}</div>`;}
 function chipAv(act,id,p,on,k){return `<button class="avb" data-act="${act}" data-v="${id}" data-i="${k}" aria-pressed="${on}" aria-label="${k||t("Raidės")}">${k?avatarHtml(p,40):`<span class="av" style="width:40px;height:40px;background:var(--av-0,var(--line-2));color:var(--ink-2)"><span style="font-size:14px">Aa</span></span>`}</button>`;}
 
