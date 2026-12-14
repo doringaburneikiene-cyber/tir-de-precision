@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Ar tai jūsų draugas {n}? Susiekite – ši ir kitos kartu pažymėtos treniruotės bus nusiunčiamos jam (kai patvirtins).": "Is this your friend {n}? Link them – this and other trainings you record together will be sent to them (once they confirm).",
+  "Taip, susieti": "Yes, link",
+  "Ne, kitas žmogus": "No, someone else",
   "Palikti atskirai": "Keep separate",
   "Gerai – „{n}“ liks atskiru žaidėju.": "OK – “{n}” stays a separate player.",
   "Sujungti": "Merge",
@@ -1394,6 +1397,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Ar tai jūsų draugas {n}? Susiekite – ši ir kitos kartu pažymėtos treniruotės bus nusiunčiamos jam (kai patvirtins).": "Est-ce votre ami {n} ? Liez-les – cet entraînement et les autres notés ensemble lui seront envoyés (après confirmation).",
+  "Taip, susieti": "Oui, lier",
+  "Ne, kitas žmogus": "Non, quelqu'un d'autre",
   "Palikti atskirai": "Garder séparé",
   "Gerai – „{n}“ liks atskiru žaidėju.": "D'accord – « {n} » reste un joueur séparé.",
   "Sujungti": "Fusionner",
@@ -2776,6 +2782,9 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Ar tai jūsų draugas {n}? Susiekite – ši ir kitos kartu pažymėtos treniruotės bus nusiunčiamos jam (kai patvirtins).": "È il tuo amico {n}? Collegalo – questo e gli altri allenamenti registrati insieme gli verranno inviati (dopo la conferma).",
+  "Taip, susieti": "Sì, collega",
+  "Ne, kitas žmogus": "No, è un'altra persona",
   "Palikti atskirai": "Tieni separati",
   "Gerai – „{n}“ liks atskiru žaidėju.": "Ok – «{n}» resta un giocatore separato.",
   "Sujungti": "Unisci",
@@ -4050,6 +4059,9 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Ar tai jūsų draugas {n}? Susiekite – ši ir kitos kartu pažymėtos treniruotės bus nusiunčiamos jam (kai patvirtins).": "¿Es tu amigo {n}? Vincúlalo – este y otros entrenamientos registrados juntos se le enviarán (cuando confirme).",
+  "Taip, susieti": "Sí, vincular",
+  "Ne, kitas žmogus": "No, es otra persona",
   "Palikti atskirai": "Mantener separado",
   "Gerai – „{n}“ liks atskiru žaidėju.": "De acuerdo – «{n}» seguirá siendo un jugador aparte.",
   "Sujungti": "Unir",
@@ -5324,6 +5336,9 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Ar tai jūsų draugas {n}? Susiekite – ši ir kitos kartu pažymėtos treniruotės bus nusiunčiamos jam (kai patvirtins).": "Ist das dein Freund {n}? Verknüpfe ihn – dieses und weitere gemeinsam erfasste Trainings werden ihm geschickt (nach Bestätigung).",
+  "Taip, susieti": "Ja, verknüpfen",
+  "Ne, kitas žmogus": "Nein, jemand anderes",
   "Palikti atskirai": "Getrennt lassen",
   "Gerai – „{n}“ liks atskiru žaidėju.": "OK – „{n}“ bleibt ein eigener Spieler.",
   "Sujungti": "Zusammenführen",
