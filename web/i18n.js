@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Pasirinkite": "Choose",
   "Dar neatnaujinta.": "Not updated yet.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "Couldn't update. We'll try again later.",
   "Nėra interneto ryšio – atnaujinsime vėliau.": "No internet connection – we'll update later.",
@@ -1270,6 +1271,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Pasirinkite": "Choisir",
   "Dar neatnaujinta.": "Pas encore mis à jour.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "Mise à jour impossible. Nous réessaierons plus tard.",
   "Nėra interneto ryšio – atnaujinsime vėliau.": "Pas de connexion internet – nous mettrons à jour plus tard.",
@@ -2528,6 +2530,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Pasirinkite": "Scegli",
   "Dar neatnaujinta.": "Non ancora aggiornato.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "Aggiornamento non riuscito. Riproveremo più tardi.",
   "Nėra interneto ryšio – atnaujinsime vėliau.": "Nessuna connessione internet – aggiorneremo più tardi.",
@@ -3677,6 +3680,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Pasirinkite": "Elegir",
   "Dar neatnaujinta.": "Aún no actualizado.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "No se pudo actualizar. Lo intentaremos más tarde.",
   "Nėra interneto ryšio – atnaujinsime vėliau.": "Sin conexión a internet – actualizaremos más tarde.",
@@ -4826,6 +4830,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Pasirinkite": "Auswählen",
   "Dar neatnaujinta.": "Noch nicht aktualisiert.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "Aktualisierung fehlgeschlagen. Wir versuchen es später erneut.",
   "Nėra interneto ryšio – atnaujinsime vėliau.": "Keine Internetverbindung – wir aktualisieren später.",
