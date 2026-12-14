@@ -165,7 +165,7 @@ function streamOut(r, finish) {
   return new Response(new ReadableStream({
     async start(ctrl) {
       const send = (o) => ctrl.enqueue(enc.encode(JSON.stringify(o) + "\n"));
-      let buf = "", any = false, cut = false;
+      let buf = "", any = false, cut = false, stop = "", errSent = false; const t0 = Date.now();
       try {
         for (;;) {
           const { value, done } = await reader.read();
@@ -177,12 +177,18 @@ function streamOut(r, finish) {
             if (!line.startsWith("data:")) continue;
             let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
             if (ev.type === "content_block_delta" && ev.delta && ev.delta.type === "text_delta") { any = true; send({ t: ev.delta.text }); }
-            else if (ev.type === "message_delta" && ev.delta && ev.delta.stop_reason === "max_tokens") cut = true;
-            else if (ev.type === "error") send({ error: (ev.error && ev.error.type) === "overloaded_error" ? "busy" : "upstream", detail: String((ev.error && ev.error.message) || "").slice(0, 150) });
+            else if (ev.type === "message_delta" && ev.delta && ev.delta.stop_reason) { stop = ev.delta.stop_reason; if (stop === "max_tokens") cut = true; }
+            else if (ev.type === "error") errSent = true, send({ error: (ev.error && ev.error.type) === "overloaded_error" ? "busy" : "upstream", detail: String((ev.error && ev.error.message) || "").slice(0, 150) });
           }
         }
-        const extra = any ? await finish() : {};
-        send({ done: 1, cut, ...extra });
+        if (!any) {
+          // tuščias atsakymas – pranešame priežastį (matysis ir Netlify žurnale), kad programa galėtų pakartoti
+          console.error("coach empty stream", { stop, ms: Date.now() - t0, rest: buf.slice(0, 200) });
+          if (!errSent) send({ error: "empty", detail: "empty (stop: " + (stop || "none") + ", " + Math.round((Date.now() - t0) / 1000) + " s)" });
+        } else {
+          const extra = await finish();
+          send({ done: 1, cut, ...extra });
+        }
       } catch (e) { send({ error: "upstream", detail: "stream: " + String((e && e.message) || e).slice(0, 120) }); }
       ctrl.close();
     }

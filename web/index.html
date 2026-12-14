@@ -2608,7 +2608,8 @@ async function coachSend(text,extra){
   let errMsg="";
   try{
     if(!navigator.onLine)throw{k:"offline"};
-    const r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({stream:true,lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))})});
+    const reqB={lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))};
+    let r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({stream:true},reqB))});
     let d={};
     if(r.ok&&/ndjson/.test(r.headers.get("content-type")||"")&&r.body&&r.body.getReader){
       /* atsakymas atkeliauja dalimis – rodome iškart, kaip rašomas */
@@ -2620,6 +2621,10 @@ async function coachSend(text,extra){
       S.coachLive=null;
       /* ryšys nutrūko anksčiau laiko – išsaugome, kas spėjo atkeliauti, ir leidžiame paprašyti tęsti */
       if(!d.text&&!d.error)d=txt.trim()?{text:txt.trim(),cut:true}:{error:"upstream",detail:"empty"};
+      /* tuščias srautinis atsakymas – vieną kartą bandome įprastu (ne srautiniu) būdu */
+      if(!d.text&&!txt.trim()&&(d.error==="empty"||d.error==="upstream")){console.warn("coach stream empty → retry",d.detail);
+        r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(reqB)});d={};try{d=await r.json();}catch(e){}
+        if(r.ok&&(!d.text||d.text==="…"))d={error:"empty",detail:"empty (retry)"};}
     }else{try{d=await r.json();}catch(e){}}
     if(r.ok&&d.text){{const tk=coachTasks(d.text);if(tk.length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk});}const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
       if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
