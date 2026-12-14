@@ -354,7 +354,7 @@ body.no-nav .nav{display:none}
 @media (prefers-reduced-motion:no-preference){.cel-card{animation:celpop .4s cubic-bezier(.2,1.4,.4,1)}}
 @keyframes celpop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 .week{display:flex;flex-direction:column;gap:10px}
-.week-row{display:grid;grid-template-columns:minmax(70px,1fr) auto auto;gap:10px;align-items:center}
+.week-row{display:grid;grid-template-columns:minmax(70px,1fr) auto auto;gap:10px;align-items:center}.week-row:not(:has(.nm)){grid-template-columns:1fr auto}
 .week-row .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wdots{display:flex;gap:4px}
 .wdot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--surface-2);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
@@ -1045,7 +1045,7 @@ function weekCardHtml(pids){
   if(!S.sessions.some(x=>x.shots&&x.shots.length))return"";
   const letters=t("P A T K P Š S").split(" ");const td=today();
   const rows=pids.map(pid=>{const w=weekDays(pid);
-    return `<div class="week-row"><span class="nm">${esc(playerName(pid))}</span><span class="wdots">${w.days.map((d,i)=>`<span class="wdot ${w.set.has(d)?"on":""} ${d===td?"today":""}">${letters[i]||""}</span>`).join("")}</span>${(()=>{const fp=freqProg(pid);return `<span class="wcount ${fp.ok?"goal":""}" title="${esc(freqLabel(fp.f))}">${fp.n}/${fp.f.n}${fp.ok?`<span class="wbadge" aria-label="${t("Tikslas pasiektas")}">${CEL_ICON.star}</span>`:""}</span>`;})()}</div>`;}).join("");
+    return `<div class="week-row">${pids.length>1?`<span class="nm">${esc(playerName(pid))}</span>`:""}<span class="wdots">${w.days.map((d,i)=>`<span class="wdot ${w.set.has(d)?"on":""} ${d===td?"today":""}">${letters[i]||""}</span>`).join("")}</span>${(()=>{const fp=freqProg(pid);return `<span class="wcount ${fp.ok?"goal":""}" title="${esc(freqLabel(fp.f))}">${fp.n}/${fp.f.n}${fp.ok?`<span class="wbadge" aria-label="${t("Tikslas pasiektas")}">${CEL_ICON.star}</span>`:""}</span>`;})()}</div>`;}).join("");
   const f0=freqOf(pids[0]);
   return `<div class="card week"><div class="row between"><h3>${t("Ši savaitė")}</h3><span class="small muted">${t("Tikslas – {f}",{f:freqLabel(f0).toLowerCase()})}</span></div>${rows}</div>`;
 }
