@@ -2416,9 +2416,10 @@ function chatMerge(p){const loc=lsGet("tdp-chat-"+p.id,[]),rem=Array.isArray(p.c
   if(JSON.stringify(out)!==JSON.stringify(rem)||(p.chatClr||0)!==clr||JSON.stringify(nt)!==JSON.stringify(p.ctasks||null)){p.chat=out;if(clr)p.chatClr=clr;if(nt)p.ctasks=nt;CL.quiet=true;saveLocalAll();CL.quiet=false;}}
 function pctS(a,b){return b?Math.round(a/b*100)+"%":"–";}
 /* metimų baigtys Karo: ne tik taškai, bet ir kaip jie surinkti (išmušė / tik palietė / kliūtis / nepataikė) */
+/* metimai be pažymėto rezultato su 0 t. – nepataikymai; su taškais – pataikymai (anksčiau jie klaidingai buvo skaičiuojami kaip „kontaktas“) */
 function outcomesForCoach(x){const c=k=>x.filter(y=>y.o===k).length;const n=x.length;if(!n)return "";
-  const removed=c("carreau")+c("reussi")+c("out");
-  return `outcomes: carreau ${c("carreau")}, removed target (3 pts) ${c("reussi")}, jack out ${c("out")}, jack moved ${c("moved")}, only touched – target stayed (1 pt) ${c("touche")}, obstacle after target (1 pt) ${c("obst")}, target+obstacle out (0) ${c("obstout")}, missed (0) ${c("miss")}; target removed ${removed}/${n}, any contact ${n-c("miss")}/${n}`;}
+  const removed=c("carreau")+c("reussi")+c("out"),scored=x.filter(y=>y.p>0).length,miss=x.filter(y=>y.p===0&&y.o!=="obstout"&&y.o!=="moved").length;
+  return `outcomes: carreau ${c("carreau")}, removed target (3 pts) ${c("reussi")}, jack out ${c("out")}, jack moved ${c("moved")}, only touched – target stayed (1 pt) ${c("touche")}, obstacle after target (1 pt) ${c("obst")}, target+obstacle out (0) ${c("obstout")}, missed (0) ${miss}; target removed ${removed}/${n}, throws that scored points ${scored}/${n}`;}
 /* treniruotės aprašas Karo: pilna serija – taškai iš 100; pratimas – vid. taškai už metimą (iš 5) ir kur mesta */
 function sessForCoach(s){const kind=s.kind==="comp"?"competition":"training";
   if(s.mode==="full"){const tt=seriesTotals(s);const full=tt.filter(x=>x.n===20);
