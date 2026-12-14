@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Treneris rekomenduoja": "Coach recommends",
+  "Trenerio užduotis": "Coach's task",
+  "Kol kas: {n} metimų · pataikė {h} · per trumpai {s} · per toli {l} · į šonus {w}": "So far: {n} throws · hits {h} · too short {s} · too long {l} · to the side {w}",
   "Šis mėnuo": "This month",
   "Šie metai": "This year",
   "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Average and best series count full series only.",
@@ -1354,6 +1357,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Treneris rekomenduoja": "Le coach recommande",
+  "Trenerio užduotis": "Exercice du coach",
+  "Kol kas: {n} metimų · pataikė {h} · per trumpai {s} · per toli {l} · į šonus {w}": "Jusqu'ici : {n} lancers · touchés {h} · trop courts {s} · trop longs {l} · sur le côté {w}",
   "Šis mėnuo": "Ce mois-ci",
   "Šie metai": "Cette année",
   "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Moyenne et meilleure série : séries complètes uniquement.",
@@ -2696,6 +2702,9 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Treneris rekomenduoja": "Il coach consiglia",
+  "Trenerio užduotis": "Compito del coach",
+  "Kol kas: {n} metimų · pataikė {h} · per trumpai {s} · per toli {l} · į šonus {w}": "Finora: {n} tiri · centri {h} · troppo corti {s} · troppo lunghi {l} · di lato {w}",
   "Šis mėnuo": "Questo mese",
   "Šie metai": "Quest'anno",
   "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Media e serie migliore: solo serie complete.",
@@ -3930,6 +3939,9 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Treneris rekomenduoja": "El entrenador recomienda",
+  "Trenerio užduotis": "Tarea del entrenador",
+  "Kol kas: {n} metimų · pataikė {h} · per trumpai {s} · per toli {l} · į šonus {w}": "Hasta ahora: {n} tiros · aciertos {h} · demasiado cortos {s} · demasiado largos {l} · de lado {w}",
   "Šis mėnuo": "Este mes",
   "Šie metai": "Este año",
   "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Media y mejor serie: solo series completas.",
@@ -5164,6 +5176,9 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Treneris rekomenduoja": "Der Trainer empfiehlt",
+  "Trenerio užduotis": "Aufgabe vom Trainer",
+  "Kol kas: {n} metimų · pataikė {h} · per trumpai {s} · per toli {l} · į šonus {w}": "Bisher: {n} Würfe · Treffer {h} · zu kurz {s} · zu lang {l} · seitlich {w}",
   "Šis mėnuo": "Dieser Monat",
   "Šie metai": "Dieses Jahr",
   "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Durchschnitt und beste Serie: nur komplette Serien.",
