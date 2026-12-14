@@ -398,3 +398,44 @@ drop policy if exists se_dev on public.sessions;
 create policy se_dev on public.sessions as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
 drop policy if exists su_dev on public.summaries;
 create policy su_dev on public.summaries as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
+
+-- ---------- Draugai: ką mato kiekvienas draugas (atskirai) ----------
+-- friend_share: ką savininkas (owner) leidžia matyti konkrečiam draugui (viewer). Jei eilutės nėra – galioja bendras summaries.share.
+create table if not exists public.friend_share (
+  owner  uuid not null references auth.users(id) on delete cascade,
+  viewer uuid not null references auth.users(id) on delete cascade,
+  share  jsonb not null,
+  primary key (owner, viewer)
+);
+alter table public.friend_share enable row level security;
+drop policy if exists fs_self on public.friend_share;
+create policy fs_self on public.friend_share for all using (owner = auth.uid()) with check (owner = auth.uid());
+grant select, insert, update, delete on public.friend_share to authenticated;
+
+-- draugai suvestinių tiesiogiai nebeskaito – tik per friend_summaries(), kuri paslepia tai, ko draugas nenori rodyti
+drop policy if exists su_read on public.summaries;
+create policy su_read on public.summaries for select using (can_coach(user_id));
+
+create or replace function public.friend_summaries()
+returns table(user_id uuid, avg30 numeric, avg90 numeric, best int, best_date date, comp_best int,
+              series_30 int, sessions30 int, trend numeric, prog jsonb)
+language sql stable security definer set search_path = public as $$
+  select s.user_id,
+    case when coalesce((x.sh->>'avg')::boolean, true)   then s.avg30 end,
+    case when coalesce((x.sh->>'avg')::boolean, true)   then s.avg90 end,
+    case when coalesce((x.sh->>'best')::boolean, true)  then s.best end,
+    case when coalesce((x.sh->>'best')::boolean, true)  then s.best_date end,
+    case when coalesce((x.sh->>'best')::boolean, true)  then s.comp_best end,
+    case when coalesce((x.sh->>'count')::boolean, true) then s.series_30 end,
+    case when coalesce((x.sh->>'count')::boolean, true) then s.sessions30 end,
+    case when coalesce((x.sh->>'prog')::boolean, true)  then s.trend end,
+    case when coalesce((x.sh->>'prog')::boolean, true)  then s.prog end
+  from summaries s
+  join grants g on g.role = 'friend' and g.status = 'accepted'
+    and ((g.owner = auth.uid() and g.viewer = s.user_id) or (g.viewer = auth.uid() and g.owner = s.user_id))
+  left join friend_share f on f.owner = s.user_id and f.viewer = auth.uid()
+  cross join lateral (select coalesce(f.share, s.share, '{}'::jsonb) as sh) x
+  where s.user_id <> auth.uid() and dev_ok();
+$$;
+revoke execute on function public.friend_summaries() from public, anon;
+grant execute on function public.friend_summaries() to authenticated;
