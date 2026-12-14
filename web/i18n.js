@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Palikti atskirai": "Keep separate",
+  "Gerai – „{n}“ liks atskiru žaidėju.": "OK – “{n}” stays a separate player.",
   "Sujungti": "Merge",
   "Sujungta: {n} treniruočių perkelta.": "Merged: {n} trainings moved.",
   "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "There is already a player “{n}” without an account on this device.",
@@ -1392,6 +1394,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Palikti atskirai": "Garder séparé",
+  "Gerai – „{n}“ liks atskiru žaidėju.": "D'accord – « {n} » reste un joueur séparé.",
   "Sujungti": "Fusionner",
   "Sujungta: {n} treniruočių perkelta.": "Fusionné : {n} entraînements déplacés.",
   "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "Il y a déjà un joueur « {n} » sans compte sur cet appareil.",
@@ -2772,6 +2776,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Palikti atskirai": "Tieni separati",
+  "Gerai – „{n}“ liks atskiru žaidėju.": "Ok – «{n}» resta un giocatore separato.",
   "Sujungti": "Unisci",
   "Sujungta: {n} treniruočių perkelta.": "Uniti: {n} allenamenti spostati.",
   "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "Su questo dispositivo c'è già un giocatore «{n}» senza account.",
@@ -4044,6 +4050,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Palikti atskirai": "Mantener separado",
+  "Gerai – „{n}“ liks atskiru žaidėju.": "De acuerdo – «{n}» seguirá siendo un jugador aparte.",
   "Sujungti": "Unir",
   "Sujungta: {n} treniruočių perkelta.": "Unido: {n} entrenamientos movidos.",
   "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "En este dispositivo ya hay un jugador «{n}» sin cuenta.",
@@ -5316,6 +5324,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Palikti atskirai": "Getrennt lassen",
+  "Gerai – „{n}“ liks atskiru žaidėju.": "OK – „{n}“ bleibt ein eigener Spieler.",
   "Sujungti": "Zusammenführen",
   "Sujungta: {n} treniruočių perkelta.": "Zusammengeführt: {n} Trainings verschoben.",
   "Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.": "Auf diesem Gerät gibt es bereits einen Spieler „{n}“ ohne Konto.",

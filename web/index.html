@@ -3330,7 +3330,7 @@ async function lkFind(){const F=S.linkF;if(!F)return;const el=$("#lk-email");F.e
   catch(e){F.err=!e.status?t("Nėra interneto ryšio."):t("Nepavyko ieškoti. Pabandykite vėliau.");}
   F.busy=false;render();}
 const nmKey=x=>String(x||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-function localTwin(name){const k=nmKey(name);if(!k)return null;return S.players.find(p=>!isMe(p.id)&&!p.archived&&!p.temp&&!p.link&&nmKey(p.name)===k)||null;}
+function localTwin(name,u){const k=nmKey(name);if(!k)return null;return S.players.find(p=>!isMe(p.id)&&!p.archived&&!p.temp&&!p.link&&!(p.notTwin||[]).includes(u)&&nmKey(p.name)===k)||null;}
 async function lkSend(){const F=S.linkF;if(!F||!F.found)return;F.busy=true;F.err="";render();
   let p=F.pid?S.players.find(x=>x.id===F.pid):null;
   if(!p){if(plFull()){F.err=limitMsg();F.busy=false;render();return;}
@@ -3455,9 +3455,9 @@ function friendsCard(){
       if(r.me)return `<div class="plrow2 frme"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:center"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><span class="frn">${medal(i)||i+1}</span>${avatarHtml({name:r.name,av:r.av},36)}<div class="stack" style="gap:0;min-width:0"><b>${esc(r.name)} <span class="small muted" style="font-weight:400">(${t("jūs")})</span></b></div></div>${lvTxt(r)}</div></div>`;
       const p=plOfU(r.uid);if(p)usedP.add(p.id);
       /* šiame įrenginyje gali būti tas pats žmogus kaip žaidėjas be paskyros – siūlome susieti, o ne rodyti du kartus */
-      const m=localTwin(r.name);if(m)usedP.add(m.id);
+      const m=localTwin(r.name,r.uid);if(m)usedP.add(m.id);
       const pend=p&&p.link.status==="pending"?`<span class="small muted">${t("Laukiama patvirtinimo: {e}",{e:esc(p.link.email||p.link.name||r.name)})}</span>`:"";
-      const tw=m?`<span class="small ink2">${t("Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.",{n:esc(m.name.trim())})}</span> ${p?`<button class="btn sm" data-act="lk-merge" data-v="${m.id}" data-p="${p.id}">${t("Sujungti")}</button>`:`<button class="btn sm" data-act="lk-friend" data-v="${m.id}" data-u="${r.uid}">${t("Susieti")}</button>`}`:"";
+      const tw=m?`<span class="small ink2">${t("Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.",{n:esc(m.name.trim())})}</span> ${p?`<button class="btn sm" data-act="lk-merge" data-v="${m.id}" data-p="${p.id}">${t("Sujungti")}</button>`:`<button class="btn sm" data-act="lk-friend" data-v="${m.id}" data-u="${r.uid}">${t("Susieti")}</button>`} <button class="btn sm ghost" data-act="lk-nottwin" data-v="${m.id}" data-u="${r.uid}">${t("Palikti atskirai")}</button>`:"";
       return personRow2({key:p?p.id:m?m.id:"f:"+r.uid,rank:medal(i)||i+1,lv:lvTxt(r),name:r.name,av:r.av||(p&&p.av),sub:[pend,tw].filter(Boolean).join("<br>"),uid:r.uid,fr:"acc",p:p||m});}).join("")}</div><p class="small muted">${t("Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.")}</p>`;}
   if((CL.sseries||[]).length)h+=`<span class="label">${t("Draugų pasidalintos serijos")}</span><div class="stack" style="gap:0">${CL.sseries.slice(0,5).map(r=>{const d=r.data||{};return `<div class="frrow"><span>${avatarHtml({name:d.name,av:d.av},28)} <b>${esc(d.name||"?")}</b> <span class="small muted">${dateLt(d.date)}</span> · <b>${r.sum}</b>${d.record?" 🏆":""}</span><button class="btn sm ghost" data-act="ss-view" data-v="${r.id}">${t("Peržiūrėti")}</button></div>`;}).join("")}</div>`;
   /* visi žmonės */
@@ -3864,6 +3864,7 @@ document.addEventListener("click",e=>{
       if(groupSessions().some(x=>x.playerId===tw.id)){toast(t("Pirmiausia baikite dabartinę treniruotę"));break;}
       (async()=>{const ss=S.sessions.filter(x=>x.playerId===tw.id);for(const x of ss){x.playerId=pl.id;x.updatedAt=Date.now();persistSession(x);}
         await deletePlayer(tw.id);toast(t("Sujungta: {n} treniruočių perkelta.",{n:ss.length}));render();})();break;}
+    case"lk-nottwin":{const tw=S.players.find(x=>x.id===v);if(!tw)break;tw.notTwin=(tw.notTwin||[]).concat(b.dataset.u);savePlayer(tw);toast(t("Gerai – „{n}“ liks atskiru žaidėju.",{n:tw.name.trim()}));render();break;}
     case"lk-friend":{const f=(CL.friends||[]).find(x=>x.uid===b.dataset.u);if(!f)break;S.linkF={pid:v,email:"",found:{id:f.uid,display_name:f.display_name,avatar:f.avatar,gender:f.gender},busy:false,err:""};lkSend();break;}
     case"lk-yes":lkAnswer(v,true);break;
     case"lk-no":lkAnswer(v,false);break;
