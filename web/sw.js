@@ -1,5 +1,5 @@
 // Pakeiskite VERSION kiekvieną kartą išleidžiant naują versiją.
-const VERSION = "tdp-v161";
+const VERSION = "tdp-v162";
 const SHELL = ["./", "index.html", "i18n.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "av/mec.webp", "av/pana.webp", "av/love.webp", "av/love2.webp", "av/love3.webp", "av/burst.svg", "av/skelet.webp", "av/galva.svg", "av/burnart.png", "av/vyras.svg", "av/moteris.svg", "av/boule.svg", "av/trio.svg", "av/jack.svg", "av/target.svg", "av/measure.svg", "av/cicada.svg", "av/trophy.svg", "av/star.svg", "av/flame.svg", "av/bolt.svg", "av/crown.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

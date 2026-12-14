@@ -144,7 +144,7 @@ button.status{position:relative;border:0;background:none;padding:4px 2px;margin:
 .pd-col .av{margin-bottom:4px}
 .qn{display:flex;flex-direction:column;gap:10px;margin-top:10px}.qn textarea{width:100%;min-height:72px}
 .nrow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ntx{white-space:pre-wrap;overflow-wrap:anywhere}
-.remind{border:2px solid var(--accent-strong)}.rm-blk{display:flex;flex-direction:column;gap:6px}.rm-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.remind{border:2px solid var(--accent-strong)}.rm-blk{display:flex;flex-direction:column;gap:6px}.rm-row{color:var(--ink);font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
 .cd-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}.cd.paused .cd-t{opacity:.55}.cd.paused .cd-bar i{background:var(--muted)!important}
 .plrow2{padding:10px 0;border-top:1px solid var(--line)}.plrow2:first-child{border-top:0}.plrow2.frme{background:var(--surface-2);margin:0 -10px;padding:10px;border-radius:10px;border-top:0}.small.good{color:var(--good,inherit)}.chip.addp{border-style:dashed}
 .blk-left{font-size:15px;font-weight:700}.blk-left b{font-size:34px;line-height:1;margin-left:4px;color:var(--accent);font-family:var(--f-num,inherit)}
@@ -307,7 +307,7 @@ body.no-nav .nav{display:none}
 .gl{font-size:14px}
 .blk{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;background:transparent;border:2px solid var(--accent);border-radius:10px;padding:8px 12px;font-size:14px}
 .erows{display:flex;flex-direction:column}
-.erow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.erow{color:var(--ink);font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
 .close-box{background:var(--surface-2);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
 .close-box p{margin:0}
 .dir-note{text-align:center;font-size:12px;color:var(--muted)}
@@ -2256,13 +2256,30 @@ function qnForm(){const q=S.qn;return `<div class="qn"><textarea id="qn-t" maxle
   <div class="row between small" style="gap:8px"><span class="ink2">${t("Priminti kitos treniruotės pradžioje")}</span><div class="chips">${chip("qn-rem","1",t("Taip"),q.remind)}${chip("qn-rem","0",t("Ne"),!q.remind)}</div></div>
   <div class="row"><button class="btn" data-act="qn-save" style="flex:2">${t("Išsaugoti pastabą")}</button><button class="btn ghost" data-act="qn-cancel" style="flex:1">${t("Atšaukti")}</button></div></div>`;}
 function keepQn(){const el=$("#qn-t");if(el&&S.qn)S.qn.text=el.value;}
+/* panašūs priminimai apibendrinami (Karo, jei sutikta naudoti trenerį); rezultatas saugomas, kol priminimų sąrašas nepasikeičia */
+function rmKey(it){return LANG+"|"+it.map(x=>x.k+x.id+":"+x.text).join("|");}
+function rmMerged(it){if(it.length<2)return null;const c=lsGet("tdp-rm-sum",null);if(c&&c.key===rmKey(it))return c.items;
+  if(coachOk()===true&&navigator.onLine&&!S.rmBusy&&S.rmTried!==rmKey(it))rmFetch(it);return null;}
+async function rmFetch(it){const key=rmKey(it);S.rmBusy=true;S.rmTried=key;
+  try{const ids=it.map((x,i)=>"r"+i);
+    const r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({task:"merge",lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",
+      messages:[{role:"user",content:JSON.stringify(it.map((x,i)=>({id:ids[i],text:x.text})))}]})});
+    const d=await r.json().catch(()=>({}));const m=String(d.text||"").match(/\[[\s\S]*\]/);if(!r.ok||!m)throw 0;
+    const arr=JSON.parse(m[0]);const seen=new Set();
+    const items=arr.map(o=>({text:String(o.text||"").trim().slice(0,300),src:(o.ids||[]).map(i=>it[ids.indexOf(i)]).filter(Boolean)})).filter(o=>o.text&&o.src.length);
+    items.forEach(o=>o.src.forEach(x=>seen.add(x)));if(seen.size!==it.length||items.length>=it.length)throw 0;
+    lsSet("tdp-rm-sum",{key,items:items.map(o=>({text:o.text,src:o.src.map(x=>({k:x.k,id:x.id}))}))});
+    if(S.remind)render();
+  }catch(e){}finally{S.rmBusy=false;}}
 function remindHtml(){
+  const row=(p,text,src)=>`<div class="rm-row"><span>${esc(text)}</span>
+       <button class="btn sm ghost" data-act="rm-done" data-v="${p.id}" data-src="${esc(src.map(x=>x.k+":"+x.id).join(","))}">${t("Nebereikia")}</button></div>`;
   const blocks=(S.remind||[]).map(pid=>{const p=S.players.find(x=>x.id===pid);const it=remindItems(p);if(!it.length)return"";
+    const mg=rmMerged(it);
     return `<div class="rm-blk">${S.remind.length>1?`<div class="row" style="gap:8px;align-items:center">${avatarHtml(p,24)}<b>${esc(p.name)}</b></div>`:""}
-     ${it.map(x=>`<div class="rm-row"><div class="stack" style="gap:2px"><span class="small muted">${x.k==="r"?t("Praeitą kartą nusprendėte ({d}):",{d:dateLt(x.date).slice(0,5)}):dateLt(x.date).slice(0,5)}</span><span>${esc(x.text)}</span></div>
-       <button class="btn sm ghost" data-act="rm-done" data-v="${p.id}" data-k="${x.k}" data-id="${x.id}">${t("Nebereikia")}</button></div>`).join("")}</div>`;}).join("");
+     ${mg?mg.map(o=>row(p,o.text,o.src)).join(""):it.map(x=>row(p,x.text,[x])).join("")}</div>`;}).join("");
   if(!blocks){S.remind=null;return"";}
-  return `<div class="card remind"><div class="row between"><h2>${t("Prisiminkite")}</h2><span class="small muted">${t("iš ankstesnių pastabų")}</span></div>${blocks}
+  return `<div class="card remind"><h2>${t("Prisiminkite")}</h2>${blocks}
    <button class="btn block" data-act="rm-hide">${t("Supratau, pradedam")}</button></div>`;
 }
 function notesCard(p){const ns=notesOf(p);const on=remindOn();const shown=S.notesAll?ns:ns.slice(0,5);
@@ -3610,10 +3627,11 @@ document.addEventListener("click",e=>{
     case"notes-all":S.notesAll=!S.notesAll;render();break;
     case"rm-on":lsSet("tdp-remind",v==="1");render();break;
     case"rm-hide":S.remind=null;render();window.scrollTo(0,0);break;
-    case"rm-done":{const k=b.dataset.k,id=b.dataset.id;const p=S.players.find(x=>x.id===v);
-      if(k==="n"){const n=notesOf(p).find(x=>x.id===id);if(n){n.remind=false;savePlayer(p);}}
-      else{const s=S.sessions.find(x=>x.id===id);if(s&&s.reflect){s.reflect.nextDone=true;persistSession(s);}}
-      render();break;}
+    case"rm-done":{const p=S.players.find(x=>x.id===v);let pc=false;
+      (b.dataset.src||"").split(",").filter(Boolean).forEach(kv=>{const i=kv.indexOf(":"),k=kv.slice(0,i),id=kv.slice(i+1);
+        if(k==="n"){const n=notesOf(p).find(x=>x.id===id);if(n){n.remind=false;pc=true;}}
+        else{const s=S.sessions.find(x=>x.id===id);if(s&&s.reflect){s.reflect.nextDone=true;persistSession(s);}}});
+      if(pc)savePlayer(p);render();break;}
     case"rf-open":S.reflectBack="note";openReflect([v]);render();window.scrollTo(0,0);break;
     case"rf-ask":lsSet("tdp-reflect-off",v==="0");render();break;
     case"pre-start":{const p=notePlayer();if(S.preFromStart||active()){S.preFromStart=false;S.view="rec";}else{S.nf.kind="comp";if(p)S.nf.pids=[p.id];S.view="rec";}lsSet("tdp-view",S.view);render();window.scrollTo(0,0);break;}

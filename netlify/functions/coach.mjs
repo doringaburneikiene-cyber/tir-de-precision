@@ -92,7 +92,8 @@ async function handle(req, context) {
   }
   const ukey = usageKey(who);
   const use = limit ? await usage2(ukey) : null;
-  if (limit && use.n >= limit) return json(429, { error: "limit", limit });
+  const merge = body.task === "merge"; // priminimų apibendrinimas – trumpas, į asmeninį limitą neįskaičiuojamas
+  if (!merge && limit && use.n >= limit) return json(429, { error: "limit", limit });
   const total = S.total || 0;
   const tkey = totalKey();
   const tuse = await usage2(tkey); // skaičiuojama visada – matosi administravimo puslapyje
@@ -111,6 +112,7 @@ async function handle(req, context) {
   if (!clean.length || clean[clean.length - 1].role !== "user") return json(400, { error: "bad_request" });
   const lang = { lt: "Lithuanian", en: "English", fr: "French", it: "Italian", es: "Spanish", de: "German" }[body.lang] || "English";
   const ctx = String(body.context || "").slice(0, MAX_CTX);
+  const MERGE_SYS = `You merge a pétanque shooter's own training reminders into as few short points as possible (max 3). Reminders about the same thing (e.g. the backswing / swing length, rhythm, stance) become ONE point that keeps every concrete detail (distances, cues). Unrelated reminders stay separate. Write each point as one short plain sentence in ${lang}, in the player's own voice/imperative, no dates, no numbering, no quotes. In Lithuanian write distances like "8–9 m". Reply with JSON only: [{"text":"…","ids":["id1","id2"]}] – every input id must appear exactly once.`;
 
   try {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -118,8 +120,8 @@ async function handle(req, context) {
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({
         model: process.env.COACH_MODEL || "claude-sonnet-5",
-        max_tokens: 1600,
-        system: [
+        max_tokens: merge ? 400 : 1600,
+        system: merge ? MERGE_SYS : [
           { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
           { type: "text", text: `Answer language: ${lang}\n\nPLAYER DATA (from the app, may be incomplete):\n${ctx || "(no data yet)"}` }
         ],
@@ -148,7 +150,7 @@ async function handle(req, context) {
     }
     const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
     let left = null;
-    if (limit) { await bump(use, ukey); left = Math.max(0, limit - use.n - 1); }
+    if (limit && !merge) { await bump(use, ukey); left = Math.max(0, limit - use.n - 1); }
     await bump(tuse, tkey);
     return json(200, { text: text || "…", left, limit: limit || null, plan: planName });
   } catch (e) {
