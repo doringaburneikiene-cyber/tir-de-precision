@@ -439,3 +439,24 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke execute on function public.friend_summaries() from public, anon;
 grant execute on function public.friend_summaries() to authenticated;
+
+-- ---------- Pasidalintos serijos (visa lentelė draugams) ----------
+create table if not exists public.shared_series (
+  id          uuid primary key default gen_random_uuid(),
+  owner       uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  created_at  timestamptz not null default now(),
+  recipients  uuid[],                -- null – visiems draugams
+  sum         int,
+  note        text check (char_length(note) <= 200),
+  data        jsonb not null         -- vardas, data, serijos metimai
+);
+create index if not exists shared_series_owner on public.shared_series(owner, created_at desc);
+alter table public.shared_series enable row level security;
+drop policy if exists ss_own on public.shared_series;
+create policy ss_own on public.shared_series for all using (owner = auth.uid()) with check (owner = auth.uid() and has_pro(auth.uid()));
+drop policy if exists ss_read on public.shared_series;
+create policy ss_read on public.shared_series for select using (
+  owner <> auth.uid() and is_friend(owner) and (recipients is null or auth.uid() = any(recipients)));
+drop policy if exists ss_dev on public.shared_series;
+create policy ss_dev on public.shared_series as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
+grant select, insert, delete on public.shared_series to authenticated;
