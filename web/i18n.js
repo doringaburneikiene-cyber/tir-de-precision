@@ -2,6 +2,15 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Šis mėnuo": "This month",
+  "Šie metai": "This year",
+  "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Average and best series count full series only.",
+  "nerodo": "hidden",
+  "Draugų lyga": "Friends league",
+  "Savaitė": "Week",
+  "Mėnuo": "Month",
+  "Pilnos serijos": "Full series",
+  "Lyga rikiuojama pagal pasirinktą rodiklį. Vidurkis ir geriausia serija – tik pilnų serijų. Žemiau vardo – vidurkis ir rekordas per 30 dienų.": "The league is ranked by the selected measure. Average and best series count full series only. Below the name: 30-day average and record.",
   "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} your series ({p} pts)",
   "Pasveikinkite draugą": "Cheer your friend",
   "Pasveikinote!": "Cheered!",
@@ -1345,6 +1354,15 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Šis mėnuo": "Ce mois-ci",
+  "Šie metai": "Cette année",
+  "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Moyenne et meilleure série : séries complètes uniquement.",
+  "nerodo": "masqué",
+  "Draugų lyga": "Ligue des amis",
+  "Savaitė": "Semaine",
+  "Mėnuo": "Mois",
+  "Pilnos serijos": "Séries complètes",
+  "Lyga rikiuojama pagal pasirinktą rodiklį. Vidurkis ir geriausia serija – tik pilnų serijų. Žemiau vardo – vidurkis ir rekordas per 30 dienų.": "La ligue est classée selon le critère choisi. Moyenne et meilleure série : séries complètes uniquement. Sous le nom : moyenne et record sur 30 jours.",
   "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} votre série ({p} pts)",
   "Pasveikinkite draugą": "Félicitez votre ami",
   "Pasveikinote!": "Félicitations envoyées !",
@@ -2678,6 +2696,15 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Šis mėnuo": "Questo mese",
+  "Šie metai": "Quest'anno",
+  "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Media e serie migliore: solo serie complete.",
+  "nerodo": "nascosto",
+  "Draugų lyga": "Lega degli amici",
+  "Savaitė": "Settimana",
+  "Mėnuo": "Mese",
+  "Pilnos serijos": "Serie complete",
+  "Lyga rikiuojama pagal pasirinktą rodiklį. Vidurkis ir geriausia serija – tik pilnų serijų. Žemiau vardo – vidurkis ir rekordas per 30 dienų.": "La lega è ordinata secondo il criterio scelto. Media e serie migliore: solo serie complete. Sotto il nome: media e record degli ultimi 30 giorni.",
   "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} la tua serie ({p} pt)",
   "Pasveikinkite draugą": "Fai i complimenti all'amico",
   "Pasveikinote!": "Complimenti inviati!",
@@ -3903,6 +3930,15 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Šis mėnuo": "Este mes",
+  "Šie metai": "Este año",
+  "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Media y mejor serie: solo series completas.",
+  "nerodo": "oculto",
+  "Draugų lyga": "Liga de amigos",
+  "Savaitė": "Semana",
+  "Mėnuo": "Mes",
+  "Pilnos serijos": "Series completas",
+  "Lyga rikiuojama pagal pasirinktą rodiklį. Vidurkis ir geriausia serija – tik pilnų serijų. Žemiau vardo – vidurkis ir rekordas per 30 dienų.": "La liga se ordena según el criterio elegido. Media y mejor serie: solo series completas. Bajo el nombre: media y récord de 30 días.",
   "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} tu serie ({p} pts)",
   "Pasveikinkite draugą": "Felicita a tu amigo",
   "Pasveikinote!": "¡Felicitación enviada!",
@@ -5128,6 +5164,15 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Šis mėnuo": "Dieser Monat",
+  "Šie metai": "Dieses Jahr",
+  "Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.": "Durchschnitt und beste Serie: nur komplette Serien.",
+  "nerodo": "verborgen",
+  "Draugų lyga": "Freundesliga",
+  "Savaitė": "Woche",
+  "Mėnuo": "Monat",
+  "Pilnos serijos": "Komplette Serien",
+  "Lyga rikiuojama pagal pasirinktą rodiklį. Vidurkis ir geriausia serija – tik pilnų serijų. Žemiau vardo – vidurkis ir rekordas per 30 dienų.": "Die Liga wird nach dem gewählten Wert sortiert. Durchschnitt und beste Serie: nur komplette Serien. Unter dem Namen: 30-Tage-Durchschnitt und Rekord.",
   "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} deine Serie ({p} Pkt.)",
   "Pasveikinkite draugą": "Gratuliere deinem Freund",
   "Pasveikinote!": "Gratulation gesendet!",

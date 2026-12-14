@@ -416,9 +416,11 @@ grant select, insert, update, delete on public.friend_share to authenticated;
 drop policy if exists su_read on public.summaries;
 create policy su_read on public.summaries for select using (can_coach(user_id));
 
+alter table public.summaries add column if not exists league jsonb;   -- {w:{k,days,n,avg,best}, m:{…}, y:{…}} – draugų lygai
+drop function if exists public.friend_summaries();
 create or replace function public.friend_summaries()
 returns table(user_id uuid, avg30 numeric, avg90 numeric, best int, best_date date, comp_best int,
-              series_30 int, sessions30 int, trend numeric, prog jsonb)
+              series_30 int, sessions30 int, trend numeric, prog jsonb, league jsonb)
 language sql stable security definer set search_path = public as $$
   select s.user_id,
     case when coalesce((x.sh->>'avg')::boolean, true)   then s.avg30 end,
@@ -429,7 +431,13 @@ language sql stable security definer set search_path = public as $$
     case when coalesce((x.sh->>'count')::boolean, true) then s.series_30 end,
     case when coalesce((x.sh->>'count')::boolean, true) then s.sessions30 end,
     case when coalesce((x.sh->>'prog')::boolean, true)  then s.trend end,
-    case when coalesce((x.sh->>'prog')::boolean, true)  then s.prog end
+    case when coalesce((x.sh->>'prog')::boolean, true)  then s.prog end,
+    (select jsonb_object_agg(k, v
+        - (case when coalesce((x.sh->>'avg')::boolean, true)   then '' else 'avg'  end)
+        - (case when coalesce((x.sh->>'best')::boolean, true)  then '' else 'best' end)
+        - (case when coalesce((x.sh->>'count')::boolean, true) then '' else 'days' end)
+        - (case when coalesce((x.sh->>'count')::boolean, true) then '' else 'n'    end))
+     from jsonb_each(coalesce(s.league, '{}'::jsonb)) as e(k, v))
   from summaries s
   join grants g on g.role = 'friend' and g.status = 'accepted'
     and ((g.owner = auth.uid() and g.viewer = s.user_id) or (g.viewer = auth.uid() and g.owner = s.user_id))
