@@ -2,6 +2,14 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "kartus": "times",
+  "per savaitę": "a week",
+  "per mėnesį": "a month",
+  "3 ir daugiau kartų per savaitę": "3+ times a week",
+  "{n} kartus per mėnesį": "{n} times a month",
+  "Kita…": "Other…",
+  "Kiek kartų": "How many times",
+  "Įveskite skaičių nuo 1 iki {n}": "Enter a number from 1 to {n}",
   "Pasirinkite": "Choose",
   "Dar neatnaujinta.": "Not updated yet.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "Couldn't update. We'll try again later.",
@@ -1271,6 +1279,14 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "kartus": "fois",
+  "per savaitę": "par semaine",
+  "per mėnesį": "par mois",
+  "3 ir daugiau kartų per savaitę": "3 fois ou plus par semaine",
+  "{n} kartus per mėnesį": "{n} fois par mois",
+  "Kita…": "Autre…",
+  "Kiek kartų": "Combien de fois",
+  "Įveskite skaičių nuo 1 iki {n}": "Saisissez un nombre de 1 à {n}",
   "Pasirinkite": "Choisir",
   "Dar neatnaujinta.": "Pas encore mis à jour.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "Mise à jour impossible. Nous réessaierons plus tard.",
@@ -2530,6 +2546,14 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "kartus": "volte",
+  "per savaitę": "a settimana",
+  "per mėnesį": "al mese",
+  "3 ir daugiau kartų per savaitę": "3 o più volte a settimana",
+  "{n} kartus per mėnesį": "{n} volte al mese",
+  "Kita…": "Altro…",
+  "Kiek kartų": "Quante volte",
+  "Įveskite skaičių nuo 1 iki {n}": "Inserisci un numero da 1 a {n}",
   "Pasirinkite": "Scegli",
   "Dar neatnaujinta.": "Non ancora aggiornato.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "Aggiornamento non riuscito. Riproveremo più tardi.",
@@ -3680,6 +3704,14 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "kartus": "veces",
+  "per savaitę": "a la semana",
+  "per mėnesį": "al mes",
+  "3 ir daugiau kartų per savaitę": "3 o más veces a la semana",
+  "{n} kartus per mėnesį": "{n} veces al mes",
+  "Kita…": "Otro…",
+  "Kiek kartų": "Cuántas veces",
+  "Įveskite skaičių nuo 1 iki {n}": "Introduce un número del 1 al {n}",
   "Pasirinkite": "Elegir",
   "Dar neatnaujinta.": "Aún no actualizado.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "No se pudo actualizar. Lo intentaremos más tarde.",
@@ -4830,6 +4862,14 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "kartus": "mal",
+  "per savaitę": "pro Woche",
+  "per mėnesį": "pro Monat",
+  "3 ir daugiau kartų per savaitę": "3-mal oder öfter pro Woche",
+  "{n} kartus per mėnesį": "{n}-mal pro Monat",
+  "Kita…": "Andere…",
+  "Kiek kartų": "Wie oft",
+  "Įveskite skaičių nuo 1 iki {n}": "Gib eine Zahl von 1 bis {n} ein",
   "Pasirinkite": "Auswählen",
   "Dar neatnaujinta.": "Noch nicht aktualisiert.",
   "Nepavyko atnaujinti. Bandysime vėliau.": "Aktualisierung fehlgeschlagen. Wir versuchen es später erneut.",

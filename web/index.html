@@ -1003,9 +1003,18 @@ function weekDays(pid){
 }
 const WEEK_GOAL=4;
 /* žaidėjo pasirinktas treniruočių dažnumas: {n, per:"w"|"m"} (numatytasis – 4 kartai per savaitę) */
-const FREQS=[[1,"m","Kartą per mėnesį"],[2,"m","2 kartus per mėnesį"],[1,"w","Kartą per savaitę"],[2,"w","2 kartus per savaitę"],[3,"w","3 kartus per savaitę"],[4,"w","4 kartus per savaitę"],[5,"w","5 ir daugiau kartų per savaitę"]];
+const FREQS=[[1,"m","Kartą per mėnesį"],[2,"m","2 kartus per mėnesį"],[1,"w","Kartą per savaitę"],[2,"w","2 kartus per savaitę"],[3,"w","3 ir daugiau kartų per savaitę"]];
 function freqOf(pid){const p=S.players.find(x=>x.id===pid);const f=p&&p.freq;return f&&f.n&&(f.per==="w"||f.per==="m")?f:{n:WEEK_GOAL,per:"w"};}
-function freqLabel(f){const x=FREQS.find(q=>q[0]===f.n&&q[1]===f.per);return x?t(x[2]):t("{n} kartus per savaitę",{n:f.n});}
+function freqLabel(f){const x=FREQS.find(q=>q[0]===f.n&&q[1]===f.per);return x?t(x[2]):f.per==="m"?t("{n} kartus per mėnesį",{n:f.n}):t("{n} kartus per savaitę",{n:f.n});}
+/* dažnio pasirinkimas: keli įprasti variantai + „Kita“ (savas skaičius per savaitę ar mėnesį) */
+function freqPick(id,cur){const opts=FREQS.map(([n,per,l])=>[n+per,t(l)]);
+  const m=cur&&String(cur).match(/^(\d+)([wm])$/);if(m&&!opts.some(o=>o[0]===cur))opts.push([cur,freqLabel({n:+m[1],per:m[2]})]);
+  opts.push(["other",t("Kita…")]);
+  let h=pickHtml(id,id,opts,cur,t("Pasirinkite"));
+  if(S.fqOther===id){const per=S.fqPer||"w";
+    h+=`<div class="stack" style="gap:8px;margin-top:8px"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap"><label for="fq-n" class="sr">${t("Kiek kartų")}</label><input id="fq-n" type="number" inputmode="numeric" min="1" max="31" value="${m?m[1]:""}" placeholder="${t("pvz. 4")}" style="width:80px">
+      <span>${t("kartus")}</span></div><div class="chips">${chip("fq-per","w",t("per savaitę"),per==="w")}${chip("fq-per","m",t("per mėnesį"),per==="m")}</div><button class="btn sm" data-act="fq-set" data-v="${id}" style="align-self:flex-start">${t("Gerai")}</button></div>${S.fqErr?`<p class="small" style="color:var(--bad)">${esc(S.fqErr)}</p>`:""}`;}
+  return h;}
 const weekTarget=pid=>{const f=freqOf(pid);return f.per==="w"?f.n:1;};
 function monthDays(pid){const m=today().slice(0,7);return new Set(S.sessions.filter(x=>x.playerId===pid&&x.shots&&x.shots.length&&String(x.date).slice(0,7)===m).map(x=>x.date)).size;}
 /* tikslo būsena šiam laikotarpiui: kiek padaryta ir ar pasiekta */
@@ -1693,7 +1702,7 @@ function onbMe(){const o=S.onbNew=S.onbNew||{name:"",g:null,av:null,aims:[],aimT
      ${S.onbErr?`<p class="small" style="color:var(--bad)">${esc(S.onbErr)}</p>`:clOn()?`<p class="small muted">${t("Jūsų el. paštas {e} bus susietas su šiuo vardu.",{e:esc(CL.s.email||"")})}</p>`:""}
      <div class="field"><span class="label">${t("Lytis (neprivaloma)")}</span><div class="chips">${chip("onb-g","m",t("Vyras"),o.g==="m")}${chip("onb-g","f",t("Moteris"),o.g==="f")}</div><p class="small muted">${t("Pagal ją programėlė palygins jūsų rezultatus su vyrų ar moterų rekordais.")}</p></div>
      <div class="field"><span class="label">${t("Pasirinkite avatarą (neprivaloma)")}</span>${avPicker(o.av,"onb-av","new")}</div></div>`;
-  h+=`<div class="card"><span class="label">${t("Kaip dažnai norite treniruotis? (neprivaloma)")}</span>${pickHtml("onb-fq","onb-fq",FREQS.map(([n,per,l])=>[n+per,t(l)]),o.fq,t("Pasirinkite"))}<p class="small ink2">${t("Pasiekus tikslą, savaitės kortelėje atsiras ženkliukas.")}</p></div>`;
+  h+=`<div class="card"><span class="label">${t("Kaip dažnai norite treniruotis? (neprivaloma)")}</span>${freqPick("onb-fq",o.fq)}<p class="small ink2">${t("Pasiekus tikslą, savaitės kortelėje atsiras ženkliukas.")}</p></div>`;
   h+=`<div class="card"><span class="label">${t("Kokių tikslų siekiate? (neprivaloma)")}</span><div class="chips">${AIMS.map(a=>chip("onb-aim",a,t(a),o.aims.includes(a))).join("")}</div>
      <div class="field"><label class="label" for="onb-aim">${t("Savais žodžiais")}</label><input type="text" id="onb-aim" value="${esc(o.aimText)}" maxlength="140" placeholder="${t("pvz. 60 taškų iki vasaros")}"></div>
      <details class="onb-comp" ${o.cname||o.cdate?"open":""}><summary>${t("Artimiausios svarbios varžybos (neprivaloma)")}</summary>
@@ -2849,7 +2858,7 @@ function viewPlayers(){
    <div class="field"><span class="label">${t("Lytis")}</span><div class="chips">${chip("pl-g",me.id+"|m",t("Vyras"),me.g==="m")}${chip("pl-g",me.id+"|f",t("Moteris"),me.g==="f")}</div></div>
    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1" aria-expanded="${S.avEdit===me.id}">${me.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${me.id}">${t("Pakeisti vardą")}</button><button class="btn sm ghost" data-act="settings">${t("Paskyra ir nustatymai")}</button>${clOn()?`<button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button>`:""}</div>
    ${plActions(me,n)}</div>`;
-  h+=`<div class="card"><h2>${t("Kaip dažnai norite treniruotis?")}</h2>${(()=>{const f=freqOf(me.id);return pickHtml("pl-fq","pl-fq",FREQS.map(([n,per,l])=>[n+per,t(l)]),f&&f.n?f.n+f.per:null,t("Pasirinkite"));})()}</div>`;
+  h+=`<div class="card"><h2>${t("Kaip dažnai norite treniruotis?")}</h2>${(()=>{const f=freqOf(me.id);return freqPick("pl-fq",f&&f.n?f.n+f.per:null);})()}</div>`;
   h+=friendsCard()+recordsCard(me)+badgesCard(me);
   return h;
 }
@@ -3522,7 +3531,7 @@ document.addEventListener("click",e=>{
     case"nf-coach":S.nf.coach=v==="1";render();break;
     case"free-pro":S.freePro=true;render();break;
     case"free-pro-x":S.freePro=false;render();break;
-    case"pl-fq":{const me=mePlayer();const m=String(v).match(/^(\d+)([wm])$/);if(me&&m){me.freq={n:+m[1],per:m[2]};savePlayer(me);toast(t("Tikslas: {f}",{f:freqLabel(me.freq).toLowerCase()}));}render();break;}
+    case"pl-fq":if(v==="other"){S.fqOther="pl-fq";S.fqErr="";render();setTimeout(()=>{const i=$("#fq-n");if(i)i.focus();},50);break;}S.fqOther=null;{const me=mePlayer();const m=String(v).match(/^(\d+)([wm])$/);if(me&&m){me.freq={n:+m[1],per:m[2]};savePlayer(me);toast(t("Tikslas: {f}",{f:freqLabel(me.freq).toLowerCase()}));}render();break;}
     case"fr-add":S.frAdd={email:"",found:null,err:"",busy:false};render();setTimeout(()=>{const e=$("#fr-email");if(e)e.focus();},40);break;
     case"fr-sug":{const nm=b.dataset.n;if(v){frCall("request_friend_uid",{p_target:v},t("Prašymas išsiųstas: {n}",{n:nm}));break;}
       (async()=>{try{const r=await sbRest("rpc/find_user","POST",{p_email:b.dataset.e});if(r&&r.length)await frCall("request_friend_uid",{p_target:r[0].id},t("Prašymas išsiųstas: {n}",{n:nm}));else toast(t("Nepavyko rasti"));}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}})();break;}
@@ -3645,7 +3654,14 @@ document.addEventListener("click",e=>{
       S.onbNew=null;S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);if(!isFree())lsSet("tdp-onb-pro",true);render();window.scrollTo(0,0);break;}
     case"onb-g":{onbKeep();const o=S.onbNew;if(!o)break;o.g=o.g===v?null:v;render();break;}
     case"onb-av":{onbKeep();const o=S.onbNew;if(!o)break;avApply(o,b);render();break;}
-    case"onb-fq":{onbKeep();const o=S.onbNew;if(!o)break;o.fq=v;render();break;}
+    case"onb-fq":{onbKeep();if(v==="other"){S.fqOther="onb-fq";S.fqErr="";render();setTimeout(()=>{const i=$("#fq-n");if(i)i.focus();},50);break;}S.fqOther=null;const o=S.onbNew;if(!o)break;o.fq=v;render();break;}
+    case"fq-per":S.fqPer=v;{const i=$("#fq-n");S.fqVal=i?i.value:"";}render();{const i=$("#fq-n");if(i&&S.fqVal)i.value=S.fqVal;}break;
+    case"fq-set":{const i=$("#fq-n"),n=Math.floor(+(i&&i.value)),per=S.fqPer||"w",mx=per==="w"?14:31;
+      if(!(n>=1&&n<=mx)){S.fqErr=t("Įveskite skaičių nuo 1 iki {n}",{n:mx});render();break;}
+      S.fqOther=null;S.fqErr="";const fv=n+per;
+      if(v==="onb-fq"){onbKeep();if(S.onbNew)S.onbNew.fq=fv;render();}
+      else{const me=mePlayer();if(me){me.freq={n,per};savePlayer(me);toast(t("Tikslas: {f}",{f:freqLabel(me.freq).toLowerCase()}));}render();}
+      break;}
     case"onb-aim":{onbKeep();const o=S.onbNew;if(!o)break;const i=o.aims.indexOf(v);if(i>=0)o.aims.splice(i,1);else o.aims.push(v);render();break;}
     case"onb-pick":{onbKeep();const o=S.onbNew;if(!o)break;if(v==="new"){o.pick=o.pick==="new"?null:"new";o.name="";o.g=null;o.av=null;}else{const p=S.players.find(x=>x.id===v);if(o.pick===v)o.pick=null;else if(p)onbLoad(o,p);}render();break;}
     case"pl-av":{const p=S.players.find(x=>x.id===v);if(!p)break;if(b.dataset.open){S.avEdit=S.avEdit===v?null:v;render();break;}avApply(p,b);if(!p.av)delete p.av;savePlayer(p);render();break;}
