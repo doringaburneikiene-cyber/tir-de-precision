@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Meta {n}.": "Throws {n}.",
+  "Kiekvienam žaidėjui rezultatai saugomi atskirai. Paspaudus žaidėją, jis pašalinamas iš šios treniruotės.": "Each player's results are saved separately. Tap a player to remove them from this session.",
   "kartus": "times",
   "per savaitę": "a week",
   "per mėnesį": "a month",
@@ -1279,6 +1281,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Meta {n}.": "Lance en {n}ᵉ",
+  "Kiekvienam žaidėjui rezultatai saugomi atskirai. Paspaudus žaidėją, jis pašalinamas iš šios treniruotės.": "Les résultats de chaque joueur sont enregistrés séparément. Touchez un joueur pour le retirer de cet entraînement.",
   "kartus": "fois",
   "per savaitę": "par semaine",
   "per mėnesį": "par mois",
@@ -2546,6 +2550,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Meta {n}.": "Tira per {n}°",
+  "Kiekvienam žaidėjui rezultatai saugomi atskirai. Paspaudus žaidėją, jis pašalinamas iš šios treniruotės.": "I risultati di ogni giocatore sono salvati separatamente. Tocca un giocatore per toglierlo da questo allenamento.",
   "kartus": "volte",
   "per savaitę": "a settimana",
   "per mėnesį": "al mese",
@@ -3704,6 +3710,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Meta {n}.": "Tira en {n}.º lugar",
+  "Kiekvienam žaidėjui rezultatai saugomi atskirai. Paspaudus žaidėją, jis pašalinamas iš šios treniruotės.": "Los resultados de cada jugador se guardan por separado. Toca un jugador para quitarlo de este entrenamiento.",
   "kartus": "veces",
   "per savaitę": "a la semana",
   "per mėnesį": "al mes",
@@ -4862,6 +4870,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Meta {n}.": "Wirft als {n}.",
+  "Kiekvienam žaidėjui rezultatai saugomi atskirai. Paspaudus žaidėją, jis pašalinamas iš šios treniruotės.": "Die Ergebnisse jedes Spielers werden getrennt gespeichert. Tippe auf einen Spieler, um ihn aus diesem Training zu entfernen.",
   "kartus": "mal",
   "per savaitę": "pro Woche",
   "per mėnesį": "pro Monat",

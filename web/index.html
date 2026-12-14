@@ -1144,6 +1144,8 @@ function viewNew(){
   const dw=new Date().getDay();const wOff=dw===0?0:dw===1?1:-1;let wrB="";
   if(wOff>=0&&lsGet("tdp-wr-seen","")!==weekRange(wOff)[0]){const wp=pl.find(p=>nf.pids.includes(p.id))||pl[0];if(wp&&weekReport(wp.id,wOff).sh.length)wrB=`<div class="banner backup"><span><b>${t("Savaitės ataskaita paruošta")}</b> – ${t("pažiūrėkite, kas pagerėjo ir ką treniruoti toliau.")}</span><div><button class="btn sm" data-act="wr-open" data-v="${wOff}" data-p="${wp.id}">${t("Peržiūrėti")}</button></div></div>`;}
   const FP=lsGet("tdp-full-prefs",null);
+  /* pradžios lange žaidėjų nesirenkama – kiti žaidėjai pridedami treniruotės metu („+ Žaidėjas“) */
+  if(meP)nf.pids=[meP.id];
   /* pilnos serijos nustatymai – atskirame lange */
   if(S.nfStep==="full")return `<div class="card">
    <div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0">${t("Pilna serija 5×4")}</h2>${S.nfDate?"":`<button class="btn sm ghost" data-act="nf-date-ed" aria-label="${t("Keisti datą")}">${dateLt(nf.date||today())} ✎</button>`}</div>
@@ -1162,10 +1164,6 @@ function viewNew(){
   return `${greetHtml(meP)}${wrB}${weekCardHtml(nf.pids.length?nf.pids:pl.slice(0,4).map(p=>p.id))}${gl?`<div class="banner"><span class="stack" style="gap:2px">${gl}</span></div>`:""}<div class="card">
    <div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0">${t("Nauja treniruotė")}</h2>${S.nfDate?"":`<button class="btn sm ghost" data-act="nf-date-ed" aria-label="${t("Keisti datą")}">${dateLt(nf.date||today())} ✎</button>`}</div>
    ${S.nfDate?`<div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date||today())}" max="${today()}"></div>`:""}
-   <div class="field"><span class="label">${pl.length>1?t("Kas meta? Galima pasirinkti kelis"):t("Kas meta?")}</span>
-     <div class="chips">${pl.filter(p=>(meP&&p.id===meP.id)||nf.pids.includes(p.id)).map(p=>{const i=nf.pids.indexOf(p.id);return chip("nf-player",p.id,(i>=0&&multi?(i+1)+". ":"")+p.name,i>=0);}).join("")}${addChip("nf-newpl")}</div>
-     ${newPlayerRow("nf-newpl")}
-     ${multi?`<p class="small muted">${t("Skaičius rodo metimo eilę. Kiekvienam žaidėjui rezultatai saugomi atskirai.")}</p>`:""}</div>
    <div class="startbtns">
      <button class="btn bigb" data-act="go-full" ${nf.pids.length?"":"disabled"}><b>${t("Pilna serija 5×4")}</b><span>${fpTxt||t("20 metimų kaip varžybose")}</span></button>
      ${FP?`<button class="linkb" data-act="full-setup" style="align-self:center">${t("Keisti pilnos serijos nustatymus")}</button>`:""}
@@ -3515,7 +3513,7 @@ document.addEventListener("click",e=>{
     case"dr-coach":{const on=v==="1";groupSessions().forEach(x=>{if(isMe(x.playerId)){if(on)x.coachRev=true;else delete x.coachRev;persistSession(x);}});lsSet("tdp-drill-coach",on);render();break;}
     case"stale-ok":S.staleOk=true;render();break;
     case"nf-pick":{const p=S.nf.pids||[];if(!p.includes(v))p.push(v);S.nf.pids=p;S.npOpen=null;keepForm();render();break;}
-    case"nf-player":{const p=S.nf.pids||[];const i=p.indexOf(v);if(i>=0)p.splice(i,1);else p.push(v);S.nf.pids=p;keepForm();render();break;}
+    case"nf-player":{const p=S.nf.pids||[];const i=p.indexOf(v);if(i>=0){if(p.length>1)p.splice(i,1);}else p.push(v);S.nf.pids=p;keepForm();render();break;}
     case"rot":S.group.rot=v;saveGroup();render();break;
     case"sw":S.pending=null;switchTo(v,false);render();break;
     case"st-info":{const el=$("#st");toast(el?el.getAttribute("aria-label"):"");break;}
