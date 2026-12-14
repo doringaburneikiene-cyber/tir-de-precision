@@ -41,3 +41,10 @@ Siūlyta tvarka: 1 → išbandyti 2–3 Samsung telefone → 4.
 ## Draugų skaičiaus riba (vėliau)
 - Bendra riba, pvz., 100 draugų – kad draugų lyga ir sąrašai visada veiktų greitai. Dabar neaktualu.
 - Jau padaryta: ne daugiau kaip 20 neatsakytų išsiųstų draugystės prašymų vienu metu.
+
+## Skirtukas „Draugai“ ir iššūkiai (daryti 2026-12-15)
+- Profilis – į viršų (avataras šalia ⚙); apačioje vietoj „Profilis“ – „Draugai“.
+- Draugai: viršuje Iššūkiai, po jais draugų sąrašas (+ pridėti pagal el. paštą, „Ką mato“), apačioje žaidėjai, su kuriais treniruojamasi tame pačiame telefone.
+- Iššūkis: kūrėjas pasirenka matą (taškų suma / vidurkis / geriausia serija / treniruočių dienos), trukmę 7 arba 30 d. nuo sukūrimo, kviečia draugus; pakviestieji priima arba atsisako; lentelėje – tik sutikę; rezultatai iš dalyvių telefonų; pabaigoje nugalėtojas ir 👏.
+- Dalyvaujant iššūkyje kiti dalyviai mato to iššūkio rezultatą (kvietime aiškiai parašyta).
+- Dabartinė draugų lyga keičiama iššūkiais. Reikės naujos lentelės (schema.sql).
