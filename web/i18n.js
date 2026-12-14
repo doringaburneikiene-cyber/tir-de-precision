@@ -2,6 +2,14 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Atlikta": "Done",
+  "atlikta {c} iš {n}": "{c} of {n} done",
+  "Puiku, visos treniruotės atliktos!": "Great, all trainings done!",
+  "Kartoti treniruotes": "Repeat trainings",
+  "Papildomos treniruotės": "Extra trainings",
+  "Daugiau silpnų vietų statistikoje nerasta – pabandykite pilną seriją.": "No more weak spots found in your statistics – try a full series.",
+  "Paprašyti trenerio daugiau pratimų": "Ask the coach for more drills",
+  "Visas šios savaitės užduotis jau atlikau. Duok 2–3 papildomus pratimus šiai savaitei.": "I've already done all of this week's tasks. Give me 2–3 extra drills for this week.",
   "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> set a new record: <b>{p}</b> pts (was {b})",
   "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} for your record ({p} pts)",
   "Tą patį, ką visi draugai": "The same as all friends",
@@ -1380,6 +1388,14 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Atlikta": "Fait",
+  "atlikta {c} iš {n}": "{c} sur {n} faits",
+  "Puiku, visos treniruotės atliktos!": "Bravo, tous les entraînements sont faits !",
+  "Kartoti treniruotes": "Refaire les entraînements",
+  "Papildomos treniruotės": "Entraînements supplémentaires",
+  "Daugiau silpnų vietų statistikoje nerasta – pabandykite pilną seriją.": "Plus de points faibles dans vos statistiques – essayez une série complète.",
+  "Paprašyti trenerio daugiau pratimų": "Demander plus d'exercices au coach",
+  "Visas šios savaitės užduotis jau atlikau. Duok 2–3 papildomus pratimus šiai savaitei.": "J'ai déjà fait tous les exercices de la semaine. Donne-moi 2–3 exercices supplémentaires pour cette semaine.",
   "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> a battu son record : <b>{p}</b> pts (avant {b})",
   "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} pour votre record ({p} pts)",
   "Tą patį, ką visi draugai": "La même chose que tous les amis",
@@ -2748,6 +2764,14 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Atlikta": "Fatto",
+  "atlikta {c} iš {n}": "{c} di {n} fatti",
+  "Puiku, visos treniruotės atliktos!": "Ottimo, tutti gli allenamenti completati!",
+  "Kartoti treniruotes": "Ripeti gli allenamenti",
+  "Papildomos treniruotės": "Allenamenti extra",
+  "Daugiau silpnų vietų statistikoje nerasta – pabandykite pilną seriją.": "Nessun altro punto debole nelle statistiche – prova una serie completa.",
+  "Paprašyti trenerio daugiau pratimų": "Chiedi al coach altri esercizi",
+  "Visas šios savaitės užduotis jau atlikau. Duok 2–3 papildomus pratimus šiai savaitei.": "Ho già fatto tutti i compiti di questa settimana. Dammi 2–3 esercizi extra per questa settimana.",
   "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> ha migliorato il record: <b>{p}</b> p. (prima {b})",
   "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} per il tuo record ({p} p.)",
   "Tą patį, ką visi draugai": "Lo stesso di tutti gli amici",
@@ -4008,6 +4032,14 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Atlikta": "Hecho",
+  "atlikta {c} iš {n}": "{c} de {n} hechos",
+  "Puiku, visos treniruotės atliktos!": "¡Genial, todos los entrenamientos hechos!",
+  "Kartoti treniruotes": "Repetir entrenamientos",
+  "Papildomos treniruotės": "Entrenamientos extra",
+  "Daugiau silpnų vietų statistikoje nerasta – pabandykite pilną seriją.": "No hay más puntos débiles en tus estadísticas – prueba una serie completa.",
+  "Paprašyti trenerio daugiau pratimų": "Pedir más ejercicios al entrenador",
+  "Visas šios savaitės užduotis jau atlikau. Duok 2–3 papildomus pratimus šiai savaitei.": "Ya he hecho todas las tareas de esta semana. Dame 2–3 ejercicios extra para esta semana.",
   "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> ha mejorado su récord: <b>{p}</b> pts (antes {b})",
   "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} por tu récord ({p} pts)",
   "Tą patį, ką visi draugai": "Lo mismo que todos los amigos",
@@ -5268,6 +5300,14 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Atlikta": "Erledigt",
+  "atlikta {c} iš {n}": "{c} von {n} erledigt",
+  "Puiku, visos treniruotės atliktos!": "Super, alle Trainings erledigt!",
+  "Kartoti treniruotes": "Trainings wiederholen",
+  "Papildomos treniruotės": "Zusätzliche Trainings",
+  "Daugiau silpnų vietų statistikoje nerasta – pabandykite pilną seriją.": "Keine weiteren Schwachstellen in der Statistik – probiere eine komplette Serie.",
+  "Paprašyti trenerio daugiau pratimų": "Trainer um mehr Übungen bitten",
+  "Visas šios savaitės užduotis jau atlikau. Duok 2–3 papildomus pratimus šiai savaitei.": "Ich habe alle Aufgaben dieser Woche schon erledigt. Gib mir 2–3 zusätzliche Übungen für diese Woche.",
   "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> hat den Rekord verbessert: <b>{p}</b> P. (vorher {b})",
   "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} für deinen Rekord ({p} P.)",
   "Tą patį, ką visi draugai": "Dasselbe wie alle Freunde",
