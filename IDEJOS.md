@@ -37,3 +37,7 @@ Siūlyta tvarka: 1 → išbandyti 2–3 Samsung telefone → 4.
   kad jis dažniau siūlytų tai, kas realiai padeda.
 - Kada: kai bus bent kelios dešimtys aktyvių Pro žaidėjų (kitaip statistika nepatikima).
 - Prieš įgyvendinant: papildyti privatumo politiką (LT/EN/FR/IT/ES/DE) ir duoti galimybę atsisakyti nustatymuose.
+
+## Draugų skaičiaus riba (vėliau)
+- Bendra riba, pvz., 100 draugų – kad draugų lyga ir sąrašai visada veiktų greitai. Dabar neaktualu.
+- Jau padaryta: ne daugiau kaip 20 neatsakytų išsiųstų draugystės prašymų vienu metu.

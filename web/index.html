@@ -1277,7 +1277,7 @@ function switcherHtml(s){
   /* lipni juosta viršuje: pilnoje serijoje – surinkti taškai iš karto matomi */
   const full=s.mode==="full";
   let h=`<div class="card sw"><div class="sw-row">${g.map(x=>{let pts="";if(x.mode==="full"){const sh=seriesShots(x,curSeries(x));pts=`<span class="sw-pts"><b>${sh.reduce((a,y)=>a+y.p,0)}</b><span>${t("taškų")}</span></span>`;}
-    return `<button class="pl-chip" data-act="sw" data-v="${x.id}" aria-pressed="${x.id===s.id}"><span class="row" style="gap:7px;flex-wrap:nowrap;align-items:center;width:100%">${avatarHtml(S.players.find(y=>y.id===x.playerId),36)}<span class="stack" style="gap:1px;min-width:0;flex:1"><b>${esc(playerName(x.playerId))}</b><span class="num">${x.mode==="full"?t("Serija {n} · {k}/20",{n:curSeries(x)+1,k:seriesShots(x,curSeries(x)).length}):swScore(x)}</span></span>${pts}</span></button>`;}).join("")}<button class="pl-chip add" data-act="sw-add" aria-pressed="${S.adding?"true":"false"}" aria-label="${t("Pridėti žaidėją")}"><b>+</b><span class="num">${t("Žaidėjas")}</span></button></div>`;
+    return `<button class="pl-chip" data-act="sw" data-v="${x.id}" aria-pressed="${x.id===s.id}"><span class="row" style="gap:7px;flex-wrap:nowrap;align-items:center;width:100%">${avatarHtml(S.players.find(y=>y.id===x.playerId),36)}<span class="stack" style="gap:1px;min-width:0;flex:1"><b>${esc(playerName(x.playerId))}</b><span class="num">${x.mode==="full"?t("Serija {n} · {k}/20",{n:curSeries(x)+1,k:seriesShots(x,curSeries(x)).length}):swScore(x)}</span></span>${pts}</span></button>`;}).join("")}${g.length>=MAX_GROUP?"":`<button class="pl-chip add" data-act="sw-add" aria-pressed="${S.adding?"true":"false"}" aria-label="${t("Pridėti žaidėją")}"><b>+</b><span class="num">${t("Žaidėjas")}</span></button>`}</div>`;
   if(S.adding){
     const others=activePlayers().filter(p=>!g.some(x=>x.playerId===p.id));
     h+=`<div class="stack"><span class="label">${t("Įtraukti į šią treniruotę")}</span><div class="chips">${others.map(p=>chip("sw-join",p.id,p.name,false)).join("")}${addChip("sw-newpl")}</div>${newPlayerRow("sw-newpl",t("Pridėti ir įtraukti"))}</div>`;
@@ -1498,9 +1498,11 @@ function startSession(){
   if(nf.kind==="comp"){const pp=S.players.find(x=>x.id===nf.pids[0]);if(pp&&planHas(pp)){S.view="note";S.noteTab="pre";S.noteP=pp.id;S.preFromStart=true;S.planEdit=null;}}
   render();window.scrollTo(0,0);
 }
+const MAX_GROUP=4;
 function addToGroup(pid){
   const cur=active();if(!cur)return;
   const ex=groupSessions().find(x=>x.playerId===pid);if(ex){switchTo(ex.id,true);render();return;}
+  if(groupSessions().length>=MAX_GROUP){S.adding=false;toast(t("Vienoje treniruotėje – iki {n} žaidėjų.",{n:MAX_GROUP}));render();return;}
   const x=newSessionFor(pid,cur);S.sessions.push(x);persistSession(x);
   S.group.ids.push(x.id);saveGroup();S.adding=false;
   if(cur.mode==="full")S.curs[x.id]={a:1,d:6};
@@ -3444,7 +3446,7 @@ async function frFind(){const A=S.frAdd;if(!A)return;const el=$("#fr-email");A.e
   try{const r=await sbRest("rpc/find_user","POST",{p_email:A.email});if(r&&r.length)A.found=r[0];else A.err=t("Tokiu el. paštu niekas neužsiregistravęs. Paprašykite draugo įsidiegti programėlę ir užsiregistruoti.");}
   catch(e){A.err=!e.status?t("Nėra interneto ryšio."):t("Nepavyko ieškoti. Pabandykite vėliau.");}
   A.busy=false;render();}
-async function frCall(fn,args,ok){try{await sbRest("rpc/"+fn,"POST",args);if(ok)toast(ok);await frSync();}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();}
+async function frCall(fn,args,ok){try{await sbRest("rpc/"+fn,"POST",args);if(ok)toast(ok);await frSync();}catch(e){toast(/too_many_pending/.test(e&&e.message||"")?t("Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta."):t("Nepavyko. Patikrinkite interneto ryšį."));}render();}
 /* ---- kiti žaidėjai: išsaugoti ateičiai ar tik šiai treniruotei ---- */
 function keepCards(){if(S.view==="settings")return "";let h=linkReqCards()+reactCards()+ssCards();
   const ask=S.keepAsk&&S.players.find(p=>p.id===S.keepAsk);

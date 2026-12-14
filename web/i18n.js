@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Vienoje treniruotėje – iki {n} žaidėjų.": "Up to {n} players in one training.",
+  "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "You already have 20 unanswered friend requests. Wait until they are answered.",
   "{n} savo statistiką matytų savo programoje.": "{n} would see their statistics in their own app.",
   "{n} – tik treniruočių įrašai": "{n} – training records only",
   "Statistika, pažanga ir treneris Karo rodomi tik pačiam žaidėjui. Tegu {n} įsidiegia Tir de précision (nemokamai) ir prisijungia – susieję jūs treniruotes siųsite jam, o jis savo programoje matys istoriją, o su Pro – ir statistiką.": "Statistics, progress and the coach Karo are shown only to the player themselves. Ask {n} to install Tir de précision (free) and sign in – once linked, you send the trainings to them, and they see their history in their app, and statistics with Pro.",
@@ -1370,6 +1372,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Vienoje treniruotėje – iki {n} žaidėjų.": "Jusqu'à {n} joueurs par entraînement.",
+  "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Vous avez déjà 20 demandes d'amitié sans réponse. Attendez qu'on y réponde.",
   "{n} savo statistiką matytų savo programoje.": "{n} verrait ses statistiques dans sa propre application.",
   "{n} – tik treniruočių įrašai": "{n} – uniquement les entraînements",
   "Statistika, pažanga ir treneris Karo rodomi tik pačiam žaidėjui. Tegu {n} įsidiegia Tir de précision (nemokamai) ir prisijungia – susieję jūs treniruotes siųsite jam, o jis savo programoje matys istoriją, o su Pro – ir statistiką.": "Les statistiques, les progrès et le coach Karo ne sont visibles que par le joueur lui-même. Demandez à {n} d'installer Tir de précision (gratuit) et de se connecter – une fois liés, vous lui envoyez les entraînements ; il voit son historique dans son application, et les statistiques avec Pro.",
@@ -2728,6 +2732,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Vienoje treniruotėje – iki {n} žaidėjų.": "Fino a {n} giocatori per allenamento.",
+  "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Hai già 20 richieste di amicizia senza risposta. Aspetta che vengano accettate o rifiutate.",
   "{n} savo statistiką matytų savo programoje.": "{n} vedrebbe le sue statistiche nella propria app.",
   "{n} – tik treniruočių įrašai": "{n} – solo registrazioni degli allenamenti",
   "Statistika, pažanga ir treneris Karo rodomi tik pačiam žaidėjui. Tegu {n} įsidiegia Tir de précision (nemokamai) ir prisijungia – susieję jūs treniruotes siųsite jam, o jis savo programoje matys istoriją, o su Pro – ir statistiką.": "Statistiche, progressi e il coach Karo sono visibili solo al giocatore stesso. Chiedi a {n} di installare Tir de précision (gratis) e accedere – una volta collegati, gli invii gli allenamenti; nella sua app vedrà lo storico e, con Pro, le statistiche.",
@@ -3978,6 +3984,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Vienoje treniruotėje – iki {n} žaidėjų.": "Hasta {n} jugadores por entrenamiento.",
+  "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Ya tienes 20 solicitudes de amistad sin responder. Espera a que las respondan.",
   "{n} savo statistiką matytų savo programoje.": "{n} vería sus estadísticas en su propia app.",
   "{n} – tik treniruočių įrašai": "{n} – solo registros de entrenamientos",
   "Statistika, pažanga ir treneris Karo rodomi tik pačiam žaidėjui. Tegu {n} įsidiegia Tir de précision (nemokamai) ir prisijungia – susieję jūs treniruotes siųsite jam, o jis savo programoje matys istoriją, o su Pro – ir statistiką.": "Las estadísticas, el progreso y el entrenador Karo solo los ve el propio jugador. Pide a {n} que instale Tir de précision (gratis) e inicie sesión – una vez vinculados, le envías los entrenamientos; en su app verá el historial y, con Pro, las estadísticas.",
@@ -5228,6 +5236,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Vienoje treniruotėje – iki {n} žaidėjų.": "Bis zu {n} Spieler pro Training.",
+  "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Du hast bereits 20 unbeantwortete Freundschaftsanfragen. Warte, bis sie beantwortet sind.",
   "{n} savo statistiką matytų savo programoje.": "{n} würde die eigene Statistik in der eigenen App sehen.",
   "{n} – tik treniruočių įrašai": "{n} – nur Trainingseinträge",
   "Statistika, pažanga ir treneris Karo rodomi tik pačiam žaidėjui. Tegu {n} įsidiegia Tir de précision (nemokamai) ir prisijungia – susieję jūs treniruotes siųsite jam, o jis savo programoje matys istoriją, o su Pro – ir statistiką.": "Statistik, Fortschritt und Trainer Karo sieht nur der Spieler selbst. Bitte {n}, Tir de précision (kostenlos) zu installieren und sich anzumelden – nach dem Verknüpfen schickst du die Trainings an ihn; in seiner App sieht er den Verlauf und mit Pro die Statistik.",

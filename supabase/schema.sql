@@ -195,6 +195,7 @@ declare target uuid; begin
   select id into target from profiles where friend_code = upper(p_code);
   if target is null then raise exception 'code_not_found'; end if;
   if target = auth.uid() then raise exception 'self'; end if;
+  if (select count(*) from grants where role = 'friend' and viewer = auth.uid() and status = 'pending') >= 20 then raise exception 'too_many_pending'; end if;
   insert into grants(owner, viewer, role, status) values (target, auth.uid(), 'friend', 'pending')
     on conflict do nothing;
   return target;
@@ -298,6 +299,7 @@ begin
   if exists(select 1 from grants where role = 'friend' and owner = auth.uid() and viewer = p_target) then
     update grants set status = 'accepted' where role = 'friend' and owner = auth.uid() and viewer = p_target;   -- abu paprašė – iškart draugai
   else
+    if (select count(*) from grants where role = 'friend' and viewer = auth.uid() and status = 'pending') >= 20 then raise exception 'too_many_pending'; end if;
     insert into grants(owner, viewer, role, status) values (p_target, auth.uid(), 'friend', 'pending') on conflict do nothing;
   end if;
 end $$;
