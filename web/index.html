@@ -1227,8 +1227,8 @@ function parseTask(txt){const x=String(txt);
 function fmtTask(txt){let x=String(txt).trim();if(LANG!=="lt")return x;
   x=x.replace(/^rungtis\s*(\d)/i,"$1 rungtis").replace(/\brungtis\s+(\d)\b/gi,"$1 rungtis");
   const P=parseTask(x),n=P&&P.n?P.n:null;
-  x=x.replace(/tikslas:\s*ne daugiau(?: kaip)?\s*(\d+)\s*[„"“]?\s*per trumpai\s*[“"”]?/i,(m,k)=>`tikslas: ${n?`iš ${n} metimų `:""}ne daugiau kaip ${k} turi nukristi per trumpai`)
-   .replace(/tikslas:\s*ne daugiau(?: kaip)?\s*(\d+)\s*[„"“]?\s*per toli\s*[“"”]?/i,(m,k)=>`tikslas: ${n?`iš ${n} metimų `:""}ne daugiau kaip ${k} turi nuskristi per toli`);
+  x=x.replace(/tikslas:\s*ne daugiau(?: kaip)?\s*(\d+)\s*[„"“]?\s*per trumpai\s*[“"”]?/i,(m,k)=>n&&+k<n?`tikslas: bent ${n-k} iš ${n} metimų turi nuskristi iki taikinio, ne per trumpai`:`tikslas: ne daugiau kaip ${k} turi nukristi per trumpai`)
+   .replace(/tikslas:\s*ne daugiau(?: kaip)?\s*(\d+)\s*[„"“]?\s*per toli\s*[“"”]?/i,(m,k)=>n&&+k<n?`tikslas: bent ${n-k} iš ${n} metimų turi būti ne per toli`:`tikslas: ne daugiau kaip ${k} turi nuskristi per toli`);
   return x.charAt(0).toUpperCase()+x.slice(1);}
 /* šios savaitės užduotys: iš statistikos (silpniausios vietos) ir trenerio rekomenduojamos – vienoje kortelėje */
 function weekTasksHtml(me){if(!me||isDemo())return "";const r=weekReport(me.id,1);const tk=tasksOf(me.id);
