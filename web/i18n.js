@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Nebaigta treniruotė ({d}) baigta automatiškai – ji nebuvo tęsiama ilgiau nei 2 val.": "Unfinished session ({d}) was finished automatically – it hadn't been continued for over 2 hours.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite ir šios savaitės užduotis – iš jūsų statistikos ir trenerio rekomendacijas.": "Two ways: “Full series 5×4” – like a competition, or “Drill” – the workshop and distances you choose. You record every throw. Here you'll also find this week's tasks – from your stats and the coach's recommendations.",
   "Visos treniruotės ir varžybos, sugrupuotos pagal mėnesius ir metus – galite peržiūrėti, tęsti ar ištrinti.": "All sessions and competitions, grouped by month and year – view, continue or delete them.",
   "Jūsų vardas, avataras, rekordai, ženkliukai, žaidėjai ir draugai. Kitus žaidėjus pridėsite treniruotės metu („+ Žaidėjas“).": "Your name, avatar, records, badges, players and friends. Add other players during a session (“+ Player”).",
@@ -1363,6 +1364,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Nebaigta treniruotė ({d}) baigta automatiškai – ji nebuvo tęsiama ilgiau nei 2 val.": "L'entraînement non terminé ({d}) a été clôturé automatiquement – il n'a pas été poursuivi depuis plus de 2 h.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite ir šios savaitės užduotis – iš jūsų statistikos ir trenerio rekomendacijas.": "Deux façons : « Série complète 5×4 » – comme en compétition, ou « Exercice » – l'atelier et les distances de votre choix. Vous notez chaque lancer. Vous y trouverez aussi les tâches de la semaine – d'après vos statistiques et les recommandations du coach.",
   "Visos treniruotės ir varžybos, sugrupuotos pagal mėnesius ir metus – galite peržiūrėti, tęsti ar ištrinti.": "Tous les entraînements et compétitions, regroupés par mois et par année – consultez-les, continuez-les ou supprimez-les.",
   "Jūsų vardas, avataras, rekordai, ženkliukai, žaidėjai ir draugai. Kitus žaidėjus pridėsite treniruotės metu („+ Žaidėjas“).": "Votre nom, avatar, records, badges, joueurs et amis. Ajoutez d'autres joueurs pendant un entraînement (« + Joueur »).",
@@ -2714,6 +2716,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Nebaigta treniruotė ({d}) baigta automatiškai – ji nebuvo tęsiama ilgiau nei 2 val.": "L'allenamento non finito ({d}) è stato chiuso automaticamente – non è stato continuato per più di 2 ore.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite ir šios savaitės užduotis – iš jūsų statistikos ir trenerio rekomendacijas.": "Due modi: «Serie completa 5×4» – come in gara, oppure «Esercizio» – la prova e le distanze che scegli tu. Registri ogni tiro. Qui trovi anche i compiti della settimana – dalle tue statistiche e i consigli del coach.",
   "Visos treniruotės ir varžybos, sugrupuotos pagal mėnesius ir metus – galite peržiūrėti, tęsti ar ištrinti.": "Tutti gli allenamenti e le gare, raggruppati per mese e anno – visualizzali, continuali o eliminali.",
   "Jūsų vardas, avataras, rekordai, ženkliukai, žaidėjai ir draugai. Kitus žaidėjus pridėsite treniruotės metu („+ Žaidėjas“).": "Il tuo nome, avatar, record, badge, giocatori e amici. Aggiungi altri giocatori durante un allenamento («+ Giocatore»).",
@@ -3957,6 +3960,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Nebaigta treniruotė ({d}) baigta automatiškai – ji nebuvo tęsiama ilgiau nei 2 val.": "El entrenamiento sin terminar ({d}) se cerró automáticamente – no se continuó durante más de 2 horas.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite ir šios savaitės užduotis – iš jūsų statistikos ir trenerio rekomendacijas.": "Dos formas: «Serie completa 5×4» – como en competición, o «Ejercicio» – el taller y las distancias que elijas. Registras cada tiro. Aquí también encontrarás las tareas de la semana – según tus estadísticas y las recomendaciones del entrenador.",
   "Visos treniruotės ir varžybos, sugrupuotos pagal mėnesius ir metus – galite peržiūrėti, tęsti ar ištrinti.": "Todos los entrenamientos y competiciones, agrupados por mes y año – consúltalos, continúalos o bórralos.",
   "Jūsų vardas, avataras, rekordai, ženkliukai, žaidėjai ir draugai. Kitus žaidėjus pridėsite treniruotės metu („+ Žaidėjas“).": "Tu nombre, avatar, récords, insignias, jugadores y amigos. Añade otros jugadores durante un entrenamiento («+ Jugador»).",
@@ -5200,6 +5204,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Nebaigta treniruotė ({d}) baigta automatiškai – ji nebuvo tęsiama ilgiau nei 2 val.": "Das unbeendete Training ({d}) wurde automatisch beendet – es wurde über 2 Stunden nicht fortgesetzt.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite ir šios savaitės užduotis – iš jūsų statistikos ir trenerio rekomendacijas.": "Zwei Möglichkeiten: „Komplette Serie 5×4“ – wie im Wettkampf, oder „Übung“ – Station und Distanzen nach Wahl. Du erfasst jeden Wurf. Hier findest du auch die Aufgaben der Woche – aus deiner Statistik und die Empfehlungen des Trainers.",
   "Visos treniruotės ir varžybos, sugrupuotos pagal mėnesius ir metus – galite peržiūrėti, tęsti ar ištrinti.": "Alle Trainings und Wettkämpfe, nach Monat und Jahr gruppiert – ansehen, fortsetzen oder löschen.",
   "Jūsų vardas, avataras, rekordai, ženkliukai, žaidėjai ir draugai. Kitus žaidėjus pridėsite treniruotės metu („+ Žaidėjas“).": "Dein Name, Avatar, Rekorde, Abzeichen, Spieler und Freunde. Weitere Spieler fügst du während eines Trainings hinzu („+ Spieler“).",

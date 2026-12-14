@@ -846,7 +846,7 @@ async function initStore(){
     DB.collection("sessions").onSnapshot(snap=>{S.sessions=mergeSnap(S.sessions,snap);gotS=true;if(gotP)scheduleRender();},e=>{S.status="err";scheduleRender();});
   }else{
     S.store="local";const d=lsGet("tdp-data",{players:[],sessions:[]});
-    S.players=d.players||[];S.sessions=d.sessions||[];render();
+    S.players=d.players||[];S.sessions=d.sessions||[];lastAC=0;render();
   }
 }
 
@@ -1114,6 +1114,7 @@ function reactCards(){if(!clOn())return "";const seen=lsGet("tdp-react-seen",[])
 function ssCards(){if(!clOn())return "";const seen=lsGet("tdp-ss-seen",[]);const nw=(CL.sseries||[]).filter(r=>!seen.includes(r.id)).slice(0,3);
   return nw.map(r=>`<div class="card keep-card"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:center"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:(r.data||{}).name,av:(r.data||{}).av},36)}<span>${t("<b>{n}</b> pasidalino serija: <b>{p}</b> t.",{n:esc((r.data||{}).name||"?"),p:r.sum})}${(r.data||{}).record?" 🏆":""}</span></div><button class="btn sm" data-act="ss-view" data-v="${r.id}">${t("Peržiūrėti")}</button></div>${reactBar(r.id)}</div>`).join("");}
 function render(){
+  if(Date.now()-lastAC>30000){lastAC=Date.now();try{autoCloseStale();}catch(e){}}
   paintDev();
   if(Date.now()-lastAtW>60000){lastAtW=Date.now();lsSet("tdp-last-at",lastAtW);}
   const app=$("#app");if(S.onb!=null&&S.onbNew)onbKeep();
@@ -1575,6 +1576,19 @@ function undo(){
   if(best.x.mode==="full")S.cur={a:best.sh.a,d:best.sh.d};
   persistSession(best.x);render();
 }
+/* nebaigta treniruotė, kurios niekas nelietė 2 val., baigiama automatiškai (kitą dieną nebeklausiama, ar tęsti) */
+const STALE_MS=2*36e5;let lastAC=0;
+function autoCloseStale(){if(isFree()||!S.sessions||!S.sessions.length)return false;
+  const now=Date.now(),lastOf=x=>Math.max(x.updatedAt||0,x.createdAt||0,...(x.shots||[]).map(y=>y.t||0));
+  const old=S.sessions.filter(x=>!x.done&&!x.ext&&now-lastOf(x)>STALE_MS);if(!old.length)return false;
+  const g=new Set(groupSessions().map(x=>x.id));const closed=[];
+  old.forEach(x=>{if(!x.shots.length){deleteSession(x.id);return;}x.done=true;persistSession(x);closed.push(x);});
+  if(old.some(x=>g.has(x.id)||x.id===S.activeId)){S.group.ids=[];saveGroup();S.curs={};setActive(null);}
+  /* kitiems žaidėjams – kaip baigiant ranka: pranešimas, kam nusiųsta, arba klausimas, ar siųsti */
+  const lk=[...new Set(closed.filter(x=>!isMe(x.playerId)).map(x=>x.playerId))].map(id=>S.players.find(p=>p.id===id)).filter(p=>p&&p.link&&p.link.status==="ok");
+  const q=lk.filter(p=>sendMode(p)==="ask").map(p=>p.id);if(q.length&&clOn())lsSet("tdp-sendq",[...new Set(lsGet("tdp-sendq",[]).concat(q))]);
+  if(closed.length){const d=[...new Set(closed.map(x=>x.date))].sort();setTimeout(()=>toast(t("Nebaigta treniruotė ({d}) baigta automatiškai – ji nebuvo tęsiama ilgiau nei 2 val.",{d:d.map(dateLt).join(", ")})),300);}
+  return true;}
 function endSession(){
   if(isFree()){const s=S.fs;if(!s)return;if(!s.shots.length){freeReset();return;}s.done=true;S.pending=null;S.editing=false;S.ff={a:0,d:0};lsSet("tdp-free-cur",s);render();window.scrollTo(0,0);return;}
   const g=groupSessions();const cur=active();if(cur&&!g.includes(cur))g.push(cur);
@@ -3182,7 +3196,7 @@ function clBoot(){
   /* grįžus į langą ir kas 2 min., kol programėlė atidaryta – kad kitų pažymėti rezultatai atsirastų patys */
   window.addEventListener("focus",()=>clSchedule(800));
   setInterval(()=>{if(document.visibilityState==="visible"&&clOn()&&!CL.run)clSyncNow();},120000);
-  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")clSchedule(1000);else if(CL.timer){clearTimeout(CL.timer);clSyncNow();}});}
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){clSchedule(1000);lastAC=0;render();}else if(CL.timer){clearTimeout(CL.timer);clSyncNow();}});}
 const G_ICON=`<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>`;
 function cloudCard(){
   let h=`<div class="card" id="cl-card"><h2>${t("Paskyra ir debesis")}</h2>`;
