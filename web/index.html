@@ -3368,7 +3368,8 @@ const sendMode=p=>p&&p.sendMode==="ask"?"ask":"always";
 function shareMode(){return lsGet("tdp-share-mode","all");}
 function fShareOf(uid){const m=CL.fshare||{};return Object.assign({},shareOf(),m[uid]||{});}
 /* ką mato draugai – sąrašas, po vieną eilutėje (pažymėta ✓) */
-function shareChips(act,sh,uid){return `<div class="pick-list chk-list">${[["avg",t("Vidurkis")],["best",t("Rekordas")],["prog",t("Progresas")],["count",t("Treniruočių skaičius")]].map(([k,l])=>`<button data-act="${act}" data-v="${k}"${uid?` data-u="${esc(uid)}"`:""} aria-pressed="${!!sh[k]}" role="checkbox" aria-checked="${!!sh[k]}">${l}</button>`).join("")}</div>`;}
+const SHARE_KEYS=()=>[["avg",t("Vidurkis")],["best",t("Rekordas")],["prog",t("Progresas")],["count",t("Treniruočių skaičius")]];
+function shareChips(act,sh,uid){return `<div class="pick-list chk-list">${SHARE_KEYS().map(([k,l])=>`<button data-act="${act}" data-v="${k}"${uid?` data-u="${esc(uid)}"`:""} aria-pressed="${!!sh[k]}" role="checkbox" aria-checked="${!!sh[k]}">${l}</button>`).join("")}</div>`;}
 function plActMenu(p){if(!p)return "";const own=p.link&&p.link.status==="ok";
   return `${own?"":`<button class="btn sm ghost" data-act="pl-av" data-v="${p.id}" data-open="1">${t("Keisti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${p.id}">${t("Pervadinti")}</button>`}${!clOn()?`<button class="btn sm ghost" data-act="pl-send" data-v="${p.id}">${t("Perkelti į savo įrenginį")}</button>`:""}`;}
 function personRow2(o){/* o: {key,name,av,sub,uid,fr:'acc'|'out'|'in'|null,p,canFriend,extra} */
@@ -3383,7 +3384,10 @@ function personRow2(o){/* o: {key,name,av,sub,uid,fr:'acc'|'out'|'in'|null,p,can
   let menu="";
   if(p&&clOn()&&p.link&&p.link.status==="ok")menu+=`<div class="field"><span class="label">${t("Treniruočių siuntimas")}</span>${pickHtml("sm-"+p.id,"pl-sm",[["always",t("Visada siųsti")],["ask",t("Klausti po treniruotės")]],sendMode(p))}<p class="small muted">${sendMode(p)==="always"?t("Po treniruotės tik parašoma, kam išsiųsta."):t("Po treniruotės paklausiama, ar siųsti. Jei nesiųsite – tos treniruotės rezultatai nebus išsaugoti.")}</p></div>`;
   else if(p&&clOn()&&!(p.link&&p.link.status==="pending"))menu+=`<button class="btn sm" data-act="lk-open" data-v="${p.id}">${t("Siųsti treniruotes žaidėjui")}</button>`;
-  if(o.fr==="acc"&&shareMode()==="each")menu+=`<div class="field"><span class="label">${t("Ką mato {n}",{n:esc(o.name)})}</span>${shareChips("fs-one",fShareOf(o.uid),o.uid)}</div>`;
+  if((o.fr==="acc"||o.fr==="out")&&o.uid&&clOn()){const own=!!(CL.fshare&&CL.fshare[o.uid]),sh=fShareOf(o.uid);
+    const seen=SHARE_KEYS().filter(([k])=>sh[k]).map(([,l])=>l.toLowerCase());
+    menu+=`<div class="field"><span class="label">${t("Ką mato {n}",{n:esc(o.name)})}</span>${pickHtml("fsw-"+o.uid,"fs-who",[["all|"+o.uid,t("Tą patį, ką visi draugai")],["own|"+o.uid,t("Pasirinkti atskirai")]],(own?"own|":"all|")+o.uid)}
+      ${own?shareChips("fs-one",sh,o.uid):`<p class="small ink2">${seen.length?t("Mato: {x}.",{x:seen.join(", ")}):t("Nemato jūsų rezultatų.")}</p>`}</div>`;}
   if(p)menu+=`<div class="row" style="gap:6px;flex-wrap:wrap">${plActMenu(p)}</div>`;
   return `<div class="plrow2"><div class="row between" style="flex-wrap:nowrap;gap:8px;align-items:center"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center;min-width:0">${o.rank?`<span class="frn">${o.rank}</span>`:""}${avatarHtml({name:o.name,av:o.av},36)}<div class="stack" style="gap:0;min-width:0"><b>${esc(o.name)}</b>${o.sub||""}</div></div>
     <div class="row" style="gap:6px;flex-wrap:nowrap;align-items:center">${o.lv||""}${fb}${menu?`<button class="btn sm ghost" data-act="pl-more" data-v="${esc(o.key)}" aria-expanded="${open}" aria-label="${t("Daugiau")}">⋯</button>`:""}</div></div>
@@ -3434,10 +3438,10 @@ function friendsCard(){
       :`<div class="row"><label for="fr-email" class="sr">${t("Draugo el. paštas")}</label><input type="email" id="fr-email" value="${esc(A.email||"")}" placeholder="${t("Draugo el. paštas")}" style="flex:1;min-width:0"><button class="btn sm" data-act="fr-find" ${A.busy?"disabled":""}>${t("Ieškoti")}</button></div><button class="linkb" data-act="fr-x">${t("Atšaukti")}</button>`}
       ${A.err?`<p class="small" style="color:var(--bad)">${esc(A.err)}</p>`:""}</div>`
     :`<button class="btn sm ghost" data-act="fr-add" style="align-self:flex-start">+ ${t("Pridėti draugą pagal el. paštą")}</button>`;
-  const mode=shareMode();
+  const nOwn=Object.keys(CL.fshare||{}).length;
   h+=`<details class="frshare" ${S.frShareOpen?"open":""}><summary data-act="fr-share-t">${t("Ką mato mano draugai")}</summary>
-    ${pickHtml("fs-mode","fs-mode",[["all",t("Visi draugai mato tą patį")],["each",t("Kiekvienam draugui atskirai")]],mode)}
-    ${mode==="all"?shareChips("fr-share",shareOf()):`<p class="small ink2">${t("Pasirinkite prie kiekvieno draugo (⋯). Kol nepasirinkta, draugas mato tai, kas pažymėta čia:")}</p>${shareChips("fr-share",shareOf())}`}
+    ${shareChips("fr-share",shareOf())}
+    <p class="small ink2">${t("Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.")}${nOwn?" "+t("Atskirai pasirinkta: {n}.",{n:nOwn}):""}</p>
     <p class="small muted">${t("Užrašų, tikslų ir atskirų treniruočių draugai nemato niekada.")}</p></details>`;
   return h+`</div>`;}
 async function frFind(){const A=S.frAdd;if(!A)return;const el=$("#fr-email");A.email=(el?el.value:A.email||"").trim().toLowerCase();
@@ -3784,6 +3788,10 @@ document.addEventListener("click",e=>{
         if(d.p)await deletePlayer(d.p);toast(d.p?t("Ištrinta: {n}",{n:d.n}):t("{n} nebe draugas",{n:d.n}));render();})();break;}
     case"fr-off":frCall("remove_friend",{p_uid:v},t("{n} nebe draugas",{n:b.dataset.n||""}));break;
     case"fs-mode":{lsSet("tdp-share-mode",v);if(v==="all"&&clOn()){(async()=>{try{await sbRest("friend_share?owner=eq."+CL.s.uid,"DELETE");CL.fshare={};}catch(e){}})();}render();break;}
+    case"fs-who":{const i=v.indexOf("|"),m=v.slice(0,i),u=v.slice(i+1);CL.fshare=CL.fshare||{};S.pickOpen=null;
+      if(m==="all"){delete CL.fshare[u];render();(async()=>{try{await sbRest("friend_share?owner=eq."+CL.s.uid+"&viewer=eq."+u,"DELETE");}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}})();}
+      else{const sh=Object.assign({},shareOf());CL.fshare[u]=sh;render();(async()=>{try{await sbRest("friend_share?on_conflict=owner,viewer","POST",[{owner:CL.s.uid,viewer:u,share:sh}],"resolution=merge-duplicates,return=minimal");}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}})();}
+      break;}
     case"fs-one":{const u=b.dataset.u;const sh=fShareOf(u);sh[v]=!sh[v];CL.fshare=CL.fshare||{};CL.fshare[u]=sh;render();
       (async()=>{try{await sbRest("friend_share?on_conflict=owner,viewer","POST",[{owner:CL.s.uid,viewer:u,share:sh}],"resolution=merge-duplicates,return=minimal");}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}})();break;}
     case"fr-del":frCall("remove_friend",{p_uid:v},t("Draugas pašalintas"));break;

@@ -2,6 +2,12 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Tą patį, ką visi draugai": "The same as all friends",
+  "Pasirinkti atskirai": "Choose separately",
+  "Mato: {x}.": "Sees: {x}.",
+  "Nemato jūsų rezultatų.": "Doesn't see your results.",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "This is what all friends see. You can choose separately for any friend: tap ⋯ next to their name → “What … sees”.",
+  "Atskirai pasirinkta: {n}.": "Chosen separately: {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Up to {n} players in one training.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "You already have 20 unanswered friend requests. Wait until they are answered.",
   "{n} savo statistiką matytų savo programoje.": "{n} would see their statistics in their own app.",
@@ -1372,6 +1378,12 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Tą patį, ką visi draugai": "La même chose que tous les amis",
+  "Pasirinkti atskirai": "Choisir séparément",
+  "Mato: {x}.": "Voit : {x}.",
+  "Nemato jūsų rezultatų.": "Ne voit pas vos résultats.",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "C'est ce que voient tous vos amis. Vous pouvez choisir séparément pour un ami : touchez ⋯ à côté de son nom → « Ce que voit … ».",
+  "Atskirai pasirinkta: {n}.": "Choisi séparément : {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Jusqu'à {n} joueurs par entraînement.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Vous avez déjà 20 demandes d'amitié sans réponse. Attendez qu'on y réponde.",
   "{n} savo statistiką matytų savo programoje.": "{n} verrait ses statistiques dans sa propre application.",
@@ -2732,6 +2744,12 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Tą patį, ką visi draugai": "Lo stesso di tutti gli amici",
+  "Pasirinkti atskirai": "Scegli separatamente",
+  "Mato: {x}.": "Vede: {x}.",
+  "Nemato jūsų rezultatų.": "Non vede i tuoi risultati.",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "Questo è ciò che vedono tutti gli amici. Puoi scegliere separatamente per un amico: tocca ⋯ accanto al suo nome → «Cosa vede …».",
+  "Atskirai pasirinkta: {n}.": "Scelto separatamente: {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Fino a {n} giocatori per allenamento.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Hai già 20 richieste di amicizia senza risposta. Aspetta che vengano accettate o rifiutate.",
   "{n} savo statistiką matytų savo programoje.": "{n} vedrebbe le sue statistiche nella propria app.",
@@ -3984,6 +4002,12 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Tą patį, ką visi draugai": "Lo mismo que todos los amigos",
+  "Pasirinkti atskirai": "Elegir por separado",
+  "Mato: {x}.": "Ve: {x}.",
+  "Nemato jūsų rezultatų.": "No ve tus resultados.",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "Esto es lo que ven todos tus amigos. Puedes elegir por separado para un amigo: toca ⋯ junto a su nombre → «Qué ve …».",
+  "Atskirai pasirinkta: {n}.": "Elegido por separado: {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Hasta {n} jugadores por entrenamiento.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Ya tienes 20 solicitudes de amistad sin responder. Espera a que las respondan.",
   "{n} savo statistiką matytų savo programoje.": "{n} vería sus estadísticas en su propia app.",
@@ -5236,6 +5260,12 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Tą patį, ką visi draugai": "Dasselbe wie alle Freunde",
+  "Pasirinkti atskirai": "Einzeln auswählen",
+  "Mato: {x}.": "Sieht: {x}.",
+  "Nemato jūsų rezultatų.": "Sieht deine Ergebnisse nicht.",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "Das sehen alle Freunde. Für einzelne Freunde kannst du es separat wählen: tippe auf ⋯ neben dem Namen → „Was … sieht“.",
+  "Atskirai pasirinkta: {n}.": "Einzeln gewählt: {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Bis zu {n} Spieler pro Training.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Du hast bereits 20 unbeantwortete Freundschaftsanfragen. Warte, bis sie beantwortet sind.",
   "{n} savo statistiką matytų savo programoje.": "{n} würde die eigene Statistik in der eigenen App sehen.",
