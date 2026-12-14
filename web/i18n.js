@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Išsaugoti visam laikui": "Save for good",
+  "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "If you choose “Save for good”, your next full series will start with these settings.",
+  "Pakeista tik šiai treniruotei": "Changed for this session only",
+  "Išsaugota visam laikui": "Saved for good",
   "Naudoti ir kitą kartą": "Use next time too",
   "Dabar išsaugota: {x}": "Currently saved: {x}",
   "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Saved – next time a full series will start with these settings",
@@ -1334,6 +1338,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Išsaugoti visam laikui": "Enregistrer définitivement",
+  "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Avec « Enregistrer définitivement », la prochaine série complète démarrera avec ces réglages.",
+  "Pakeista tik šiai treniruotei": "Modifié pour cet entraînement seulement",
+  "Išsaugota visam laikui": "Enregistré définitivement",
   "Naudoti ir kitą kartą": "Utiliser aussi la prochaine fois",
   "Dabar išsaugota: {x}": "Enregistré actuellement : {x}",
   "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Enregistré – la prochaine série complète démarrera avec ces réglages",
@@ -2656,6 +2664,10 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Išsaugoti visam laikui": "Salva per sempre",
+  "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Con «Salva per sempre», la prossima serie completa partirà con queste impostazioni.",
+  "Pakeista tik šiai treniruotei": "Modificato solo per questo allenamento",
+  "Išsaugota visam laikui": "Salvato per sempre",
   "Naudoti ir kitą kartą": "Usa anche la prossima volta",
   "Dabar išsaugota: {x}": "Salvato ora: {x}",
   "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Salvato – la prossima serie completa partirà con queste impostazioni",
@@ -3870,6 +3882,10 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Išsaugoti visam laikui": "Guardar para siempre",
+  "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Con «Guardar para siempre», la próxima serie completa empezará con estos ajustes.",
+  "Pakeista tik šiai treniruotei": "Cambiado solo para este entrenamiento",
+  "Išsaugota visam laikui": "Guardado para siempre",
   "Naudoti ir kitą kartą": "Usar también la próxima vez",
   "Dabar išsaugota: {x}": "Guardado ahora: {x}",
   "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Guardado – la próxima serie completa empezará con estos ajustes",
@@ -5084,6 +5100,10 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Išsaugoti visam laikui": "Dauerhaft speichern",
+  "Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.": "Mit „Dauerhaft speichern“ startet die nächste komplette Serie mit diesen Einstellungen.",
+  "Pakeista tik šiai treniruotei": "Nur für dieses Training geändert",
+  "Išsaugota visam laikui": "Dauerhaft gespeichert",
   "Naudoti ir kitą kartą": "Auch nächstes Mal verwenden",
   "Dabar išsaugota: {x}": "Aktuell gespeichert: {x}",
   "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Gespeichert – die nächste komplette Serie startet mit diesen Einstellungen",
