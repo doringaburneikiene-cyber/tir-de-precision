@@ -733,7 +733,8 @@ const fmt1=v=>{if(v==null||isNaN(v))return"—";const x=(Math.round(v*10)/10).to
 const fmt0=v=>v==null||isNaN(v)?"—":String(Math.round(v));
 const pct=(a,b)=>b?Math.round(a/b*100):null;
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
-const dateLt=s=>{if(!s)return"";const[y,m,d]=s.split("-");return d+"."+m+"."+y.slice(2)};
+/* data su pilnais metais: LT – 2026-12-12 (kaip įprasta Lietuvoje), kitomis kalbomis – 12.12.2026 */
+const dateLt=s=>{if(!s)return"";const[y,m,d]=String(s).slice(0,10).split("-");return LANG==="lt"?`${y}-${m}-${d}`:LANG==="en"?`${d}/${m}/${y}`:`${d}.${m}.${y}`};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function lsGet(k,def){try{const v=localStorage.getItem(k);return v==null?def:JSON.parse(v)}catch(e){return def}}
 /* nustatymai, kurie keliauja su paskyra į kitus įrenginius (žr. prefsMerge) */
