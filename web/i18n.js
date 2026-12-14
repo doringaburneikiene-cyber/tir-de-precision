@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Naudoti ir kitą kartą": "Use next time too",
+  "Dabar išsaugota: {x}": "Currently saved: {x}",
+  "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Saved – next time a full series will start with these settings",
   "Pasidalinti su draugais": "Share with friends",
   "Pasidalinti serija – {p} t.": "Share series – {p} pts",
   "Kam?": "With whom?",
@@ -1331,6 +1334,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Naudoti ir kitą kartą": "Utiliser aussi la prochaine fois",
+  "Dabar išsaugota: {x}": "Enregistré actuellement : {x}",
+  "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Enregistré – la prochaine série complète démarrera avec ces réglages",
   "Pasidalinti su draugais": "Partager avec des amis",
   "Pasidalinti serija – {p} t.": "Partager la série – {p} pts",
   "Kam?": "Avec qui ?",
@@ -2650,6 +2656,9 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Naudoti ir kitą kartą": "Usa anche la prossima volta",
+  "Dabar išsaugota: {x}": "Salvato ora: {x}",
+  "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Salvato – la prossima serie completa partirà con queste impostazioni",
   "Pasidalinti su draugais": "Condividi con gli amici",
   "Pasidalinti serija – {p} t.": "Condividi la serie – {p} pt",
   "Kam?": "Con chi?",
@@ -3861,6 +3870,9 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Naudoti ir kitą kartą": "Usar también la próxima vez",
+  "Dabar išsaugota: {x}": "Guardado ahora: {x}",
+  "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Guardado – la próxima serie completa empezará con estos ajustes",
   "Pasidalinti su draugais": "Compartir con amigos",
   "Pasidalinti serija – {p} t.": "Compartir serie – {p} pts",
   "Kam?": "¿Con quién?",
@@ -5072,6 +5084,9 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Naudoti ir kitą kartą": "Auch nächstes Mal verwenden",
+  "Dabar išsaugota: {x}": "Aktuell gespeichert: {x}",
+  "Išsaugota – kitą kartą pilna serija prasidės su šiais nustatymais": "Gespeichert – die nächste komplette Serie startet mit diesen Einstellungen",
   "Pasidalinti su draugais": "Mit Freunden teilen",
   "Pasidalinti serija – {p} t.": "Serie teilen – {p} Pkt.",
   "Kam?": "Mit wem?",
