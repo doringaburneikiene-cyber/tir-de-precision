@@ -1770,7 +1770,7 @@ function avApply(o,b){const c=b.dataset.c,i=b.dataset.i;
   if(c!=null&&c!==undefined&&c!==""){o.av=o.av&&!AV_IMG[o.av.i]?{i:o.av.i,c:+c}:{i:"boule",c:+c};return;}
   if(i==="")o.av=null;else o.av={i,c:o.av&&o.av.c!=null?o.av.c:0};}
 function initials(n){return String(n||"?").trim().split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase()||"?";}
-function avatarHtml(p,sz){sz=sz||32;const a=p&&p.av;
+function avatarHtml(p,sz){sz=sz||32;const a=p&&((p.link&&p.link.status==="ok"&&p.link.av)||p.av);
   if(a&&AV_IMG[a.i])return `<span class="av av-img" style="width:${sz}px;height:${sz}px" aria-hidden="true"><img src="${AV_IMG[a.i]}" alt="" width="${sz}" height="${sz}" loading="lazy" decoding="async"></span>`;const col=a?AV_COL[a.c%AV_COL.length]:"var(--av-0,var(--line-2))";
   const inner=a&&a.i&&AV_IC[a.i]?`<svg viewBox="0 0 24 24" width="${Math.round(sz*(AV_BIG[a.i]||.62))}" height="${Math.round(sz*(AV_BIG[a.i]||.62))}" aria-hidden="true">${AV_IC[a.i]}</svg>`:`<span style="font-size:${Math.round(sz*.4)}px">${esc(initials(p&&p.name))}</span>`;
   return `<span class="av" style="width:${sz}px;height:${sz}px;background:${col};color:${a?"#fff":"var(--ink-2)"}" aria-hidden="true">${inner}</span>`;}
@@ -3341,6 +3341,9 @@ async function frSync(){if(!clOn())return;
   /* draugų suvestines serveris grąžina jau „paslėpęs“ tai, ko draugas nenori rodyti būtent man */
   if(ids.length){try{CL.fsum=await sbRest("rpc/friend_summaries","POST",{});if(!CL.fsrv){CL.fsrv=true;lsSet("tdp-sb-sum","");}}
     catch(e){if(e.status===401||!e.status)throw e;CL.fsrv=false;CL.fsum=await sbRest("summaries?select=*&user_id=in.("+ids.join(",")+")");}}else CL.fsum=[];
+  /* susietų žaidėjų avatarai (ir ne draugų) – atnaujinami kartą per 12 val. */
+  for(const p of S.players){if(!(p.link&&p.link.status==="ok"&&p.link.email)||p.archived)continue;const k="tdp-lkav-"+p.id;if(Date.now()-lsGet(k,0)<12*3600e3)continue;
+    try{const r=await sbRest("rpc/find_user","POST",{p_email:p.link.email});lsSet(k,Date.now());const a=r&&r[0]&&r[0].avatar;if(a&&JSON.stringify(a)!==JSON.stringify(p.link.av)){p.link.av=a;savePlayer(p);}}catch(e){}}
   try{CL.reacts=await sbRest("rpc/my_reactions","POST",{});}catch(e){CL.reacts=CL.reacts||[];}
   try{const mr=await sbRest("series_reactions?select=series_id,emoji&from_uid=eq."+CL.s.uid);CL.myReact={};(mr||[]).forEach(x=>CL.myReact[x.series_id]=x.emoji);}catch(e){}
   try{CL.sseries=await sbRest("shared_series?select=id,owner,created_at,sum,note,data&owner=neq."+CL.s.uid+"&order=created_at.desc&limit=20");}catch(e){CL.sseries=CL.sseries||[];}
