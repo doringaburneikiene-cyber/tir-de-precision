@@ -460,3 +460,35 @@ create policy ss_read on public.shared_series for select using (
 drop policy if exists ss_dev on public.shared_series;
 create policy ss_dev on public.shared_series as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
 grant select, insert, delete on public.shared_series to authenticated;
+
+-- ---------- Draugų reakcijos į pasidalintas serijas (👏 🔥 💪 😮) ----------
+create table if not exists public.series_reactions (
+  series_id  uuid not null references public.shared_series(id) on delete cascade,
+  from_uid   uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  emoji      text not null check (emoji in ('clap','fire','strong','wow')),
+  created_at timestamptz not null default now(),
+  primary key (series_id, from_uid)
+);
+alter table public.series_reactions enable row level security;
+drop policy if exists sr_write on public.series_reactions;
+create policy sr_write on public.series_reactions for all
+  using (from_uid = auth.uid())
+  with check (from_uid = auth.uid() and exists(select 1 from shared_series s where s.id = series_id));   -- matomą seriją (pagal ss_read)
+drop policy if exists sr_owner on public.series_reactions;
+create policy sr_owner on public.series_reactions for select
+  using (exists(select 1 from shared_series s where s.id = series_id and s.owner = auth.uid()));
+drop policy if exists sr_dev on public.series_reactions;
+create policy sr_dev on public.series_reactions as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
+grant select, insert, update, delete on public.series_reactions to authenticated;
+
+-- kas sureagavo į mano serijas (vardas ir avataras – iš profilio)
+create or replace function public.my_reactions() returns table(series_id uuid, sum int, from_uid uuid, display_name text, avatar jsonb, emoji text, created_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select r.series_id, s.sum, r.from_uid, p.display_name, p.avatar, r.emoji, r.created_at
+  from series_reactions r join shared_series s on s.id = r.series_id and s.owner = auth.uid()
+  left join profiles p on p.id = r.from_uid
+  where dev_ok()
+  order by r.created_at desc limit 50;
+$$;
+revoke execute on function public.my_reactions() from public, anon;
+grant execute on function public.my_reactions() to authenticated;

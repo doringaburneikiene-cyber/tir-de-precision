@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} your series ({p} pts)",
+  "Pasveikinkite draugą": "Cheer your friend",
+  "Pasveikinote!": "Cheered!",
+  "lyginatės, dalinatės serijomis, sveikinate vieni kitus": "compare, share series, cheer each other",
   "treniruotės siunčiamos visada": "sessions always sent",
   "po treniruotės klausiama, ar siųsti": "asked after each session",
   "vid. {v}": "avg {v}",
@@ -1341,6 +1345,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} votre série ({p} pts)",
+  "Pasveikinkite draugą": "Félicitez votre ami",
+  "Pasveikinote!": "Félicitations envoyées !",
+  "lyginatės, dalinatės serijomis, sveikinate vieni kitus": "comparez-vous, partagez vos séries, félicitez-vous",
   "treniruotės siunčiamos visada": "entraînements toujours envoyés",
   "po treniruotės klausiama, ar siųsti": "demande après chaque entraînement",
   "vid. {v}": "moy. {v}",
@@ -2670,6 +2678,10 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} la tua serie ({p} pt)",
+  "Pasveikinkite draugą": "Fai i complimenti all'amico",
+  "Pasveikinote!": "Complimenti inviati!",
+  "lyginatės, dalinatės serijomis, sveikinate vieni kitus": "vi confrontate, condividete serie, vi fate i complimenti",
   "treniruotės siunčiamos visada": "allenamenti sempre inviati",
   "po treniruotės klausiama, ar siųsti": "chiesto dopo ogni allenamento",
   "vid. {v}": "media {v}",
@@ -3891,6 +3903,10 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} tu serie ({p} pts)",
+  "Pasveikinkite draugą": "Felicita a tu amigo",
+  "Pasveikinote!": "¡Felicitación enviada!",
+  "lyginatės, dalinatės serijomis, sveikinate vieni kitus": "os comparáis, compartís series, os felicitáis",
   "treniruotės siunčiamos visada": "entrenamientos siempre enviados",
   "po treniruotės klausiama, ar siųsti": "se pregunta tras cada entrenamiento",
   "vid. {v}": "media {v}",
@@ -5112,6 +5128,10 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "<b>{n}</b> {e} jūsų serijai ({p} t.)": "<b>{n}</b> {e} deine Serie ({p} Pkt.)",
+  "Pasveikinkite draugą": "Gratuliere deinem Freund",
+  "Pasveikinote!": "Gratulation gesendet!",
+  "lyginatės, dalinatės serijomis, sveikinate vieni kitus": "vergleicht euch, teilt Serien, gratuliert euch",
   "treniruotės siunčiamos visada": "Trainings werden immer gesendet",
   "po treniruotės klausiama, ar siųsti": "nach jedem Training wird gefragt",
   "vid. {v}": "Ø {v}",

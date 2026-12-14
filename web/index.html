@@ -176,6 +176,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .onb-comp summary{cursor:pointer;font-weight:600;padding:6px 0}.onb-comp[open]{display:flex;flex-direction:column;gap:10px}
 .ss-modal{position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:60;max-width:480px;margin:0 auto;max-height:90vh;overflow-y:auto;border:2px solid var(--accent)}
 .ss-grid .grid .cell{cursor:default}
+.chip.react{font-size:20px;min-width:48px;justify-content:center}.chip.react[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--surface)}
 #dev-root .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:59}
 .chip.frpill{white-space:nowrap;min-height:36px;padding:6px 12px}
 .hist-month{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:var(--surface);border-radius:14px;padding:14px 16px;margin-top:8px;text-align:left;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;color:var(--ink)}.hist-year{padding-left:12px;border-left:3px solid var(--accent);margin-left:6px}.hist-month.sub{font-size:15px;padding:11px 14px}
@@ -1103,10 +1104,15 @@ function ssModalHtml(){
       <div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:d.name,av:d.av},40)}<div class="stack" style="gap:0"><b>${esc(d.name)}</b><span class="small muted">${dateLt(d.date)}${d.kind==="comp"?" · "+t("Varžybos"):""}</span></div><div class="bigscore num" style="margin-left:auto">${r.sum}<small> / 100</small></div></div>
       ${d.record?`<p class="small"><b>🏆 ${t("Naujas asmeninis rekordas")}</b></p>`:""}${r.note?`<p>„${esc(r.note)}“</p>`:""}
       <div class="ss-grid">${ssGrid(d)}</div>
+      <span class="label">${t("Pasveikinkite draugą")}</span>${reactBar(r.id)}
       <button class="btn block" data-act="ss-close">${t("Uždaryti")}</button></div>`;}
   return "";}
+const REACT=[["clap","👏"],["fire","🔥"],["strong","💪"],["wow","😮"]];
+function reactBar(id){const my=(CL.myReact||{})[id];return `<div class="row react-bar" style="gap:6px">${REACT.map(([k,e])=>`<button class="chip react" data-act="ss-react" data-v="${id}" data-e="${k}" aria-pressed="${my===k}" aria-label="${k}">${e}</button>`).join("")}</div>`;}
+function reactCards(){if(!clOn())return "";const seen=lsGet("tdp-react-seen",[]);const nw=(CL.reacts||[]).filter(r=>!seen.includes(r.series_id+"|"+r.from_uid+"|"+r.emoji)).slice(0,5);if(!nw.length)return "";
+  return `<div class="card keep-card"><div class="stack" style="gap:8px">${nw.map(r=>`<div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:r.display_name||"?",av:r.avatar},32)}<span>${t("<b>{n}</b> {e} jūsų serijai ({p} t.)",{n:esc(r.display_name||"?"),e:(REACT.find(x=>x[0]===r.emoji)||["","👏"])[1],p:r.sum})}</span></div>`).join("")}<button class="btn sm ghost" data-act="react-ok" style="align-self:flex-start">${t("Ačiū!")}</button></div></div>`;}
 function ssCards(){if(!clOn())return "";const seen=lsGet("tdp-ss-seen",[]);const nw=(CL.sseries||[]).filter(r=>!seen.includes(r.id)).slice(0,3);
-  return nw.map(r=>`<div class="card keep-card"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:center"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:(r.data||{}).name,av:(r.data||{}).av},36)}<span>${t("<b>{n}</b> pasidalino serija: <b>{p}</b> t.",{n:esc((r.data||{}).name||"?"),p:r.sum})}${(r.data||{}).record?" 🏆":""}</span></div><button class="btn sm" data-act="ss-view" data-v="${r.id}">${t("Peržiūrėti")}</button></div></div>`).join("");}
+  return nw.map(r=>`<div class="card keep-card"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:center"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:(r.data||{}).name,av:(r.data||{}).av},36)}<span>${t("<b>{n}</b> pasidalino serija: <b>{p}</b> t.",{n:esc((r.data||{}).name||"?"),p:r.sum})}${(r.data||{}).record?" 🏆":""}</span></div><button class="btn sm" data-act="ss-view" data-v="${r.id}">${t("Peržiūrėti")}</button></div>${reactBar(r.id)}</div>`).join("");}
 function render(){
   paintDev();
   if(Date.now()-lastAtW>60000){lastAtW=Date.now();lsSet("tdp-last-at",lastAtW);}
@@ -3259,6 +3265,8 @@ async function frSync(){if(!clOn())return;
   /* draugų suvestines serveris grąžina jau „paslėpęs“ tai, ko draugas nenori rodyti būtent man */
   if(ids.length){try{CL.fsum=await sbRest("rpc/friend_summaries","POST",{});if(!CL.fsrv){CL.fsrv=true;lsSet("tdp-sb-sum","");}}
     catch(e){if(e.status===401||!e.status)throw e;CL.fsrv=false;CL.fsum=await sbRest("summaries?select=*&user_id=in.("+ids.join(",")+")");}}else CL.fsum=[];
+  try{CL.reacts=await sbRest("rpc/my_reactions","POST",{});}catch(e){CL.reacts=CL.reacts||[];}
+  try{const mr=await sbRest("series_reactions?select=series_id,emoji&from_uid=eq."+CL.s.uid);CL.myReact={};(mr||[]).forEach(x=>CL.myReact[x.series_id]=x.emoji);}catch(e){}
   try{CL.sseries=await sbRest("shared_series?select=id,owner,created_at,sum,note,data&owner=neq."+CL.s.uid+"&order=created_at.desc&limit=20");}catch(e){CL.sseries=CL.sseries||[];}
   if(CL.fsrv&&!CL.fshareAt){try{const r=await sbRest("friend_share?select=viewer,share&owner=eq."+CL.s.uid);CL.fshare={};(r||[]).forEach(x=>CL.fshare[x.viewer]=x.share);CL.fshareAt=Date.now();}catch(e){}}
   clPaintFr();}
@@ -3290,7 +3298,7 @@ function personRow2(o){/* o: {key,name,av,sub,uid,fr:'acc'|'out'|'in'|null,p,can
   const fb=`<button class="chip frpill rolebtn" data-act="pick-t" data-v="${esc(rk)}" aria-expanded="${ropen}">${rl} ▾</button>`;
   const da=`data-k="${esc(o.key)}" data-u="${esc(o.uid||"")}" data-e="${esc(o.email||"")}" data-n="${esc(o.name)}" data-p="${p?p.id:""}"`;
   const canF=clOn()&&(o.uid||o.email);
-  const rlist=ropen?`<div class="pick-list" role="listbox">${canF?`<button role="option" data-act="role-set" data-r="friend" ${da} aria-pressed="${o.fr==="acc"||o.fr==="out"}">${t("Draugas")}<small class="muted" style="font-weight:400;margin-left:8px">${t("lyginatės rezultatais")}</small></button>`:""}<button role="option" data-act="role-set" data-r="player" ${da} aria-pressed="${!o.fr}">${t("Žaidėjas")}<small class="muted" style="font-weight:400;margin-left:8px">${t("tik treniruojatės kartu")}</small></button><button role="option" data-act="role-set" data-r="del" ${da} aria-pressed="false" style="color:var(--bad)">${t("Ištrinti")}</button></div>`:"";
+  const rlist=ropen?`<div class="pick-list" role="listbox">${canF?`<button role="option" data-act="role-set" data-r="friend" ${da} aria-pressed="${o.fr==="acc"||o.fr==="out"}">${t("Draugas")}<small class="muted" style="font-weight:400;margin-left:8px;text-align:right">${t("lyginatės, dalinatės serijomis, sveikinate vieni kitus")}</small></button>`:""}<button role="option" data-act="role-set" data-r="player" ${da} aria-pressed="${!o.fr}">${t("Žaidėjas")}<small class="muted" style="font-weight:400;margin-left:8px">${t("tik treniruojatės kartu")}</small></button><button role="option" data-act="role-set" data-r="del" ${da} aria-pressed="false" style="color:var(--bad)">${t("Ištrinti")}</button></div>`:"";
   let menu="";
   if(p&&clOn()&&p.link&&p.link.status==="ok")menu+=`<div class="field"><span class="label">${t("Treniruočių siuntimas")}</span>${pickHtml("sm-"+p.id,"pl-sm",[["always",t("Visada siųsti")],["ask",t("Klausti po treniruotės")]],sendMode(p))}<p class="small muted">${sendMode(p)==="always"?t("Po treniruotės tik parašoma, kam išsiųsta."):t("Po treniruotės paklausiama, ar siųsti. Jei nesiųsite – tos treniruotės rezultatai nebus išsaugoti.")}</p></div>`;
   else if(p&&clOn()&&!(p.link&&p.link.status==="pending"))menu+=`<button class="btn sm" data-act="lk-open" data-v="${p.id}">${t("Siųsti treniruotes žaidėjui")}</button>`;
@@ -3353,7 +3361,7 @@ async function frFind(){const A=S.frAdd;if(!A)return;const el=$("#fr-email");A.e
   A.busy=false;render();}
 async function frCall(fn,args,ok){try{await sbRest("rpc/"+fn,"POST",args);if(ok)toast(ok);await frSync();}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();}
 /* ---- kiti žaidėjai: išsaugoti ateičiai ar tik šiai treniruotei ---- */
-function keepCards(){if(S.view==="settings")return "";let h=linkReqCards()+ssCards();
+function keepCards(){if(S.view==="settings")return "";let h=linkReqCards()+reactCards()+ssCards();
   const ask=S.keepAsk&&S.players.find(p=>p.id===S.keepAsk);
   if(ask)h+=`<div class="card keep-card"><h2>${t("Išsaugoti žaidėją {n} ateičiai?",{n:esc(ask.name)})}</h2>
     <p class="small ink2">${t("Jei {n} dažnai treniruojasi su jumis šiuo įrenginiu – išsaugokite. Jei tik šį kartą – pabaigoje galėsite persiųsti jam rezultatus, o po to jie bus ištrinti.",{n:esc(ask.name)})}</p>
@@ -3644,6 +3652,9 @@ document.addEventListener("click",e=>{
     case"fr-send":{const A=S.frAdd;if(!A||!A.found)break;const nm=A.found.display_name||A.email;S.frAdd=null;frCall("request_friend_uid",{p_target:A.found.id},t("Prašymas išsiųstas: {n}",{n:nm}));break;}
     case"fr-yes":frCall("answer_friend",{p_uid:v,p_accept:true},t("Dabar esate draugai"));break;
     case"fr-no":frCall("answer_friend",{p_uid:v,p_accept:false});break;
+    case"ss-react":{const e2=b.dataset.e;CL.myReact=CL.myReact||{};const prev=CL.myReact[v];CL.myReact[v]=e2;render();
+      (async()=>{try{await sbRest("series_reactions?on_conflict=series_id,from_uid","POST",[{series_id:v,from_uid:CL.s.uid,emoji:e2}],"resolution=merge-duplicates,return=minimal");toast(t("Pasveikinote!"));}catch(err){CL.myReact[v]=prev;render();toast(t("Nepavyko. Patikrinkite interneto ryšį."));}})();break;}
+    case"react-ok":{const l=lsGet("tdp-react-seen",[]);(CL.reacts||[]).forEach(r=>{const k=r.series_id+"|"+r.from_uid+"|"+r.emoji;if(!l.includes(k))l.push(k);});lsSet("tdp-react-seen",l.slice(-300));render();break;}
     case"ss-open":ssOpen(v,b.dataset.k);break;
     case"ss-x":S.ssShare=null;render();break;
     case"ss-all":S.ssShare.all=!S.ssShare.all;render();break;
