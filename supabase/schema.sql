@@ -491,14 +491,40 @@ drop policy if exists sr_dev on public.series_reactions;
 create policy sr_dev on public.series_reactions as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
 grant select, insert, update, delete on public.series_reactions to authenticated;
 
--- kas sureagavo į mano serijas (vardas ir avataras – iš profilio)
-create or replace function public.my_reactions() returns table(series_id uuid, sum int, from_uid uuid, display_name text, avatar jsonb, emoji text, created_at timestamptz)
+-- Sveikinimai už pagerintą rekordą (draugas mato rekordą, nes jam leista – friend_summaries)
+create table if not exists public.record_reactions (
+  owner      uuid not null references auth.users(id) on delete cascade,   -- kieno rekordas
+  best       int  not null check (best between 0 and 100),
+  from_uid   uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  emoji      text not null check (emoji in ('clap','fire','strong','wow')),
+  created_at timestamptz not null default now(),
+  primary key (owner, best, from_uid)
+);
+alter table public.record_reactions enable row level security;
+drop policy if exists rr_write on public.record_reactions;
+create policy rr_write on public.record_reactions for all
+  using (from_uid = auth.uid())
+  with check (from_uid = auth.uid() and owner <> auth.uid() and is_friend(owner));
+drop policy if exists rr_owner on public.record_reactions;
+create policy rr_owner on public.record_reactions for select using (owner = auth.uid());
+drop policy if exists rr_dev on public.record_reactions;
+create policy rr_dev on public.record_reactions as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
+grant select, insert, update, delete on public.record_reactions to authenticated;
+
+-- kas sureagavo į mano serijas ir rekordus (vardas ir avataras – iš profilio); kind: 'series' | 'record'
+drop function if exists public.my_reactions();
+create or replace function public.my_reactions() returns table(kind text, series_id uuid, sum int, from_uid uuid, display_name text, avatar jsonb, emoji text, created_at timestamptz)
 language sql stable security definer set search_path = public as $$
-  select r.series_id, s.sum, r.from_uid, p.display_name, p.avatar, r.emoji, r.created_at
-  from series_reactions r join shared_series s on s.id = r.series_id and s.owner = auth.uid()
-  left join profiles p on p.id = r.from_uid
-  where dev_ok()
-  order by r.created_at desc limit 50;
+  select * from (
+    select 'series'::text, r.series_id, s.sum, r.from_uid, p.display_name, p.avatar, r.emoji, r.created_at
+    from series_reactions r join shared_series s on s.id = r.series_id and s.owner = auth.uid()
+    left join profiles p on p.id = r.from_uid
+    where dev_ok()
+    union all
+    select 'record'::text, null::uuid, r.best, r.from_uid, p.display_name, p.avatar, r.emoji, r.created_at
+    from record_reactions r left join profiles p on p.id = r.from_uid
+    where r.owner = auth.uid() and dev_ok()
+  ) x order by 8 desc limit 50;
 $$;
 revoke execute on function public.my_reactions() from public, anon;
 grant execute on function public.my_reactions() to authenticated;

@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> set a new record: <b>{p}</b> pts (was {b})",
+  "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} for your record ({p} pts)",
   "Tą patį, ką visi draugai": "The same as all friends",
   "Pasirinkti atskirai": "Choose separately",
   "Mato: {x}.": "Sees: {x}.",
@@ -1378,6 +1380,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> a battu son record : <b>{p}</b> pts (avant {b})",
+  "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} pour votre record ({p} pts)",
   "Tą patį, ką visi draugai": "La même chose que tous les amis",
   "Pasirinkti atskirai": "Choisir séparément",
   "Mato: {x}.": "Voit : {x}.",
@@ -2744,6 +2748,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> ha migliorato il record: <b>{p}</b> p. (prima {b})",
+  "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} per il tuo record ({p} p.)",
   "Tą patį, ką visi draugai": "Lo stesso di tutti gli amici",
   "Pasirinkti atskirai": "Scegli separatamente",
   "Mato: {x}.": "Vede: {x}.",
@@ -4002,6 +4008,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> ha mejorado su récord: <b>{p}</b> pts (antes {b})",
+  "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} por tu récord ({p} pts)",
   "Tą patį, ką visi draugai": "Lo mismo que todos los amigos",
   "Pasirinkti atskirai": "Elegir por separado",
   "Mato: {x}.": "Ve: {x}.",
@@ -5260,6 +5268,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "<b>{n}</b> pagerino rekordą: <b>{p}</b> t. (buvo {b})": "<b>{n}</b> hat den Rekord verbessert: <b>{p}</b> P. (vorher {b})",
+  "<b>{n}</b> {e} jūsų rekordui ({p} t.)": "<b>{n}</b> {e} für deinen Rekord ({p} P.)",
   "Tą patį, ką visi draugai": "Dasselbe wie alle Freunde",
   "Pasirinkti atskirai": "Einzeln auswählen",
   "Mato: {x}.": "Sieht: {x}.",
