@@ -90,6 +90,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pick-list{display:flex;flex-direction:column;margin-top:6px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;background:var(--surface)}
 .pick-list button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink);text-align:left}
 .pick-list button:first-child{border-top:0}
+.chk-list button[aria-pressed="false"]::after{content:"";width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--line)}.chk-list button[aria-pressed="true"]{font-weight:600}
 .pick-list button[aria-pressed="true"]{font-weight:700}.pick-list button[aria-pressed="true"]::after{content:"✓";color:var(--accent);font-weight:700}
 .chip{border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;font-size:14px}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);box-shadow:none}
@@ -3202,7 +3203,8 @@ function frStats(sm){if(!sm)return `<span class="small muted">${t("Dar nėra duo
 const sendMode=p=>p&&p.sendMode==="ask"?"ask":"always";
 function shareMode(){return lsGet("tdp-share-mode","all");}
 function fShareOf(uid){const m=CL.fshare||{};return Object.assign({},shareOf(),m[uid]||{});}
-function shareChips(act,sh,uid){return `<div class="chips">${[["avg",t("Vidurkis")],["best",t("Rekordas")],["prog",t("Progresas")],["count",t("Treniruočių skaičius")]].map(([k,l])=>`<button class="chip" data-act="${act}" data-v="${k}"${uid?` data-u="${esc(uid)}"`:""} aria-pressed="${!!sh[k]}">${sh[k]?"✓ ":""}${l}</button>`).join("")}</div>`;}
+/* ką mato draugai – sąrašas, po vieną eilutėje (pažymėta ✓) */
+function shareChips(act,sh,uid){return `<div class="pick-list chk-list">${[["avg",t("Vidurkis")],["best",t("Rekordas")],["prog",t("Progresas")],["count",t("Treniruočių skaičius")]].map(([k,l])=>`<button data-act="${act}" data-v="${k}"${uid?` data-u="${esc(uid)}"`:""} aria-pressed="${!!sh[k]}" role="checkbox" aria-checked="${!!sh[k]}">${l}</button>`).join("")}</div>`;}
 function plActMenu(p){if(!p)return "";const own=p.link&&p.link.status==="ok";
   return `${own?"":`<button class="btn sm ghost" data-act="pl-av" data-v="${p.id}" data-open="1">${t("Keisti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${p.id}">${t("Pervadinti")}</button>`}${!clOn()?`<button class="btn sm ghost" data-act="pl-send" data-v="${p.id}">${t("Perkelti į savo įrenginį")}</button>`:""}`;}
 function personRow2(o){/* o: {key,name,av,sub,uid,fr:'acc'|'out'|'in'|null,p,canFriend,extra} */
