@@ -2,6 +2,14 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Draugas (laukiama)": "Friend (pending)",
+  "lyginatės rezultatais": "compare results",
+  "tik treniruojatės kartu": "just train together",
+  "Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes šiame įrenginyje ({n})?": "Delete player <b>{name}</b> and all their sessions on this device ({n})?",
+  "Jis taip pat nebebus jūsų draugas.": "They will also no longer be your friend.",
+  "Pašalinti {n} iš draugų?": "Remove {n} from friends?",
+  "Draugystės prašymas išsiųstas: {n}": "Friend request sent: {n}",
+  "{n} – tik žaidėjas": "{n} – player only",
   "Laukiama…": "Pending…",
   "Treniruočių siuntimas": "Sending sessions",
   "Visada siųsti": "Always send",
@@ -1310,6 +1318,14 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Draugas (laukiama)": "Ami (en attente)",
+  "lyginatės rezultatais": "comparez vos résultats",
+  "tik treniruojatės kartu": "vous vous entraînez ensemble",
+  "Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes šiame įrenginyje ({n})?": "Supprimer le joueur <b>{name}</b> et tous ses entraînements sur cet appareil ({n}) ?",
+  "Jis taip pat nebebus jūsų draugas.": "Il ne sera plus non plus votre ami.",
+  "Pašalinti {n} iš draugų?": "Retirer {n} des amis ?",
+  "Draugystės prašymas išsiųstas: {n}": "Demande d'ami envoyée : {n}",
+  "{n} – tik žaidėjas": "{n} – joueur seulement",
   "Laukiama…": "En attente…",
   "Treniruočių siuntimas": "Envoi des entraînements",
   "Visada siųsti": "Toujours envoyer",
@@ -2608,6 +2624,14 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Draugas (laukiama)": "Amico (in attesa)",
+  "lyginatės rezultatais": "confrontate i risultati",
+  "tik treniruojatės kartu": "vi allenate solo insieme",
+  "Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes šiame įrenginyje ({n})?": "Eliminare il giocatore <b>{name}</b> e tutti i suoi allenamenti su questo dispositivo ({n})?",
+  "Jis taip pat nebebus jūsų draugas.": "Non sarà più nemmeno tuo amico.",
+  "Pašalinti {n} iš draugų?": "Rimuovere {n} dagli amici?",
+  "Draugystės prašymas išsiųstas: {n}": "Richiesta di amicizia inviata: {n}",
+  "{n} – tik žaidėjas": "{n} – solo giocatore",
   "Laukiama…": "In attesa…",
   "Treniruočių siuntimas": "Invio degli allenamenti",
   "Visada siųsti": "Invia sempre",
@@ -3798,6 +3822,14 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Draugas (laukiama)": "Amigo (pendiente)",
+  "lyginatės rezultatais": "comparáis resultados",
+  "tik treniruojatės kartu": "solo entrenáis juntos",
+  "Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes šiame įrenginyje ({n})?": "¿Borrar al jugador <b>{name}</b> y todos sus entrenamientos en este dispositivo ({n})?",
+  "Jis taip pat nebebus jūsų draugas.": "Tampoco seguirá siendo tu amigo.",
+  "Pašalinti {n} iš draugų?": "¿Quitar a {n} de amigos?",
+  "Draugystės prašymas išsiųstas: {n}": "Solicitud de amistad enviada: {n}",
+  "{n} – tik žaidėjas": "{n} – solo jugador",
   "Laukiama…": "Pendiente…",
   "Treniruočių siuntimas": "Envío de entrenamientos",
   "Visada siųsti": "Enviar siempre",
@@ -4988,6 +5020,14 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Draugas (laukiama)": "Freund (ausstehend)",
+  "lyginatės rezultatais": "vergleicht Ergebnisse",
+  "tik treniruojatės kartu": "trainiert nur zusammen",
+  "Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes šiame įrenginyje ({n})?": "Spieler <b>{name}</b> und alle seine Trainings auf diesem Gerät ({n}) löschen?",
+  "Jis taip pat nebebus jūsų draugas.": "Er ist dann auch nicht mehr dein Freund.",
+  "Pašalinti {n} iš draugų?": "{n} als Freund entfernen?",
+  "Draugystės prašymas išsiųstas: {n}": "Freundschaftsanfrage gesendet: {n}",
+  "{n} – tik žaidėjas": "{n} – nur Spieler",
   "Laukiama…": "Ausstehend…",
   "Treniruočių siuntimas": "Trainings senden",
   "Visada siųsti": "Immer senden",
