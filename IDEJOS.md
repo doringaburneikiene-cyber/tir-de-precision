@@ -29,3 +29,11 @@ Siūlyta tvarka: 1 → išbandyti 2–3 Samsung telefone → 4.
 - Siūlyta: **savi rėmėjai** (rutulių gamintojai / parduotuvės, klubai, turnyrai, federacija) – kortelė su logotipu, tekstu, nuoroda;
   valdoma admin puslapyje (rėmėjas, tekstas, nuoroda, kalba / šalis, tik nemokamoje versijoje). Be sekimo – privatumo politikoje 1 sakinys.
 - Alternatyva: Google AdMob / AdSense – mažos pajamos nišinei auditorijai, reikia sutikimo lango (CMP), Data safety „Advertising ID“, mažai kontrolės dėl turinio.
+
+## Karo mokosi iš to, kas padeda (kai bus daugiau žaidėjų)
+- Dabar Karo kiekvienam žaidėjui atsako tik pagal jo paties duomenis; iš kitų žaidėjų nesimoko (Anthropic API duomenų mokymui nenaudoja).
+- Idėja: programėlė anonimiškai (be vardų) skaičiuoja, po kokių Karo pratimų rezultatai ties tuo atstumu / rungtimi pagerėja ir po kokių ne
+  (pvz., „platesnis mostas ant 9 m → vidurkis +8 %“). Geriausiai veikiančius pratimus periodiškai įrašome į Karo taisykles (coach.mjs SYSTEM),
+  kad jis dažniau siūlytų tai, kas realiai padeda.
+- Kada: kai bus bent kelios dešimtys aktyvių Pro žaidėjų (kitaip statistika nepatikima).
+- Prieš įgyvendinant: papildyti privatumo politiką (LT/EN/FR/IT/ES/DE) ir duoti galimybę atsisakyti nustatymuose.
