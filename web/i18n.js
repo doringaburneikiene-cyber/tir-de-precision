@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Naujų pratimų treneris duos, kai atliksite šiuos.": "The coach will give new drills once you've done these.",
   "{n} · rekordas": "{n} · record",
   "{n}: paskutinės 90 dienų": "{n}: last 90 days",
   "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} training days · {s} full series, {n} throws",
@@ -1452,6 +1453,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Naujų pratimų treneris duos, kai atliksite šiuos.": "Le coach donnera de nouveaux exercices quand vous aurez fait ceux-ci.",
   "{n} · rekordas": "{n} · record",
   "{n}: paskutinės 90 dienų": "{n} : 90 derniers jours",
   "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} jours d'entraînement · {s} séries complètes, {n} tirs",
@@ -2892,6 +2894,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Naujų pratimų treneris duos, kai atliksite šiuos.": "Il coach darà nuovi esercizi quando avrai fatto questi.",
   "{n} · rekordas": "{n} · record",
   "{n}: paskutinės 90 dienų": "{n}: ultimi 90 giorni",
   "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} giorni di allenamento · {s} serie complete, {n} tiri",
@@ -4224,6 +4227,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Naujų pratimų treneris duos, kai atliksite šiuos.": "El entrenador dará nuevos ejercicios cuando hayas hecho estos.",
   "{n} · rekordas": "{n} · récord",
   "{n}: paskutinės 90 dienų": "{n}: últimos 90 días",
   "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} días de entrenamiento · {s} series completas, {n} tiros",
@@ -5556,6 +5560,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Naujų pratimų treneris duos, kai atliksite šiuos.": "Neue Übungen gibt der Trainer, sobald du diese erledigt hast.",
   "{n} · rekordas": "{n} · Rekord",
   "{n}: paskutinės 90 dienų": "{n}: letzte 90 Tage",
   "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} Trainingstage · {s} komplette Serien, {n} Würfe",

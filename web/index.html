@@ -1280,7 +1280,7 @@ function weekTasksHtml(me){if(!me||isDemo())return "";const r=weekReport(me.id,1
   const st=(c,need)=>c>=need?`<span class="tk-done">✓ ${t("Atlikta")}</span>`:"";
   const prog=(c,need)=>c>0&&c<need?` <span class="small ink2">· ${t("atlikta {c} iš {n}",{c,n:need})}</span>`:"";
   const F=r.focus.map(x=>({x,c:weekDrillCount(me.id,x.a,x.d),need:30}));
-  const T=tk?tk.list.map((x,i)=>{const P=parseTask(x);return{x,i,P,c:P?weekDrillCount(me.id,P.a,P.d,tk.date):0,need:P?(P.n||20):0};}):[];
+  const T=tk?tk.list.map((x,i)=>{const P=parseTask(x);return{x,i,P,c:P?drillCountSince(me.id,P.a,P.d,tk.date):0,need:P?(P.n||20):0};}):[];
   const items=F.concat(T.filter(o=>o.P));const all=items.length&&items.every(o=>o.c>=o.need);
   const rep=all&&S.tkRepeat;
   const row=(o,label,attrs)=>`<div class="erow"><span>${label}${prog(o.c,o.need)}</span>${o.c>=o.need&&!rep?st(o.c,o.need):btn(attrs)}</div>`;
@@ -1288,7 +1288,7 @@ function weekTasksHtml(me){if(!me||isDemo())return "";const r=weekReport(me.id,1
   if(all)h+=`<div class="tk-all"><b>🎉 ${t("Puiku, visos treniruotės atliktos!")}</b><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm ${rep?"":"ghost"}" data-act="tk-rep">${t("Kartoti treniruotes")}</button><button class="btn sm ${S.tkExtra?"":"ghost"}" data-act="tk-extra">${t("Papildomos treniruotės")}</button></div></div>`;
   if(!all||rep){
     if(F.length)h+=`${tk?`<b style="display:block;margin-top:8px">${t("Iš statistikos")}</b>`:""}<div class="stack" style="gap:6px;margin-top:6px">${F.map(o=>row(o,`<b>${t("{a} rungtis, {d} m",{a:o.x.a,d:o.x.d})}</b> <span class="small ink2">${t("vid. {v} t./met.",{v:fmt1(o.x.v)})} · ${t("3 × 10 metimų")}</span>`,`data-a="${o.x.a}" data-d="${o.x.d}"`)).join("")}</div>`;
-    if(T.length)h+=`<b style="display:block;margin-top:12px">${t("Treneris rekomenduoja")}</b><div class="stack" style="gap:6px;margin-top:6px">${T.map(o=>o.P?row(o,esc(fmtTask(o.x)),`data-a="${o.P.a}" data-d="${o.P.d}" data-n="${o.P.n||""}" data-task="${o.i}"`):`<div class="erow"><span>${esc(fmtTask(o.x))}</span></div>`).join("")}</div>`;}
+    if(T.length)h+=`<b style="display:block;margin-top:12px">${t("Treneris rekomenduoja")}</b>${T.some(o=>o.P&&o.c<o.need)?`<p class="small ink2" style="margin:2px 0 0">${t("Naujų pratimų treneris duos, kai atliksite šiuos.")}</p>`:""}<div class="stack" style="gap:6px;margin-top:6px">${T.map(o=>o.P?row(o,esc(fmtTask(o.x)),`data-a="${o.P.a}" data-d="${o.P.d}" data-n="${o.P.n||""}" data-task="${o.i}"`):`<div class="erow"><span>${esc(fmtTask(o.x))}</span></div>`).join("")}</div>`;}
   if(all&&S.tkExtra){const used=new Set(items.map(o=>{const a=o.P?o.P.a:o.x.a,d=o.P?o.P.d:o.x.d;return a+"|"+d;}));
     const ex=(r.cells||[]).concat(weekFocus(me.id).all||[]).filter(c=>{const k=c.a+"|"+c.d;if(used.has(k))return false;used.add(k);return true;}).slice(0,2);
     h+=`<b style="display:block;margin-top:12px">${t("Papildomos treniruotės")}</b><div class="stack" style="gap:6px;margin-top:6px">${ex.map(x=>`<div class="erow"><span><b>${t("{a} rungtis, {d} m",{a:x.a,d:x.d})}</b> <span class="small ink2">${t("vid. {v} t./met.",{v:fmt1(x.v)})} · ${t("3 × 10 metimų")}</span></span>${btn(`data-a="${x.a}" data-d="${x.d}"`)}</div>`).join("")||`<p class="small ink2">${t("Daugiau silpnų vietų statistikoje nerasta – pabandykite pilną seriją.")}</p>`}</div>
@@ -2521,6 +2521,8 @@ function buildCoachContext(p){
   const rs=reflected(p.id).slice(0,5);
   if(rs.length)L.push("Recent self-reflections: "+rs.map(s=>{const r=s.reflect;return `${s.date} ${s.mode==="full"?`full series ${fmt0(rfScore(s))}/100`:`drill ${fmt1(avg(s.shots.map(x=>x.p)))} pts/throw`}: focus ${r.f||"-"}/5, nerves ${r.n||"-"}/5, energy ${r.e||"-"}/5${(r.tags||[]).length?", tags "+r.tags.join(","):""}${r.good?`, went well: "${r.good}"`:""}${r.bad?`, got in the way: "${r.bad}"`:""}${r.next?`, next time: "${r.next}"`:""}`;}).join(" || "));
   {const ns=notesOf(p).slice(0,8);if(ns.length)L.push("Player's own notes (newest first): "+ns.map(n=>`${n.date}: ${n.text.slice(0,160)}`).join(" | "));}
+  {const op=coachOpen(p.id);if(op.length)L.unshift(`OPEN COACH DRILLS (given earlier, NOT finished yet – max ${MAX_CTASKS}): `+op.map(o=>`"${o.x}" – done ${o.c}/${o.need} throws`).join("; ")+`. Do NOT give any new "Pratimas:" drill now. If the player asks for new drills, kindly say to finish these first (they can then ask for more).`);
+    else L.unshift(`Open coach drills: none – you may give up to ${MAX_CTASKS} new "Pratimas:" drills.`);}
   return L.join("\n").slice(0,7800);
 }
 /* trenerio pasiūlymai užrašams: eilutė „Užrašams: "…"“ (EN „For notes:“, FR „Pour tes notes :“) */
@@ -2528,6 +2530,10 @@ const NOTE_RE=/^\s*(?:\*\*)?(?:Užrašams|Į užrašus|For (?:your )?notes|Pour 
 /* trenerio paskirti pratimai: eilutės „Pratimas: …“ (EN „Drill:“, FR „Exercice :“) */
 const TASK_RE=/^\s*(?:[-•*]|\d+[.)])?\s*(?:\*\*)?(?:Pratimas|Drill|Exercice|Esercizio|Ejercicio|Übung)\s*\d*\s*(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.{8,})$/i;
 function coachTasks(txt){return String(txt).split("\n").map(l=>{const m=l.match(TASK_RE);return m?m[1].replace(/\*\*/g,"").trim():null;}).filter(Boolean).slice(0,5);}
+const MAX_CTASKS=3;
+/* trenerio pratimų metimai skaičiuojami nuo užduoties davimo dienos (ne tik šią savaitę) */
+function drillCountSince(pid,a,d,since){return S.sessions.filter(s=>s.playerId===pid&&s.mode==="drill"&&(!since||s.date>=since)).reduce((n,s)=>n+s.shots.filter(x=>x.a===a&&x.d===d).length,0);}
+function coachOpen(pid){const tk=tasksOf(pid);if(!tk)return[];return tk.list.map((x,i)=>{const P=parseTask(x);const need=P?(P.n||20):0;const c=P?drillCountSince(pid,P.a,P.d,tk.date):0;return{x,i,P,c,need};}).filter(o=>o.P&&o.c<o.need);}
 function tasksOf(pid){const x=lsGet("tdp-coach-tasks-"+pid,null);return x&&x.list&&x.list.length&&Date.now()-x.t<21*864e5?x:null;}
 function coachNotes(txt){return String(txt).split("\n").map(l=>{const m=l.match(NOTE_RE);return m?m[1].trim():null;}).filter(Boolean).slice(0,3);}
 /* Karo lietuviški terminai: „įšilimas“ → „apšilimas“, „rungtis 1“ → „1 rungtis“ (taisoma ir senuose atsakymuose) */
@@ -2657,7 +2663,8 @@ async function coachSend(text,extra){
         r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(reqB)});d={};try{d=await r.json();}catch(e){}
         if(r.ok&&(!d.text||d.text==="…"))d={error:"empty",detail:"empty (retry)"};}
     }else{try{d=await r.json();}catch(e){}}
-    if(r.ok&&d.text){d.text=ltFix(d.text);{const tk=coachTasks(d.text);if(tk.length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk});}const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
+    if(r.ok&&d.text){d.text=ltFix(d.text);{const tk=coachTasks(d.text);/* nauji pratimai priimami tik kai senieji atlikti; daugiausia 3 */
+        if(tk.length&&!coachOpen(p.id).length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk.slice(0,MAX_CTASKS)});}const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
       if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
     else throw{k:(d&&d.error)||(r.status===404?"not_configured":"upstream"),det:(d&&d.detail)||(d&&d.error?"":"HTTP "+r.status)};
