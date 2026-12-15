@@ -3631,7 +3631,10 @@ async function frFind(){const A=S.frAdd;if(!A)return;const el=$("#fr-email");A.e
   A.busy=false;render();}
 async function frCall(fn,args,ok){try{await sbRest("rpc/"+fn,"POST",args);if(ok)toast(ok);await frSync();}catch(e){toast(/too_many_pending/.test(e&&e.message||"")?t("Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta."):t("Nepavyko. Patikrinkite interneto ryšį."));}render();}
 /* ---- kiti žaidėjai: išsaugoti ateičiai ar tik šiai treniruotei ---- */
-function keepCards(){if(S.view==="settings")return "";let h=linkReqCards()+reactCards()+recCards()+ssCards();
+function proHiCard(){if(!lsGet("tdp-pro-hi",false)||S.view!=="rec"||active())return "";
+  return `<div class="card keep-card"><h2>🎉 ${t("Sveikiname pasirinkus Pro versiją!")}</h2><p class="ink2">${t("Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.")}</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="pro-hi" data-v="tour">${t("Galimybių apžvalga")}</button><button class="btn sm ghost" data-act="pro-hi" data-v="friends">${t("Pridėti draugų")}</button><button class="btn sm ghost" data-act="pro-hi" data-v="">${t("Gerai")}</button></div></div>`;}
+function keepCards(){if(S.view==="settings")return "";let h=proHiCard()+linkReqCards()+reactCards()+recCards()+ssCards();
   const ask=S.keepAsk&&S.players.find(p=>p.id===S.keepAsk);
   if(ask)h+=`<div class="card keep-card"><h2>${t("Išsaugoti žaidėją {n} ateičiai?",{n:esc(ask.name)})}</h2>
     <p class="small ink2">${t("Jei {n} dažnai treniruojasi su jumis šiuo įrenginiu – išsaugokite. Jei tik šį kartą – pabaigoje galėsite persiųsti jam rezultatus, o po to jie bus ištrinti.",{n:esc(ask.name)})}</p>
@@ -3884,9 +3887,9 @@ document.addEventListener("click",e=>{
       nf.task=b.dataset.task!=null&&b.dataset.task!==""&&me?(tasksOf(me.id)||{list:[]}).list[+b.dataset.task]||null:null;if(nf.task)nf.coach=true;S.view="rec";lsSet("tdp-view","rec");startSession();window.scrollTo(0,0);break;}
     case"free-tab":S.freeTab=v;S.freeSet=false;render();window.scrollTo(0,0);break;
     case"fp-save":{const i=$("#fp-name");const nm=i&&i.value.trim();if(!nm)break;const p={id:uid("p"),name:nm,createdAt:Date.now(),archived:false,isMe:true};S.players.forEach(x=>{if(x.isMe){delete x.isMe;savePlayer(x);}});S.players.push(p);savePlayer(p);lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);render();break;}
-    case"ed-pick":{const from=S.ed==="free"?(S.freeSet?"rec":(S.freeTab||"rec")):null;
-      /* iš nemokamos versijos – atidaroma ta pati skiltis, iš kurios spausta (pradžios ekrane – Treniruotė) */
-      if(v==="pro"&&from){S.view=from;lsSet("tdp-view",from);S.freeSet=false;}}
+    case"ed-pick":
+      /* iš nemokamos versijos į Pro – visada Treniruotė ir pasveikinimas */
+      if(v==="pro"&&S.ed==="free"){S.view="rec";lsSet("tdp-view","rec");S.freeSet=false;lsSet("tdp-pro-hi",true);}
       S.ed=v;lsSet("tdp-edition",v);
       /* Pro pristatymas (paskyra, treneris, draugai, vardas) rodomas ir tiems, kurie anksčiau matė tik nemokamos versijos pristatymą */
       if(v==="pro"&&proOk()){if(!lsGet("tdp-onb-pro",false))onbStart();else if(!clOn()&&cloudable()){S.onbSt=["reg",...(meKnown()?[]:["me"])];S.onb=0;}}
@@ -3895,6 +3898,7 @@ document.addEventListener("click",e=>{
       if(v==="free"&&S.fs&&!S.fs.done){S.cur=nextEmpty(S.fs,curSeries(S.fs),null)||{a:1,d:6};}
       render();window.scrollTo(0,0);break;
     case"ed-change":S.ed=null;lsSet("tdp-edition",null);S.coachOpen=false;render();window.scrollTo(0,0);break;
+    case"pro-hi":lsSet("tdp-pro-hi",false);if(v==="tour"){onbStart();render();window.scrollTo(0,0);break;}if(v==="friends"){S.view="friends";lsSet("tdp-view","friends");}render();window.scrollTo(0,0);break;
     case"free-timed":lsSet("tdp-free-timed",v==="1");render();break;
     case"free-start":S.freePro=false;freeStart();break;
     case"free-new":S.freeConfirm=true;render();break;

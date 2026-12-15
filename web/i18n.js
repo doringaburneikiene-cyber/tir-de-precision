@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Sveikiname pasirinkus Pro versiją!": "Welcome to Pro!",
+  "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Take a closer look at everything it can do, add friends and train together.",
+  "Galimybių apžvalga": "Feature tour",
+  "Pridėti draugų": "Add friends",
   "Savaitės užduotys pagal jūsų statistiką": "Weekly tasks based on your statistics",
   "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Friends: challenges – who scores more points, has a better average or more trainings in 7 or 30 days",
   "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Friends' results and record series, sharing a great series and cheers 👏",
@@ -1475,6 +1479,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Sveikiname pasirinkus Pro versiją!": "Bienvenue dans Pro !",
+  "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Découvrez toutes les possibilités, ajoutez des amis et entraînez-vous ensemble.",
+  "Galimybių apžvalga": "Visite des fonctions",
+  "Pridėti draugų": "Ajouter des amis",
   "Savaitės užduotys pagal jūsų statistiką": "Tâches de la semaine selon vos statistiques",
   "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Amis : défis – qui marque le plus de points, a la meilleure moyenne ou le plus d'entraînements en 7 ou 30 jours",
   "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Résultats et séries records des amis, partage d'une belle série et encouragements 👏",
@@ -2938,6 +2946,10 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Sveikiname pasirinkus Pro versiją!": "Benvenuto in Pro!",
+  "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Scopri tutte le possibilità, aggiungi amici e allenatevi insieme.",
+  "Galimybių apžvalga": "Panoramica delle funzioni",
+  "Pridėti draugų": "Aggiungi amici",
   "Savaitės užduotys pagal jūsų statistiką": "Compiti settimanali basati sulle tue statistiche",
   "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Amici: sfide – chi fa più punti, ha la media migliore o più allenamenti in 7 o 30 giorni",
   "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Risultati e serie record degli amici, condivisione di una bella serie e incoraggiamenti 👏",
@@ -4293,6 +4305,10 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Sveikiname pasirinkus Pro versiją!": "¡Bienvenido a Pro!",
+  "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Descubre todas las posibilidades, añade amigos y entrenad juntos.",
+  "Galimybių apžvalga": "Recorrido por las funciones",
+  "Pridėti draugų": "Añadir amigos",
   "Savaitės užduotys pagal jūsų statistiką": "Tareas semanales según tus estadísticas",
   "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Amigos: retos – quién suma más puntos, tiene mejor media o más entrenamientos en 7 o 30 días",
   "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Resultados y series récord de los amigos, compartir una buena serie y ánimos 👏",
@@ -5648,6 +5664,10 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Sveikiname pasirinkus Pro versiją!": "Willkommen bei Pro!",
+  "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Lerne alle Möglichkeiten kennen, füge Freunde hinzu und trainiert zusammen.",
+  "Galimybių apžvalga": "Funktionsübersicht",
+  "Pridėti draugų": "Freunde hinzufügen",
   "Savaitės užduotys pagal jūsų statistiką": "Wochenaufgaben nach deiner Statistik",
   "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Freunde: Challenges – wer holt in 7 oder 30 Tagen mehr Punkte, den besseren Durchschnitt oder mehr Trainings",
   "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Ergebnisse und Rekordserien von Freunden, gute Serie teilen und Glückwünsche 👏",
