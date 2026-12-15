@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Nemokamos versijos varžybos": "Free version competitions",
+  "Šias varžybas žymėjote nemokamoje versijoje – išsaugoti tik taškai, todėl jos neįtraukiamos į statistiką.": "You recorded these in the free version – only points were saved, so they aren't included in statistics.",
   "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Only points are saved – the grid and statistics are shown only at the end of the competition.",
   "Ankstesnės varžybos": "Previous competitions",
   "Rodyti visas ({n})": "Show all ({n})",
@@ -1486,6 +1488,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Nemokamos versijos varžybos": "Compétitions de la version gratuite",
+  "Šias varžybas žymėjote nemokamoje versijoje – išsaugoti tik taškai, todėl jos neįtraukiamos į statistiką.": "Notées dans la version gratuite – seuls les points ont été enregistrés, elles ne comptent donc pas dans les statistiques.",
   "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Seuls les points sont enregistrés – la grille et les statistiques ne s'affichent qu'en fin de compétition.",
   "Ankstesnės varžybos": "Compétitions précédentes",
   "Rodyti visas ({n})": "Tout afficher ({n})",
@@ -2960,6 +2964,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Nemokamos versijos varžybos": "Gare della versione gratuita",
+  "Šias varžybas žymėjote nemokamoje versijoje – išsaugoti tik taškai, todėl jos neįtraukiamos į statistiką.": "Registrate nella versione gratuita – sono salvati solo i punti, quindi non rientrano nelle statistiche.",
   "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Si salvano solo i punti – griglia e statistiche si vedono solo a fine gara.",
   "Ankstesnės varžybos": "Gare precedenti",
   "Rodyti visas ({n})": "Mostra tutte ({n})",
@@ -4326,6 +4332,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Nemokamos versijos varžybos": "Competiciones de la versión gratuita",
+  "Šias varžybas žymėjote nemokamoje versijoje – išsaugoti tik taškai, todėl jos neįtraukiamos į statistiką.": "Las registraste en la versión gratuita – solo se guardaron los puntos, así que no cuentan en las estadísticas.",
   "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Solo se guardan los puntos – la tabla y las estadísticas se ven solo al final de la competición.",
   "Ankstesnės varžybos": "Competiciones anteriores",
   "Rodyti visas ({n})": "Mostrar todas ({n})",
@@ -5692,6 +5700,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Nemokamos versijos varžybos": "Wettkämpfe aus der Gratisversion",
+  "Šias varžybas žymėjote nemokamoje versijoje – išsaugoti tik taškai, todėl jos neįtraukiamos į statistiką.": "In der Gratisversion erfasst – nur Punkte wurden gespeichert, daher fließen sie nicht in die Statistik ein.",
   "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Nur Punkte werden gespeichert – Tabelle und Statistik gibt es nur am Ende des Wettkampfs.",
   "Ankstesnės varžybos": "Frühere Wettkämpfe",
   "Rodyti visas ({n})": "Alle anzeigen ({n})",

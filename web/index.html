@@ -1980,6 +1980,10 @@ function freeHistHtml(){const L=lsGet("tdp-free-hist",[]);if(!L.length)return ""
   return `<div class="card"><h2>${t("Ankstesnės varžybos")}</h2><div class="stack" style="gap:0">${L.slice(0,S.fhAll?100:5).map(x=>`<div class="erow"><span>${dateLt(x.d)}${x.n<20?` <span class="small ink2">(${t("{n} metimai",{n:x.n})})</span>`:""}</span><b class="num">${x.p}<small> / 100</small>${x.n===20&&x.p===best?" 🏆":""}</b></div>`).join("")}</div>
     ${L.length>5?`<button class="btn sm ghost" data-act="fh-all">${S.fhAll?t("Rodyti mažiau"):t("Rodyti visas ({n})",{n:L.length})}</button>`:""}
     <p class="small ink2" style="margin:8px 0 0">${t("Nemokamoje versijoje išsaugomi tik taškai. Kiekvienos serijos lentelę, statistiką ir progresą matysite Pro versijoje.")}</p></div>`;}
+/* Pro istorijoje – nemokamos versijos varžybų taškai (lentelių jose nėra) */
+function freeHistPro(fp){const L=lsGet("tdp-free-hist",[]);if(!L.length||isDemo()||(fp&&!isMe(fp)))return "";
+  return `<details class="card fh-pro"${S.fhOpen?" open":""}><summary data-act="fh-open"><b>${t("Nemokamos versijos varžybos")}</b> <span class="small muted">· ${L.length}</span></summary><div class="stack" style="gap:0;margin-top:6px">${L.map(x=>`<div class="erow"><span>${dateLt(x.d)}${x.n<20?` <span class="small ink2">(${t("{n} metimai",{n:x.n})})</span>`:""}</span><b class="num">${x.p}<small> / 100</small></b></div>`).join("")}</div>
+    <p class="small ink2" style="margin:8px 0 0">${t("Šias varžybas žymėjote nemokamoje versijoje – išsaugoti tik taškai, todėl jos neįtraukiamos į statistiką.")}</p></details>`;}
 function freeWho(){const me=mePlayer();if(!me||(!me.name&&!me.av))return "";return `<div class="row free-who" style="gap:8px;align-items:center;margin-bottom:6px">${avatarHtml(me,32)}<b>${esc(me.name||"")}</b></div>`;}
 function viewFree(){
   const s=S.fs;
@@ -3047,7 +3051,7 @@ function viewHist(){
   if(isDemo())h+=`<div class="banner"><span>${t("Rodomi <b>pavyzdiniai duomenys</b>.")}</span></div>`;
   if(pls.length>1)h+=`<div class="chips">${chip("h-player","",t("Visi"),!fp)}${pls.map(p=>chip("h-player",p.id,p.name,fp===p.id)).join("")}</div>`;
   if(fp&&!isDemo()&&!isMe(fp)&&mePlayer())h+=inviteHtml(S.players.find(x=>x.id===fp));
-  if(!ss.length)return h+`<div class="card"><p class="empty">${t("Treniruočių dar nėra.")}</p></div>`;
+  if(!ss.length)return h+(lsGet("tdp-free-hist",[]).length&&(!fp||isMe(fp))?"":`<div class="card"><p class="empty">${t("Treniruočių dar nėra.")}</p></div>`)+freeHistPro(fp);
   const emp=isDemo()?[]:ss.filter(s=>!s.shots.length&&!(S.activeId===s.id));
   if(emp.length)h+=`<div class="banner backup"><span>${t("Rasta treniruočių be metimų: <b>{n}</b>.",{n:emp.length})}</span>${S.confirmDel==="__empty"?`<div class="row"><button class="btn warn sm" data-act="h-del-empty-yes">${t("Taip, ištrinti {n}",{n:emp.length})}</button><button class="btn ghost sm" data-act="h-del-no">${t("Ne")}</button></div>`:`<div><button class="btn sm" data-act="h-del-empty">${t("Ištrinti jas")}</button></div>`}</div>`;
   /* sugrupuota pagal mėnesius: naujausias mėnuo išskleistas, ankstesni – suskleisti */
@@ -3065,7 +3069,7 @@ function viewHist(){
     h+=`<button class="hist-month" data-act="h-month" data-v="y${y}" aria-expanded="${open}"><span><b>${y}</b> <span class="small muted">· ${summ(all)}</span></span><span class="hm-arr">${open?"▴":"▾"}</span></button>`;
     if(open)h+=`<div class="hist-year">${ms.map(([m,list])=>monthHtml(m,list,true)).join("")}</div>`;});
   h+=`<p class="small muted">${t("Pilnos serijos rodomos taškais iš 100. Pratimai ir nebaigtos serijos – vidutiniais taškais už metimą (iš 5, „t./met.“) ir pataikymo procentu.")}</p>`;
-  return h;
+  return h+freeHistPro(fp);
 }
 function histItem(s){{
     const open=S.openHist===s.id;const tots=seriesTotals(s);const full=tots.filter(t=>t.n===20);
@@ -3906,6 +3910,7 @@ document.addEventListener("click",e=>{
       render();window.scrollTo(0,0);break;
     case"ed-change":S.ed=null;lsSet("tdp-edition",null);S.coachOpen=false;render();window.scrollTo(0,0);break;
     case"pro-hi":lsSet("tdp-pro-hi",false);if(v==="tour"){onbStart();render();window.scrollTo(0,0);break;}if(v==="friends"){S.view="friends";lsSet("tdp-view","friends");}render();window.scrollTo(0,0);break;
+    case"fh-open":e&&e.preventDefault&&e.preventDefault();S.fhOpen=!S.fhOpen;render();break;
     case"fh-all":S.fhAll=!S.fhAll;render();break;
     case"free-timed":lsSet("tdp-free-timed",v==="1");render();break;
     case"free-start":S.freePro=false;freeStart();break;
