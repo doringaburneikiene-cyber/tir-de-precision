@@ -2149,7 +2149,7 @@ function goalCard(p){
     close:t("Tobulėjate, bet per lėtai – reikia maždaug dvigubai greičiau.")+(c.proj!=null?" "+t("Tokiu tempu varžyboms būsite apie <b>{p}</b>.",{p:fmt0(c.proj)}):""),
     behind:(c.lv&&c.lv.slope<0?t("Pastarųjų savaičių rezultatai krenta."):t("Rezultatai beveik nekyla."))+" "+t("Kad pasiektumėte tikslą, reikia daugiau ar tikslingesnių treniruočių.")}[c.st];
   const cls={ok:"up",reached:"up",close:"flat",behind:"down"}[c.st]||"flat";
-  const wd=weekDays(p.id);const wf=weekFocus(p.id);
+  const wd=weekDays(p.id);
   let h=`<div class="card goal"><div class="row between"><h2>${esc(g.name||t("Tikslas"))}</h2><button class="btn sm ghost" data-act="g-edit" data-v="${p.id}">${t("Keisti")}</button></div>
    <div class="kpis in">
     <div class="kpi"><span class="label">${t("Liko")}</span><span class="v num">${c.st==="past"?"—":wk}<small> ${t("sav.")}</small></span><span class="delta flat">${dateLt(g.date)}</span></div>
@@ -2159,8 +2159,8 @@ function goalCard(p){
    ${c.st!=="past"?goalChart(p,c):""}
    <h3>${t("Ši savaitė")}</h3>
    <p class="small">${t("Treniruočių dienų: <b>{n}</b> iš {g}.",{n:wd.n,g:weekTarget(p.id)})}</p>`;
-  if(wf.cells.length){h+=`<p class="small ink2">${t("Daugiausia taškų prarandate čia – skirkite joms bent pusę šios savaitės pratimų:")}</p><div class="stack">${wf.cells.map(x=>`<div class="erow"><span><b>${t("{a} rungtis, {d} m",{a:x.a,d:x.d})}</b> <span class="small muted">${t("vid. {v} t./met.",{v:fmt1(x.v)})}</span></span><button class="btn sm" data-act="g-drill" data-v="${p.id}" data-a="${x.a}" data-d="${x.d}">${t("Pradėti pratimą")}</button></div>`).join("")}</div>`;}
-  else h+=`<p class="small muted">${t("Kai per 30 dienų sukaupsite daugiau metimų, čia pasiūlysiu, ką treniruoti.")}</p>`;
+  /* tos pačios užduotys kaip pradžios ekrane – su „✓ Atlikta“ */
+  {const tk=isMe(p.id)?weekTasksHtml(p):"";h+=tk||`<p class="small muted">${t("Kai per 30 dienų sukaupsite daugiau metimų, čia pasiūlysiu, ką treniruoti.")}</p>`;}
   return h+`</div>`;
 }
 function saveGoal(pid){
