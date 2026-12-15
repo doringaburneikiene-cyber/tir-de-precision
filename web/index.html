@@ -3362,8 +3362,8 @@ function clBoot(){
         const rs=lsGet("tdp-onb-resume",null);if(rs&&rs.st){try{localStorage.removeItem("tdp-onb-resume");}catch(e){}S.onbSt=rs.st;S.onb=rs.i||0;setTimeout(()=>onbAfterReg().then(render),0);}else S.view="settings";setTimeout(()=>toast(t("Prisijungėte")),300);}
       else CL.err=q.get("error_description")||t("Nepavyko prisijungti.");}}catch(e){}
   if(clOn())clSchedule(1500);
-  /* kol neužsiregistravęs – atidarius pirmiausia rodomas sveikinimo langas */
-  else if(S.ed==="pro"&&S.onb==null&&lsGet("tdp-onb-done",false)&&cloudable()&&proOk()){S.onbSt=["reg",...(meKnown()?[]:["me"])];S.onb=0;}
+  /* Pro be prisijungimo (atsijungus ar pasibaigus prisijungimui) – pradinis ekranas su „Jau turite paskyrą? Prisijungti“ */
+  else if(S.ed==="pro"&&S.onb==null&&lsGet("tdp-onb-done",false)&&cloudable()&&proOk()){S.ed=null;lsSet("tdp-edition",null);}
   window.addEventListener("online",()=>clSchedule(1000));
   /* grįžus į langą ir kas 2 min., kol programėlė atidaryta – kad kitų pažymėti rezultatai atsirastų patys */
   window.addEventListener("focus",()=>clSchedule(800));
