@@ -1934,7 +1934,7 @@ function viewOnb(){
 
 /* ----- Edition picker and free version ----- */
 const ED_FREE=["Vienas žaidėjas","Varžybų serija 5×4: taškai pagal FIPJP taisykles","Klaidų kryptys ir pataikymo būdas","Statistika varžybų pabaigoje","Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo"];
-const ED_PRO=["Iki 4 žaidėjų, keitimasis po metimo ar rungties","Treniruotės, pratimai ir varžybos","Visa istorija ir progreso grafikai","Pastebėjimai: silpniausios vietos ir klaidų dėsningumai","Varžybų užrašai ir pasiruošimas","Virtualus treneris Karo","Rekordai, savaitės tikslas ir atsarginės kopijos"];
+const ED_PRO=["Iki 4 žaidėjų, keitimasis po metimo ar rungties","Treniruotės, pratimai ir varžybos","Visa istorija ir progreso grafikai","Pastebėjimai: silpniausios vietos ir klaidų dėsningumai","Varžybų užrašai ir pasiruošimas","Virtualus treneris Karo","Savaitės užduotys pagal jūsų statistiką","Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių","Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏","Treniruojatės kartu? Draugo metimai nusiunčiami į jo programėlę","Rekordai, savaitės tikslas ir atsarginės kopijos","Viena paskyra telefone, planšetėje ir kompiuteryje"];
 function edCard(k,title,price,items,cta){
   return `<section class="card edc ${k}"><div class="row between"><h2>${title}</h2><span class="edp">${price}</span></div>
    <ul class="edl">${items.map(i=>`<li>${t(i)}</li>`).join("")}</ul>

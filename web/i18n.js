@@ -2,6 +2,11 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Savaitės užduotys pagal jūsų statistiką": "Weekly tasks based on your statistics",
+  "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Friends: challenges – who scores more points, has a better average or more trainings in 7 or 30 days",
+  "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Friends' results and record series, sharing a great series and cheers 👏",
+  "Treniruojatės kartu? Draugo metimai nusiunčiami į jo programėlę": "Training together? Your friend's throws are sent to their app",
+  "Viena paskyra telefone, planšetėje ir kompiuteryje": "One account on phone, tablet and computer",
   "Išsami statistika": "Detailed statistics",
   "Progresas pagal dienas, rungtis ir atstumus": "Progress by day, workshop and distance",
   "Kur prarandate taškus ir klaidų kryptys": "Where you lose points and miss directions",
@@ -1470,6 +1475,11 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Savaitės užduotys pagal jūsų statistiką": "Tâches de la semaine selon vos statistiques",
+  "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Amis : défis – qui marque le plus de points, a la meilleure moyenne ou le plus d'entraînements en 7 ou 30 jours",
+  "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Résultats et séries records des amis, partage d'une belle série et encouragements 👏",
+  "Treniruojatės kartu? Draugo metimai nusiunčiami į jo programėlę": "Vous vous entraînez ensemble ? Les tirs de votre ami sont envoyés dans son application",
+  "Viena paskyra telefone, planšetėje ir kompiuteryje": "Un seul compte sur téléphone, tablette et ordinateur",
   "Išsami statistika": "Statistiques détaillées",
   "Progresas pagal dienas, rungtis ir atstumus": "Progression par jour, atelier et distance",
   "Kur prarandate taškus ir klaidų kryptys": "Où vous perdez des points et directions des tirs manqués",
@@ -2928,6 +2938,11 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Savaitės užduotys pagal jūsų statistiką": "Compiti settimanali basati sulle tue statistiche",
+  "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Amici: sfide – chi fa più punti, ha la media migliore o più allenamenti in 7 o 30 giorni",
+  "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Risultati e serie record degli amici, condivisione di una bella serie e incoraggiamenti 👏",
+  "Treniruojatės kartu? Draugo metimai nusiunčiami į jo programėlę": "Vi allenate insieme? I tiri del tuo amico vengono inviati alla sua app",
+  "Viena paskyra telefone, planšetėje ir kompiuteryje": "Un solo account su telefono, tablet e computer",
   "Išsami statistika": "Statistiche dettagliate",
   "Progresas pagal dienas, rungtis ir atstumus": "Progressi per giorno, officina e distanza",
   "Kur prarandate taškus ir klaidų kryptys": "Dove perdi punti e direzioni degli errori",
@@ -4278,6 +4293,11 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Savaitės užduotys pagal jūsų statistiką": "Tareas semanales según tus estadísticas",
+  "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Amigos: retos – quién suma más puntos, tiene mejor media o más entrenamientos en 7 o 30 días",
+  "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Resultados y series récord de los amigos, compartir una buena serie y ánimos 👏",
+  "Treniruojatės kartu? Draugo metimai nusiunčiami į jo programėlę": "¿Entrenáis juntos? Los tiros de tu amigo se envían a su app",
+  "Viena paskyra telefone, planšetėje ir kompiuteryje": "Una cuenta en teléfono, tableta y ordenador",
   "Išsami statistika": "Estadísticas detalladas",
   "Progresas pagal dienas, rungtis ir atstumus": "Progreso por día, taller y distancia",
   "Kur prarandate taškus ir klaidų kryptys": "Dónde pierdes puntos y direcciones de fallo",
@@ -5628,6 +5648,11 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Savaitės užduotys pagal jūsų statistiką": "Wochenaufgaben nach deiner Statistik",
+  "Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių": "Freunde: Challenges – wer holt in 7 oder 30 Tagen mehr Punkte, den besseren Durchschnitt oder mehr Trainings",
+  "Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏": "Ergebnisse und Rekordserien von Freunden, gute Serie teilen und Glückwünsche 👏",
+  "Treniruojatės kartu? Draugo metimai nusiunčiami į jo programėlę": "Ihr trainiert zusammen? Die Würfe deines Freundes werden an seine App geschickt",
+  "Viena paskyra telefone, planšetėje ir kompiuteryje": "Ein Konto auf Handy, Tablet und Computer",
   "Išsami statistika": "Ausführliche Statistik",
   "Progresas pagal dienas, rungtis ir atstumus": "Fortschritt nach Tag, Workshop und Distanz",
   "Kur prarandate taškus ir klaidų kryptys": "Wo du Punkte verlierst und Fehlrichtungen",
