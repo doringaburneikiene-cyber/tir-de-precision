@@ -3059,7 +3059,7 @@ function viewHist(){
   const pls=dataPlayers().filter(p=>!hide(p.id)&&(isMe(p.id)||ss.some(s=>s.playerId===p.id)));let fp=S.histP||"";
   if(fp&&!pls.some(p=>p.id===fp))fp=S.histP="";
   if(fp)ss=ss.filter(s=>s.playerId===fp);
-  let h="";
+  let h=`<button class="btn ghost sm" data-act="nav" data-v="rec" style="align-self:flex-start">← ${t("Atgal")}</button>`;
   if(isDemo())h+=`<div class="banner"><span>${t("Rodomi <b>pavyzdiniai duomenys</b>.")}</span></div>`;
   if(pls.length>1)h+=`<div class="chips">${chip("h-player","",t("Visi"),!fp)}${pls.map(p=>chip("h-player",p.id,p.name,fp===p.id)).join("")}</div>`;
   if(fp&&!isDemo()&&!isMe(fp)&&mePlayer())h+=inviteHtml(S.players.find(x=>x.id===fp));
