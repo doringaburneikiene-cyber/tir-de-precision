@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "{n} · rekordas": "{n} · record",
+  "{n}: paskutinės 90 dienų": "{n}: last 90 days",
+  "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} training days · {s} full series, {n} throws",
+  "Pilnų serijų vidurkis: {v}.": "Full-series average: {v}.",
   "vid. (90 d.) {v}": "avg (90 d.) {v}",
   "treniruočių: {n}": "trainings: {n}",
   "Pilnų serijų dar nėra": "No full series yet",
@@ -1448,6 +1452,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "{n} · rekordas": "{n} · record",
+  "{n}: paskutinės 90 dienų": "{n} : 90 derniers jours",
+  "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} jours d'entraînement · {s} séries complètes, {n} tirs",
+  "Pilnų serijų vidurkis: {v}.": "Moyenne des séries complètes : {v}.",
   "vid. (90 d.) {v}": "moy. (90 j) {v}",
   "treniruočių: {n}": "entraînements : {n}",
   "Pilnų serijų dar nėra": "Pas encore de série complète",
@@ -2884,6 +2892,10 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "{n} · rekordas": "{n} · record",
+  "{n}: paskutinės 90 dienų": "{n}: ultimi 90 giorni",
+  "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} giorni di allenamento · {s} serie complete, {n} tiri",
+  "Pilnų serijų vidurkis: {v}.": "Media delle serie complete: {v}.",
   "vid. (90 d.) {v}": "media (90 g) {v}",
   "treniruočių: {n}": "allenamenti: {n}",
   "Pilnų serijų dar nėra": "Ancora nessuna serie completa",
@@ -4212,6 +4224,10 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "{n} · rekordas": "{n} · récord",
+  "{n}: paskutinės 90 dienų": "{n}: últimos 90 días",
+  "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} días de entrenamiento · {s} series completas, {n} tiros",
+  "Pilnų serijų vidurkis: {v}.": "Media de series completas: {v}.",
   "vid. (90 d.) {v}": "media (90 d) {v}",
   "treniruočių: {n}": "entrenamientos: {n}",
   "Pilnų serijų dar nėra": "Aún no hay series completas",
@@ -5540,6 +5556,10 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "{n} · rekordas": "{n} · Rekord",
+  "{n}: paskutinės 90 dienų": "{n}: letzte 90 Tage",
+  "{d} treniruočių dienos · {s} pilnos serijos, {n} metimai": "{d} Trainingstage · {s} komplette Serien, {n} Würfe",
+  "Pilnų serijų vidurkis: {v}.": "Durchschnitt kompletter Serien: {v}.",
   "vid. (90 d.) {v}": "Ø (90 T.) {v}",
   "treniruočių: {n}": "Trainings: {n}",
   "Pilnų serijų dar nėra": "Noch keine kompletten Serien",

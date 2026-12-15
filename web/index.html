@@ -178,6 +178,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .ss-modal{position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:60;max-width:480px;margin:0 auto;max-height:90vh;overflow-y:auto;border:2px solid var(--accent)}
 .ss-grid .grid .cell{cursor:default}
 tr.tap{cursor:pointer}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .pen-ic{width:16px;height:16px;display:block}
 .hist-btn{display:flex;align-items:center;justify-content:center;gap:8px}.hist-btn svg{width:20px;height:20px;flex:none}
 .ch-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.ch-inv{border:2px solid var(--accent)}
@@ -1116,6 +1117,16 @@ function ssModalHtml(){
       <div class="ss-grid">${ssGrid(d)}</div>
       <span class="label">${t("Pasveikinkite draugą")}</span>${reactBar(r.id)}
       <button class="btn block" data-act="ss-close">${t("Uždaryti")}</button></div>`;}
+  if(S.frView){const x=(CL.fsum||[]).find(y=>y.user_id===S.frView.uid),f=(CL.friends||[]).find(y=>y.uid===S.frView.uid)||{};if(!x)return "";
+    const nm=esc(f.display_name||"?");let body="";
+    if(S.frView.k==="best"&&x.best_grid){const fs={shots:x.best_grid.map(([a,d,p,o,m])=>({s:0,a,d,p,o,m})),series:1};
+      body=`<div class="row between" style="flex-wrap:nowrap;align-items:center"><div class="stack" style="gap:0"><b>${t("{n} · rekordas",{n:nm})}</b>${x.best_date?`<span class="small ink2">${dateLt(x.best_date)}</span>`:""}</div><div class="bigscore num">${x.best}<small> / 100</small></div></div><div class="ss-grid">${gridHtml(fs,0,true)}</div>`;}
+    else if(x.stats90){const z=x.stats90;
+      body=`<div class="stack" style="gap:0"><b>${t("{n}: paskutinės 90 dienų",{n:nm})}</b><span class="small ink2">${t("{d} treniruočių dienos · {s} pilnos serijos, {n} metimai",{d:z.days,s:z.series,n:z.n})}</span></div>
+      <div class="kpis in"><div class="kpi"><span class="label">${t("Vidurkis /100")}</span><span class="v num">${fmt1(z.score)}</span></div><div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${z.hit}<small> %</small></span></div>
+       <div class="kpi"><span class="label">${t("Karo (1–4 r.)")}</span><span class="v num">${z.car==null?"—":z.car}<small>${z.car==null?"":" %"}</small></span></div><div class="kpi"><span class="label">${t("Geriausia serija")}</span><span class="v num">${z.best==null?"—":z.best}</span></div></div>
+      ${x.avg90!=null?`<p class="small ink2">${t("Pilnų serijų vidurkis: {v}.",{v:fmt1(x.avg90)})}</p>`:""}`;}
+    return `<div class="modal-back" data-act="fv-close"></div><div class="card ss-modal" role="dialog" aria-modal="true">${body}<button class="btn block" data-act="fv-close">${t("Uždaryti")}</button></div>`;}
   if(S.hView){const s=S.sessions.find(x=>x.id===S.hView.sid);if(!s)return "";const tots=seriesTotals(s),k=S.hView.k,cur=tots.find(x=>x.k===k)||tots[0];
     return `<div class="modal-back" data-act="hv-close"></div><div class="card ss-modal" role="dialog" aria-modal="true">
       <div class="row between" style="flex-wrap:nowrap;align-items:center"><div class="stack" style="gap:0"><b>${dateLt(s.date)} · ${esc(playerName(s.playerId))}</b><span class="small muted">${t("Serija {n}",{n:cur.k+1})}</span></div><div class="bigscore num">${cur.sum}<small> / 100</small></div></div>
@@ -3381,13 +3392,15 @@ function mySummary(full){const me=mePlayer();if(!me)return null;
   const dAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d);};
   const ser=(from,to)=>ss.filter(x=>x.mode==="full"&&x.date>=from&&(!to||x.date<to)).flatMap(x=>seriesTotals(x).filter(t2=>t2.n===20).map(t2=>t2.sum));
   const a30=ser(dAgo(30)),a90=ser(dAgo(90)),p30=ser(dAgo(60),dAgo(30));
-  let best=null,bd=null,cb=null;ss.filter(x=>x.mode==="full").forEach(x=>seriesTotals(x).filter(t2=>t2.n===20).forEach(t2=>{if(best==null||t2.sum>best){best=t2.sum;bd=x.date;}if(x.kind==="comp"&&(cb==null||t2.sum>cb))cb=t2.sum;}));
+  let best=null,bd=null,cb=null,bx=null,bk=0;ss.filter(x=>x.mode==="full").forEach(x=>seriesTotals(x).filter(t2=>t2.n===20).forEach(t2=>{if(best==null||t2.sum>best){best=t2.sum;bd=x.date;bx=x;bk=t2.k;}if(x.kind==="comp"&&(cb==null||t2.sum>cb))cb=t2.sum;}));
   const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);const m=ymd(d).slice(0,7);const v=ss.filter(x=>x.mode==="full"&&String(x.date).slice(0,7)===m).flatMap(x=>seriesTotals(x).filter(t2=>t2.n===20).map(t2=>t2.sum));months.push({m,v:v.length?Math.round(avg(v)*10)/10:null});}
   /* kai serveris pats slepia nerodomus laukus (friend_summaries), siunčiame visus; kitaip – tik leidžiamus */
   const sh0=shareOf(),sh=full?{avg:true,best:true,prog:true,count:true}:sh0,r1=v=>v==null?null:Math.round(v*10)/10;
   return{avg30:sh.avg&&a30.length?r1(avg(a30)):null,avg90:sh.avg&&a90.length?r1(avg(a90)):null,trend:sh.prog&&a30.length&&p30.length?r1(avg(a30)-avg(p30)):null,
     best:sh.best?best:null,best_date:sh.best?bd:null,comp_best:sh.best?cb:null,series_30:sh.count?a30.length:null,
-    sessions30:sh.count?new Set(ss.filter(x=>x.date>=dAgo(30)).map(x=>x.date)).size:null,sessions_all:sh.count?new Set(ss.map(x=>x.date)).size:null,prog:sh.prog?months:null,share:sh0,league:leagueOf(ss,sh)};}
+    sessions30:sh.count?new Set(ss.filter(x=>x.date>=dAgo(30)).map(x=>x.date)).size:null,sessions_all:sh.count?new Set(ss.map(x=>x.date)).size:null,
+    best_grid:sh.best&&bx?seriesShots(bx,bk).map(z=>[z.a,z.d,z.p,z.o||"",z.m||""]):null,
+    stats90:sh.avg?(()=>{const s9=ss.filter(x=>x.date>=dAgo(90));if(!s9.length)return null;const m=metrics(flatShots(s9,{a:0,d:0}));return{score:r1(m.score),hit:m.hit,car:m.car,best:a90.length?Math.max(...a90):null,series:a90.length,n:m.n,days:new Set(s9.map(x=>x.date)).size};})():null,prog:sh.prog?months:null,share:sh0,league:leagueOf(ss,sh)};}
 /* draugų lyga: ši savaitė / šis mėnuo / šie metai – treniruočių dienos, pilnų serijų skaičius, vidurkis, geriausia */
 function leaguePeriods(){const ws=ymd(weekStart()),td=today();return{w:{k:ws,from:ws},m:{k:td.slice(0,7),from:td.slice(0,7)+"-01"},y:{k:td.slice(0,4),from:td.slice(0,4)+"-01-01"}};}
 function leagueOf(ss,sh){const P=leaguePeriods(),o={};
@@ -3458,7 +3471,7 @@ function viewFriends(){return challengesCard()+friendsCard();}
 async function frSync(){if(!clOn())return;
   const sm=mySummary(!!CL.fsrv);if(sm){const k=clHash(sm);if(lsGet("tdp-sb-sum","")!==k){const up=b2=>sbRest("summaries?on_conflict=user_id","POST",[Object.assign({user_id:CL.s.uid},b2)],"resolution=merge-duplicates,return=minimal");
     /* kol duomenų bazė neatnaujinta (nėra sessions_all stulpelio) – siunčiame be jo */
-    try{await up(sm);}catch(e){if(/sessions_all/.test(String(e&&e.message))){const b2=Object.assign({},sm);delete b2.sessions_all;await up(b2);}else throw e;}lsSet("tdp-sb-sum",k);}}
+    try{await up(sm);}catch(e){if(/sessions_all|best_grid|stats90|column/.test(String(e&&e.message))){const b2=Object.assign({},sm);delete b2.sessions_all;delete b2.best_grid;delete b2.stats90;await up(b2);}else throw e;}lsSet("tdp-sb-sum",k);}}
   CL.friends=await sbRest("rpc/my_friends","POST",{});
   const ids=CL.friends.filter(f=>f.status==="accepted").map(f=>f.uid);
   /* draugų suvestines serveris grąžina jau „paslėpęs“ tai, ko draugas nenori rodyti būtent man */
@@ -3520,7 +3533,8 @@ function personRow2(o){/* o: {key,name,av,sub,uid,fr:'acc'|'out'|'in'|null,p,can
     ${p?plActions(p,S.sessions.filter(x=>x.playerId===p.id).length):""}</div>`;}
 /* draugo rezultatai (tik tai, ką jis leidžia matyti) */
 function frStatLine(x){if(!x)return `<span class="small ink2">${t("Rezultatai dar neatsiųsti")}</span>`;
-  const a=[];if(x.avg90!=null)a.push(t("vid. (90 d.) {v}",{v:fmt1(x.avg90)}));if(x.best!=null)a.push(t("rekordas {v}",{v:x.best}));
+  const lk=(kind,txt,ok)=>ok?`<button class="linkbtn" data-act="fr-view" data-v="${x.user_id}" data-k="${kind}">${txt}</button>`:txt;
+  const a=[];if(x.avg90!=null)a.push(lk("avg",t("vid. (90 d.) {v}",{v:fmt1(x.avg90)}),!!x.stats90));if(x.best!=null)a.push(lk("best",t("rekordas {v}",{v:x.best}),!!(x.best_grid&&x.best_grid.length)));
   if(x.sessions_all!=null)a.push(t("treniruočių: {n}",{n:x.sessions_all}));else if(x.sessions30!=null)a.push(t("treniruočių dienų per 30 d.: {n}",{n:x.sessions30}));
   if(!a.length)return `<span class="small ink2">${x.share&&!x.share.avg&&!x.share.best&&!x.share.count?t("Rezultatų nerodo"):t("Pilnų serijų dar nėra")}</span>`;
   return `<span class="small ink2">${a.join(" · ")}</span>`;}
@@ -3905,6 +3919,8 @@ document.addEventListener("click",e=>{
       (async()=>{try{await sbRest("challenge_members?challenge_id=eq."+v+"&uid=eq."+CL.s.uid,"PATCH",{status:st,updated_at:new Date().toISOString()},"return=minimal");if(st==="accepted")toast(t("Dalyvaujate! Sėkmės."));await chLoad();}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();})();break;}
     case"ch-del":{if(S.chDelAsk!==v){S.chDelAsk=v;toast(t("Paspauskite dar kartą, kad ištrintumėte iššūkį."));setTimeout(()=>{if(S.chDelAsk===v)S.chDelAsk=null;},4000);break;}
       S.chDelAsk=null;CL.chal=(CL.chal||[]).filter(x=>x.id!==v);render();(async()=>{try{await sbRest("challenges?id=eq."+v,"DELETE");}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}await chLoad();render();})();break;}
+    case"fr-view":S.frView={uid:v,k:b.dataset.k};render();break;
+    case"fv-close":S.frView=null;render();break;
     case"pl-done":S.plMore=null;S.pickOpen=null;if(v)toast(t("Išsaugota"));render();break;
     case"h-player":S.histP=v;render();break;
     case"h-invite":{S.view="friends";S.linkF=clOn()?{pid:v,email:"",found:null,err:"",busy:false}:null;if(!clOn())toast(t("Pirmiausia prisijunkite Profilyje – tada galėsite susieti žaidėją."));render();

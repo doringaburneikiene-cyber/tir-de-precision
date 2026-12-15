@@ -419,11 +419,13 @@ drop policy if exists su_read on public.summaries;
 create policy su_read on public.summaries for select using (can_coach(user_id));
 
 alter table public.summaries add column if not exists league jsonb;
-alter table public.summaries add column if not exists sessions_all int;   -- treniruočių dienų iš viso   -- {w:{k,days,n,avg,best}, m:{…}, y:{…}} – draugų lygai
+alter table public.summaries add column if not exists sessions_all int;   -- treniruočių dienų iš viso
+alter table public.summaries add column if not exists best_grid jsonb;    -- rekordinės serijos 20 metimų (rungtis, atstumas, taškai, rezultatas)
+alter table public.summaries add column if not exists stats90 jsonb;      -- 90 d. rodikliai: vidurkis /100, pataikymas, karo, geriausia, serijos, metimai, dienos   -- {w:{k,days,n,avg,best}, m:{…}, y:{…}} – draugų lygai
 drop function if exists public.friend_summaries();
 create or replace function public.friend_summaries()
 returns table(user_id uuid, avg30 numeric, avg90 numeric, best int, best_date date, comp_best int,
-              series_30 int, sessions30 int, trend numeric, prog jsonb, league jsonb, sessions_all int)
+              series_30 int, sessions30 int, trend numeric, prog jsonb, league jsonb, sessions_all int, best_grid jsonb, stats90 jsonb)
 language sql stable security definer set search_path = public as $$
   select s.user_id,
     case when coalesce((x.sh->>'avg')::boolean, true)   then s.avg30 end,
@@ -441,7 +443,9 @@ language sql stable security definer set search_path = public as $$
         - (case when coalesce((x.sh->>'count')::boolean, true) then '' else 'days' end)
         - (case when coalesce((x.sh->>'count')::boolean, true) then '' else 'n'    end))
      from jsonb_each(coalesce(s.league, '{}'::jsonb)) as e(k, v)),
-    case when coalesce((x.sh->>'count')::boolean, true) then s.sessions_all end
+    case when coalesce((x.sh->>'count')::boolean, true) then s.sessions_all end,
+    case when coalesce((x.sh->>'best')::boolean, true)  then s.best_grid end,
+    case when coalesce((x.sh->>'avg')::boolean, true)   then s.stats90 end
   from summaries s
   join grants g on g.role = 'friend' and g.status = 'accepted'
     and ((g.owner = auth.uid() and g.viewer = s.user_id) or (g.viewer = auth.uid() and g.owner = s.user_id))
