@@ -1644,7 +1644,12 @@ function undo(){
 }
 /* nebaigta treniruotė, kurios niekas nelietė 2 val., baigiama automatiškai (kitą dieną nebeklausiama, ar tęsti) */
 const STALE_MS=2*36e5;let lastAC=0;
-function autoCloseStale(){if(isFree()||!S.sessions||!S.sessions.length)return false;
+function autoCloseStale(){
+  /* nemokama versija: senos (2 val.+) nebaigtos varžybos užbaigiamos – parodomi jų rezultatai, tuščios išmetamos */
+  if(isFree()){const f=S.fs;if(!f||f.done)return false;const last=Math.max(f.updatedAt||0,f.createdAt||0,...(f.shots||[]).map(y=>y.t||0));
+    if(Date.now()-last<=STALE_MS)return false;if(!f.shots.length){S.fs=null;lsSet("tdp-free-cur",null);return true;}
+    f.done=true;S.pending=null;S.editing=false;lsSet("tdp-free-cur",f);return true;}
+  if(!S.sessions||!S.sessions.length)return false;
   const now=Date.now(),lastOf=x=>Math.max(x.updatedAt||0,x.createdAt||0,...(x.shots||[]).map(y=>y.t||0));
   const old=S.sessions.filter(x=>!x.done&&!x.ext&&now-lastOf(x)>STALE_MS);if(!old.length)return false;
   const g=new Set(groupSessions().map(x=>x.id));const closed=[];
