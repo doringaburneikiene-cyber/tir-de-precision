@@ -1953,7 +1953,7 @@ function viewEdition(){
 }
 function viewFreePromo(k){
   const P={stats:[t("Išsami statistika"),[t("Progresas pagal dienas, rungtis ir atstumus"),t("Kur prarandate taškus ir klaidų kryptys"),t("Savaitės ataskaita ir treniruotės, parinktos pagal jūsų statistiką"),t("Tikslas varžyboms ir pasiekimai")]],
-    note:[t("Užrašai ir pasiruošimas"),[t("Raktiniai žodžiai, ritualas prieš metimą, planas „jei nesiseka“"),t("Pastabos po treniruočių ir priminimai kitą kartą"),t("Treneris Karo – patarimai pagal jūsų rezultatus")]],
+    note:[t("Užrašai ir pasiruošimas"),[t("Raktiniai žodžiai, ritualas prieš metimą, planas „jei nesiseka“"),t("Pastabos po treniruočių ir priminimai kitam kartui"),t("Treneris Karo – patarimai pagal jūsų rezultatus")]],
     friends:[t("Draugai ir iššūkiai"),[t("Iššūkiai: kas per 7 ar 30 dienų surinks daugiau taškų"),t("Draugų rezultatai, rekordai ir sveikinimai"),t("Treniruotės su draugais viename telefone – rezultatai nusiunčiami jiems")]]}[k];
   return `<div class="card promo"><h2>${P[0]}</h2><ul class="insight">${P[1].map(x=>`<li>${x}</li>`).join("")}</ul>
     <p class="ink2">${t("Visa tai – Pro versijoje. Išbandykite: pirmas mėnuo nemokamai.")}</p>
