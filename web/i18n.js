@@ -2,6 +2,11 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Grįžti": "Back",
+  "Rezultatai dar neatsiųsti": "No results sent yet",
+  "rekordas {v}": "record {v}",
+  "treniruočių dienų per 30 d.: {n}": "training days in 30 d.: {n}",
+  "Per 30 d. pilnų serijų nebuvo": "No full series in the last 30 days",
   "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "The database isn't updated yet – run the latest schema.sql in Supabase.",
   "Nepavyko sukurti.": "Couldn't create it.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "“Friends” tab: invite a friend by e-mail. Once they accept, you can invite each other to challenges (7 or 30 days – most points, best average or most trainings), share a great series and cheer each other on 👏. You decide what friends can see.",
@@ -67,7 +72,7 @@ en: {
   "Pasirinkti atskirai": "Choose separately",
   "Mato: {x}.": "Sees: {x}.",
   "Nemato jūsų rezultatų.": "Doesn't see your results.",
-  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "This is what all friends see. You can choose separately for any friend: tap ⋯ next to their name → “What … sees”.",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ✎ prie jo vardo → „Ką mato“.": "This is what all friends see. You can choose separately for any friend: tap ✎ next to their name → “What … sees”.",
   "Atskirai pasirinkta: {n}.": "Chosen separately: {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Up to {n} players in one training.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "You already have 20 unanswered friend requests. Wait until they are answered.",
@@ -1439,6 +1444,11 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Grįžti": "Retour",
+  "Rezultatai dar neatsiųsti": "Pas encore de résultats",
+  "rekordas {v}": "record {v}",
+  "treniruočių dienų per 30 d.: {n}": "jours d'entraînement sur 30 j : {n}",
+  "Per 30 d. pilnų serijų nebuvo": "Aucune série complète sur 30 jours",
   "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "La base de données n'est pas encore à jour – exécutez le dernier schema.sql dans Supabase.",
   "Nepavyko sukurti.": "Création impossible.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "Onglet « Amis » : invitez un ami par e-mail. Une fois accepté, vous pourrez vous lancer des défis (7 ou 30 jours – le plus de points, la meilleure moyenne ou le plus d'entraînements), partager une belle série et vous encourager 👏. Vous décidez de ce que voient vos amis.",
@@ -1504,7 +1514,7 @@ fr: {
   "Pasirinkti atskirai": "Choisir séparément",
   "Mato: {x}.": "Voit : {x}.",
   "Nemato jūsų rezultatų.": "Ne voit pas vos résultats.",
-  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "C'est ce que voient tous vos amis. Vous pouvez choisir séparément pour un ami : touchez ⋯ à côté de son nom → « Ce que voit … ».",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ✎ prie jo vardo → „Ką mato“.": "C'est ce que voient tous vos amis. Vous pouvez choisir séparément pour un ami : touchez ✎ à côté de son nom → « Ce que voit … ».",
   "Atskirai pasirinkta: {n}.": "Choisi séparément : {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Jusqu'à {n} joueurs par entraînement.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Vous avez déjà 20 demandes d'amitié sans réponse. Attendez qu'on y réponde.",
@@ -2866,6 +2876,11 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Grįžti": "Indietro",
+  "Rezultatai dar neatsiųsti": "Nessun risultato ancora",
+  "rekordas {v}": "record {v}",
+  "treniruočių dienų per 30 d.: {n}": "giorni di allenamento in 30 g: {n}",
+  "Per 30 d. pilnų serijų nebuvo": "Nessuna serie completa negli ultimi 30 giorni",
   "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "Il database non è ancora aggiornato – esegui l'ultimo schema.sql in Supabase.",
   "Nepavyko sukurti.": "Impossibile creare.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "Scheda «Amici»: invita un amico via e-mail. Quando accetta, potrete sfidarvi (7 o 30 giorni – più punti, miglior media o più allenamenti), condividere una bella serie e incoraggiarvi 👏. Decidi tu cosa vedono gli amici.",
@@ -2931,7 +2946,7 @@ it: {
   "Pasirinkti atskirai": "Scegli separatamente",
   "Mato: {x}.": "Vede: {x}.",
   "Nemato jūsų rezultatų.": "Non vede i tuoi risultati.",
-  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "Questo è ciò che vedono tutti gli amici. Puoi scegliere separatamente per un amico: tocca ⋯ accanto al suo nome → «Cosa vede …».",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ✎ prie jo vardo → „Ką mato“.": "Questo è ciò che vedono tutti gli amici. Puoi scegliere separatamente per un amico: tocca ✎ accanto al suo nome → «Cosa vede …».",
   "Atskirai pasirinkta: {n}.": "Scelto separatamente: {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Fino a {n} giocatori per allenamento.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Hai già 20 richieste di amicizia senza risposta. Aspetta che vengano accettate o rifiutate.",
@@ -4185,6 +4200,11 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Grįžti": "Volver",
+  "Rezultatai dar neatsiųsti": "Aún no hay resultados",
+  "rekordas {v}": "récord {v}",
+  "treniruočių dienų per 30 d.: {n}": "días de entrenamiento en 30 d: {n}",
+  "Per 30 d. pilnų serijų nebuvo": "Sin series completas en los últimos 30 días",
   "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "La base de datos aún no está actualizada – ejecuta el último schema.sql en Supabase.",
   "Nepavyko sukurti.": "No se pudo crear.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "Pestaña «Amigos»: invita a un amigo por e-mail. Cuando acepte, podréis retaros (7 o 30 días – más puntos, mejor media o más entrenamientos), compartir una buena serie y animaros 👏. Tú decides qué ven tus amigos.",
@@ -4250,7 +4270,7 @@ es: {
   "Pasirinkti atskirai": "Elegir por separado",
   "Mato: {x}.": "Ve: {x}.",
   "Nemato jūsų rezultatų.": "No ve tus resultados.",
-  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "Esto es lo que ven todos tus amigos. Puedes elegir por separado para un amigo: toca ⋯ junto a su nombre → «Qué ve …».",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ✎ prie jo vardo → „Ką mato“.": "Esto es lo que ven todos tus amigos. Puedes elegir por separado para un amigo: toca ✎ junto a su nombre → «Qué ve …».",
   "Atskirai pasirinkta: {n}.": "Elegido por separado: {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Hasta {n} jugadores por entrenamiento.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Ya tienes 20 solicitudes de amistad sin responder. Espera a que las respondan.",
@@ -5504,6 +5524,11 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Grįžti": "Zurück",
+  "Rezultatai dar neatsiųsti": "Noch keine Ergebnisse",
+  "rekordas {v}": "Rekord {v}",
+  "treniruočių dienų per 30 d.: {n}": "Trainingstage in 30 T.: {n}",
+  "Per 30 d. pilnų serijų nebuvo": "Keine kompletten Serien in den letzten 30 Tagen",
   "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "Die Datenbank ist noch nicht aktualisiert – führe das neueste schema.sql in Supabase aus.",
   "Nepavyko sukurti.": "Erstellen fehlgeschlagen.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "Tab „Freunde“: Lade einen Freund per E-Mail ein. Nach der Zusage könnt ihr euch zu Challenges einladen (7 oder 30 Tage – meiste Punkte, bester Durchschnitt oder meiste Trainings), eine gute Serie teilen und euch anfeuern 👏. Was Freunde sehen, entscheidest du.",
@@ -5569,7 +5594,7 @@ de: {
   "Pasirinkti atskirai": "Einzeln auswählen",
   "Mato: {x}.": "Sieht: {x}.",
   "Nemato jūsų rezultatų.": "Sieht deine Ergebnisse nicht.",
-  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.": "Das sehen alle Freunde. Für einzelne Freunde kannst du es separat wählen: tippe auf ⋯ neben dem Namen → „Was … sieht“.",
+  "Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ✎ prie jo vardo → „Ką mato“.": "Das sehen alle Freunde. Für einzelne Freunde kannst du es separat wählen: tippe auf ✎ neben dem Namen → „Was … sieht“.",
   "Atskirai pasirinkta: {n}.": "Einzeln gewählt: {n}.",
   "Vienoje treniruotėje – iki {n} žaidėjų.": "Bis zu {n} Spieler pro Training.",
   "Jau išsiuntėte 20 neatsakytų draugystės prašymų. Palaukite, kol į juos bus atsakyta.": "Du hast bereits 20 unbeantwortete Freundschaftsanfragen. Warte, bis sie beantwortet sind.",

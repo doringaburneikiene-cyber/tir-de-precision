@@ -178,6 +178,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .ss-modal{position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:60;max-width:480px;margin:0 auto;max-height:90vh;overflow-y:auto;border:2px solid var(--accent)}
 .ss-grid .grid .cell{cursor:default}
 tr.tap{cursor:pointer}
+.pen-ic{width:16px;height:16px;display:block}
 .hist-btn{display:flex;align-items:center;justify-content:center;gap:8px}.hist-btn svg{width:20px;height:20px;flex:none}
 .ch-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.ch-inv{border:2px solid var(--accent)}
 .ch-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.ch-row:first-child{border-top:0}.ch-row .ch-nm{flex:1;min-width:0}.ch-row b.num{font-size:18px}.ch-row.me .ch-nm{font-weight:600}
@@ -3501,11 +3502,17 @@ function personRow2(o){/* o: {key,name,av,sub,uid,fr:'acc'|'out'|'in'|null,p,can
     menu+=`<div class="field"><span class="label">${t("Ką mato {n}",{n:esc(o.name)})}</span>${pickHtml("fsw-"+o.uid,"fs-who",[["all|"+o.uid,t("Tą patį, ką visi draugai")],["own|"+o.uid,t("Pasirinkti atskirai")]],(own?"own|":"all|")+o.uid)}
       ${own?shareChips("fs-one",sh,o.uid):`<p class="small ink2">${seen.length?t("Mato: {x}.",{x:seen.join(", ")}):t("Nemato jūsų rezultatų.")}</p>`}</div>`;}
   if(p)menu+=`<div class="row" style="gap:6px;flex-wrap:wrap">${plActMenu(p)}</div>`;
+  if(menu)menu+=`<div class="row" style="gap:8px;margin-top:4px"><button class="btn sm" data-act="pl-done" data-v="1" style="flex:1">${t("Išsaugoti")}</button><button class="btn sm ghost" data-act="pl-done" style="flex:1">${t("Grįžti")}</button></div>`;
   return `<div class="plrow2"><div class="row between" style="flex-wrap:nowrap;gap:8px;align-items:center"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center;min-width:0">${o.rank?`<span class="frn">${o.rank}</span>`:""}${avatarHtml({name:o.name,av:o.av},36)}<div class="stack" style="gap:0;min-width:0"><b>${esc(o.name)}</b>${o.sub||""}</div></div>
-    <div class="row" style="gap:6px;flex-wrap:nowrap;align-items:center">${o.lv||""}${fb}${menu?`<button class="btn sm ghost" data-act="pl-more" data-v="${esc(o.key)}" aria-expanded="${open}" aria-label="${t("Daugiau")}">⋯</button>`:""}</div></div>
+    <div class="row" style="gap:6px;flex-wrap:nowrap;align-items:center">${o.lv||""}${fb}${menu?`<button class="btn sm ghost" data-act="pl-more" data-v="${esc(o.key)}" aria-expanded="${open}" aria-label="${t("Redaguoti")}"><svg class="pen-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>`:""}</div></div>
     ${rlist}${S.roleDel===o.key?`<div class="confirm" style="margin-top:8px"><span>${p?t("Ištrinti žaidėją <b>{name}</b> ir visas jo treniruotes šiame įrenginyje ({n})?",{name:esc(o.name),n:S.sessions.filter(x=>x.playerId===p.id).length})+(o.fr==="acc"?" "+t("Jis taip pat nebebus jūsų draugas."):""):t("Pašalinti {n} iš draugų?",{n:esc(o.name)})}</span><div class="row" style="gap:8px"><button class="btn sm" data-act="role-del-yes" ${da} style="background:var(--bad);color:#fff">${t("Taip, ištrinti")}</button><button class="btn sm ghost" data-act="role-del-no">${t("Atšaukti")}</button></div></div>`:""}
     ${open&&menu?`<div class="stack plmenu" style="gap:10px;margin-top:10px">${menu}</div>`:""}
     ${p?plActions(p,S.sessions.filter(x=>x.playerId===p.id).length):""}</div>`;}
+/* draugo rezultatai (tik tai, ką jis leidžia matyti) */
+function frStatLine(x){if(!x)return `<span class="small ink2">${t("Rezultatai dar neatsiųsti")}</span>`;
+  const a=[];if(x.avg30!=null)a.push(t("vid. {v}",{v:fmt1(x.avg30)}));if(x.best!=null)a.push(t("rekordas {v}",{v:x.best}));if(x.sessions30!=null)a.push(t("treniruočių dienų per 30 d.: {n}",{n:x.sessions30}));
+  if(!a.length)return `<span class="small ink2">${x.share&&!x.share.avg&&!x.share.best&&!x.share.count?t("Rezultatų nerodo"):t("Per 30 d. pilnų serijų nebuvo")}</span>`;
+  return `<span class="small ink2">${a.join(" · ")}</span>`;}
 function friendsCard(){
   const me=mePlayer(),cl=clOn();
   const F=cl?(CL.friends||[]):[],acc=F.filter(f=>f.status==="accepted"),inc=F.filter(f=>f.status==="pending"&&f.incoming),out=F.filter(f=>f.status==="pending"&&!f.incoming);
@@ -3525,7 +3532,7 @@ function friendsCard(){
       const m=localTwin(r.name,r.uid);if(m)usedP.add(m.id);
       const pend=p&&p.link.status==="pending"?`<span class="small muted">${t("Laukiama patvirtinimo: {e}",{e:esc(p.link.email||p.link.name||r.name)})}</span>`:"";
       const tw=m?`<span class="small ink2">${t("Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.",{n:esc(m.name.trim())})}</span> ${p?`<button class="btn sm" data-act="lk-merge" data-v="${m.id}" data-p="${p.id}">${t("Sujungti")}</button>`:`<button class="btn sm" data-act="lk-friend" data-v="${m.id}" data-u="${r.uid}">${t("Susieti")}</button>`} <button class="btn sm ghost" data-act="lk-nottwin" data-v="${m.id}" data-u="${r.uid}">${t("Palikti atskirai")}</button>`:"";
-      return personRow2({key:p?p.id:m?m.id:"f:"+r.uid,name:r.name,av:r.av||(p&&p.av),sub:[pend,tw].filter(Boolean).join("<br>"),uid:r.uid,fr:"acc",p:p||m});}).join("")}</div>`;
+      return personRow2({key:p?p.id:m?m.id:"f:"+r.uid,name:r.name,av:r.av||(p&&p.av),sub:[frStatLine(sm(r.uid)),pend,tw].filter(Boolean).join("<br>"),uid:r.uid,fr:"acc",p:p||m});}).join("")}</div>`;
   if((CL.sseries||[]).length)h+=`<span class="label">${t("Draugų pasidalintos serijos")}</span><div class="stack" style="gap:0">${CL.sseries.slice(0,5).map(r=>{const d=r.data||{};return `<div class="frrow"><span>${avatarHtml({name:d.name,av:d.av},28)} <b>${esc(d.name||"?")}</b> <span class="small muted">${dateLt(d.date)}</span> · <b>${r.sum}</b>${d.record?" 🏆":""}</span><button class="btn sm ghost" data-act="ss-view" data-v="${r.id}">${t("Peržiūrėti")}</button></div>`;}).join("")}</div>`;
   /* visi žmonės */
   const rows=[],seenU=new Set();
@@ -3548,7 +3555,7 @@ function friendsCard(){
   const nOwn=Object.keys(CL.fshare||{}).length;
   h+=`<details class="frshare" ${S.frShareOpen?"open":""}><summary data-act="fr-share-t">${t("Ką mato mano draugai")}</summary>
     ${shareChips("fr-share",shareOf())}
-    <p class="small ink2">${t("Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ⋯ prie jo vardo → „Ką mato“.")}${nOwn?" "+t("Atskirai pasirinkta: {n}.",{n:nOwn}):""}</p>
+    <p class="small ink2">${t("Taip mato visi draugai. Kuriam nors draugui galite pasirinkti atskirai: paspauskite ✎ prie jo vardo → „Ką mato“.")}${nOwn?" "+t("Atskirai pasirinkta: {n}.",{n:nOwn}):""}</p>
     <p class="small muted">${t("Užrašų, tikslų ir atskirų treniruočių draugai nemato niekada.")}</p></details>`;
   return h+`</div>`;}
 async function frFind(){const A=S.frAdd;if(!A)return;const el=$("#fr-email");A.email=(el?el.value:A.email||"").trim().toLowerCase();
@@ -3887,6 +3894,7 @@ document.addEventListener("click",e=>{
       (async()=>{try{await sbRest("challenge_members?challenge_id=eq."+v+"&uid=eq."+CL.s.uid,"PATCH",{status:st,updated_at:new Date().toISOString()},"return=minimal");if(st==="accepted")toast(t("Dalyvaujate! Sėkmės."));await chLoad();}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();})();break;}
     case"ch-del":{if(S.chDelAsk!==v){S.chDelAsk=v;toast(t("Paspauskite dar kartą, kad ištrintumėte iššūkį."));setTimeout(()=>{if(S.chDelAsk===v)S.chDelAsk=null;},4000);break;}
       S.chDelAsk=null;CL.chal=(CL.chal||[]).filter(x=>x.id!==v);render();(async()=>{try{await sbRest("challenges?id=eq."+v,"DELETE");}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}await chLoad();render();})();break;}
+    case"pl-done":S.plMore=null;S.pickOpen=null;if(v)toast(t("Išsaugota"));render();break;
     case"h-player":S.histP=v;render();break;
     case"h-invite":{S.view="friends";S.linkF=clOn()?{pid:v,email:"",found:null,err:"",busy:false}:null;if(!clOn())toast(t("Pirmiausia prisijunkite Profilyje – tada galėsite susieti žaidėją."));render();
       setTimeout(()=>{const e=$("#lk-email")||$("#fr-card");if(e){e.scrollIntoView({block:"center"});if(e.focus)e.focus();}},60);break;}
