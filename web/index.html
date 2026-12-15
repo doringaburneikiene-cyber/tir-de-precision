@@ -228,8 +228,6 @@ details.card>summary{cursor:pointer;list-style:none;display:flex;align-items:cen
 .edl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
 .edl li{position:relative;padding-left:24px;font-size:14px;line-height:1.35}
 .edl li::before{content:"";position:absolute;left:3px;top:4px;width:11px;height:6px;border-left:2.4px solid var(--accent-strong);border-bottom:2.4px solid var(--accent-strong);transform:rotate(-45deg)}
-.edc.free .edl li:last-child::before{border:0;width:10px;height:2.4px;top:8px;transform:none;background:var(--muted)}
-.edc.free .edl li:last-child{color:var(--muted)}
 .kpis.in{margin:0}
 .kpis.in .kpi{background:var(--surface-2);box-shadow:none}
 body.no-nav .wrap{padding-block:14px 40px}
@@ -1889,7 +1887,7 @@ function onbReg(){let h=`<div class="card reg-card">`;
   if(CL.step==="code")h+=`<p class="small">${t("Įveskite kodą, kurį išsiuntėme į {e}.",{e:esc(CL.email)})}</p>
     <div class="row"><label for="cl-code" class="sr">${t("Kodas")}</label><input type="text" id="cl-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="flex:1;min-width:0;letter-spacing:4px;font-size:20px"><button class="btn" data-act="cl-verify" ${CL.busy?"disabled":""}>${t("Patvirtinti")}</button></div>
     <div class="row" style="gap:14px"><button class="linkb" data-act="cl-send">${t("Siųsti kodą dar kartą")}</button><button class="linkb" data-act="cl-back">${t("Kitas el. paštas")}</button></div>`;
-  else{if(!NATIVE)h+=`<button class="btn ghost block gbtn" data-act="cl-google">${G_ICON}${t("Registruotis su Google")}</button><p class="small muted" style="text-align:center;margin:2px 0">${t("arba prisijungimo kodu el. paštu")}</p>`;
+  else{if(!NATIVE)h+=`<button class="btn ghost block gbtn" data-act="cl-google">${G_ICON}${S.loginOnly?t("Prisijungti su Google"):t("Registruotis su Google")}</button><p class="small muted" style="text-align:center;margin:2px 0">${t("arba prisijungimo kodu el. paštu")}</p>`;
     h+=`<div class="row"><label for="cl-email" class="sr">${t("El. paštas")}</label><input type="email" id="cl-email" value="${esc(CL.email)}" autocomplete="email" placeholder="${t("jusu@pastas.lt")}" style="flex:1;min-width:0"><button class="btn" data-act="cl-send" ${CL.busy?"disabled":""}>${t("Gauti kodą")}</button></div>`;}
   if(CL.err)h+=`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`;
   return h+`<p class="small ink2" style="margin:2px 0 0">${t("Atsiųsime 6 skaitmenų prisijungimo kodą – jį įvesite čia. Slaptažodžio kurti nereikia.")}</p><p class="small muted">${t("Registruodamiesi sutinkate su")} <a href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("privatumo politika")}</a>.</p></div>`;}
@@ -1909,7 +1907,7 @@ function viewOnb(){
   let b="";
   if(k==="me")b=onbMe();
   else if(k==="reg")b=clOn()?`<h2>${t("Paskyra sukurta")}</h2><div class="card"><p>✓ ${t("Prisijungta kaip")} <b>${esc(CL.s.email||"")}</b></p><p class="small ink2">${t("Toliau – trumpa instrukcija, kaip naudotis programėle.")}</p></div>`
-    :`<h2>${t("Susikurkite paskyrą")}</h2><p class="ink2">${t("Pro versijoje rezultatai saugomi debesyje: nedings pakeitus ar pametus telefoną.")}</p>`+onbReg();
+    :`<h2>${S.loginOnly?t("Prisijunkite prie paskyros"):t("Susikurkite paskyrą")}</h2><p class="ink2">${S.loginOnly?t("Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google)."):t("Pro versijoje rezultatai saugomi debesyje: nedings pakeitus ar pametus telefoną.")}</p>`+onbReg();
   else if(k==="look")b=`<h2>${t("Pritaikykite programėlę sau")}</h2><p class="ink2">${t("Pasirinkite spalvas ir teksto dydį. Visa tai vėliau galėsite pakeisti nustatymuose (krumpliaratis viršuje).")}</p>${themeCard()}
     <div class="card onb-prev"><span class="label">${t("Taip atrodys rezultatai")}</span><div class="row" style="gap:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</div><p class="small ink2">${t("Tekstas turi būti lengvai įskaitomas – jei reikia, padidinkite.")}</p></div>`;
   else if(k==="shot")b=`<h2>${t("Kaip žymėti metimą")}</h2>
@@ -1952,7 +1950,8 @@ function edCard(k,title,price,items,cta){
    <button class="btn block ${k==="free"?"ghost":""}" data-act="ed-pick" data-v="${k}">${cta}</button></section>`;
 }
 function viewEdition(){
-  return `<p class="ink2 ed-lead">${t("Pasirinkite versiją. Ją bet kada galėsite pakeisti paspaudę ženkliuką viršuje.")}</p>
+  return `${cloudable()&&!clOn()?`<div class="card ed-login"><div class="row between" style="align-items:center;gap:10px"><span><b>${t("Jau turite paskyrą?")}</b><br><span class="small ink2">${t("Prisijunkite – matysite savo treniruotes ir nustatymus.")}</span></span><button class="btn" data-act="ed-login">${t("Prisijungti")}</button></div></div>`:""}
+   <p class="ink2 ed-lead">${t("Pasirinkite versiją. Ją bet kada galėsite pakeisti paspaudę ženkliuką viršuje.")}</p>
    ${edCard("free",t("Nemokama"),"0 €",ED_FREE,t("Pradėti nemokamai"))}
    ${edCard("pro",firstPlan()&&licCfg().paywall?esc(firstPlan().name):"Pro",licCfg().paywall?esc((firstPlan()||{}).price||""):`${t("testuojant – 0 €")}`,ED_PRO,t("Naudoti Pro"))}
    ${rulesBtn("block")}
@@ -3330,7 +3329,7 @@ async function clVerify(){const el=$("#cl-code");const code=(el?el.value:"").rep
   catch(e){CL.err=t("Nėra interneto ryšio.");}
   CL.busy=false;render();}
 /* užsiregistravus sveikinimo lange: išsaugome profilį ir einame toliau (pirmą kartą – į likusį pristatymą) */
-async function onbAfterReg(){if(S.onb==null)return;CL.busy=true;
+async function onbAfterReg(){if(S.onb==null)return;S.loginOnly=false;CL.busy=true;
   try{await clSyncNow();}catch(e){}CL.busy=false;clMeFromCloud();
   /* prisijungta prie esamos paskyros (joje jau yra treniruočių) – pristatymo nebereikia, tik „Sveiki sugrįžę“ */
   const me0=mePlayer();if(me0&&S.sessions.some(x=>x.playerId===me0.id&&x.shots&&x.shots.length)){S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);lsSet("tdp-onb-pro",true);lsSet("tdp-pro-hi",false);
@@ -3926,6 +3925,7 @@ document.addEventListener("click",e=>{
       const nf=S.nf;nf.pids=[v];nf.mode="drill";nf.kind="train";nf.timed=false;nf.blk=+b.dataset.n||lsGet("tdp-blk",10)||10;nf.preCur={a:+b.dataset.a,d:+b.dataset.d};
       const me=mePlayer();nf.coach=isMe(v)&&(me&&tasksOf(me.id)?true:lsGet("tdp-drill-coach",false));
       nf.task=b.dataset.task!=null&&b.dataset.task!==""&&me?(tasksOf(me.id)||{list:[]}).list[+b.dataset.task]||null:null;if(nf.task)nf.coach=true;S.view="rec";lsSet("tdp-view","rec");startSession();window.scrollTo(0,0);break;}
+    case"ed-login":S.loginOnly=true;S.ed="pro";lsSet("tdp-edition","pro");S.view="rec";lsSet("tdp-view","rec");S.onbSt=["reg"];S.onb=0;render();window.scrollTo(0,0);break;
     case"free-tab":S.freeTab=v;S.freeSet=false;render();window.scrollTo(0,0);break;
     case"fp-save":{const i=$("#fp-name");const nm=i&&i.value.trim();if(!nm)break;const p={id:uid("p"),name:nm,createdAt:Date.now(),archived:false,isMe:true};S.players.forEach(x=>{if(x.isMe){delete x.isMe;savePlayer(x);}});S.players.push(p);savePlayer(p);lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);render();break;}
     case"ed-pick":
@@ -4107,10 +4107,12 @@ document.addEventListener("click",e=>{
       (async()=>{let ok=true;try{await clSyncNow();ok=CL.st!=="err";}catch(e){ok=false;}
         if(wipe&&!ok){S.outBusy=false;S.outErr=t("Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl duomenų netryniau. Patikrinkite interneto ryšį ir bandykite dar kartą.");render();return;}
         S.outBusy=false;S.outAsk=false;clLogout(false);
-        if(wipe){const keep=new Set(["tdp-devid","tdp-edition","tdp-lic","tdp-cfg","tdp-lang","tdp-palette","tdp-theme","tdp-fz","tdp-onb","tdp-onb-done","tdp-onb-pro","tdp-stats","tdp-dev"]);
+        /* atsijungus – pradinis ekranas (versijos pasirinkimas ir „Prisijungti“) */
+        S.ed=null;lsSet("tdp-edition",null);S.view="rec";lsSet("tdp-view","rec");S.freeSet=false;
+        if(wipe){const keep=new Set(["tdp-devid","tdp-lic","tdp-cfg","tdp-lang","tdp-palette","tdp-theme","tdp-fz","tdp-onb","tdp-onb-done","tdp-onb-pro","tdp-stats","tdp-dev"]);
           Object.keys(localStorage).filter(k=>k.startsWith("tdp-")&&!keep.has(k)).forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
           location.reload();return;}
-        toast(t("Atsijungėte. Duomenys liko šiame įrenginyje."));})();break;}
+        render();window.scrollTo(0,0);toast(t("Atsijungėte. Duomenys liko šiame įrenginyje."));})();break;}
     case"lic-portal":licPortal();break;
     case"acc-del":S.delAsk=true;S.delErr="";S.outAsk=false;render();break;
     case"acc-del-no":S.delAsk=false;render();break;
@@ -4181,7 +4183,7 @@ document.addEventListener("click",e=>{
     case"pl-del-no":S.confirmPl=null;render();break;
     case"pl-del-yes":{const nm=playerName(v);S.confirmPl=null;deletePlayer(v).then(()=>{toast(t("Ištrinta: {n}",{n:nm}));render();});break;}
     case"onb":onbKeep();S.onb=+v;{const k=onbSteps()[S.onb];if(k)track("onb."+k);}render();window.scrollTo(0,0);break;
-    case"onb-ed":S.onb=null;S.onbSt=null;S.ed=null;lsSet("tdp-edition",null);render();break;
+    case"onb-ed":S.loginOnly=false;S.onb=null;S.onbSt=null;S.ed=null;lsSet("tdp-edition",null);render();break;
     case"onb-skip":{const st=onbSteps();
       if(st[Math.min(S.onb||0,st.length-1)]==="me"){onbKeep();const o=S.onbNew;if(!o||!o.name.trim()){S.onbErr=t("Įveskite savo vardą – su juo bus susietas jūsų el. paštas.");render();const n=$("#onb-name");if(n){n.focus();n.scrollIntoView({block:"center"});}break;}}
       S.onbErr="";onbFinish();track("onb.finish");

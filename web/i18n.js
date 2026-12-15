@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Prisijunkite prie paskyros": "Sign in to your account",
+  "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Enter the e-mail you signed in with before (or sign in with Google).",
+  "Jau turite paskyrą?": "Already have an account?",
+  "Prisijunkite – matysite savo treniruotes ir nustatymus.": "Sign in to see your trainings and settings.",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "The workshop and distance are shown at the top, and the grid shows the whole series. Throws go in order – empty cells fill one by one. Tap a filled cell to correct it.",
   "Paspauskite langelį lentelėje arba žymėkite žemiau": "Tap a cell in the grid or record below",
   "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Tapping a cell opens a recording window – no need to scroll down. It closes by itself once recorded.",
@@ -1515,6 +1519,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Prisijunkite prie paskyros": "Connectez-vous à votre compte",
+  "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Saisissez l'e-mail utilisé précédemment (ou connectez-vous avec Google).",
+  "Jau turite paskyrą?": "Vous avez déjà un compte ?",
+  "Prisijunkite – matysite savo treniruotes ir nustatymus.": "Connectez-vous pour retrouver vos entraînements et réglages.",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "L'atelier et la distance sont affichés en haut, la grille montre toute la série. Les tirs se font dans l'ordre – les cases vides se remplissent une à une. Touchez une case remplie pour la corriger.",
   "Paspauskite langelį lentelėje arba žymėkite žemiau": "Touchez une case de la grille ou notez en dessous",
   "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Toucher une case ouvre une fenêtre de saisie – inutile de faire défiler. Elle se ferme d'elle-même une fois le tir noté.",
@@ -3018,6 +3026,10 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Prisijunkite prie paskyros": "Accedi al tuo account",
+  "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Inserisci l'e-mail con cui hai già effettuato l'accesso (oppure accedi con Google).",
+  "Jau turite paskyrą?": "Hai già un account?",
+  "Prisijunkite – matysite savo treniruotes ir nustatymus.": "Accedi per vedere i tuoi allenamenti e le impostazioni.",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "Officina e distanza sono in alto, la griglia mostra tutta la serie. I tiri vanno in ordine – le caselle vuote si riempiono una alla volta. Tocca una casella compilata per correggerla.",
   "Paspauskite langelį lentelėje arba žymėkite žemiau": "Tocca una casella della griglia o registra sotto",
   "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Toccando una casella si apre una finestra di registrazione – non serve scorrere. Si chiude da sola dopo la registrazione.",
@@ -4413,6 +4425,10 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Prisijunkite prie paskyros": "Inicia sesión en tu cuenta",
+  "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Introduce el e-mail con el que iniciaste sesión antes (o entra con Google).",
+  "Jau turite paskyrą?": "¿Ya tienes cuenta?",
+  "Prisijunkite – matysite savo treniruotes ir nustatymus.": "Inicia sesión para ver tus entrenamientos y ajustes.",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "El taller y la distancia se muestran arriba y la tabla muestra toda la serie. Los tiros van en orden – las casillas vacías se rellenan una a una. Toca una casilla rellena para corregirla.",
   "Paspauskite langelį lentelėje arba žymėkite žemiau": "Toca una casilla de la tabla o registra abajo",
   "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Al tocar una casilla se abre una ventana de registro – no hace falta desplazarse. Se cierra sola al registrar.",
@@ -5808,6 +5824,10 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Prisijunkite prie paskyros": "Bei deinem Konto anmelden",
+  "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Gib die E-Mail ein, mit der du dich bisher angemeldet hast (oder melde dich mit Google an).",
+  "Jau turite paskyrą?": "Schon ein Konto?",
+  "Prisijunkite – matysite savo treniruotes ir nustatymus.": "Melde dich an, um deine Trainings und Einstellungen zu sehen.",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "Workshop und Distanz stehen oben, die Tabelle zeigt die ganze Serie. Würfe gehen in Reihenfolge – leere Felder werden der Reihe nach gefüllt. Tippe ein ausgefülltes Feld an, um es zu korrigieren.",
   "Paspauskite langelį lentelėje arba žymėkite žemiau": "Tippe ein Feld in der Tabelle an oder erfasse unten",
   "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Ein Tipp auf ein Feld öffnet ein Erfassungsfenster – kein Scrollen nötig. Es schließt sich nach dem Erfassen von selbst.",
