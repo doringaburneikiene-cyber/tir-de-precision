@@ -48,3 +48,7 @@ Siūlyta tvarka: 1 → išbandyti 2–3 Samsung telefone → 4.
 - Iššūkis: kūrėjas pasirenka matą (taškų suma / vidurkis / geriausia serija / treniruočių dienos), trukmę 7 arba 30 d. nuo sukūrimo, kviečia draugus; pakviestieji priima arba atsisako; lentelėje – tik sutikę; rezultatai iš dalyvių telefonų; pabaigoje nugalėtojas ir 👏.
 - Dalyvaujant iššūkyje kiti dalyviai mato to iššūkio rezultatą (kvietime aiškiai parašyta).
 - Dabartinė draugų lyga keičiama iššūkiais. Reikės naujos lentelės (schema.sql).
+
+## Pro bandomasis mėnuo (įjungiant mokėjimus)
+- Nemokamoje versijoje mygtukas „Išbandyti Pro – 1 mėn. nemokamai“ jau yra. Kol paywall išjungtas, Pro atidaromas visiems.
+- Įjungus paywall reikės tikro bandomojo laikotarpio: serveryje (lic.mjs / entitlements) 30 d. „trial“ vienai paskyrai, o Google Play – prenumeratos nemokamas laikotarpis.

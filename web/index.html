@@ -178,6 +178,7 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .ss-modal{position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:60;max-width:480px;margin:0 auto;max-height:90vh;overflow-y:auto;border:2px solid var(--accent)}
 .ss-grid .grid .cell{cursor:default}
 tr.tap{cursor:pointer}
+.nav-lock{position:absolute;top:3px;right:calc(50% - 26px);font-style:normal;font-size:9px;font-weight:700;padding:1px 4px;border-radius:6px;background:var(--accent);color:var(--on-accent,#fff)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .pen-ic{width:16px;height:16px;display:block}
 .hist-btn{display:flex;align-items:center;justify-content:center;gap:8px}.hist-btn svg{width:20px;height:20px;flex:none}
@@ -1162,8 +1163,15 @@ function render(){
   if(S.ed!=="pro"){
     let h="";
     if(!S.ed){h+=`<header class="top"><div class="brand"><span class="label">${t("Petankės precizinio išmušinėjimo programėlė")}</span><h1>Tir de précision</h1></div><div class="top-r"></div></header>`+viewEdition();}
-    else{h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${S.freeSet?t("Nustatymai"):t("Varžybos")}</h1></div><div class="top-r"><div class="row" style="gap:6px">${gearBtn(S.freeSet)}</div>${edBadge()}</div></header>`+(S.freeSet?`<button class="btn ghost sm" data-act="settings" style="align-self:flex-start">← ${t("Atgal")}</button>`+viewSettings():viewFree());}
-    app.innerHTML=h;$("#nav").innerHTML="";tickTimer();renderCoach();return;
+    else{const ft=S.freeSet?"set":(S.freeTab||"rec");
+      h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{set:t("Nustatymai"),rec:t("Varžybos"),stats:t("Statistika"),note:t("Užrašai"),friends:t("Draugai"),players:t("Profilis")}[ft]}</h1></div><div class="top-r"><div class="row" style="gap:6px">${gearBtn(S.freeSet)}</div>${edBadge()}</div></header>`
+       +(S.freeSet?`<button class="btn ghost sm" data-act="settings" style="align-self:flex-start">← ${t("Atgal")}</button>`+viewSettings():ft==="rec"?viewFree():ft==="players"?viewFreeProfile():viewFreePromo(ft));}
+    app.innerHTML=h;
+    /* nemokama versija: tas pats apatinis meniu; Statistika, Užrašai ir Draugai – Pro pristatymas */
+    if(S.ed==="free"){document.body.classList.remove("no-nav");const cur=S.freeSet?"":(S.freeTab||"rec");
+      $("#nav").innerHTML=[["rec",t("Treniruotė")],["stats",t("Statistika")],["note",t("Užrašai")],["friends",t("Draugai")],["players",t("Profilis")]].map(([k,l])=>`<button data-act="free-tab" data-v="${k}" ${cur===k?'aria-current="page"':""}>${IC[k]}<span>${l}</span>${k!=="rec"&&k!=="players"?'<i class="nav-lock" aria-hidden="true">Pro</i>':""}</button>`).join("");}
+    else $("#nav").innerHTML="";
+    tickTimer();renderCoach();return;
   }
   let h="";
   h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Profilis"),friends:t("Draugai"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${S.store==="pending"?"":statusHtml()}${edBadge()}${gearBtn(S.view==="settings")}</div></div></header>`;
@@ -1942,6 +1950,22 @@ function viewEdition(){
    <div class="about-by foot"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="120" height="55"></div>
    <p class="small" style="text-align:center"><a href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></p>`;
 }
+function viewFreePromo(k){
+  const P={stats:[t("Išsami statistika"),[t("Progresas pagal dienas, rungtis ir atstumus"),t("Kur prarandate taškus ir klaidų kryptys"),t("Savaitės ataskaita ir treniruotės, parinktos pagal jūsų statistiką"),t("Tikslas varžyboms ir pasiekimai")]],
+    note:[t("Užrašai ir pasiruošimas"),[t("Raktiniai žodžiai, ritualas prieš metimą, planas „jei nesiseka“"),t("Pastabos po treniruočių ir priminimai kitą kartą"),t("Treneris Karo – patarimai pagal jūsų rezultatus")]],
+    friends:[t("Draugai ir iššūkiai"),[t("Iššūkiai: kas per 7 ar 30 dienų surinks daugiau taškų"),t("Draugų rezultatai, rekordai ir sveikinimai"),t("Treniruotės su draugais viename telefone – rezultatai nusiunčiami jiems")]]}[k];
+  return `<div class="card promo"><h2>${P[0]}</h2><ul class="insight">${P[1].map(x=>`<li>${x}</li>`).join("")}</ul>
+    <p class="ink2">${t("Visa tai – Pro versijoje. Išbandykite: pirmas mėnuo nemokamai.")}</p>
+    <button class="btn block" data-act="ed-pick" data-v="pro">${t("Išbandyti Pro – 1 mėn. nemokamai")}</button></div>`;}
+/* nemokamos versijos profilis: vardas ir avataras (išlieka pereinant į Pro) */
+function viewFreeProfile(){const me=mePlayer();
+  if(!me)return `<div class="card"><h2>${t("Jūsų vardas")}</h2><div class="row"><label class="sr" for="fp-name">${t("Vardas")}</label><input id="fp-name" placeholder="${t("Vardas")}" style="flex:1;min-width:0" maxlength="40"><button class="btn" data-act="fp-save">${t("Išsaugoti")}</button></div></div>`;
+  return `<div class="card prof"><div class="row" style="gap:14px;align-items:center;flex-wrap:nowrap">
+    <button class="avb avb-ed" data-act="pl-av" data-v="${me.id}" data-open="1" aria-label="${t("Keisti avatarą")}">${avatarHtml(me,72)}</button>
+    <div class="stack" style="gap:4px;min-width:0">${S.renaming===me.id?`<div class="row"><input id="rn-${me.id}" value="${esc(me.name)}" style="flex:1;min-width:0" maxlength="40"><button class="btn sm" data-act="pl-rename-save" data-v="${me.id}">${t("Išsaugoti")}</button></div>`:`<h2 style="margin:0">${esc(me.name)}</h2><button class="btn sm ghost" data-act="pl-rename" data-v="${me.id}" style="align-self:flex-start">${t("Pervadinti")}</button>`}</div></div>
+    <button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1" aria-expanded="${S.avEdit===me.id}" style="align-self:flex-start">${me.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button>
+    ${S.avEdit===me.id?`<div class="avedit">${avPicker(me.av,"pl-av",me.id)}<button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1">${t("Uždaryti")}</button></div>`:""}</div>
+    <div class="card promo"><p class="ink2" style="margin:0 0 10px">${t("Pro versijoje – rekordai, ženkliukai, paskyra keliuose įrenginiuose ir draugai.")}</p><button class="btn block" data-act="ed-pick" data-v="pro">${t("Išbandyti Pro – 1 mėn. nemokamai")}</button></div>`;}
 function freeReset(){S.freePro=false;S.fs=null;lsSet("tdp-free-cur",null);S.pending=null;S.editing=false;S.ff={a:0,d:0};S.freeConfirm=false;render();window.scrollTo(0,0);}
 function freeStart(){
   S.fs={id:"free",playerId:FREE_ID,date:today(),kind:"comp",mode:"full",series:1,note:"",shots:[],createdAt:Date.now(),updatedAt:Date.now(),done:false};
@@ -3854,6 +3878,8 @@ document.addEventListener("click",e=>{
       const nf=S.nf;nf.pids=[v];nf.mode="drill";nf.kind="train";nf.timed=false;nf.blk=+b.dataset.n||lsGet("tdp-blk",10)||10;nf.preCur={a:+b.dataset.a,d:+b.dataset.d};
       const me=mePlayer();nf.coach=isMe(v)&&(me&&tasksOf(me.id)?true:lsGet("tdp-drill-coach",false));
       nf.task=b.dataset.task!=null&&b.dataset.task!==""&&me?(tasksOf(me.id)||{list:[]}).list[+b.dataset.task]||null:null;if(nf.task)nf.coach=true;S.view="rec";lsSet("tdp-view","rec");startSession();window.scrollTo(0,0);break;}
+    case"free-tab":S.freeTab=v;S.freeSet=false;render();window.scrollTo(0,0);break;
+    case"fp-save":{const i=$("#fp-name");const nm=i&&i.value.trim();if(!nm)break;const p={id:uid("p"),name:nm,createdAt:Date.now(),archived:false,isMe:true};S.players.forEach(x=>{if(x.isMe){delete x.isMe;savePlayer(x);}});S.players.push(p);savePlayer(p);lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);render();break;}
     case"ed-pick":S.ed=v;lsSet("tdp-edition",v);
       /* Pro pristatymas (paskyra, treneris, draugai, vardas) rodomas ir tiems, kurie anksčiau matė tik nemokamos versijos pristatymą */
       if(v==="pro"&&proOk()){if(!lsGet("tdp-onb-pro",false))onbStart();else if(!clOn()&&cloudable()){S.onbSt=["reg",...(meKnown()?[]:["me"])];S.onb=0;}}
