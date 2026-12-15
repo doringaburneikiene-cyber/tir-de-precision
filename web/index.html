@@ -1304,7 +1304,7 @@ function weekTasksHtml(me){if(!me||isDemo())return "";const r=weekReport(me.id,1
       ${coachOk()===true?`<button class="btn sm ghost" data-act="tk-coach" style="margin-top:8px">${t("Paprašyti trenerio daugiau pratimų")}</button>`:""}`;}
   return h+`</div>`;}
 /* pasisveikinimas: po dienos – „Sveiki sugrįžę“, po ilgesnės pertraukos – įkvepiantis */
-function greetHtml(me){if(!me)return "";
+function greetHtml(me){if(!me||proHiCard())return ""; /* vienu metu – tik vienas pasisveikinimas */
   const ds=S.sessions.filter(x=>x.playerId===me.id&&x.shots&&x.shots.length).map(x=>x.date).sort();const nm=esc(me.name);
   let msg="";
   if(!ds.length)msg=t("Sveiki, {n}! Pradėkime pirmą treniruotę – pasirinkite pilną seriją arba pratimą.",{n:nm});
@@ -3918,7 +3918,9 @@ document.addEventListener("click",e=>{
     case"fp-save":{const i=$("#fp-name");const nm=i&&i.value.trim();if(!nm)break;const p={id:uid("p"),name:nm,createdAt:Date.now(),archived:false,isMe:true};S.players.forEach(x=>{if(x.isMe){delete x.isMe;savePlayer(x);}});S.players.push(p);savePlayer(p);lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);render();break;}
     case"ed-pick":
       /* iš nemokamos versijos į Pro – visada Treniruotė ir pasveikinimas */
-      if(v==="pro"&&S.ed==="free"){S.view="rec";lsSet("tdp-view","rec");S.freeSet=false;lsSet("tdp-pro-hi",true);}
+      if(v==="pro"&&S.ed==="free"){S.view="rec";lsSet("tdp-view","rec");S.freeSet=false;
+        /* pasveikinimas – tik tiems, kurie Pro dar nenaudojo (nėra Pro treniruočių ir Pro pristatymas nematytas) */
+        lsSet("tdp-pro-hi",!lsGet("tdp-onb-pro",false)&&!S.sessions.some(x=>x.shots&&x.shots.length));}
       S.ed=v;lsSet("tdp-edition",v);
       /* Pro pristatymas (paskyra, treneris, draugai, vardas) rodomas ir tiems, kurie anksčiau matė tik nemokamos versijos pristatymą */
       if(v==="pro"&&proOk()){if(!lsGet("tdp-onb-pro",false))onbStart();else if(!clOn()&&cloudable()){S.onbSt=["reg",...(meKnown()?[]:["me"])];S.onb=0;}}
