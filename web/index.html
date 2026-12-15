@@ -1657,7 +1657,7 @@ function autoCloseStale(){
   /* nemokama versija: senos (2 val.+) nebaigtos varžybos užbaigiamos – parodomi jų rezultatai, tuščios išmetamos */
   if(isFree()){const f=S.fs;if(!f||f.done)return false;const last=Math.max(f.updatedAt||0,f.createdAt||0,...(f.shots||[]).map(y=>y.t||0));
     if(Date.now()-last<=STALE_MS)return false;if(!f.shots.length){S.fs=null;lsSet("tdp-free-cur",null);return true;}
-    f.done=true;S.pending=null;S.editing=false;lsSet("tdp-free-cur",f);return true;}
+    f.done=true;freeHistAdd(f);S.pending=null;S.editing=false;lsSet("tdp-free-cur",f);return true;}
   if(!S.sessions||!S.sessions.length)return false;
   const now=Date.now(),lastOf=x=>Math.max(x.updatedAt||0,x.createdAt||0,...(x.shots||[]).map(y=>y.t||0));
   const old=S.sessions.filter(x=>!x.done&&!x.ext&&now-lastOf(x)>STALE_MS);if(!old.length)return false;
@@ -1670,7 +1670,7 @@ function autoCloseStale(){
   if(closed.length){const d=[...new Set(closed.map(x=>x.date))].sort();setTimeout(()=>toast(t("Nebaigta treniruotė ({d}) baigta automatiškai – ji nebuvo tęsiama ilgiau nei 2 val.",{d:d.map(dateLt).join(", ")})),300);}
   return true;}
 function endSession(){
-  if(isFree()){const s=S.fs;if(!s)return;if(!s.shots.length){freeReset();return;}s.done=true;S.pending=null;S.editing=false;S.ff={a:0,d:0};lsSet("tdp-free-cur",s);render();window.scrollTo(0,0);return;}
+  if(isFree()){const s=S.fs;if(!s)return;if(!s.shots.length){freeReset();return;}s.done=true;freeHistAdd(s);S.pending=null;S.editing=false;S.ff={a:0,d:0};lsSet("tdp-free-cur",s);render();window.scrollTo(0,0);return;}
   const g=groupSessions();const cur=active();if(cur&&!g.includes(cur))g.push(cur);
   let focus=null;
   g.forEach(s=>{if(!s.shots.length){deleteSession(s.id);}else{s.done=true;persistSession(s);if(!focus||s.id===S.activeId)focus=s;}});
@@ -1925,7 +1925,7 @@ function viewOnb(){
      <div class="onb-r"><span class="onb-ic">${IC.note}</span><div><b>${t("Kas ką mato")}</b><br><span class="small ink2">${t("Jūsų užrašai, tikslai ir atskiros treniruotės matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Draugai mato tik tai, ką leidžiate – visiems vienodai arba kiekvienam atskirai – ir serijas, kuriomis pasidalinate. Jei kas nors norės žymėti jūsų rezultatus savo įrenginyje, gausite prašymą ir spręsite patys.")}</span></div></div>
     </div></div>`;
   else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
-     <li>${t("Žymite vieną varžybų seriją po 20 metimų.")}</li><li>${t("Pabaigoje matote statistiką: kur prarandate taškus ir kur dažniausiai daromos klaidos.")}</li><li>${t("Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo.")}</li></ul>
+     <li>${t("Žymite vieną varžybų seriją po 20 metimų.")}</li><li>${t("Pabaigoje matote statistiką: kur prarandate taškus ir kur dažniausiai daromos klaidos.")}</li><li>${t("Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.")}</li></ul>
      <p class="small ink2">${t("Pro versijoje – keli žaidėjai, istorija, progreso grafikai, užrašai ir treneris Karo. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;
   else b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspauskite „Pradėti varžybas“ ir žymėkite pirmą metimą."):t("Sėkmės ruošiantis!")}</p></div>`;
   return `<div class="onb-dots" aria-label="${t("Žingsnis {n} iš {m}",{n:i+1,m:st.length})}">${st.map((_,j)=>`<i class="${j===i?"on":j<i?"done":""}"></i>`).join("")}</div>${b}
@@ -1934,7 +1934,7 @@ function viewOnb(){
 }
 
 /* ----- Edition picker and free version ----- */
-const ED_FREE=["Vienas žaidėjas","Varžybų serija 5×4: taškai pagal FIPJP taisykles","Klaidų kryptys ir pataikymo būdas","Statistika varžybų pabaigoje","Rezultatai neišsaugomi – kitos varžybos prasideda iš naujo"];
+const ED_FREE=["Vienas žaidėjas","Varžybų serija 5×4: taškai pagal FIPJP taisykles","Klaidų kryptys ir pataikymo būdas","Statistika varžybų pabaigoje","Istorija: išsaugomi tik surinkti taškai"];
 const ED_PRO=["Iki 4 žaidėjų, keitimasis po metimo ar rungties","Treniruotės, pratimai ir varžybos","Visa istorija ir progreso grafikai","Pastebėjimai: silpniausios vietos ir klaidų dėsningumai","Varžybų užrašai ir pasiruošimas","Virtualus treneris Karo","Savaitės užduotys pagal jūsų statistiką","Draugai: iššūkiai – kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių","Draugų rezultatai ir rekordinės serijos, pasidalinimas gera serija ir sveikinimai 👏","Treniruojatės kartu? Draugo metimai nusiunčiami į jo programėlę","Rekordai, savaitės tikslas ir atsarginės kopijos","Viena paskyra telefone, planšetėje ir kompiuteryje"];
 function edCard(k,title,price,items,cta){
   return `<section class="card edc ${k}"><div class="row between"><h2>${title}</h2><span class="edp">${price}</span></div>
@@ -1973,6 +1973,13 @@ function freeStart(){
   lsSet("tdp-free-cur",S.fs);S.cur={a:1,d:6};S.pending=null;S.editing=false;render();window.scrollTo(0,0);
 }
 /* nemokamoje versijoje – jei įvestas vardas ar avataras, rodomas prie varžybų */
+/* nemokama istorija: tik data ir taškai (be lentelės ir statistikos) */
+function freeHistAdd(s){if(!s||!s.shots||!s.shots.length)return;const L=lsGet("tdp-free-hist",[]);const id=s.createdAt||Date.now();if(L.some(x=>x.id===id))return;
+  L.unshift({id,d:s.date,p:s.shots.reduce((a,x)=>a+x.p,0),n:s.shots.length});lsSet("tdp-free-hist",L.slice(0,100));}
+function freeHistHtml(){const L=lsGet("tdp-free-hist",[]);if(!L.length)return "";const best=Math.max(...L.filter(x=>x.n===20).map(x=>x.p),-1);
+  return `<div class="card"><h2>${t("Ankstesnės varžybos")}</h2><div class="stack" style="gap:0">${L.slice(0,S.fhAll?100:5).map(x=>`<div class="erow"><span>${dateLt(x.d)}${x.n<20?` <span class="small ink2">(${t("{n} metimai",{n:x.n})})</span>`:""}</span><b class="num">${x.p}<small> / 100</small>${x.n===20&&x.p===best?" 🏆":""}</b></div>`).join("")}</div>
+    ${L.length>5?`<button class="btn sm ghost" data-act="fh-all">${S.fhAll?t("Rodyti mažiau"):t("Rodyti visas ({n})",{n:L.length})}</button>`:""}
+    <p class="small ink2" style="margin:8px 0 0">${t("Nemokamoje versijoje išsaugomi tik taškai. Kiekvienos serijos lentelę, statistiką ir progresą matysite Pro versijoje.")}</p></div>`;}
 function freeWho(){const me=mePlayer();if(!me||(!me.name&&!me.av))return "";return `<div class="row free-who" style="gap:8px;align-items:center;margin-bottom:6px">${avatarHtml(me,32)}<b>${esc(me.name||"")}</b></div>`;}
 function viewFree(){
   const s=S.fs;
@@ -1980,8 +1987,8 @@ function viewFree(){
    <div class="card"><h2>${t("Naujos varžybos")}</h2>
      <p class="ink2">${t("Žymėkite kiekvieną metimą: taškus, o nepataikius – kur nuėjo rutulys. Varžybų pabaigoje pamatysite savo statistiką.")}</p>
      <div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("free-timed","1",t("15 min"),lsGet("tdp-free-timed",true))}${chip("free-timed","0",t("Be laikmačio"),!lsGet("tdp-free-timed",true))}</div></div>
-     <div class="banner"><span>${t("Nemokamoje versijoje rezultatai neišsaugomi: pradėjus naujas varžybas ankstesnės ištrinamos.")}</span></div>
-     <button class="btn block" data-act="free-start">${t("Pradėti varžybas")}</button>${rulesBtn("block")}</div>
+     <div class="banner"><span>${t("Nemokamoje versijoje išsaugomi tik surinkti taškai – serijos lentelė ir statistika dingsta pradėjus naujas varžybas.")}</span></div>
+     <button class="btn block" data-act="free-start">${t("Pradėti varžybas")}</button>${rulesBtn("block")}</div>${freeHistHtml()}
    ${S.freePro?`<div class="card"><h3>${t("Pro versijoje taip pat:")}</h3><ul class="edl">${ED_PRO.map(i=>`<li>${t(i)}</li>`).join("")}</ul>
      <div class="row" style="gap:8px"><button class="btn" data-act="ed-pick" data-v="pro" style="flex:2">${t("Išbandyti Pro")}</button><button class="btn ghost" data-act="free-pro-x" style="flex:1">${t("Suskleisti")}</button></div></div>`:`<button class="btn bigb acc acc-w" data-act="free-pro"><b style="font-size:17px">${t("Nori stebėti savo progresą, turėti asmeninį trenerį ir išsaugoti rezultatus?")}</b><span>${t("Sužinok apie Pro versiją →")}</span></button>`}`;
   if(!s.done)return viewActive(s);
@@ -2005,7 +2012,7 @@ function freeResult(s){
   h+=insightsHtml(ss,f,shots);
   h+=missHtml(shots,f);
   h+=contactHtml(shots);
-  h+=`<div class="card"><div class="banner"><span>${t("Šie rezultatai neišsaugoti. Pro versijoje kiekvienos varžybos ir treniruotės lieka istorijoje, o progresą matote grafikuose.")}</span></div>
+  h+=`<div class="card"><div class="banner"><span>${t("Išsaugoti tik surinkti taškai – ši lentelė ir statistika dings pradėjus naujas varžybas. Pro versijoje viskas lieka istorijoje, o progresą matote grafikuose.")}</span></div>
    ${S.freeConfirm?`<p class="small"><b>${t("Pradėti naujas varžybas? Šių varžybų statistika bus ištrinta.")}</b></p><div class="row"><button class="btn warn" data-act="free-new-yes" style="flex:1">${t("Taip, naujos varžybos")}</button><button class="btn ghost" data-act="free-new-no" style="flex:1">${t("Ne")}</button></div>`
    :`<div class="row"><button class="btn" data-act="free-new" style="flex:1">${t("Naujos varžybos")}</button><button class="btn ghost" data-act="ed-pick" data-v="pro" style="flex:1">${t("Išbandyti Pro")}</button></div>`}</div>`;
   return h;
@@ -3899,6 +3906,7 @@ document.addEventListener("click",e=>{
       render();window.scrollTo(0,0);break;
     case"ed-change":S.ed=null;lsSet("tdp-edition",null);S.coachOpen=false;render();window.scrollTo(0,0);break;
     case"pro-hi":lsSet("tdp-pro-hi",false);if(v==="tour"){onbStart();render();window.scrollTo(0,0);break;}if(v==="friends"){S.view="friends";lsSet("tdp-view","friends");}render();window.scrollTo(0,0);break;
+    case"fh-all":S.fhAll=!S.fhAll;render();break;
     case"free-timed":lsSet("tdp-free-timed",v==="1");render();break;
     case"free-start":S.freePro=false;freeStart();break;
     case"free-new":S.freeConfirm=true;render();break;

@@ -2,6 +2,13 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Only points are saved – the grid and statistics are shown only at the end of the competition.",
+  "Ankstesnės varžybos": "Previous competitions",
+  "Rodyti visas ({n})": "Show all ({n})",
+  "Nemokamoje versijoje išsaugomi tik taškai. Kiekvienos serijos lentelę, statistiką ir progresą matysite Pro versijoje.": "The free version saves only points. You'll see each series' grid, statistics and progress in Pro.",
+  "Nemokamoje versijoje išsaugomi tik surinkti taškai – serijos lentelė ir statistika dingsta pradėjus naujas varžybas.": "The free version saves only your points – the series grid and statistics disappear when you start a new competition.",
+  "Išsaugoti tik surinkti taškai – ši lentelė ir statistika dings pradėjus naujas varžybas. Pro versijoje viskas lieka istorijoje, o progresą matote grafikuose.": "Only your points are saved – this grid and statistics disappear when you start a new competition. In Pro everything stays in your history and you see your progress in charts.",
+  "Istorija: išsaugomi tik surinkti taškai": "History: only points are saved",
   "Sveikiname pasirinkus Pro versiją!": "Welcome to Pro!",
   "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Take a closer look at everything it can do, add friends and train together.",
   "Galimybių apžvalga": "Feature tour",
@@ -1479,6 +1486,13 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Seuls les points sont enregistrés – la grille et les statistiques ne s'affichent qu'en fin de compétition.",
+  "Ankstesnės varžybos": "Compétitions précédentes",
+  "Rodyti visas ({n})": "Tout afficher ({n})",
+  "Nemokamoje versijoje išsaugomi tik taškai. Kiekvienos serijos lentelę, statistiką ir progresą matysite Pro versijoje.": "La version gratuite n'enregistre que les points. La grille de chaque série, les statistiques et la progression sont dans Pro.",
+  "Nemokamoje versijoje išsaugomi tik surinkti taškai – serijos lentelė ir statistika dingsta pradėjus naujas varžybas.": "La version gratuite n'enregistre que les points – la grille et les statistiques disparaissent quand vous commencez une nouvelle compétition.",
+  "Išsaugoti tik surinkti taškai – ši lentelė ir statistika dings pradėjus naujas varžybas. Pro versijoje viskas lieka istorijoje, o progresą matote grafikuose.": "Seuls les points sont enregistrés – cette grille et ces statistiques disparaîtront à la prochaine compétition. Dans Pro, tout reste dans l'historique et la progression s'affiche en graphiques.",
+  "Istorija: išsaugomi tik surinkti taškai": "Historique : seuls les points sont enregistrés",
   "Sveikiname pasirinkus Pro versiją!": "Bienvenue dans Pro !",
   "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Découvrez toutes les possibilités, ajoutez des amis et entraînez-vous ensemble.",
   "Galimybių apžvalga": "Visite des fonctions",
@@ -2946,6 +2960,13 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Si salvano solo i punti – griglia e statistiche si vedono solo a fine gara.",
+  "Ankstesnės varžybos": "Gare precedenti",
+  "Rodyti visas ({n})": "Mostra tutte ({n})",
+  "Nemokamoje versijoje išsaugomi tik taškai. Kiekvienos serijos lentelę, statistiką ir progresą matysite Pro versijoje.": "La versione gratuita salva solo i punti. Griglia di ogni serie, statistiche e progressi sono in Pro.",
+  "Nemokamoje versijoje išsaugomi tik surinkti taškai – serijos lentelė ir statistika dingsta pradėjus naujas varžybas.": "La versione gratuita salva solo i punti – griglia e statistiche spariscono quando inizi una nuova gara.",
+  "Išsaugoti tik surinkti taškai – ši lentelė ir statistika dings pradėjus naujas varžybas. Pro versijoje viskas lieka istorijoje, o progresą matote grafikuose.": "Sono salvati solo i punti – questa griglia e le statistiche spariranno alla prossima gara. In Pro tutto resta nello storico e vedi i progressi nei grafici.",
+  "Istorija: išsaugomi tik surinkti taškai": "Storico: si salvano solo i punti",
   "Sveikiname pasirinkus Pro versiją!": "Benvenuto in Pro!",
   "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Scopri tutte le possibilità, aggiungi amici e allenatevi insieme.",
   "Galimybių apžvalga": "Panoramica delle funzioni",
@@ -4305,6 +4326,13 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Solo se guardan los puntos – la tabla y las estadísticas se ven solo al final de la competición.",
+  "Ankstesnės varžybos": "Competiciones anteriores",
+  "Rodyti visas ({n})": "Mostrar todas ({n})",
+  "Nemokamoje versijoje išsaugomi tik taškai. Kiekvienos serijos lentelę, statistiką ir progresą matysite Pro versijoje.": "La versión gratuita guarda solo los puntos. La tabla de cada serie, las estadísticas y el progreso están en Pro.",
+  "Nemokamoje versijoje išsaugomi tik surinkti taškai – serijos lentelė ir statistika dingsta pradėjus naujas varžybas.": "La versión gratuita guarda solo los puntos – la tabla y las estadísticas desaparecen al empezar una nueva competición.",
+  "Išsaugoti tik surinkti taškai – ši lentelė ir statistika dings pradėjus naujas varžybas. Pro versijoje viskas lieka istorijoje, o progresą matote grafikuose.": "Solo se guardan los puntos – esta tabla y las estadísticas desaparecerán en la próxima competición. En Pro todo queda en el historial y ves tu progreso en gráficos.",
+  "Istorija: išsaugomi tik surinkti taškai": "Historial: solo se guardan los puntos",
   "Sveikiname pasirinkus Pro versiją!": "¡Bienvenido a Pro!",
   "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Descubre todas las posibilidades, añade amigos y entrenad juntos.",
   "Galimybių apžvalga": "Recorrido por las funciones",
@@ -5664,6 +5692,13 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.": "Nur Punkte werden gespeichert – Tabelle und Statistik gibt es nur am Ende des Wettkampfs.",
+  "Ankstesnės varžybos": "Frühere Wettkämpfe",
+  "Rodyti visas ({n})": "Alle anzeigen ({n})",
+  "Nemokamoje versijoje išsaugomi tik taškai. Kiekvienos serijos lentelę, statistiką ir progresą matysite Pro versijoje.": "Die Gratisversion speichert nur Punkte. Tabelle jeder Serie, Statistik und Fortschritt gibt es in Pro.",
+  "Nemokamoje versijoje išsaugomi tik surinkti taškai – serijos lentelė ir statistika dingsta pradėjus naujas varžybas.": "Die Gratisversion speichert nur die Punkte – Tabelle und Statistik verschwinden beim nächsten Wettkampf.",
+  "Išsaugoti tik surinkti taškai – ši lentelė ir statistika dings pradėjus naujas varžybas. Pro versijoje viskas lieka istorijoje, o progresą matote grafikuose.": "Nur die Punkte werden gespeichert – diese Tabelle und Statistik verschwinden beim nächsten Wettkampf. In Pro bleibt alles im Verlauf und du siehst deinen Fortschritt in Diagrammen.",
+  "Istorija: išsaugomi tik surinkti taškai": "Verlauf: nur Punkte werden gespeichert",
   "Sveikiname pasirinkus Pro versiją!": "Willkommen bei Pro!",
   "Susipažinkite plačiau su visomis galimybėmis, pridėkite draugus ir treniruokitės kartu.": "Lerne alle Möglichkeiten kennen, füge Freunde hinzu und trainiert zusammen.",
   "Galimybių apžvalga": "Funktionsübersicht",
