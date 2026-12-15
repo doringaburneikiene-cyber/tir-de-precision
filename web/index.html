@@ -3884,7 +3884,10 @@ document.addEventListener("click",e=>{
       nf.task=b.dataset.task!=null&&b.dataset.task!==""&&me?(tasksOf(me.id)||{list:[]}).list[+b.dataset.task]||null:null;if(nf.task)nf.coach=true;S.view="rec";lsSet("tdp-view","rec");startSession();window.scrollTo(0,0);break;}
     case"free-tab":S.freeTab=v;S.freeSet=false;render();window.scrollTo(0,0);break;
     case"fp-save":{const i=$("#fp-name");const nm=i&&i.value.trim();if(!nm)break;const p={id:uid("p"),name:nm,createdAt:Date.now(),archived:false,isMe:true};S.players.forEach(x=>{if(x.isMe){delete x.isMe;savePlayer(x);}});S.players.push(p);savePlayer(p);lsSet("tdp-me",p.id);lsSet("tdp-me-set",true);render();break;}
-    case"ed-pick":S.ed=v;lsSet("tdp-edition",v);
+    case"ed-pick":{const from=S.ed==="free"?(S.freeSet?"rec":(S.freeTab||"rec")):null;
+      /* iš nemokamos versijos – atidaroma ta pati skiltis, iš kurios spausta (pradžios ekrane – Treniruotė) */
+      if(v==="pro"&&from){S.view=from;lsSet("tdp-view",from);S.freeSet=false;}}
+      S.ed=v;lsSet("tdp-edition",v);
       /* Pro pristatymas (paskyra, treneris, draugai, vardas) rodomas ir tiems, kurie anksčiau matė tik nemokamos versijos pristatymą */
       if(v==="pro"&&proOk()){if(!lsGet("tdp-onb-pro",false))onbStart();else if(!clOn()&&cloudable()){S.onbSt=["reg",...(meKnown()?[]:["me"])];S.onb=0;}}
       else if(v==="free"&&!lsGet("tdp-onb-done",false))onbStart();S.pending=null;S.editing=false;S.coachOpen=false;
