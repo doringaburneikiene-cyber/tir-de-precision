@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "vid. (90 d.) {v}": "avg (90 d.) {v}",
+  "treniruočių: {n}": "trainings: {n}",
+  "Pilnų serijų dar nėra": "No full series yet",
   "ankstesnę savaitę duomenų nėra": "no data for the previous week",
   "Grįžti": "Back",
   "Rezultatai dar neatsiųsti": "No results sent yet",
@@ -1445,6 +1448,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "vid. (90 d.) {v}": "moy. (90 j) {v}",
+  "treniruočių: {n}": "entraînements : {n}",
+  "Pilnų serijų dar nėra": "Pas encore de série complète",
   "ankstesnę savaitę duomenų nėra": "pas de données pour la semaine précédente",
   "Grįžti": "Retour",
   "Rezultatai dar neatsiųsti": "Pas encore de résultats",
@@ -2878,6 +2884,9 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "vid. (90 d.) {v}": "media (90 g) {v}",
+  "treniruočių: {n}": "allenamenti: {n}",
+  "Pilnų serijų dar nėra": "Ancora nessuna serie completa",
   "ankstesnę savaitę duomenų nėra": "nessun dato per la settimana precedente",
   "Grįžti": "Indietro",
   "Rezultatai dar neatsiųsti": "Nessun risultato ancora",
@@ -4203,6 +4212,9 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "vid. (90 d.) {v}": "media (90 d) {v}",
+  "treniruočių: {n}": "entrenamientos: {n}",
+  "Pilnų serijų dar nėra": "Aún no hay series completas",
   "ankstesnę savaitę duomenų nėra": "sin datos de la semana anterior",
   "Grįžti": "Volver",
   "Rezultatai dar neatsiųsti": "Aún no hay resultados",
@@ -5528,6 +5540,9 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "vid. (90 d.) {v}": "Ø (90 T.) {v}",
+  "treniruočių: {n}": "Trainings: {n}",
+  "Pilnų serijų dar nėra": "Noch keine kompletten Serien",
   "ankstesnę savaitę duomenų nėra": "keine Daten für die Vorwoche",
   "Grįžti": "Zurück",
   "Rezultatai dar neatsiųsti": "Noch keine Ergebnisse",
