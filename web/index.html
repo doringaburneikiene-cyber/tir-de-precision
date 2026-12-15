@@ -1360,7 +1360,7 @@ function viewActive(s){
       <p class="small muted">${t("Pasirinkus „Išsaugoti visam laikui“, kita pilna serija prasidės su šiais nustatymais.")}</p></div>`;}
   if(s.mode==="full"){
     const sh=seriesShots(s,k);const sum=sh.reduce((x,y)=>x+y.p,0);
-    h+=`<div class="score-head"><div><span class="label">${isFree()?"":esc(playerName(s.playerId))+" · "}${t("serija {n}",{n:k+1})}</span><div class="bigscore num">${sum}<small> / 100</small></div></div>
+    h+=`<div class="score-head"><div>${isFree()?freeWho():""}<span class="label">${isFree()?"":esc(playerName(s.playerId))+" · "}${t("serija {n}",{n:k+1})}</span><div class="bigscore num">${sum}<small> / 100</small></div></div>
        <div class="meta"><span>${t("Metimai")}<br><b>${sh.length}/20</b></span>${s.timed?"":`<span>${t("Laikas")}<br><b id="timer" data-t0="${sh.length?Math.min(...sh.map(x=>x.t)):""}">0:00</b></span>`}<span>${t("Maks. dar")}<br><b>${sum+ (20-sh.length)*5}</b></span></div></div>`;
     if(s.timed&&sh.length<20)h+=cdHtml(s,k,sh.length);
     h+=gridHtml(s,k);
@@ -1971,6 +1971,8 @@ function freeStart(){
   S.fs={id:"free",playerId:FREE_ID,date:today(),kind:"comp",mode:"full",series:1,note:"",shots:[],createdAt:Date.now(),updatedAt:Date.now(),done:false};
   lsSet("tdp-free-cur",S.fs);S.cur={a:1,d:6};S.pending=null;S.editing=false;render();window.scrollTo(0,0);
 }
+/* nemokamoje versijoje – jei įvestas vardas ar avataras, rodomas prie varžybų */
+function freeWho(){const me=mePlayer();if(!me||(!me.name&&!me.av))return "";return `<div class="row free-who" style="gap:8px;align-items:center;margin-bottom:6px">${avatarHtml(me,32)}<b>${esc(me.name||"")}</b></div>`;}
 function viewFree(){
   const s=S.fs;
   if(!s)return `<div class="card greet"><h2 style="margin:0 0 4px">${t("Treniruokis, žymėk taškus ir tobulėk!")}</h2><p class="ink2" style="margin:0">${t("Pažymėk kiekvieną metimą – pabaigoje pamatysi, kur prarandi taškus ir ką verta treniruoti. Tobulėkime kartu!")}</p></div>
@@ -1987,7 +1989,7 @@ function freeResult(s){
   const f=S.ff;const ss=[s];const all=flatShots(ss,{a:0,d:0});const shots=flatShots(ss,f);
   const tots=seriesTotals(s);const full=tots.filter(x=>x.n===20);
   const m=metrics(all);
-  let h=`<div class="card"><span class="label">${t("Varžybos baigtos")} · ${dateLt(s.date)}</span>
+  let h=`<div class="card">${freeWho()}<span class="label">${t("Varžybos baigtos")} · ${dateLt(s.date)}</span>
    <div class="kpis in">
     <div class="kpi"><span class="label">${full.length?t("Geriausia serija"):t("Taškai")}</span><span class="v num">${full.length?Math.max(...full.map(x=>x.sum)):all.reduce((a,b)=>a+b.p,0)}</span><span class="delta flat">${full.length?t("iš 100"):t("{n} metimai",{n:all.length})}</span></div>
     <div class="kpi"><span class="label">${t("Vidurkis /100")}</span><span class="v num">${fmt1(m.score)}</span><span class="delta flat">${t("{n} metimai",{n:m.n})}</span></div>
