@@ -1351,7 +1351,7 @@ function viewActive(s){
   let h=isFree()?"":switcherHtml(s);
   if(!isFree()&&S.remind)h+=remindHtml();
   h+=`<div class="card"><div class="row between"><div><span class="small muted">${dateLt(s.date)} · ${KIND[s.kind]||""}</span></div>
-     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<button class="btn sm ghost" data-act="sess-set" aria-pressed="${!!S.sessSet}">${t("Keisti")}</button>`:""}${isFree()?`<button class="btn sm ghost" data-act="free-timer" aria-pressed="${!!s.timed}" title="${t("Varžybų laikmatis")}">⏱ ${s.timed?t("15 min"):t("Be laikmačio")}</button>`:""}<button class="btn sm ghost" data-act="undo" ${groupSessions().some(x=>x.shots.length)?"":"disabled"}>${t("Atšaukti")}</button><button class="btn sm ghost" data-act="end">${t("Baigti")}</button></div></div>${S.qn&&S.qn.where==="rec"?qnForm():""}`;
+     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<button class="btn sm ghost" data-act="sess-set" aria-pressed="${!!S.sessSet}">${t("Keisti")}</button>`:""}<button class="btn sm ghost" data-act="undo" ${groupSessions().some(x=>x.shots.length)?"":"disabled"}>${t("Atšaukti")}</button><button class="btn sm ghost" data-act="end">${t("Baigti")}</button></div></div>${S.qn&&S.qn.where==="rec"?qnForm():""}`;
   if(s.mode==="full"&&S.sessSet&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
     h+=`<div class="stack sess-set" style="gap:10px;margin:10px 0;padding:12px;border:2px solid var(--accent);border-radius:12px">
       <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("ss-kind","train",t("Treniruotė"),s.kind!=="comp")}${chip("ss-kind","comp",t("Varžybos"),s.kind==="comp")}</div></div>
@@ -1574,7 +1574,8 @@ function recordOutcome(key){
     sh.o=o.k;sh.p=o.p;if(changedKind){delete sh.m;delete sh.cd;delete sh.c;delete sh.h;}
     S.pending=idx;
   }else{
-    if(s.timed&&s.mode==="full"){setCdStart(s,k);cdToggle(s,true);}
+    /* nemokamoje versijoje laikas eina tik paspaudus „Paleisti laiką“ */
+    if(s.timed&&s.mode==="full"&&!isFree()){setCdStart(s,k);cdToggle(s,true);}
     s.shots.push({a:a.n,d:S.cur.d,s:s.mode==="full"?k:0,o:o.k,p:o.p,t:Date.now()});
     S.pending=s.shots.length-1;S.fix=false;
     let run=0;for(let i=s.shots.length-1;i>=0&&s.shots[i].p===5;i--)run++;
@@ -1969,7 +1970,7 @@ function viewFreeProfile(){const me=mePlayer();
     <div class="card promo"><p class="ink2" style="margin:0 0 10px">${t("Pro versijoje – rekordai, ženkliukai, paskyra keliuose įrenginiuose ir draugai.")}</p><button class="btn block" data-act="ed-pick" data-v="pro">${t("Išbandyti Pro – 1 mėn. nemokamai")}</button></div>`;}
 function freeReset(){S.freePro=false;S.fs=null;lsSet("tdp-free-cur",null);S.pending=null;S.editing=false;S.ff={a:0,d:0};S.freeConfirm=false;render();window.scrollTo(0,0);}
 function freeStart(){
-  S.fs={id:"free",playerId:FREE_ID,date:today(),kind:"comp",mode:"full",series:1,note:"",shots:[],createdAt:Date.now(),updatedAt:Date.now(),done:false,timed:lsGet("tdp-free-timed",true)};
+  S.fs={id:"free",playerId:FREE_ID,date:today(),kind:"comp",mode:"full",series:1,note:"",shots:[],createdAt:Date.now(),updatedAt:Date.now(),done:false,timed:true};
   lsSet("tdp-free-cur",S.fs);S.cur={a:1,d:6};S.pending=null;S.editing=false;render();window.scrollTo(0,0);
 }
 /* nemokamoje versijoje – jei įvestas vardas ar avataras, rodomas prie varžybų */
@@ -4115,8 +4116,8 @@ document.addEventListener("click",e=>{
     case"rs-send":licRestore("send");break;
     case"rs-verify":licRestore("verify");break;
     case"lic-rm":S.lic=null;lsSet("tdp-lic",null);applyPlan();render();break;
-    case"cd-pause":{const x=S.sessions.find(y=>y.id===v);if(x){cdToggle(x);render();}break;}
-    case"cd-start":{const x=S.sessions.find(y=>y.id===v);if(x){setCdStart(x,curSeries(x));persistSession(x);render();}break;}
+    case"cd-pause":{const x=(isFree()&&S.fs&&S.fs.id===v?S.fs:S.sessions.find(y=>y.id===v));if(x){cdToggle(x);render();}break;}
+    case"cd-start":{const x=(isFree()&&S.fs&&S.fs.id===v?S.fs:S.sessions.find(y=>y.id===v));if(x){setCdStart(x,curSeries(x));persistSession(x);render();}break;}
     case"start":startSession();break;
     case"out":recordOutcome(v);break;
     case"det":setDetail(b.dataset.f,v);break;
