@@ -285,7 +285,10 @@ body.no-nav .nav{display:none}
 .pad .ar{display:block;font-size:17px;line-height:1;margin-bottom:2px}
 .pad .pc{display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--accent-soft)}
 .pad .pc svg{width:48px;height:48px}
-.pop{position:fixed;inset:0;z-index:55;display:flex;align-items:flex-end;justify-content:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px))}
+.sheet-back{position:fixed;inset:0;z-index:58;background:rgba(10,15,20,.42)}
+.card.sheet{position:fixed;z-index:59;left:50%;transform:translateX(-50%);bottom:0;width:min(640px,100%);max-height:88vh;overflow:auto;margin:0;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.sheet-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2,rgba(0,0,0,.06));font-size:18px;cursor:pointer;z-index:1}
+.pop{position:fixed;inset:0;z-index:65;display:flex;align-items:flex-end;justify-content:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px))}
 .pop-back{position:absolute;inset:0;background:rgba(10,16,22,.5)}
 .pop-card{position:relative;background:var(--surface);border-radius:18px;padding:16px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .cd{background:var(--surface-2);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -1411,7 +1414,9 @@ function shotPanel(s){
   let idx=S.pending;
   if(idx==null&&s.mode==="full"){const i=findShot(s,k,a.n,d);if(i>=0&&S.editing)idx=i;}
   const shot=idx!=null?s.shots[idx]:null;
-  let h=`<div class="card"><div class="shot-title"><div class="diag">${diagram(a.n,76)}</div><div class="stack" style="gap:2px">${isFree()||groupSessions().length<2?"":`<span class="thrower">${t("Meta:")} <b>${esc(playerName(s.playerId))}</b></span>`}<span class="label">${t("Rungtis")} ${a.n} · ${d} m</span><h2>${esc(a.name)}</h2><p class="small muted">${esc(a.desc)}</p></div></div>
+  /* paspaudus lentelės langelį – žymėjimas atsidaro iškylančiame lange (nereikia slinkti žemyn) */
+  const sheet=!!S.cellPop;
+  let h=`${sheet?`<div class="sheet-back" data-act="sheet-x"></div>`:""}<div class="card${sheet?" sheet":""}">${sheet?`<button class="sheet-x" data-act="sheet-x" aria-label="${t("Uždaryti")}">✕</button>`:""}<div class="shot-title"><div class="diag">${diagram(a.n,76)}</div><div class="stack" style="gap:2px">${isFree()||groupSessions().length<2?"":`<span class="thrower">${t("Meta:")} <b>${esc(playerName(s.playerId))}</b></span>`}<span class="label">${t("Rungtis")} ${a.n} · ${d} m</span><h2>${esc(a.name)}</h2><p class="small muted">${esc(a.desc)}</p></div></div>
    <div class="outs">${a.outs.map(o=>`<button class="out o${o.p} ${o.wide?"wide":""}" data-act="out" data-v="${o.k}" aria-pressed="${shot&&shot.o===o.k?"true":"false"}"><span class="pts">${o.p}</span><span class="t"><b>${o.l}</b><span>${o.s}</span></span></button>`).join("")}</div>`;
   if(shot){
     if(shot.o==="miss"){
@@ -1593,7 +1598,7 @@ function setDetail(f,v){
   render();
 }
 function advance(){
-  const s=active();S.pending=null;S.closePop=false;S.editing=false;
+  const s=active();S.pending=null;S.closePop=false;S.editing=false;S.cellPop=false;
   const prevA=S.cur.a;const fix=S.fix;S.fix=false;
   if(s&&s.mode==="full"){const n=nextEmpty(s,curSeries(s),S.cur);if(n)S.cur=n;}
   if(s&&!fix&&s.mode==="full"&&!isFree()){checkSeriesRecord(s,curSeries(s));if(seriesShots(s,curSeries(s)).length===20)checkBadges(s.playerId);}
@@ -4126,10 +4131,8 @@ document.addEventListener("click",e=>{
     case"close-dir":closeSet(v);break;
     case"close-skip":closeSet(null);break;
     case"next":advance();break;
-    case"cell":{S.closePop=false;const s=active();S.cur={a:+b.dataset.a,d:+b.dataset.d};S.pending=null;S.editing=s?findShot(s,curSeries(s),S.cur.a,S.cur.d)>=0:false;render();
-      /* paspaudus langelį – nuslenkame prie taškų žymėjimo, kad žmogus iškart matytų, kur spausti */
-      setTimeout(()=>{const ti=$(".shot-title");const c=ti&&ti.closest(".card");if(!c)return;const sw=$(".sw");const top=(sw?sw.getBoundingClientRect().height:0)+8;
-        const r=c.getBoundingClientRect();if(r.top<top||r.bottom>innerHeight-70)window.scrollTo({top:Math.max(0,scrollY+r.top-top),behavior:"smooth"});},30);break;}
+    case"cell":{S.closePop=false;const s=active();S.cur={a:+b.dataset.a,d:+b.dataset.d};S.pending=null;S.editing=s?findShot(s,curSeries(s),S.cur.a,S.cur.d)>=0:false;S.cellPop=true;render();break;}
+    case"sheet-x":S.cellPop=false;S.closePop=false;S.pending=null;render();break;
     case"dr-a":S.cur.a=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;
     case"dr-d":{const s=active();if(+v!==S.cur.d&&S.group.blk&&s&&blkCount(s)<S.group.blk){S.drConfirm=+v;render();break;}
       S.drConfirm=null;S.cur.d=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;}
@@ -4198,7 +4201,7 @@ document.addEventListener("click",e=>{
   }
 });
 function keepForm(){const n=$("#nf-note"),d=$("#nf-date");if(n)S.nf.note=n.value;if(d&&d.value)S.nf.date=d.value;}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.closePop){S.closePop=false;render();return;}if(e.key==="Escape"&&S.coachOpen){keepCoachDraft();S.coachOpen=false;S.coachMenu=false;renderCoach();return;}if(e.key==="Enter"&&e.target.id&&["pl-new","pl-new-rec","nf-newpl","sw-newpl"].includes(e.target.id)){e.preventDefault();addPlayer(e.target.id);}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.closePop){S.closePop=false;render();return;}if(e.key==="Escape"&&S.cellPop){S.cellPop=false;render();return;}if(e.key==="Escape"&&S.coachOpen){keepCoachDraft();S.coachOpen=false;S.coachMenu=false;renderCoach();return;}if(e.key==="Enter"&&e.target.id&&["pl-new","pl-new-rec","nf-newpl","sw-newpl"].includes(e.target.id)){e.preventDefault();addPlayer(e.target.id);}});
 $("#impfile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)doImport(f);e.target.value="";});
 let rsT;window.addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(S.view==="stats"&&S.ed==="pro")drawCharts();},150);});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.view==="stats")render();});}catch(e){}
