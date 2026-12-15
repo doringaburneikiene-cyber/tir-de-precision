@@ -1351,7 +1351,7 @@ function viewActive(s){
   let h=isFree()?"":switcherHtml(s);
   if(!isFree()&&S.remind)h+=remindHtml();
   h+=`<div class="card"><div class="row between"><div><span class="small muted">${dateLt(s.date)} · ${KIND[s.kind]||""}</span></div>
-     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<button class="btn sm ghost" data-act="sess-set" aria-pressed="${!!S.sessSet}">${t("Keisti")}</button>`:""}<button class="btn sm ghost" data-act="undo" ${groupSessions().some(x=>x.shots.length)?"":"disabled"}>${t("Atšaukti")}</button><button class="btn sm ghost" data-act="end">${t("Baigti")}</button></div></div>${S.qn&&S.qn.where==="rec"?qnForm():""}`;
+     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<button class="btn sm ghost" data-act="sess-set" aria-pressed="${!!S.sessSet}">${t("Keisti")}</button>`:""}${isFree()?`<button class="btn sm ghost" data-act="free-timer" aria-pressed="${!!s.timed}" title="${t("Varžybų laikmatis")}">⏱ ${s.timed?t("15 min"):t("Be laikmačio")}</button>`:""}<button class="btn sm ghost" data-act="undo" ${groupSessions().some(x=>x.shots.length)?"":"disabled"}>${t("Atšaukti")}</button><button class="btn sm ghost" data-act="end">${t("Baigti")}</button></div></div>${S.qn&&S.qn.where==="rec"?qnForm():""}`;
   if(s.mode==="full"&&S.sessSet&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
     h+=`<div class="stack sess-set" style="gap:10px;margin:10px 0;padding:12px;border:2px solid var(--accent);border-radius:12px">
       <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("ss-kind","train",t("Treniruotė"),s.kind!=="comp")}${chip("ss-kind","comp",t("Varžybos"),s.kind==="comp")}</div></div>
@@ -1990,7 +1990,6 @@ function viewFree(){
   if(!s)return `<div class="card greet"><h2 style="margin:0 0 4px">${t("Treniruokis, žymėk taškus ir tobulėk!")}</h2><p class="ink2" style="margin:0">${t("Pažymėk kiekvieną metimą – pabaigoje pamatysi, kur prarandi taškus ir ką verta treniruoti. Tobulėkime kartu!")}</p></div>
    <div class="card"><h2>${t("Naujos varžybos")}</h2>
      <p class="ink2">${t("Žymėkite kiekvieną metimą: taškus, o nepataikius – kur nuėjo rutulys. Varžybų pabaigoje pamatysite savo statistiką.")}</p>
-     <div class="field"><span class="label">${t("Varžybų laikmatis")}</span><div class="chips">${chip("free-timed","1",t("15 min"),lsGet("tdp-free-timed",true))}${chip("free-timed","0",t("Be laikmačio"),!lsGet("tdp-free-timed",true))}</div></div>
      <div class="banner"><span>${t("Nemokamoje versijoje išsaugomi tik surinkti taškai – serijos lentelė ir statistika dingsta pradėjus naujas varžybas.")}</span></div>
      <button class="btn block" data-act="free-start">${t("Pradėti varžybas")}</button>${rulesBtn("block")}</div>${freeHistHtml()}
    ${S.freePro?`<div class="card"><h3>${t("Pro versijoje taip pat:")}</h3><ul class="edl">${ED_PRO.map(i=>`<li>${t(i)}</li>`).join("")}</ul>
@@ -3932,6 +3931,7 @@ document.addEventListener("click",e=>{
     case"pro-hi":lsSet("tdp-pro-hi",false);if(v==="tour"){onbStart();render();window.scrollTo(0,0);break;}if(v==="friends"){S.view="friends";lsSet("tdp-view","friends");}render();window.scrollTo(0,0);break;
     case"fh-open":e&&e.preventDefault&&e.preventDefault();S.fhOpen=!S.fhOpen;render();break;
     case"fh-all":S.fhAll=!S.fhAll;render();break;
+    case"free-timer":{const f=S.fs;if(!f)break;f.timed=!f.timed;lsSet("tdp-free-timed",f.timed);lsSet("tdp-free-cur",f);render();break;}
     case"free-timed":lsSet("tdp-free-timed",v==="1");render();break;
     case"free-start":S.freePro=false;freeStart();break;
     case"free-new":S.freeConfirm=true;render();break;
