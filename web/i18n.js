@@ -2,6 +2,13 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Vardas ir avataras saugomi tik šiame įrenginyje.": "Name and avatar are stored only on this device.",
+  "Šis el. paštas priklauso paskyrai „{n}“.": "This e-mail belongs to the account “{n}”.",
+  "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Until now this device used the name “{l}”. Is it really {n} signing in?",
+  "Taip, tai aš – {n}": "Yes, it's me – {n}",
+  "Ne, suklydau – atsijungti": "No, my mistake – sign out",
+  "Prisijungėte kaip naujas naudotojas – ankstesnio žmogaus duomenų šiame įrenginyje nebėra.": "You're signed in as a new user – the previous person's data is no longer on this device.",
+  "Atsijungta. Įveskite savo el. paštą.": "Signed out. Enter your own e-mail.",
   "Mokėjimo testas": "Payment test",
   "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Try how switching to Pro will look once it's paid: enter the code planasFREE instead of paying. No real money is charged.",
   "Išjungti testą": "Turn test off",
@@ -1524,6 +1531,13 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Vardas ir avataras saugomi tik šiame įrenginyje.": "Le nom et l'avatar sont enregistrés uniquement sur cet appareil.",
+  "Šis el. paštas priklauso paskyrai „{n}“.": "Cet e-mail appartient au compte « {n} ».",
+  "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Jusqu'ici, cet appareil utilisait le nom « {l} ». Est-ce bien {n} qui se connecte ?",
+  "Taip, tai aš – {n}": "Oui, c'est moi – {n}",
+  "Ne, suklydau – atsijungti": "Non, je me suis trompé – se déconnecter",
+  "Prisijungėte kaip naujas naudotojas – ankstesnio žmogaus duomenų šiame įrenginyje nebėra.": "Vous êtes connecté comme nouvel utilisateur – les données de la personne précédente ne sont plus sur cet appareil.",
+  "Atsijungta. Įveskite savo el. paštą.": "Déconnecté. Saisissez votre propre e-mail.",
   "Mokėjimo testas": "Test de paiement",
   "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Essayez le passage à Pro tel qu'il sera une fois payant : saisissez le code planasFREE au lieu de payer. Aucun vrai paiement.",
   "Išjungti testą": "Désactiver le test",
@@ -3036,6 +3050,13 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Vardas ir avataras saugomi tik šiame įrenginyje.": "Nome e avatar sono salvati solo su questo dispositivo.",
+  "Šis el. paštas priklauso paskyrai „{n}“.": "Questa e-mail appartiene all'account «{n}».",
+  "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Finora su questo dispositivo si usava il nome «{l}». È davvero {n} ad accedere?",
+  "Taip, tai aš – {n}": "Sì, sono io – {n}",
+  "Ne, suklydau – atsijungti": "No, ho sbagliato – esci",
+  "Prisijungėte kaip naujas naudotojas – ankstesnio žmogaus duomenų šiame įrenginyje nebėra.": "Hai effettuato l'accesso come nuovo utente – i dati della persona precedente non sono più su questo dispositivo.",
+  "Atsijungta. Įveskite savo el. paštą.": "Uscito. Inserisci la tua e-mail.",
   "Mokėjimo testas": "Test di pagamento",
   "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Prova come sarà il passaggio a Pro quando sarà a pagamento: inserisci il codice planasFREE invece di pagare. Nessun addebito reale.",
   "Išjungti testą": "Disattiva il test",
@@ -4440,6 +4461,13 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Vardas ir avataras saugomi tik šiame įrenginyje.": "El nombre y el avatar se guardan solo en este dispositivo.",
+  "Šis el. paštas priklauso paskyrai „{n}“.": "Este e-mail pertenece a la cuenta «{n}».",
+  "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Hasta ahora este dispositivo usaba el nombre «{l}». ¿Es realmente {n} quien inicia sesión?",
+  "Taip, tai aš – {n}": "Sí, soy yo – {n}",
+  "Ne, suklydau – atsijungti": "No, me equivoqué – cerrar sesión",
+  "Prisijungėte kaip naujas naudotojas – ankstesnio žmogaus duomenų šiame įrenginyje nebėra.": "Has iniciado sesión como usuario nuevo – los datos de la persona anterior ya no están en este dispositivo.",
+  "Atsijungta. Įveskite savo el. paštą.": "Sesión cerrada. Introduce tu propio e-mail.",
   "Mokėjimo testas": "Prueba de pago",
   "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Prueba cómo será pasar a Pro cuando sea de pago: introduce el código planasFREE en lugar de pagar. No se cobra nada real.",
   "Išjungti testą": "Desactivar la prueba",
@@ -5844,6 +5872,13 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Vardas ir avataras saugomi tik šiame įrenginyje.": "Name und Avatar werden nur auf diesem Gerät gespeichert.",
+  "Šis el. paštas priklauso paskyrai „{n}“.": "Diese E-Mail gehört zum Konto „{n}“.",
+  "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Bisher wurde auf diesem Gerät der Name „{l}“ verwendet. Meldet sich wirklich {n} an?",
+  "Taip, tai aš – {n}": "Ja, ich bin's – {n}",
+  "Ne, suklydau – atsijungti": "Nein, Versehen – abmelden",
+  "Prisijungėte kaip naujas naudotojas – ankstesnio žmogaus duomenų šiame įrenginyje nebėra.": "Du bist als neuer Nutzer angemeldet – die Daten der vorherigen Person sind nicht mehr auf diesem Gerät.",
+  "Atsijungta. Įveskite savo el. paštą.": "Abgemeldet. Gib deine eigene E-Mail ein.",
   "Mokėjimo testas": "Zahlungstest",
   "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Probiere aus, wie der Wechsel zu Pro aussieht, wenn es kostenpflichtig ist: Gib statt zu bezahlen den Code planasFREE ein. Es wird kein echtes Geld abgebucht.",
   "Išjungti testą": "Test ausschalten",
