@@ -4126,7 +4126,10 @@ document.addEventListener("click",e=>{
     case"close-dir":closeSet(v);break;
     case"close-skip":closeSet(null);break;
     case"next":advance();break;
-    case"cell":{S.closePop=false;const s=active();S.cur={a:+b.dataset.a,d:+b.dataset.d};S.pending=null;S.editing=s?findShot(s,curSeries(s),S.cur.a,S.cur.d)>=0:false;render();break;}
+    case"cell":{S.closePop=false;const s=active();S.cur={a:+b.dataset.a,d:+b.dataset.d};S.pending=null;S.editing=s?findShot(s,curSeries(s),S.cur.a,S.cur.d)>=0:false;render();
+      /* paspaudus langelį – nuslenkame prie taškų žymėjimo, kad žmogus iškart matytų, kur spausti */
+      setTimeout(()=>{const ti=$(".shot-title");const c=ti&&ti.closest(".card");if(!c)return;const sw=$(".sw");const top=(sw?sw.getBoundingClientRect().height:0)+8;
+        const r=c.getBoundingClientRect();if(r.top<top||r.bottom>innerHeight-70)window.scrollTo({top:Math.max(0,scrollY+r.top-top),behavior:"smooth"});},30);break;}
     case"dr-a":S.cur.a=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;
     case"dr-d":{const s=active();if(+v!==S.cur.d&&S.group.blk&&s&&blkCount(s)<S.group.blk){S.drConfirm=+v;render();break;}
       S.drConfirm=null;S.cur.d=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;}
