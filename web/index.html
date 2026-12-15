@@ -1306,8 +1306,11 @@ function weekTasksHtml(me){if(!me||isDemo())return "";const r=weekReport(me.id,1
       ${coachOk()===true?`<button class="btn sm ghost" data-act="tk-coach" style="margin-top:8px">${t("Paprašyti trenerio daugiau pratimų")}</button>`:""}`;}
   return h+`</div>`;}
 /* pasisveikinimas: po dienos – „Sveiki sugrįžę“, po ilgesnės pertraukos – įkvepiantis */
+/* lietuviškas šauksmininkas kreipiniui: Jonas → Jonai, Kęstutis → Kęstuti, Andrius → Andriau, Eglė → Egle */
+function vocLt(n){n=String(n||"").trim();if(LANG!=="lt"||!n||/\s/.test(n))return n;
+  const r=[[/ias$/,"iau"],[/jas$/,"jau"],[/as$/,"ai"],[/ys$/,"y"],[/is$/,"i"],[/ius$/,"iau"],[/us$/,"au"],[/ė$/,"e"]];for(const [re,to] of r)if(re.test(n))return n.replace(re,to);return n;}
 function greetHtml(me){if(!me||proHiCard())return ""; /* vienu metu – tik vienas pasisveikinimas */
-  const ds=S.sessions.filter(x=>x.playerId===me.id&&x.shots&&x.shots.length).map(x=>x.date).sort();const nm=esc(me.name);
+  const ds=S.sessions.filter(x=>x.playerId===me.id&&x.shots&&x.shots.length).map(x=>x.date).sort();const nm=esc(vocLt(me.name));
   let msg="";
   if(!ds.length)msg=t("Sveiki, {n}! Pradėkime pirmą treniruotę – pasirinkite pilną seriją arba pratimą.",{n:nm});
   else{const d=dayNum(today())-dayNum(ds[ds.length-1]);
@@ -1858,9 +1861,10 @@ function meSure(){if(lsGet("tdp-me-set",false))return true;const m=S.players.fin
 function meKnown(){const L=S.players.length?S.players:((lsGet("tdp-data",{})||{}).players||[]);const id=lsGet("tdp-me","");return lsGet("tdp-me-set",false)&&L.some(p=>p.id===id&&!p.archived);}
 const cloudable=()=>!window.claude;
 /* Pro: paskyra → instrukcija → „Sveiki atvykę“ (vardas privalomas). Jau prisijungusiam / jau žinomam savininkui tie žingsniai praleidžiami. */
-function onbStart(){setTimeout(()=>{const k=onbSteps()[0];if(k)track("onb."+k);},0);S.onbSt=isFree()?["look","shot","free","done"]:[...(clOn()||!cloudable()?[]:["reg"]),"look","shot","tour","share",...(meKnown()?[]:["me"])];S.onb=0;S.onbNew=null;S.onbErr="";}
-function onbSteps(){return S.onbSt||(isFree()?["look","shot","free","done"]:["look","shot","tour","share","me"]);}
-function onbKeep(){const ce=$("#cl-email");if(ce)CL.email=ce.value;const o=S.onbNew;if(!o)return;const g=id=>{const e=$("#"+id);return e?e.value:null;};
+function onbStart(){setTimeout(()=>{const k=onbSteps()[0];if(k)track("onb."+k);},0);S.onbSt=isFree()?["look","shot","free","fme","done"]:[...(clOn()||!cloudable()?[]:["reg"]),"look","shot","tour","share",...(meKnown()?[]:["me"])];S.onb=0;S.onbNew=null;S.onbErr="";}
+function onbSteps(){return S.onbSt||(isFree()?["look","shot","free","fme","done"]:["look","shot","tour","share","me"]);}
+function onbKeep(){const ce=$("#cl-email");if(ce)CL.email=ce.value;
+  {const fn=$("#fme-name");if(fn){const fp=lsGet("tdp-free-prof",null)||{};fp.name=fn.value.trim().slice(0,40);lsSet("tdp-free-prof",fp);}}const o=S.onbNew;if(!o)return;const g=id=>{const e=$("#"+id);return e?e.value:null;};
   const n=g("onb-name");if(n!=null)o.name=n;const a=g("onb-aim");if(a!=null)o.aimText=a;
   const cn=g("onb-cname");if(cn!=null)o.cname=cn;const cd=g("onb-cdate");if(cd!=null)o.cdate=cd;const ct=g("onb-ctarget");if(ct!=null)o.ctarget=ct;}
 function onbMe(){const fp0=lsGet("tdp-free-prof",null)||{};const o=S.onbNew=S.onbNew||{name:fp0.name||"",g:null,av:fp0.av||null,aims:[],aimText:"",pick:null,cname:"",cdate:"",ctarget:""};
@@ -1932,6 +1936,10 @@ function viewOnb(){
      <div class="onb-r"><span class="onb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>${t("Lyginkitės su draugais")}</b><br><span class="small ink2">${t("Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.")}</span></div></div>
      <div class="onb-r"><span class="onb-ic">${IC.note}</span><div><b>${t("Kas ką mato")}</b><br><span class="small ink2">${t("Jūsų užrašai, tikslai ir atskiros treniruotės matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Draugai mato tik tai, ką leidžiate (visiems vienodai arba kiekvienam atskirai, ✎ prie draugo): vidurkį ir 90 d. rodiklius, rekordą su jo serijos lentele, treniruočių skaičių – ir serijas, kuriomis pasidalinate. Iššūkio dalyviai mato jūsų rezultatą tame iššūkyje. Jei kas nors norės žymėti jūsų rezultatus savo įrenginyje, gausite prašymą ir spręsite patys.")}</span></div></div>
     </div></div>`;
+  else if(k==="fme"){const fp=lsGet("tdp-free-prof",null)||{};
+    b=`<h2>${t("Kuo jus vadinti?")}</h2><p class="ink2">${t("Neprivaloma – bet taip galėsime jus pasveikinti, kai sugrįšite. Vardas ir avataras saugomi tik šiame įrenginyje.")}</p>
+    <div class="card"><div class="field"><label class="label" for="fme-name">${t("Vardas")}</label><input type="text" id="fme-name" value="${esc(fp.name||"")}" placeholder="${t("pvz. Jonas")}" maxlength="40" autocomplete="given-name"></div>
+     <span class="label">${t("Avataras")}</span>${avPicker(fp.av,"fp-av","free")}</div>`;}
   else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
      <li>${t("Žymite vieną varžybų seriją po 20 metimų.")}</li><li>${t("Pabaigoje matote statistiką: kur prarandate taškus ir kur dažniausiai daromos klaidos.")}</li><li>${t("Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.")}</li></ul>
      <p class="small ink2">${t("Apačioje rasite ir Statistiką, Užrašus bei Draugus – ten trumpai aprašyta, ką jie siūlo Pro versijoje. Profilyje galite įrašyti vardą ir pasirinkti avatarą. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;
@@ -1974,7 +1982,7 @@ function viewFreeProfile(){const fp=freeProf();
   const nameEd=!fp.name||S.fpRen;
   return `<div class="card prof"><div class="row" style="gap:14px;align-items:center;flex-wrap:nowrap">
     <button class="avb avb-ed" data-act="fp-av" data-open="1" aria-label="${t("Keisti avatarą")}">${avatarHtml({name:fp.name||"?",av:fp.av},72)}</button>
-    <div class="stack" style="gap:4px;min-width:0;flex:1">${nameEd?`<div class="row"><label class="sr" for="fp-name">${t("Vardas")}</label><input id="fp-name" value="${esc(fp.name||"")}" placeholder="${t("Vardas")}" style="flex:1;min-width:0" maxlength="40"><button class="btn sm" data-act="fp-save">${t("Išsaugoti")}</button></div>`
+    <div class="stack" style="gap:4px;min-width:0;flex:1">${nameEd?`<div class="row"><label class="sr" for="fp-name">${t("Vardas")}</label><input type="text" id="fp-name" value="${esc(fp.name||"")}" placeholder="${t("Vardas")}" style="flex:1;min-width:0" maxlength="40"><button class="btn sm" data-act="fp-save">${t("Išsaugoti")}</button></div>`
       :`<h2 style="margin:0">${esc(fp.name)}</h2><button class="btn sm ghost" data-act="fp-ren" style="align-self:flex-start">${t("Pervadinti")}</button>`}</div></div>
     <button class="btn sm ghost" data-act="fp-av" data-open="1" aria-expanded="${!!S.fpAv}" style="align-self:flex-start">${fp.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button>
     ${S.fpAv?`<div class="avedit">${avPicker(fp.av,"fp-av","free")}<button class="btn sm ghost" data-act="fp-av" data-open="1">${t("Uždaryti")}</button></div>`:""}
@@ -1997,10 +2005,19 @@ function freeHistHtml(){const L=lsGet("tdp-free-hist",[]);if(!L.length)return ""
 function freeHistPro(fp){const L=lsGet("tdp-free-hist",[]);if(!L.length||isDemo()||(fp&&!isMe(fp)))return "";
   return `<details class="card fh-pro"${S.fhOpen?" open":""}><summary data-act="fh-open"><b>${t("Nemokamos versijos varžybos")}</b> <span class="small muted">· ${L.length}</span></summary><div class="stack" style="gap:0;margin-top:6px">${L.map(x=>`<div class="erow"><span>${dateLt(x.d)}${x.n<20?` <span class="small ink2">(${t("{n} metimai",{n:x.n})})</span>`:""}</span><b class="num">${x.p}<small> / 100</small></b></div>`).join("")}</div>
     <p class="small ink2" style="margin:8px 0 0">${t("Šias varžybas žymėjote nemokamoje versijoje – išsaugoti tik taškai, todėl jos neįtraukiamos į statistiką.")}</p></details>`;}
+/* nemokamos versijos pasisveikinimas: pagal vardą ir paskutinį apsilankymą (data saugoma tik šiame įrenginyje) */
+function freeGreet(){const fp=freeProf(),nm=fp.name?esc(vocLt(fp.name)):"",prev=S.freePrevSeen;
+  const d=prev?dayNum(today())-dayNum(prev):null;let h2,p;
+  if(!nm||d==null||d<=0){h2=nm?t("Sveiki, {n}!",{n:nm}):t("Treniruokis, žymėk taškus ir tobulėk!");p=t("Pažymėk kiekvieną metimą – pabaigoje pamatysi, kur prarandi taškus ir ką verta treniruoti. Tobulėkime kartu!");}
+  else if(d===1){h2=t("Sveiki sugrįžę, {n}!",{n:nm});p=t("Smagu jus matyti ir šiandien. Pasiruošę naujai serijai?");}
+  else if(d<14){h2=t("Sveiki sugrįžę, {n}!",{n:nm});p=t("Paskutinį kartą buvote prieš {d} d. Pasiruošę naujai serijai?",{d});}
+  else if(d<60){h2=t("Smagu, kad sugrįžote, {n}!",{n:nm});p=t("Nesimatėme {w} sav. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.",{w:Math.round(d/7)});}
+  else{h2=t("Smagu, kad sugrįžote, {n}!",{n:nm});p=t("Nesimatėme {m} mėn. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.",{m:Math.round(d/30)});}
+  return `<div class="card greet"><div class="row" style="gap:12px;align-items:center;flex-wrap:nowrap">${fp.name||fp.av?avatarHtml({name:fp.name||"?",av:fp.av},48):""}<div><h2 style="margin:0 0 4px">${h2}</h2><p class="ink2" style="margin:0">${p}</p></div></div></div>`;}
 function freeWho(){const fp=freeProf();if(!fp.name&&!fp.av)return "";return `<div class="row free-who" style="gap:8px;align-items:center;margin-bottom:6px">${avatarHtml({name:fp.name||"?",av:fp.av},32)}<b>${esc(fp.name||"")}</b></div>`;}
 function viewFree(){
   const s=S.fs;
-  if(!s)return `<div class="card greet"><h2 style="margin:0 0 4px">${t("Treniruokis, žymėk taškus ir tobulėk!")}</h2><p class="ink2" style="margin:0">${t("Pažymėk kiekvieną metimą – pabaigoje pamatysi, kur prarandi taškus ir ką verta treniruoti. Tobulėkime kartu!")}</p></div>
+  if(!s)return freeGreet()+`
    <div class="card"><h2>${t("Naujos varžybos")}</h2>
      <p class="ink2">${t("Žymėkite kiekvieną metimą: taškus, o nepataikius – kur nuėjo rutulys. Varžybų pabaigoje pamatysite savo statistiką.")}</p>
      <div class="banner"><span>${t("Nemokamoje versijoje išsaugomi tik surinkti taškai – serijos lentelė ir statistika dingsta pradėjus naujas varžybas.")}</span></div>
@@ -3969,7 +3986,7 @@ document.addEventListener("click",e=>{
     case"free-tab":S.freeTab=v;S.freeSet=false;render();window.scrollTo(0,0);break;
     case"fp-save":{const i=$("#fp-name");const nm=i&&i.value.trim();if(!nm)break;const fp=lsGet("tdp-free-prof",null)||{};fp.name=nm.slice(0,40);lsSet("tdp-free-prof",fp);S.fpRen=false;render();break;}
     case"fp-ren":S.fpRen=true;render();setTimeout(()=>{const i=$("#fp-name");i&&i.focus();},0);break;
-    case"fp-av":{const fp=lsGet("tdp-free-prof",null)||{};if(b.dataset.open){S.fpAv=!S.fpAv;render();break;}avApply(fp,b);if(!fp.av)delete fp.av;lsSet("tdp-free-prof",fp);render();break;}
+    case"fp-av":{onbKeep();const fp=lsGet("tdp-free-prof",null)||{};if(b.dataset.open){S.fpAv=!S.fpAv;render();break;}avApply(fp,b);if(!fp.av)delete fp.av;lsSet("tdp-free-prof",fp);render();break;}
     case"ed-pick":
       /* iš nemokamos versijos į Pro – visada Treniruotė ir pasveikinimas */
       if(v==="pro"&&S.ed==="free"){S.view="rec";lsSet("tdp-view","rec");S.freeSet=false;
@@ -4276,6 +4293,7 @@ function geoLang(){let st=null;try{st=localStorage.getItem("tdp-lang");}catch(e)
     const c=d.c||"",L=GEO_LANG[c]||null;
     const lg=L||LANG;PREF_APPLY=true;lsSet("tdp-lang",lg);PREF_APPLY=false;
     if(lg!==LANG){LANG=lg;document.documentElement.lang=lg;render();}}).catch(()=>{});}
+S.freePrevSeen=lsGet("tdp-free-seen",null);lsSet("tdp-free-seen",today());
 licBoot();clBoot();render();initStore();geoLang();
 try{if(sessionStorage.getItem("tdp-deleted")){sessionStorage.removeItem("tdp-deleted");setTimeout(()=>toast(t("Paskyra ir visi jos duomenys ištrinti.")),600);}}catch(e){}
 if(location.hostname==="localhost"&&location.port==="8765")window.__t={S,CL,clSyncNow,deleteSession,savePlayer,render,endSession,saveGroup,setActive,buildCoachContext,sessDigest,clAfterLogin,clSetSess}; /* tik vietiniams testams */

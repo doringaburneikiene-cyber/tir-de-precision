@@ -2,6 +2,15 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Kuo jus vadinti?": "What should we call you?",
+  "Neprivaloma – bet taip galėsime jus pasveikinti, kai sugrįšite. Vardas ir avataras saugomi tik šiame įrenginyje.": "Optional – but this way we can greet you when you come back. Name and avatar are stored only on this device.",
+  "Avataras": "Avatar",
+  "Sveiki, {n}!": "Hi, {n}!",
+  "Smagu jus matyti ir šiandien. Pasiruošę naujai serijai?": "Nice to see you again today. Ready for a new series?",
+  "Paskutinį kartą buvote prieš {d} d. Pasiruošę naujai serijai?": "Your last visit was {d} days ago. Ready for a new series?",
+  "Smagu, kad sugrįžote, {n}!": "Great to have you back, {n}!",
+  "Nesimatėme {w} sav. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "We haven't seen you for {w} weeks. Start calmly – the main thing is to get the rhythm back.",
+  "Nesimatėme {m} mėn. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "We haven't seen you for {m} months. Start calmly – the main thing is to get the rhythm back.",
   "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "The challenge runs {a} – {b}. Invited friends need to accept. Participants see each other's result in this challenge, even if they hide it otherwise.",
   "prasidės po {n} d.": "starts in {n} d.",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "Name and avatar are stored only on this device.",
@@ -1533,6 +1542,15 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Kuo jus vadinti?": "Comment vous appeler ?",
+  "Neprivaloma – bet taip galėsime jus pasveikinti, kai sugrįšite. Vardas ir avataras saugomi tik šiame įrenginyje.": "Facultatif – mais ainsi nous pourrons vous saluer à votre retour. Le nom et l'avatar restent sur cet appareil.",
+  "Avataras": "Avatar",
+  "Sveiki, {n}!": "Bonjour, {n} !",
+  "Smagu jus matyti ir šiandien. Pasiruošę naujai serijai?": "Ravi de vous revoir aujourd'hui. Prêt pour une nouvelle série ?",
+  "Paskutinį kartą buvote prieš {d} d. Pasiruošę naujai serijai?": "Votre dernière visite date de {d} jours. Prêt pour une nouvelle série ?",
+  "Smagu, kad sugrįžote, {n}!": "Content de vous revoir, {n} !",
+  "Nesimatėme {w} sav. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "Cela fait {w} semaines. Commencez tranquillement – l'essentiel est de retrouver le rythme.",
+  "Nesimatėme {m} mėn. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "Cela fait {m} mois. Commencez tranquillement – l'essentiel est de retrouver le rythme.",
   "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "Le défi aura lieu du {a} au {b}. Les amis invités doivent accepter. Les participants voient le résultat des autres dans ce défi, même s'ils le cachent par ailleurs.",
   "prasidės po {n} d.": "commence dans {n} j",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "Le nom et l'avatar sont enregistrés uniquement sur cet appareil.",
@@ -3054,6 +3072,15 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Kuo jus vadinti?": "Come ti chiamiamo?",
+  "Neprivaloma – bet taip galėsime jus pasveikinti, kai sugrįšite. Vardas ir avataras saugomi tik šiame įrenginyje.": "Facoltativo – ma così potremo salutarti quando torni. Nome e avatar restano solo su questo dispositivo.",
+  "Avataras": "Avatar",
+  "Sveiki, {n}!": "Ciao, {n}!",
+  "Smagu jus matyti ir šiandien. Pasiruošę naujai serijai?": "Bello rivederti anche oggi. Pronto per una nuova serie?",
+  "Paskutinį kartą buvote prieš {d} d. Pasiruošę naujai serijai?": "L'ultima visita è stata {d} giorni fa. Pronto per una nuova serie?",
+  "Smagu, kad sugrįžote, {n}!": "Che bello rivederti, {n}!",
+  "Nesimatėme {w} sav. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "Non ci vediamo da {w} settimane. Comincia con calma – l'importante è ritrovare il ritmo.",
+  "Nesimatėme {m} mėn. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "Non ci vediamo da {m} mesi. Comincia con calma – l'importante è ritrovare il ritmo.",
   "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "La sfida si svolge {a} – {b}. Gli amici invitati devono accettare. I partecipanti vedono il risultato degli altri in questa sfida, anche se altrimenti lo nascondono.",
   "prasidės po {n} d.": "inizia tra {n} g",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "Nome e avatar sono salvati solo su questo dispositivo.",
@@ -4467,6 +4494,15 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Kuo jus vadinti?": "¿Cómo te llamamos?",
+  "Neprivaloma – bet taip galėsime jus pasveikinti, kai sugrįšite. Vardas ir avataras saugomi tik šiame įrenginyje.": "Opcional – pero así podremos saludarte cuando vuelvas. El nombre y el avatar se guardan solo en este dispositivo.",
+  "Avataras": "Avatar",
+  "Sveiki, {n}!": "¡Hola, {n}!",
+  "Smagu jus matyti ir šiandien. Pasiruošę naujai serijai?": "Qué bien verte también hoy. ¿Listo para una nueva serie?",
+  "Paskutinį kartą buvote prieš {d} d. Pasiruošę naujai serijai?": "Tu última visita fue hace {d} días. ¿Listo para una nueva serie?",
+  "Smagu, kad sugrįžote, {n}!": "¡Qué bien que vuelvas, {n}!",
+  "Nesimatėme {w} sav. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "No nos vemos desde hace {w} semanas. Empieza con calma – lo importante es recuperar el ritmo.",
+  "Nesimatėme {m} mėn. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "No nos vemos desde hace {m} meses. Empieza con calma – lo importante es recuperar el ritmo.",
   "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "El reto se celebra del {a} al {b}. Los amigos invitados deben aceptar. Los participantes ven el resultado de los demás en este reto, aunque lo oculten en otros casos.",
   "prasidės po {n} d.": "empieza en {n} d",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "El nombre y el avatar se guardan solo en este dispositivo.",
@@ -5880,6 +5916,15 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Kuo jus vadinti?": "Wie dürfen wir dich nennen?",
+  "Neprivaloma – bet taip galėsime jus pasveikinti, kai sugrįšite. Vardas ir avataras saugomi tik šiame įrenginyje.": "Freiwillig – aber so können wir dich begrüßen, wenn du zurückkommst. Name und Avatar bleiben nur auf diesem Gerät.",
+  "Avataras": "Avatar",
+  "Sveiki, {n}!": "Hallo, {n}!",
+  "Smagu jus matyti ir šiandien. Pasiruošę naujai serijai?": "Schön, dich auch heute zu sehen. Bereit für eine neue Serie?",
+  "Paskutinį kartą buvote prieš {d} d. Pasiruošę naujai serijai?": "Dein letzter Besuch war vor {d} Tagen. Bereit für eine neue Serie?",
+  "Smagu, kad sugrįžote, {n}!": "Schön, dass du zurück bist, {n}!",
+  "Nesimatėme {w} sav. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "Wir haben dich {w} Wochen nicht gesehen. Starte ruhig – Hauptsache, der Rhythmus kommt zurück.",
+  "Nesimatėme {m} mėn. Pradėkite ramiai – svarbiausia vėl pajusti ritmą.": "Wir haben dich {m} Monate nicht gesehen. Starte ruhig – Hauptsache, der Rhythmus kommt zurück.",
   "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "Die Challenge läuft {a} – {b}. Eingeladene Freunde müssen zusagen. Teilnehmer sehen gegenseitig ihr Ergebnis in dieser Challenge, auch wenn sie es sonst verbergen.",
   "prasidės po {n} d.": "beginnt in {n} T.",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "Name und Avatar werden nur auf diesem Gerät gespeichert.",
