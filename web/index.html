@@ -178,6 +178,11 @@ button.fab svg{width:100%;height:100%;display:block}button.fab{padding:0;overflo
 .ss-modal{position:fixed;left:10px;right:10px;top:50%;transform:translateY(-50%);z-index:60;max-width:480px;margin:0 auto;max-height:90vh;overflow-y:auto;border:2px solid var(--accent)}
 .ss-grid .grid .cell{cursor:default}
 tr.tap{cursor:pointer}
+.hist-btn{display:flex;align-items:center;justify-content:center;gap:8px}.hist-btn svg{width:20px;height:20px;flex:none}
+.ch-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.ch-inv{border:2px solid var(--accent)}
+.ch-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.ch-row:first-child{border-top:0}.ch-row .ch-nm{flex:1;min-width:0}.ch-row b.num{font-size:18px}.ch-row.me .ch-nm{font-weight:600}
+.ch-fin summary{cursor:pointer;list-style:none}.ch-fin summary::-webkit-details-marker{display:none}
+#nav button{position:relative}.nav-dot{position:absolute;top:6px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:var(--accent)}
 .invite{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink-2);padding:8px 0;border-top:1px solid var(--line)}.invite-card{border:2px solid var(--accent)}
 .chip.react{font-size:20px;min-width:48px;justify-content:center}.chip.react[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent);background:var(--surface)}
 #dev-root .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:59}
@@ -930,6 +935,7 @@ const IC={
  stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
  hist:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg>',
  note:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>',
+ friends:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 4.9"/></svg>',
  players:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20.5c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/></svg>'
 };
 
@@ -1148,7 +1154,7 @@ function render(){
     app.innerHTML=h;$("#nav").innerHTML="";tickTimer();renderCoach();return;
   }
   let h="";
-  h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Profilis"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${S.store==="pending"?"":statusHtml()}${edBadge()}${gearBtn(S.view==="settings")}</div></div></header>`;
+  h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{rec:t("Treniruotė"),stats:t("Statistika"),hist:t("Istorija"),note:t("Užrašai"),players:t("Profilis"),friends:t("Draugai"),settings:t("Nustatymai")}[S.view]}</h1></div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${S.store==="pending"?"":statusHtml()}${edBadge()}${gearBtn(S.view==="settings")}</div></div></header>`;
   if(S.store!=="pending"&&S.view!=="players"&&S.view!=="settings"&&S.view!=="note"&&!(S.view==="rec"&&active()))h+=backupBanner();
   if(S.store!=="pending"&&proOk())h+=keepCards();
   if(S.store==="pending"){h+=`<div class="card"><p class="muted">${t("Kraunami duomenys…")}</p></div>`;}
@@ -1156,6 +1162,7 @@ function render(){
   else if(S.view==="rec")h+=viewRec();
   else if(S.view==="stats")h+=viewStats();
   else if(S.view==="hist")h+=viewHist();
+  else if(S.view==="friends")h+=viewFriends();
   else if(S.view==="note")h+=viewNote();
   else if(S.view==="settings")h+=viewSettings();
   else h+=viewPlayers();
@@ -1166,8 +1173,9 @@ function render(){
   renderCoach();
 }
 function renderNav(){
-  const items=[["rec",t("Treniruotė")],["stats",t("Statistika")],["note",t("Užrašai")],["hist",t("Istorija")],["players",t("Profilis")]];
-  $("#nav").innerHTML=items.map(([k,l])=>`<button data-act="nav" data-v="${k}" ${S.view===k?'aria-current="page"':""}>${IC[k]}<span>${l}</span></button>`).join("");
+  const items=[["rec",t("Treniruotė")],["stats",t("Statistika")],["note",t("Užrašai")],["friends",t("Draugai")],["players",t("Profilis")]];
+  const cur=S.view==="hist"?"rec":S.view;const dot=chInvites().length||((CL.friends||[]).some(f=>f.status==="pending"&&f.incoming));
+  $("#nav").innerHTML=items.map(([k,l])=>`<button data-act="nav" data-v="${k}" ${cur===k?'aria-current="page"':""}>${IC[k]}<span>${l}</span>${k==="friends"&&dot?'<i class="nav-dot" aria-hidden="true"></i>':""}</button>`).join("");
 }
 function chip(act,val,label,on,extra){return `<button class="chip" data-act="${act}" data-v="${esc(val)}" aria-pressed="${on?"true":"false"}"${extra||""}>${esc(label)}</button>`;}
 
@@ -1235,7 +1243,7 @@ function viewNew(){
    </div>
    ${weekTasksHtml(meP)}
   </div>
-  ${openSessionsHtml()}${rulesBtn("block")}`;
+  ${openSessionsHtml()}${isDemo()?"":`<button class="btn ghost block hist-btn" data-act="nav" data-v="hist">${IC.hist}<span>${t("Treniruočių istorija")}</span></button>`}${rulesBtn("block")}`;
 }
 /* savaitės užduotys (iš praėjusios savaitės ataskaitos) – treniruočių lange */
 /* trenerio pratimo tekstas → rungtis, atstumas, metimų skaičius (kad būtų galima iškart pradėti) */
@@ -1877,17 +1885,17 @@ function viewOnb(){
      <li><b>${t("Neišmušus pažymėkite, kur nukrito rutulys")}</b><div class="row" style="gap:12px;align-items:center;margin-top:6px">${PAD_SVG}<span class="small ink2">${t("Viršus – per toli, apačia – per trumpai. Centras – „Arti“ (iki 10 cm).")}</span></div></li>
     </ol></div>${rulesBtn("block")}`;
   else if(k==="tour")b=`<h2>${t("Kas kur yra")}</h2><div class="card"><div class="onb-t">
-     ${[["rec",t("Treniruotė"),t("Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite ir šios savaitės užduotis – iš jūsų statistikos ir trenerio rekomendacijas.")],
+     ${[["rec",t("Treniruotė"),t("Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite šios savaitės užduotis, o apačioje – treniruočių istoriją.")],
        ["stats",t("Statistika"),t("Progresas, silpniausios vietos, klaidų kryptys, tikslas ir savaitės ataskaita.")],
        ["note",t("Užrašai"),t("Raktiniai žodžiai, ritualas, planas „jei nesiseka“ ir įrašai po treniruočių.")],
-       ["hist",t("Istorija"),t("Visos treniruotės ir varžybos, sugrupuotos pagal mėnesius ir metus – galite peržiūrėti, tęsti ar ištrinti.")],
-       ["players",t("Profilis"),t("Jūsų vardas, avataras, rekordai, ženkliukai, žaidėjai ir draugai. Kitus žaidėjus pridėsite treniruotės metu („+ Žaidėjas“).")]].map(([ic,n,d])=>`<div class="onb-r"><span class="onb-ic">${IC[ic]}</span><div><b>${n}</b><br><span class="small ink2">${d}</span></div></div>`).join("")}
+       ["friends",t("Draugai"),t("Iššūkiai su draugais, draugų sąrašas ir žaidėjai, su kuriais treniruojatės viename telefone.")],
+       ["players",t("Profilis"),t("Jūsų vardas, avataras, paskyra, Pro, treniravimosi dažnumas, rekordai ir ženkliukai.")]].map(([ic,n,d])=>`<div class="onb-r"><span class="onb-ic">${IC[ic]}</span><div><b>${n}</b><br><span class="small ink2">${d}</span></div></div>`).join("")}
      <div class="onb-r"><span class="onb-ic onb-karo">${COACH_AV}</span><div><b>${t("Treneris Karo")}</b><br><span class="small ink2">${t("Rutulys-nindzė apačioje dešinėje – paklauskite, kas nesiseka ir ką treniruoti.")}</span></div></div>
     </div></div><div class="banner"><span>${t("Duomenys saugomi įrenginyje ir debesyje – prisijungę kitame įrenginyje tuo pačiu el. paštu, matysite viską.")}</span></div>`;
   else if(k==="share")b=`<h2>${t("Treneris ir draugai")}</h2>
     <div class="card"><div class="onb-t"><div class="onb-r"><span class="onb-ic onb-karo">${COACH_AV}</span><div><b>${t("Treniruotė su treneriu Karo")}</b><br><span class="small ink2">${t("Pradėdami treniruotę pasirinkite „Su treneriu“. Pabaigoje Karo ją peržiūrės: pagirs už tai, kas sekėsi, palygins su ankstesne treniruote ir duos pratimų kitam kartui. Jie bus parodyti, kai pradėsite kitą treniruotę.")}</span></div></div>
      <div class="onb-r"><span class="onb-ic">${IC.players}</span><div><b>${t("Treniruojatės kartu?")}</b><br><span class="small ink2">${t("Treniruotės metu paspauskite „+ Žaidėjas“ ir žymėkite abiejų metimus viename įrenginyje. Jei žaidėjas irgi naudoja programėlę, suraskite jį pagal el. paštą – po treniruotės paklausime, ar nusiųsti jam rezultatus (arba nustatysite „Visada siųsti“).")}</span></div></div>
-     <div class="onb-r"><span class="onb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>${t("Lyginkitės su draugais")}</b><br><span class="small ink2">${t("Profilis → „Žaidėjai ir draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, lenktyniausite draugų lygoje (savaitė, mėnuo, metai), galėsite pasidalinti gera serija ir pasveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.")}</span></div></div>
+     <div class="onb-r"><span class="onb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>${t("Lyginkitės su draugais")}</b><br><span class="small ink2">${t("Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.")}</span></div></div>
      <div class="onb-r"><span class="onb-ic">${IC.note}</span><div><b>${t("Kas ką mato")}</b><br><span class="small ink2">${t("Jūsų užrašai, tikslai ir atskiros treniruotės matomi tik jums. Karo jūsų rezultatus mato tik jums sutikus. Draugai mato tik tai, ką leidžiate – visiems vienodai arba kiekvienam atskirai – ir serijas, kuriomis pasidalinate. Jei kas nors norės žymėti jūsų rezultatus savo įrenginyje, gausite prašymą ir spręsite patys.")}</span></div></div>
     </div></div>`;
   else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
@@ -3054,7 +3062,7 @@ function viewPlayers(){
    <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ghost" data-act="pl-av" data-v="${me.id}" data-open="1" aria-expanded="${S.avEdit===me.id}">${me.av?t("Keisti avatarą"):t("Pasirinkti avatarą")}</button><button class="btn sm ghost" data-act="pl-rename" data-v="${me.id}">${t("Pakeisti vardą")}</button><button class="btn sm ghost" data-act="settings">${t("Paskyra ir nustatymai")}</button>${clOn()?`<button class="btn sm ghost" data-act="cl-out">${t("Atsijungti")}</button>`:""}</div>
    ${plActions(me,n)}</div>`;
   h+=`<div class="card"><h2>${t("Kaip dažnai norite treniruotis?")}</h2>${(()=>{const f=freqOf(me.id);return freqPick("pl-fq",f&&f.n?f.n+f.per:null);})()}</div>`;
-  h+=friendsCard()+recordsCard(me)+badgesCard(me);
+  h+=recordsCard(me)+badgesCard(me);
   return h;
 }
 function viewSettings(){
@@ -3377,6 +3385,65 @@ function leagueOf(ss,sh){const P=leaguePeriods(),o={};
   Object.entries(P).forEach(([key,pp])=>{const x=ss.filter(s=>s.date>=pp.from);const fs=x.filter(s=>s.mode==="full").flatMap(s=>seriesTotals(s).filter(tt=>tt.n===20).map(tt=>tt.sum));
     const r={k:pp.k};if(sh.count){r.days=new Set(x.map(s=>s.date)).size;r.n=fs.length;}if(sh.avg&&fs.length)r.avg=Math.round(avg(fs)*10)/10;if(sh.best&&fs.length)r.best=Math.max(...fs);o[key]=r;});
   return o;}
+/* ---------- Iššūkiai ---------- */
+const CH_M=()=>({sum:t("Taškų suma"),avg:t("Vidurkis"),best:t("Geriausia serija"),days:t("Treniruočių dienos")});
+const chMine=c=>(c.members||[]).find(m=>m.uid===(CL.s&&CL.s.uid));
+function chInvites(){return clOn()?(CL.chal||[]).filter(c=>{const m=chMine(c);return m&&m.status==="pending"&&c.ends>=today();}):[];}
+/* mano rezultatas iššūkio laikotarpiu – skaičiuojamas iš šio įrenginio treniruočių */
+function chScore(c){const me=mePlayer();if(!me)return{score:null,n:0};
+  const ss=S.sessions.filter(x=>x.playerId===me.id&&x.date>=c.starts&&x.date<=c.ends&&x.shots&&x.shots.length);
+  if(c.metric==="days"){const n=new Set(ss.map(x=>x.date)).size;return{score:n,n};}
+  const ser=ss.filter(x=>x.mode==="full").flatMap(x=>seriesTotals(x).filter(z=>z.n===20).map(z=>z.sum));
+  if(!ser.length)return{score:c.metric==="sum"?0:null,n:0};
+  const sum=ser.reduce((a,b)=>a+b,0);
+  return{score:c.metric==="sum"?sum:c.metric==="best"?Math.max(...ser):Math.round(sum/ser.length*10)/10,n:ser.length};}
+async function chPush(){const td=today();
+  for(const c of CL.chal||[]){const m=chMine(c);if(!m||m.status!=="accepted"||c.ends<addDays(td,-1))continue;const r=chScore(c);
+    if(m.score!=null&&+m.score===r.score&&(m.n||0)===r.n)continue;if(m.score==null&&r.score==null)continue;
+    try{await sbRest("challenge_members?challenge_id=eq."+c.id+"&uid=eq."+CL.s.uid,"PATCH",{score:r.score,n:r.n,updated_at:new Date().toISOString()},"return=minimal");m.score=r.score;m.n=r.n;}catch(e){}}}
+function addDays(d,n){const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return ymd(x);}
+function chValTxt(c,v){return v==null?"–":c.metric==="avg"?fmt1(v):String(Math.round(v));}
+function chTable(c){const me=CL.s.uid;const mem=(c.members||[]).map(m=>m.uid===me?Object.assign({},m,chScore(c)):m);
+  const acc=mem.filter(m=>m.status==="accepted").sort((a,b)=>(b.score==null?-1e9:+b.score)-(a.score==null?-1e9:+a.score));
+  const wait=mem.filter(m=>m.status==="pending");const medal=i=>["🥇","🥈","🥉"][i]||String(i+1);
+  return `<div class="stack" style="gap:0">${acc.map((m,i)=>`<div class="ch-row${m.uid===me?" me":""}"><span class="frn">${m.score==null?"":medal(i)}</span>${avatarHtml({name:m.name||"?",av:m.av},30)}<span class="ch-nm">${esc(m.name||"?")}${m.uid===me?` <span class="small ink2">(${t("jūs")})</span>`:""}</span><b class="num">${chValTxt(c,m.score)}</b></div>`).join("")}</div>
+    ${wait.length?`<p class="small ink2" style="margin:6px 0 0">${t("Dar neatsakė: {n}",{n:wait.map(m=>esc(m.name||"?")).join(", ")})}</p>`:""}`;}
+function challengesCard(){const cl=clOn();
+  let h=`<div class="card ch-card" id="ch-card"><div class="row between" style="align-items:center"><h2 style="margin:0">${t("Iššūkiai")}</h2>${cl&&!S.chNew?`<button class="btn sm" data-act="ch-new">+ ${t("Naujas iššūkis")}</button>`:""}</div>`;
+  if(!cl)return h+`<p class="small ink2">${t("Prisijunkite (Profilis → Paskyra), kad galėtumėte kviesti draugus į iššūkius.")}</p></div>`;
+  const acc=(CL.friends||[]).filter(f=>f.status==="accepted");const N=S.chNew;
+  if(N){h+=`<div class="ch-new stack" style="gap:10px;margin-top:10px">
+      <div class="field"><span class="label">${t("Kas laimi?")}</span>${pickHtml("ch-m","ch-m",[["sum",t("Daugiausia taškų (visų pilnų serijų suma)")],["avg",t("Geriausias pilnų serijų vidurkis")],["best",t("Geriausia viena serija")],["days",t("Daugiausia treniruočių dienų")]],N.m)}</div>
+      <div class="field"><span class="label">${t("Trukmė")}</span>${pickHtml("ch-d","ch-d",[["7",t("7 dienos")],["30",t("30 dienų")]],String(N.d))}</div>
+      <div class="field"><span class="label">${t("Ką kviečiate?")}</span>${acc.length?`<div class="pick-list chk-list">${acc.map(f=>`<button data-act="ch-f" data-v="${f.uid}" role="checkbox" aria-checked="${N.ids.includes(f.uid)}" aria-pressed="${N.ids.includes(f.uid)}">${esc(f.display_name||"?")}</button>`).join("")}</div>`:`<p class="small ink2">${t("Pirmiausia pridėkite draugų (žemiau).")}</p>`}</div>
+      <p class="small ink2">${t("Iššūkis prasideda šiandien. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.")}</p>
+      ${N.err?`<p class="small" style="color:var(--bad)">${esc(N.err)}</p>`:""}
+      <div class="row" style="gap:8px"><button class="btn" data-act="ch-create" ${N.busy?"disabled":""} style="flex:1">${t("Sukurti ir pakviesti")}</button><button class="btn ghost" data-act="ch-cancel">${t("Atšaukti")}</button></div></div>`;}
+  const td=today(),L=CL.chal||[];
+  const inv=chInvites(),act=L.filter(c=>{const m=chMine(c);return m&&m.status==="accepted"&&c.ends>=td;}),fin=L.filter(c=>{const m=chMine(c);return m&&m.status==="accepted"&&c.ends<td;});
+  const who=c=>{const o=(c.members||[]).find(m=>m.uid===c.owner);return o?o.name||"?":"?";};
+  const head=c=>`<b>${CH_M()[c.metric]}</b> <span class="small ink2">· ${c.days} ${t("d.")} · ${dateLt(c.starts)} – ${dateLt(c.ends)}</span>`;
+  inv.forEach(c=>{h+=`<div class="ch-box ch-inv"><div>${t("<b>{n}</b> kviečia į iššūkį:",{n:esc(who(c))})}</div><div style="margin:4px 0">${head(c)}</div>
+    <p class="small ink2" style="margin:0 0 8px">${t("Dalyvaudami rodysite savo rezultatą šiame iššūkyje visiems dalyviams.")}</p>
+    <div class="row" style="gap:8px"><button class="btn sm" data-act="ch-acc" data-v="${c.id}">${t("Dalyvauti")}</button><button class="btn sm ghost" data-act="ch-dec" data-v="${c.id}">${t("Ne, ačiū")}</button></div></div>`;});
+  act.forEach(c=>{const left=Math.round((new Date(c.ends+"T12:00:00")-new Date(td+"T12:00:00"))/864e5);
+    h+=`<div class="ch-box"><div class="row between" style="align-items:baseline;flex-wrap:nowrap;gap:8px"><div>${head(c)}</div><span class="small" style="white-space:nowrap;font-weight:600">${left>0?t("liko {n} d.",{n:left}):t("paskutinė diena")}</span></div>${chTable(c)}
+      <div class="row" style="justify-content:flex-end;margin-top:6px">${c.owner===CL.s.uid?`<button class="btn sm ghost" data-act="ch-del" data-v="${c.id}">${t("Ištrinti iššūkį")}</button>`:`<button class="btn sm ghost" data-act="ch-leave" data-v="${c.id}">${t("Išeiti")}</button>`}</div></div>`;});
+  fin.forEach(c=>{const mem=(c.members||[]).filter(m=>m.status==="accepted"&&m.score!=null).sort((a,b)=>+b.score-+a.score);const w=mem[0];
+    h+=`<details class="ch-box ch-fin"><summary>🏆 ${w?t("<b>{n}</b> laimėjo: {m} – {v}",{n:esc(w.name||"?"),m:CH_M()[c.metric].toLowerCase(),v:chValTxt(c,w.score)}):t("Iššūkis baigėsi")} <span class="small ink2">· ${dateLt(c.ends)}</span></summary>${chTable(c)}
+      ${c.owner===CL.s.uid?`<div class="row" style="justify-content:flex-end;margin-top:6px"><button class="btn sm ghost" data-act="ch-del" data-v="${c.id}">${t("Ištrinti")}</button></div>`:""}</details>`;});
+  if(!inv.length&&!act.length&&!fin.length&&!N)h+=`<p class="small ink2" style="margin-top:8px">${acc.length?t("Pakvieskite draugus: kas per 7 ar 30 dienų surinks daugiau taškų, turės geresnį vidurkį ar daugiau treniruočių dienų?"):t("Pridėkite draugų ir kvieskite juos į iššūkius: kas per savaitę ar mėnesį surinks daugiau taškų?")}</p>`;
+  else if(act.length)h+=`<p class="small muted" style="margin-top:8px">${t("Draugų rezultatai atsinaujina, kai jie atsidaro programėlę.")}</p>`;
+  return h+`</div>`;}
+async function chCreate(){const N=S.chNew;if(!N||N.busy)return;if(!N.ids.length){N.err=t("Pasirinkite bent vieną draugą.");render();return;}
+  N.busy=true;N.err="";render();const td=today(),id=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16)));
+  try{await sbRest("challenges","POST",[{id,owner:CL.s.uid,metric:N.m,days:N.d,starts:td,ends:addDays(td,N.d-1)}],"return=minimal");
+    await sbRest("challenge_members","POST",[{challenge_id:id,uid:CL.s.uid,status:"accepted"}].concat(N.ids.map(u=>({challenge_id:id,uid:u,status:"pending"}))),"return=minimal");
+    S.chNew=null;toast(t("Iššūkis sukurtas – draugai gaus kvietimą."));await chLoad();}
+  catch(e){N.busy=false;N.err=t("Nepavyko sukurti. Patikrinkite interneto ryšį.");}
+  render();}
+async function chLoad(){try{CL.chal=await sbRest("rpc/my_challenges","POST",{});await chPush();}catch(e){CL.chal=CL.chal||[];}}
+function viewFriends(){return challengesCard()+friendsCard();}
 async function frSync(){if(!clOn())return;
   const sm=mySummary(!!CL.fsrv);if(sm){const k=clHash(sm);if(lsGet("tdp-sb-sum","")!==k){await sbRest("summaries?on_conflict=user_id","POST",[Object.assign({user_id:CL.s.uid},sm)],"resolution=merge-duplicates,return=minimal");lsSet("tdp-sb-sum",k);}}
   CL.friends=await sbRest("rpc/my_friends","POST",{});
@@ -3388,6 +3455,7 @@ async function frSync(){if(!clOn())return;
   for(const p of S.players){if(!(p.link&&p.link.status==="ok"&&p.link.email)||p.archived)continue;const k="tdp-lkav-"+p.id;if(Date.now()-lsGet(k,0)<12*3600e3)continue;
     try{const r=await sbRest("rpc/find_user","POST",{p_email:p.link.email});lsSet(k,Date.now());const a=r&&r[0]&&r[0].avatar;if(a&&JSON.stringify(a)!==JSON.stringify(p.link.av)){p.link.av=a;savePlayer(p);}}catch(e){}}
   try{frRecDetect();}catch(e){}
+  await chLoad();
   try{CL.reacts=await sbRest("rpc/my_reactions","POST",{});}catch(e){CL.reacts=CL.reacts||[];}
   try{const mr=await sbRest("series_reactions?select=series_id,emoji&from_uid=eq."+CL.s.uid);CL.myReact={};(mr||[]).forEach(x=>CL.myReact[x.series_id]=x.emoji);}catch(e){}
   try{CL.sseries=await sbRest("shared_series?select=id,owner,created_at,sum,note,data&owner=neq."+CL.s.uid+"&order=created_at.desc&limit=20");}catch(e){CL.sseries=CL.sseries||[];}
@@ -3445,26 +3513,17 @@ function friendsCard(){
   const usedP=new Set();
   /* susieto žaidėjo avataras – iš draugų sąrašo arba išsaugotas susiejant */
   others.forEach(p=>{if(p.link&&p.link.uid){const f=F.find(x=>x.uid===p.link.uid);if(f&&f.avatar&&JSON.stringify(p.link.av)!==JSON.stringify(f.avatar)){p.link.av=f.avatar;savePlayer(p);}}});
-  let h=`<div class="card" id="fr-card"><h2>${t("Žaidėjai ir draugai")}</h2>`;
+  let h=`<div class="card" id="fr-card"><h2>${t("Draugai ir žaidėjai")}</h2>`;
   if(inc.length)h+=inc.map(f=>`<div class="frrow"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:f.display_name||"?",av:f.avatar},36)}<div><b>${esc(f.display_name||"?")}</b><br><span class="small ink2">${t("nori būti jūsų draugas")}</span></div></div><div class="row" style="gap:6px"><button class="btn sm" data-act="fr-yes" data-v="${f.uid}">${t("Leisti")}</button><button class="btn sm ghost" data-act="fr-no" data-v="${f.uid}">${t("Atmesti")}</button></div></div>`).join("");
-  /* palyginimas su draugais */
-  if(acc.length){const rows=[{me:true,name:me?me.name:t("Jūs"),av:me&&me.av,s:mySummary()}].concat(acc.map(f=>({uid:f.uid,name:f.display_name||"?",av:f.avatar,s:sm(f.uid)})));
-    const LP=lsGet("tdp-lg-p","w"),LM=lsGet("tdp-lg-m","days"),PK=leaguePeriods()[LP].k;
-    const lv=r=>{const L=r.s&&r.s.league&&r.s.league[LP];if(!L||L.k!==PK)return LM==="days"||LM==="n"?0:null;return L[LM]!=null?L[LM]:null;};
-    rows.forEach(r=>r.lv=lv(r));rows.sort((a,b)=>(b.lv==null?-1:b.lv)-(a.lv==null?-1:a.lv));
-    const medal=i=>["🥇","🥈","🥉"][i]||"";
-    const lvTxt=r=>r.lv==null?`<span class="small muted">${t("nerodo")}</span>`:`<b class="num" style="font-size:20px">${LM==="avg"?fmt1(r.lv):r.lv}</b>`;
-    const plOfU=uid=>others.find(p=>p.link&&(p.link.status==="ok"||p.link.status==="pending")&&p.link.uid===uid);
-    h+=`<span class="label">${t("Draugų lyga")}</span>
-      <div class="row lg-pick" style="gap:8px;flex-wrap:nowrap;align-items:flex-start"><div style="flex:1;min-width:0">${pickHtml("lg-p","lg-p",[["w",t("Ši savaitė")],["m",t("Šis mėnuo")],["y",t("Šie metai")]],LP)}</div><div style="flex:1.3;min-width:0">${pickHtml("lg-m","lg-m",[["days",t("Treniruočių dienos")],["n",t("Pilnos serijos")],["avg",t("Vidurkis")],["best",t("Geriausia serija")]],LM)}</div></div>
-      <div class="stack" style="gap:0">${rows.map((r,i)=>{
-      if(r.me)return `<div class="plrow2 frme"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:center"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><span class="frn">${medal(i)||i+1}</span>${avatarHtml({name:r.name,av:r.av},36)}<div class="stack" style="gap:0;min-width:0"><b>${esc(r.name)} <span class="small muted" style="font-weight:400">(${t("jūs")})</span></b></div></div>${lvTxt(r)}</div></div>`;
+  /* draugai (be lygos – lyginamasi iššūkiuose) */
+  const plOfU=uid=>others.find(p=>p.link&&(p.link.status==="ok"||p.link.status==="pending")&&p.link.uid===uid);
+  if(acc.length)h+=`<span class="label">${t("Draugai")}</span><div class="stack" style="gap:0">${acc.slice().sort((a,b)=>(a.display_name||"").localeCompare(b.display_name||"")).map(f=>{const r={uid:f.uid,name:f.display_name||"?",av:f.avatar};
       const p=plOfU(r.uid);if(p)usedP.add(p.id);
       /* šiame įrenginyje gali būti tas pats žmogus kaip žaidėjas be paskyros – siūlome susieti, o ne rodyti du kartus */
       const m=localTwin(r.name,r.uid);if(m)usedP.add(m.id);
       const pend=p&&p.link.status==="pending"?`<span class="small muted">${t("Laukiama patvirtinimo: {e}",{e:esc(p.link.email||p.link.name||r.name)})}</span>`:"";
       const tw=m?`<span class="small ink2">${t("Šiame įrenginyje jau yra žaidėjas „{n}“ be paskyros.",{n:esc(m.name.trim())})}</span> ${p?`<button class="btn sm" data-act="lk-merge" data-v="${m.id}" data-p="${p.id}">${t("Sujungti")}</button>`:`<button class="btn sm" data-act="lk-friend" data-v="${m.id}" data-u="${r.uid}">${t("Susieti")}</button>`} <button class="btn sm ghost" data-act="lk-nottwin" data-v="${m.id}" data-u="${r.uid}">${t("Palikti atskirai")}</button>`:"";
-      return personRow2({key:p?p.id:m?m.id:"f:"+r.uid,rank:medal(i)||i+1,lv:lvTxt(r),name:r.name,av:r.av||(p&&p.av),sub:[pend,tw].filter(Boolean).join("<br>"),uid:r.uid,fr:"acc",p:p||m});}).join("")}</div><p class="small muted">${t("Vidurkis ir geriausia serija skaičiuojami tik iš pilnų serijų.")}</p>`;}
+      return personRow2({key:p?p.id:m?m.id:"f:"+r.uid,name:r.name,av:r.av||(p&&p.av),sub:[pend,tw].filter(Boolean).join("<br>"),uid:r.uid,fr:"acc",p:p||m});}).join("")}</div>`;
   if((CL.sseries||[]).length)h+=`<span class="label">${t("Draugų pasidalintos serijos")}</span><div class="stack" style="gap:0">${CL.sseries.slice(0,5).map(r=>{const d=r.data||{};return `<div class="frrow"><span>${avatarHtml({name:d.name,av:d.av},28)} <b>${esc(d.name||"?")}</b> <span class="small muted">${dateLt(d.date)}</span> · <b>${r.sum}</b>${d.record?" 🏆":""}</span><button class="btn sm ghost" data-act="ss-view" data-v="${r.id}">${t("Peržiūrėti")}</button></div>`;}).join("")}</div>`;
   /* visi žmonės */
   const rows=[],seenU=new Set();
@@ -3475,7 +3534,7 @@ function friendsCard(){
   out.filter(f=>!seenU.has(f.uid)).forEach(f=>{seenU.add(f.uid);rows.push(personRow2({key:"f:"+f.uid,name:f.display_name||"?",av:f.avatar,sub:`<span class="small muted">${t("draugas, treniruojasi atskirai")}</span>`,uid:f.uid,fr:frOf(f.uid)}));});
   if(cl)(CL.links||[]).filter(l=>l.status==="accepted"&&l.owner_email).forEach(l=>{const nm=l.owner_name||l.owner_email;if(acc.concat(out).some(f=>(f.display_name||"")===nm)||others.some(p=>p.link&&p.link.email===l.owner_email))return;
     rows.push(personRow2({key:"r:"+l.owner_email,name:nm,sub:`<span class="small muted">${t("Žymi jūsų treniruotes savo įrenginyje")}</span>`,email:l.owner_email,canFriend:true}));});
-  if(rows.length)h+=`<span class="label">${t("Žaidėjai")}</span><div class="stack" style="gap:0">${rows.join("")}</div>`;
+  if(rows.length)h+=`<span class="label">${t("Žaidėjai, su kuriais treniruojatės")}</span><div class="stack" style="gap:0">${rows.join("")}</div>`;
   else if(!acc.length)h+=`<p class="small ink2">${t("Čia atsiras žmonės, su kuriais treniruojatės. Naujus žaidėjus pridėsite treniruotės metu („+ Žaidėjas“).")}</p>`;
   h+=`<p class="small muted">${t("Žaidėjai – žmonės, su kuriais treniruojatės: jų treniruotes galite siųsti jiems. Pažymėję „Draugas“, matysite vienas kito rezultatus ir galėsite lygintis.")}</p>`;
   if(!cl)return h+`<p class="small ink2">${t("Kad matytumėte draugų rezultatus ir galėtumėte su jais lygintis, prisijunkite (Nustatymai → Paskyra ir debesis).")}</p></div>`;
@@ -3816,8 +3875,18 @@ document.addEventListener("click",e=>{
         catch(e){X.busy=false;toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();})();break;}
     case"ss-view":{S.ssView=v;const l=lsGet("tdp-ss-seen",[]);if(!l.includes(v)){l.push(v);lsSet("tdp-ss-seen",l.slice(-200));}render();break;}
     case"ss-close":S.ssView=null;render();break;
+    case"ch-new":S.chNew={m:"sum",d:7,ids:[],err:"",busy:false};render();break;
+    case"ch-cancel":S.chNew=null;render();break;
+    case"ch-m":if(S.chNew){S.chNew.m=v;S.pickOpen=null;}render();break;
+    case"ch-d":if(S.chNew){S.chNew.d=+v;S.pickOpen=null;}render();break;
+    case"ch-f":if(S.chNew){const ids=S.chNew.ids;S.chNew.ids=ids.includes(v)?ids.filter(x=>x!==v):ids.concat(v);S.chNew.err="";}render();break;
+    case"ch-create":chCreate();break;
+    case"ch-acc":case"ch-dec":case"ch-leave":{const st=act==="ch-acc"?"accepted":"declined";const c=(CL.chal||[]).find(x=>x.id===v);const m=c&&chMine(c);if(m)m.status=st;render();
+      (async()=>{try{await sbRest("challenge_members?challenge_id=eq."+v+"&uid=eq."+CL.s.uid,"PATCH",{status:st,updated_at:new Date().toISOString()},"return=minimal");if(st==="accepted")toast(t("Dalyvaujate! Sėkmės."));await chLoad();}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}render();})();break;}
+    case"ch-del":{if(S.chDelAsk!==v){S.chDelAsk=v;toast(t("Paspauskite dar kartą, kad ištrintumėte iššūkį."));setTimeout(()=>{if(S.chDelAsk===v)S.chDelAsk=null;},4000);break;}
+      S.chDelAsk=null;CL.chal=(CL.chal||[]).filter(x=>x.id!==v);render();(async()=>{try{await sbRest("challenges?id=eq."+v,"DELETE");}catch(e){toast(t("Nepavyko. Patikrinkite interneto ryšį."));}await chLoad();render();})();break;}
     case"h-player":S.histP=v;render();break;
-    case"h-invite":{S.view="players";S.linkF=clOn()?{pid:v,email:"",found:null,err:"",busy:false}:null;if(!clOn())toast(t("Pirmiausia prisijunkite Profilyje – tada galėsite susieti žaidėją."));render();
+    case"h-invite":{S.view="friends";S.linkF=clOn()?{pid:v,email:"",found:null,err:"",busy:false}:null;if(!clOn())toast(t("Pirmiausia prisijunkite Profilyje – tada galėsite susieti žaidėją."));render();
       setTimeout(()=>{const e=$("#lk-email")||$("#fr-card");if(e){e.scrollIntoView({block:"center"});if(e.focus)e.focus();}},60);break;}
     case"hv-open":S.hView={sid:v,k:+(b.dataset.k||0)};render();break;
     case"hv-k":S.hView.k=+v;render();break;

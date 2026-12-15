@@ -528,3 +528,90 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke execute on function public.my_reactions() from public, anon;
 grant execute on function public.my_reactions() to authenticated;
+
+-- ============================================================
+-- Iššūkiai tarp draugų: kūrėjas pasirenka matą ir trukmę (7 / 30 d. nuo sukūrimo), kviečia draugus;
+-- pakviestieji priima arba atsisako; kiekvienas dalyvis pats įrašo savo rezultatą (skaičiuojama jo telefone).
+-- ============================================================
+create table if not exists public.challenges (
+  id         uuid primary key default gen_random_uuid(),
+  owner      uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  metric     text not null check (metric in ('sum','avg','best','days')),
+  days       int  not null check (days in (7,30)),
+  starts     date not null,
+  ends       date not null,
+  created_at timestamptz not null default now(),
+  check (ends >= starts and ends - starts <= 31)
+);
+create table if not exists public.challenge_members (
+  challenge_id uuid not null references public.challenges(id) on delete cascade,
+  uid          uuid not null references auth.users(id) on delete cascade,
+  status       text not null default 'pending' check (status in ('pending','accepted','declined')),
+  score        numeric,
+  n            int,
+  updated_at   timestamptz not null default now(),
+  primary key (challenge_id, uid)
+);
+create index if not exists challenge_members_uid on public.challenge_members(uid);
+
+create or replace function public.ch_owner(cid uuid) returns uuid
+language sql stable security definer set search_path = public as $$ select owner from challenges where id = cid; $$;
+create or replace function public.ch_member(cid uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from challenges c where c.id = cid and c.owner = auth.uid())
+      or exists(select 1 from challenge_members m where m.challenge_id = cid and m.uid = auth.uid());
+$$;
+create or replace function public.ch_active_count() returns int
+language sql stable security definer set search_path = public as $$ select count(*)::int from challenges where owner = auth.uid() and ends >= current_date; $$;
+revoke execute on function public.ch_active_count() from public, anon;
+grant execute on function public.ch_active_count() to authenticated;
+create or replace function public.ch_size(cid uuid) returns int
+language sql stable security definer set search_path = public as $$ select count(*)::int from challenge_members where challenge_id = cid; $$;
+revoke execute on function public.ch_owner(uuid), public.ch_member(uuid), public.ch_size(uuid) from public, anon;
+grant execute on function public.ch_owner(uuid), public.ch_member(uuid), public.ch_size(uuid) to authenticated;
+
+alter table public.challenges enable row level security;
+drop policy if exists ch_sel on public.challenges;
+create policy ch_sel on public.challenges for select using (ch_member(id));
+drop policy if exists ch_ins on public.challenges;
+create policy ch_ins on public.challenges for insert with check (
+  owner = auth.uid() and ch_active_count() < 10);
+drop policy if exists ch_del on public.challenges;
+create policy ch_del on public.challenges for delete using (owner = auth.uid());
+drop policy if exists ch_dev on public.challenges;
+create policy ch_dev on public.challenges as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
+
+alter table public.challenge_members enable row level security;
+drop policy if exists cm_sel on public.challenge_members;
+create policy cm_sel on public.challenge_members for select using (ch_member(challenge_id));
+drop policy if exists cm_ins on public.challenge_members;
+create policy cm_ins on public.challenge_members for insert with check (
+  ch_owner(challenge_id) = auth.uid() and ch_size(challenge_id) < 20
+  and ((uid = auth.uid() and status = 'accepted') or (uid <> auth.uid() and status = 'pending' and is_friend(uid))));
+drop policy if exists cm_upd on public.challenge_members;
+create policy cm_upd on public.challenge_members for update using (uid = auth.uid()) with check (uid = auth.uid());
+drop policy if exists cm_del on public.challenge_members;
+create policy cm_del on public.challenge_members for delete using (uid = auth.uid() or ch_owner(challenge_id) = auth.uid());
+drop policy if exists cm_dev on public.challenge_members;
+create policy cm_dev on public.challenge_members as restrictive for all to authenticated using ((select dev_ok())) with check ((select dev_ok()));
+grant select, insert, delete on public.challenges to authenticated;
+grant select, insert, update, delete on public.challenge_members to authenticated;
+
+-- mano iššūkiai su dalyviais (vardas ir avataras – iš profilio); baigęsi senesni nei 14 d. nerodomi
+drop function if exists public.my_challenges();
+create or replace function public.my_challenges()
+returns table(id uuid, owner uuid, metric text, days int, starts date, ends date, members jsonb)
+language plpgsql volatile security definer set search_path = public as $$
+begin
+  delete from challenges c where c.ends < current_date - 14;   -- baigęsi seniau nei prieš 14 d. – ištrinami
+  return query
+  select c.id, c.owner, c.metric, c.days, c.starts, c.ends,
+    coalesce((select jsonb_agg(jsonb_build_object('uid', m.uid, 'status', m.status, 'score', m.score, 'n', m.n,
+                'name', p.display_name, 'av', p.avatar) order by m.score desc nulls last)
+              from challenge_members m left join profiles p on p.id = m.uid where m.challenge_id = c.id), '[]'::jsonb)
+  from challenges c
+  where dev_ok() and ch_member(c.id)
+  order by c.ends desc;
+end $$;
+revoke execute on function public.my_challenges() from public, anon;
+grant execute on function public.my_challenges() to authenticated;
