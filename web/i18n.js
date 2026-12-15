@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Metama iš eilės – dabar {a} rungtis, {d} m": "Throws go in order – now workshop {a}, {d} m",
   "(testas)": "(test)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Payment test: Pro has to be “bought” – enter the code planasFREE instead of paying.",
   "Išjungti": "Turn off",
@@ -1510,6 +1511,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Metama iš eilės – dabar {a} rungtis, {d} m": "Les tirs se font dans l'ordre – maintenant atelier {a}, {d} m",
   "(testas)": "(test)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Test de paiement : Pro doit être « acheté » – saisissez le code planasFREE au lieu de payer.",
   "Išjungti": "Désactiver",
@@ -3008,6 +3010,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Metama iš eilės – dabar {a} rungtis, {d} m": "I tiri vanno in ordine – ora officina {a}, {d} m",
   "(testas)": "(test)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Test di pagamento: Pro va «acquistato» – inserisci il codice planasFREE invece di pagare.",
   "Išjungti": "Disattiva",
@@ -4398,6 +4401,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Metama iš eilės – dabar {a} rungtis, {d} m": "Los tiros van en orden – ahora taller {a}, {d} m",
   "(testas)": "(prueba)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Prueba de pago: Pro hay que «comprarlo» – introduce el código planasFREE en lugar de pagar.",
   "Išjungti": "Desactivar",
@@ -5788,6 +5792,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Metama iš eilės – dabar {a} rungtis, {d} m": "Würfe in Reihenfolge – jetzt Workshop {a}, {d} m",
   "(testas)": "(Test)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Zahlungstest: Pro muss „gekauft“ werden – gib statt zu bezahlen den Code planasFREE ein.",
   "Išjungti": "Ausschalten",

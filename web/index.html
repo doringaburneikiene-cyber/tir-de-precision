@@ -285,6 +285,7 @@ body.no-nav .nav{display:none}
 .pad .ar{display:block;font-size:17px;line-height:1;margin-bottom:2px}
 .pad .pc{display:flex;align-items:center;justify-content:center;border-radius:10px;background:var(--accent-soft)}
 .pad .pc svg{width:48px;height:48px}
+.grid .cell.lock{opacity:.45}
 .sheet-back{position:fixed;inset:0;z-index:58;background:rgba(10,15,20,.42)}
 .card.sheet{position:fixed;z-index:59;left:50%;transform:translateX(-50%);bottom:0;width:min(640px,100%);max-height:88vh;overflow:auto;margin:0;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
 .sheet-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:var(--surface-2,rgba(0,0,0,.06));font-size:18px;cursor:pointer;z-index:1}
@@ -1395,6 +1396,7 @@ function viewActive(s){
   return h;
 }
 function gridHtml(s,k,ro){
+  const nx=ro?null:nextEmpty(s,k,null); /* tušti langeliai – tik iš eilės */
   let h=`<div class="grid" role="grid" aria-label="${t("Serijos lentelė")}"><span class="h l">${t("Rungtis")}</span>${DIST.map(d=>`<span class="h">${d} m</span>`).join("")}<span class="h">Σ</span>`;
   AT.forEach(a=>{
     h+=`<span class="rl"><b>${a.n}</b>${esc(a.name)}</span>`;let rs=0;
@@ -1403,7 +1405,8 @@ function gridHtml(s,k,ro){
       const cur=!ro&&S.cur.a===a.n&&S.cur.d===d;
       const mk=sh&&sh.o==="miss"&&sh.m?(sh.m==="OB"?"K":sh.m==="NM"?"•":{XS:"⇊",XL:"⇈",N:"↑",S:"↓",W:"←",E:"→",NW:"↖",NE:"↗",SW:"↙",SE:"↘",C:"·"}[sh.m]||""):"";
       if(ro){h+=`<span class="cell ${sh?"p"+sh.p:""}">${sh?sh.p:""}${mk?`<span class="mk">${mk}</span>`:""}</span>`;return;}
-      h+=`<button class="cell ${sh?"p"+sh.p:""} ${cur?"cur":""}" data-act="cell" data-a="${a.n}" data-d="${d}" aria-label="${t("Rungtis")} ${a.n}, ${d} m${sh?", "+t("{p} taškai",{p:sh.p}):", "+t("neužpildyta")}">${sh?sh.p:""}${mk?`<span class="mk">${mk}</span>`:""}</button>`;
+      const lock=!sh&&!cur&&!(nx&&nx.a===a.n&&nx.d===d);
+      h+=`<button class="cell ${sh?"p"+sh.p:""} ${cur?"cur":""} ${lock?"lock":""}" data-act="cell" data-a="${a.n}" data-d="${d}" aria-label="${t("Rungtis")} ${a.n}, ${d} m${sh?", "+t("{p} taškai",{p:sh.p}):", "+t("neužpildyta")}">${sh?sh.p:""}${mk?`<span class="mk">${mk}</span>`:""}</button>`;
     });
     h+=`<span class="rt">${rs}</span>`;
   });
@@ -4131,7 +4134,9 @@ document.addEventListener("click",e=>{
     case"close-dir":closeSet(v);break;
     case"close-skip":closeSet(null);break;
     case"next":advance();break;
-    case"cell":{S.closePop=false;const s=active();S.cur={a:+b.dataset.a,d:+b.dataset.d};S.pending=null;S.editing=s?findShot(s,curSeries(s),S.cur.a,S.cur.d)>=0:false;S.cellPop=true;render();break;}
+    case"cell":{S.closePop=false;const s=active();
+      if(s&&b.classList.contains("lock")){const n=nextEmpty(s,curSeries(s),null);if(n){toast(t("Metama iš eilės – dabar {a} rungtis, {d} m",{a:n.a,d:n.d}));S.cur=n;S.pending=null;S.editing=false;S.cellPop=true;render();}break;}
+      S.cur={a:+b.dataset.a,d:+b.dataset.d};S.pending=null;S.editing=s?findShot(s,curSeries(s),S.cur.a,S.cur.d)>=0:false;S.cellPop=true;render();break;}
     case"sheet-x":S.cellPop=false;S.closePop=false;S.pending=null;render();break;
     case"dr-a":S.cur.a=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;
     case"dr-d":{const s=active();if(+v!==S.cur.d&&S.group.blk&&s&&blkCount(s)<S.group.blk){S.drConfirm=+v;render();break;}
