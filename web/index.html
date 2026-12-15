@@ -3100,7 +3100,11 @@ function histItem(s){{
 const PALETTES=[["steel","Plienas",["#E7EBEE","#13202C","#12B5B0","#2A78D6"]],["rose","Rožė",["#ECE8EA","#2A1F26","#D0668F","#B84F7A"]],["sailor","Jūrininkas",["#FBF4E2","#2B3990","#E3C766","#E0322B"]]];
 function curPalette(){return document.documentElement.getAttribute("data-palette")||"steel";}
 function setPalette(v){lsSet("tdp-palette",v);if(v==="steel")document.documentElement.removeAttribute("data-palette");else document.documentElement.setAttribute("data-palette",v);render();}
-function aboutCard(){return `<div class="card about"><h2>${t("Apie programėlę")}</h2>
+/* mokėjimo testas – įjungiamas ir nustatymuose (įdiegtoje programėlėje adreso su ?paytest=1 neįvesi); tik kol tikri mokėjimai išjungti */
+function payTestCard(){if(licCfgReal().paywall)return "";const on=!!lsGet("tdp-paytest",false);
+  return `<div class="card"><h2>🧪 ${t("Mokėjimo testas")}</h2><p class="small ink2">${t("Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.")}</p>
+    <button class="btn sm ${on?"":"ghost"}" data-act="${on?"paytest-off":"paytest-on"}">${on?t("Išjungti testą"):t("Įjungti testą")}</button></div>`;}
+function aboutCard(){return payTestCard()+`<div class="card about"><h2>${t("Apie programėlę")}</h2>
   <p class="small ink2">${t("Tir de précision – petankės precizinio išmušinėjimo treniruočių programėlė.")}</p>
   <div class="about-by"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="200" height="92"></div>
   <a class="small" href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></div>`;}
@@ -4092,6 +4096,7 @@ document.addEventListener("click",e=>{
     case"aim-cancel":S.aimEdit=null;render();break;
     case"aim-save":{const p=mePlayer();const e=S.aimEdit;if(!p||!e)break;const x=$("#aim-txt");if(x)e.text=x.value;p.aims={tags:e.tags,text:e.text.trim().slice(0,140)};savePlayer(p);S.aimEdit=null;toast(t("Išsaugota"));render();break;}
     case"lic-buy":if(payTest()){S.keyOpen=true;toast(t("Mokėjimo testas: vietoj apmokėjimo įveskite kodą planasFREE."));render();setTimeout(()=>{const i=$("#lic-in");i&&i.focus();},50);break;}licBuy(v);break;
+    case"paytest-on":lsSet("tdp-paytest",true);S.freeSet=false;if(S.view==="settings"){S.view="rec";lsSet("tdp-view","rec");}toast(t("Mokėjimo testas įjungtas."));render();window.scrollTo(0,0);break;
     case"paytest-off":lsSet("tdp-paytest",false);if(licCur()&&licCur().key===TEST_KEY){S.lic=null;lsSet("tdp-lic",null);applyPlan();}toast(t("Mokėjimo testas išjungtas."));render();break;
     case"cl-send":clSendCode();break;
     case"cl-verify":clVerify();break;

@@ -2,6 +2,11 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Mokėjimo testas": "Payment test",
+  "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Try how switching to Pro will look once it's paid: enter the code planasFREE instead of paying. No real money is charged.",
+  "Išjungti testą": "Turn test off",
+  "Įjungti testą": "Turn test on",
+  "Mokėjimo testas įjungtas.": "Payment test turned on.",
   "Prisijunkite prie paskyros": "Sign in to your account",
   "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Enter the e-mail you signed in with before (or sign in with Google).",
   "Jau turite paskyrą?": "Already have an account?",
@@ -1519,6 +1524,11 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Mokėjimo testas": "Test de paiement",
+  "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Essayez le passage à Pro tel qu'il sera une fois payant : saisissez le code planasFREE au lieu de payer. Aucun vrai paiement.",
+  "Išjungti testą": "Désactiver le test",
+  "Įjungti testą": "Activer le test",
+  "Mokėjimo testas įjungtas.": "Test de paiement activé.",
   "Prisijunkite prie paskyros": "Connectez-vous à votre compte",
   "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Saisissez l'e-mail utilisé précédemment (ou connectez-vous avec Google).",
   "Jau turite paskyrą?": "Vous avez déjà un compte ?",
@@ -3026,6 +3036,11 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Mokėjimo testas": "Test di pagamento",
+  "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Prova come sarà il passaggio a Pro quando sarà a pagamento: inserisci il codice planasFREE invece di pagare. Nessun addebito reale.",
+  "Išjungti testą": "Disattiva il test",
+  "Įjungti testą": "Attiva il test",
+  "Mokėjimo testas įjungtas.": "Test di pagamento attivato.",
   "Prisijunkite prie paskyros": "Accedi al tuo account",
   "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Inserisci l'e-mail con cui hai già effettuato l'accesso (oppure accedi con Google).",
   "Jau turite paskyrą?": "Hai già un account?",
@@ -4425,6 +4440,11 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Mokėjimo testas": "Prueba de pago",
+  "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Prueba cómo será pasar a Pro cuando sea de pago: introduce el código planasFREE en lugar de pagar. No se cobra nada real.",
+  "Išjungti testą": "Desactivar la prueba",
+  "Įjungti testą": "Activar la prueba",
+  "Mokėjimo testas įjungtas.": "Prueba de pago activada.",
   "Prisijunkite prie paskyros": "Inicia sesión en tu cuenta",
   "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Introduce el e-mail con el que iniciaste sesión antes (o entra con Google).",
   "Jau turite paskyrą?": "¿Ya tienes cuenta?",
@@ -5824,6 +5844,11 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Mokėjimo testas": "Zahlungstest",
+  "Pabandykite, kaip atrodys perėjimas į Pro, kai jis bus mokamas: vietoj apmokėjimo įveskite kodą planasFREE. Tikri pinigai nenuskaičiuojami.": "Probiere aus, wie der Wechsel zu Pro aussieht, wenn es kostenpflichtig ist: Gib statt zu bezahlen den Code planasFREE ein. Es wird kein echtes Geld abgebucht.",
+  "Išjungti testą": "Test ausschalten",
+  "Įjungti testą": "Test einschalten",
+  "Mokėjimo testas įjungtas.": "Zahlungstest eingeschaltet.",
   "Prisijunkite prie paskyros": "Bei deinem Konto anmelden",
   "Įveskite el. paštą, kuriuo prisijungėte anksčiau (arba prisijunkite su Google).": "Gib die E-Mail ein, mit der du dich bisher angemeldet hast (oder melde dich mit Google an).",
   "Jau turite paskyrą?": "Schon ein Konto?",
