@@ -1914,7 +1914,8 @@ function viewOnb(){
     <div class="card onb-prev"><span class="label">${t("Taip atrodys rezultatai")}</span><div class="row" style="gap:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</div><p class="small ink2">${t("Tekstas turi būti lengvai įskaitomas – jei reikia, padidinkite.")}</p></div>`;
   else if(k==="shot")b=`<h2>${t("Kaip žymėti metimą")}</h2>
     <div class="card"><ol class="onb-l">
-     <li><b>${t("Programėlė pati nurodo metimų eilę")}</b><br><span class="small ink2">${t("Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Paspaudus langelį galima pataisyti bet kurį metimą.")}</span></li>
+     <li><b>${t("Programėlė pati nurodo metimų eilę")}</b><br><span class="small ink2">${t("Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.")}</span></li>
+     <li><b>${t("Paspauskite langelį lentelėje arba žymėkite žemiau")}</b><br><span class="small ink2">${t("Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.")}</span></li>
      <li><b>${t("Paspauskite rezultatą: 5, 3, 1 arba 0")}</b><br><span class="row" style="gap:6px;margin-top:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</span></li>
      <li><b>${t("Išmušus pažymėkite, kur pataikėte")}</b><br><span class="small ink2">${t("Tiesiai ar prieš rutulį, ir į kurią rutulio vietą.")}</span></li>
      <li><b>${t("Neišmušus pažymėkite, kur nukrito rutulys")}</b><div class="row" style="gap:12px;align-items:center;margin-top:6px">${PAD_SVG}<span class="small ink2">${t("Viršus – per toli, apačia – per trumpai. Centras – „Arti“ (iki 10 cm).")}</span></div></li>
@@ -3331,6 +3332,9 @@ async function clVerify(){const el=$("#cl-code");const code=(el?el.value:"").rep
 /* užsiregistravus sveikinimo lange: išsaugome profilį ir einame toliau (pirmą kartą – į likusį pristatymą) */
 async function onbAfterReg(){if(S.onb==null)return;CL.busy=true;
   try{await clSyncNow();}catch(e){}CL.busy=false;clMeFromCloud();
+  /* prisijungta prie esamos paskyros (joje jau yra treniruočių) – pristatymo nebereikia, tik „Sveiki sugrįžę“ */
+  const me0=mePlayer();if(me0&&S.sessions.some(x=>x.playerId===me0.id&&x.shots&&x.shots.length)){S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);lsSet("tdp-onb-pro",true);lsSet("tdp-pro-hi",false);
+    toast(t("Sveiki sugrįžę, {n}!",{n:me0.name}));window.scrollTo(0,0);return;}
   /* jau anksčiau registravęsis (kitame telefone) – vardo antrą kartą neklausiame */
   if(S.onbSt&&meKnown())S.onbSt=S.onbSt.filter(x=>x!=="me");
   const st=onbSteps(),i=S.onb||0;

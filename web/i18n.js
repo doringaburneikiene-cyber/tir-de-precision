@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "The workshop and distance are shown at the top, and the grid shows the whole series. Throws go in order – empty cells fill one by one. Tap a filled cell to correct it.",
+  "Paspauskite langelį lentelėje arba žymėkite žemiau": "Tap a cell in the grid or record below",
+  "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Tapping a cell opens a recording window – no need to scroll down. It closes by itself once recorded.",
+  "Sveiki sugrįžę, {n}!": "Welcome back, {n}!",
   "Metama iš eilės – dabar {a} rungtis, {d} m": "Throws go in order – now workshop {a}, {d} m",
   "(testas)": "(test)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Payment test: Pro has to be “bought” – enter the code planasFREE instead of paying.",
@@ -1511,6 +1515,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "L'atelier et la distance sont affichés en haut, la grille montre toute la série. Les tirs se font dans l'ordre – les cases vides se remplissent une à une. Touchez une case remplie pour la corriger.",
+  "Paspauskite langelį lentelėje arba žymėkite žemiau": "Touchez une case de la grille ou notez en dessous",
+  "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Toucher une case ouvre une fenêtre de saisie – inutile de faire défiler. Elle se ferme d'elle-même une fois le tir noté.",
+  "Sveiki sugrįžę, {n}!": "Bon retour, {n} !",
   "Metama iš eilės – dabar {a} rungtis, {d} m": "Les tirs se font dans l'ordre – maintenant atelier {a}, {d} m",
   "(testas)": "(test)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Test de paiement : Pro doit être « acheté » – saisissez le code planasFREE au lieu de payer.",
@@ -3010,6 +3018,10 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "Officina e distanza sono in alto, la griglia mostra tutta la serie. I tiri vanno in ordine – le caselle vuote si riempiono una alla volta. Tocca una casella compilata per correggerla.",
+  "Paspauskite langelį lentelėje arba žymėkite žemiau": "Tocca una casella della griglia o registra sotto",
+  "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Toccando una casella si apre una finestra di registrazione – non serve scorrere. Si chiude da sola dopo la registrazione.",
+  "Sveiki sugrįžę, {n}!": "Bentornato, {n}!",
   "Metama iš eilės – dabar {a} rungtis, {d} m": "I tiri vanno in ordine – ora officina {a}, {d} m",
   "(testas)": "(test)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Test di pagamento: Pro va «acquistato» – inserisci il codice planasFREE invece di pagare.",
@@ -4401,6 +4413,10 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "El taller y la distancia se muestran arriba y la tabla muestra toda la serie. Los tiros van en orden – las casillas vacías se rellenan una a una. Toca una casilla rellena para corregirla.",
+  "Paspauskite langelį lentelėje arba žymėkite žemiau": "Toca una casilla de la tabla o registra abajo",
+  "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Al tocar una casilla se abre una ventana de registro – no hace falta desplazarse. Se cierra sola al registrar.",
+  "Sveiki sugrįžę, {n}!": "¡Bienvenido de nuevo, {n}!",
   "Metama iš eilės – dabar {a} rungtis, {d} m": "Los tiros van en orden – ahora taller {a}, {d} m",
   "(testas)": "(prueba)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Prueba de pago: Pro hay que «comprarlo» – introduce el código planasFREE en lugar de pagar.",
@@ -5792,6 +5808,10 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.": "Workshop und Distanz stehen oben, die Tabelle zeigt die ganze Serie. Würfe gehen in Reihenfolge – leere Felder werden der Reihe nach gefüllt. Tippe ein ausgefülltes Feld an, um es zu korrigieren.",
+  "Paspauskite langelį lentelėje arba žymėkite žemiau": "Tippe ein Feld in der Tabelle an oder erfasse unten",
+  "Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Ein Tipp auf ein Feld öffnet ein Erfassungsfenster – kein Scrollen nötig. Es schließt sich nach dem Erfassen von selbst.",
+  "Sveiki sugrįžę, {n}!": "Willkommen zurück, {n}!",
   "Metama iš eilės – dabar {a} rungtis, {d} m": "Würfe in Reihenfolge – jetzt Workshop {a}, {d} m",
   "(testas)": "(Test)",
   "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Zahlungstest: Pro muss „gekauft“ werden – gib statt zu bezahlen den Code planasFREE ein.",
