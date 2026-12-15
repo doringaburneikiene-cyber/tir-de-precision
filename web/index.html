@@ -1244,7 +1244,7 @@ function parseTask(txt){const x=String(txt);
   const d=(x.match(/\b([6-9])\s*m\b/)||[])[1];const n=(x.match(/(\d{1,2})\s*(?:metim|throws|lancers|tiri|tiros|würf)/i)||[])[1];
   return a&&d&&+a>=1&&+a<=5?{a:+a,d:+d,n:n?Math.min(50,Math.max(1,+n)):null}:null;}
 /* trenerio pratimo tekstas aiškesnis: „rungtis 1, 9 m“ → „1 rungtis, 9 m“; „ne daugiau 6 "Per trumpai"“ → pilnas sakinys */
-function fmtTask(txt){let x=String(txt).trim();if(LANG!=="lt")return x;
+function fmtTask(txt){let x=ltFix(String(txt).trim());if(LANG!=="lt")return x;
   x=x.replace(/^rungtis\s*(\d)/i,"$1 rungtis").replace(/\brungtis\s+(\d)\b/gi,"$1 rungtis");
   const P=parseTask(x),n=P&&P.n?P.n:null;
   x=x.replace(/tikslas:\s*ne daugiau(?: kaip)?\s*(\d+)\s*[„"“]?\s*per trumpai\s*[“"”]?/i,(m,k)=>n&&+k<n?`tikslas: bent ${n-k} iš ${n} metimų turi pasiekti taikinį`:`tikslas: ne daugiau kaip ${k} turi nukristi per trumpai`)
@@ -2502,8 +2502,11 @@ const TASK_RE=/^\s*(?:[-•*]|\d+[.)])?\s*(?:\*\*)?(?:Pratimas|Drill|Exercice|Es
 function coachTasks(txt){return String(txt).split("\n").map(l=>{const m=l.match(TASK_RE);return m?m[1].replace(/\*\*/g,"").trim():null;}).filter(Boolean).slice(0,5);}
 function tasksOf(pid){const x=lsGet("tdp-coach-tasks-"+pid,null);return x&&x.list&&x.list.length&&Date.now()-x.t<21*864e5?x:null;}
 function coachNotes(txt){return String(txt).split("\n").map(l=>{const m=l.match(NOTE_RE);return m?m[1].trim():null;}).filter(Boolean).slice(0,3);}
+/* Karo lietuviški terminai: „įšilimas“ → „apšilimas“, „rungtis 1“ → „1 rungtis“ (taisoma ir senuose atsakymuose) */
+function ltFix(txt){txt=String(txt||"");if(LANG!=="lt")return txt;
+  return txt.replace(/([Įį])šil/g,(m,c)=>(c==="Į"?"Ap":"ap")+"šil").replace(/\b[Rr]ungtis\s+(\d)(?=\s*[,.:;)–-]|\s*$)/gm,"$1 rungtis");}
 function fmtCoach(txt){
-  const blocks=String(txt).split(/\n{2,}/);
+  const blocks=ltFix(txt).split(/\n{2,}/);
   return blocks.map(b=>{const lines=b.split("\n");const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
     if(lines.every(l=>/^\s*([-•*]|\d+[.)])\s+/.test(l)))return `<ul>${lines.map(l=>`<li>${inl(l.replace(/^\s*([-•*]|\d+[.)])\s+/,""))}</li>`).join("")}</ul>`;
     return `<p>${lines.map(inl).join("<br>")}</p>`;}).join("");
@@ -2626,7 +2629,7 @@ async function coachSend(text,extra){
         r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(reqB)});d={};try{d=await r.json();}catch(e){}
         if(r.ok&&(!d.text||d.text==="…"))d={error:"empty",detail:"empty (retry)"};}
     }else{try{d=await r.json();}catch(e){}}
-    if(r.ok&&d.text){{const tk=coachTasks(d.text);if(tk.length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk});}const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
+    if(r.ok&&d.text){d.text=ltFix(d.text);{const tk=coachTasks(d.text);if(tk.length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk});}const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
       if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
     else throw{k:(d&&d.error)||(r.status===404?"not_configured":"upstream"),det:(d&&d.detail)||(d&&d.error?"":"HTTP "+r.status)};
