@@ -1167,7 +1167,7 @@ function render(){
     else{const ft=S.freeSet?"set":(S.freeTab||"rec");
       h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{set:t("Nustatymai"),rec:t("Varžybos"),stats:t("Statistika"),note:t("Užrašai"),friends:t("Draugai"),players:t("Profilis")}[ft]}</h1></div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${edBadge()}${gearBtn(S.freeSet)}</div></div></header>`
        +(S.freeSet?`<button class="btn ghost sm" data-act="settings" style="align-self:flex-start">← ${t("Atgal")}</button>`+viewSettings():ft==="rec"?viewFree():ft==="players"?viewFreeProfile():viewFreePromo(ft));}
-    app.innerHTML=h;
+    if(payTest())h=ptBanner()+h;app.innerHTML=h;
     /* nemokama versija: tas pats apatinis meniu; Statistika, Užrašai ir Draugai – Pro pristatymas */
     if(S.ed==="free"){document.body.classList.remove("no-nav");const cur=S.freeSet?"":(S.freeTab||"rec");
       $("#nav").innerHTML=[["rec",t("Treniruotė")],["stats",t("Statistika")],["note",t("Užrašai")],["friends",t("Draugai")],["players",t("Profilis")]].map(([k,l])=>`<button data-act="free-tab" data-v="${k}" ${cur===k?'aria-current="page"':""}>${IC[k]}<span>${l}</span>${k!=="rec"&&k!=="players"?'<i class="nav-lock" aria-hidden="true">Pro</i>':""}</button>`).join("");}
@@ -1187,7 +1187,7 @@ function render(){
   else if(S.view==="note")h+=viewNote();
   else if(S.view==="settings")h+=viewSettings();
   else h+=viewPlayers();
-  app.innerHTML=h;
+  if(payTest())h=ptBanner()+h;app.innerHTML=h;
   renderNav();
   if(S.view==="stats"&&S.store!=="pending")drawCharts();
   tickTimer();
@@ -3695,7 +3695,12 @@ function stDaily(){if(lsGet("tdp-st-day","")===today())return;lsSet("tdp-st-day"
   track("open",{ed:S.ed||"none",pal:lsGet("tdp-palette","steel"),th:lsGet("tdp-theme","auto"),lang:LANG,plat,cloud:clOn()?1:0,fz:lsGet("tdp-fz",1)});}
 /* ---- planai ir licencijos ---- */
 let PRO_MAX=4;
-function licCfg(){return S.cfg||(S.cfg=lsGet("tdp-cfg",{paywall:false,plans:{},howToBuy:""}));}
+function licCfgReal(){return S.cfg||(S.cfg=lsGet("tdp-cfg",{paywall:false,plans:{},howToBuy:""}));}
+/* mokėjimo testas (?paytest=1): kol tikri mokėjimai išjungti, apsimetama, kad Pro mokamas; kodas „planasFREE“ = apmokėta */
+const TEST_KEY="PLANASFREE";
+function ptBanner(){return `<div class="banner warn" style="margin:0 0 6px"><span>🧪 ${t("Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.")}</span><button class="btn sm ghost" data-act="paytest-off">${t("Išjungti")}</button></div>`;}
+function payTest(){return !!lsGet("tdp-paytest",false)&&!licCfgReal().paywall;}
+function licCfg(){const c=licCfgReal();if(!payTest())return c;const plans=Object.keys(c.plans||{}).length?c.plans:{pro:{name:"Pro",price:t("(testas)"),players:4,coach:1,buy:true}};return Object.assign({},c,{paywall:true,plans,restore:false,test:true});}
 function licCur(){return S.lic===undefined?(S.lic=lsGet("tdp-lic",null)):S.lic;}
 function licValid(){const l=licCur();return !!(l&&l.ok&&(!l.until||l.until>=today()));}
 function proOk(){return !licCfg().paywall||licValid();}
@@ -3703,7 +3708,12 @@ function applyPlan(){const l=licCur();PRO_MAX=licValid()&&l.planInfo&&l.planInfo
 function firstPlan(){const p=licCfg().plans||{};const k=Object.keys(p)[0];return k?p[k]:null;}
 async function licFetchCfg(){try{const r=await fetch(api("/api/lic/config"),{cache:"no-store"});if(!r.ok)return;const d=await r.json();S.cfg={paywall:!!d.paywall,plans:d.plans||{},howToBuy:d.howToBuy||"",restore:!!d.restore};lsSet("tdp-cfg",S.cfg);render();}catch(e){}}
 async function licCheck(key,manual){
-  key=String(key||"").trim().toUpperCase();if(!key)return;S.licBusy=true;S.licErr="";if(manual)render();
+  key=String(key||"").trim().toUpperCase();if(!key)return;
+  if(key.replace(/[^A-Z]/g,"")===TEST_KEY){S.licErr="";
+    if(!payTest()){if(manual){S.licErr=t("Šis kodas veikia tik mokėjimo testo režime.");render();}else{S.lic=null;lsSet("tdp-lic",null);applyPlan();}return;}
+    if(!manual)return;const u=new Date();u.setDate(u.getDate()+30);
+    S.lic={key:TEST_KEY,ok:true,plan:"test",planInfo:{name:t("Pro (testas)"),players:4},until:ymd(u),name:"",chk:Date.now()};lsSet("tdp-lic",S.lic);applyPlan();
+    if(!S.ed||S.ed==="free"){S.ed="pro";lsSet("tdp-edition","pro");}licAfterPay();toast(t("Planas aktyvuotas: {p}",{p:S.lic.planInfo.name}));render();return;}S.licBusy=true;S.licErr="";if(manual)render();
   try{const r=await fetch(api("/api/lic/check"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key})});let d={};try{d=await r.json();}catch(e){}
     if(r.ok&&d.ok){S.lic={key,ok:true,plan:d.plan,planInfo:d.planInfo,until:d.until,name:d.name||"",chk:Date.now()};lsSet("tdp-lic",S.lic);if(manual){licAfterPay();}if(manual)toast(t("Planas aktyvuotas: {p}",{p:d.planInfo.name}));}
     else if(r.status===404){const why=d.why||"nf";if(manual){S.licErr={nf:t("Toks raktas nerastas. Patikrinkite, ar teisingai įvedėte."),off:t("Šis raktas išjungtas."),exp:t("Rakto galiojimas baigėsi {d}.",{d:d.until||""}),plan:t("Šio rakto planas nebegalioja.")}[why]||t("Raktas negalioja.");}
@@ -3733,6 +3743,7 @@ async function licRestore(step){const em=$("#rs-email"),cd=$("#rs-code");S.licEr
   catch(e){S.licErr=t("Nėra interneto ryšio.");}S.licBusy=false;render();}
 async function licPortal(){try{const{r,d}=await licPost("portal",{key:licCur().key});if(r.ok&&d.url){location.href=d.url;return;}}catch(e){}toast(t("Nepavyko atidaryti prenumeratos valdymo."));}
 function licBoot(){applyPlan();licFetchCfg();
+  try{const q=new URLSearchParams(location.search);const pt=q.get("paytest");if(pt!=null){lsSet("tdp-paytest",pt==="1");if(pt!=="1"&&licCur()&&licCur().key===TEST_KEY){S.lic=null;lsSet("tdp-lic",null);applyPlan();}history.replaceState(null,"",location.pathname);}}catch(e){}
   try{const q=new URLSearchParams(location.search);const sid=q.get("paid");if(sid||q.get("paycancel")){history.replaceState(null,"",location.pathname);if(sid)licActivate(sid);else setTimeout(()=>toast(t("Apmokėjimas atšauktas.")),300);return;}}catch(e){}
   const l=licCur();if(l&&l.key&&(!l.chk||Date.now()-l.chk>12*36e5))licCheck(l.key,false);}
 function planCard(){
@@ -4065,7 +4076,8 @@ document.addEventListener("click",e=>{
     case"aim-t":{const e=S.aimEdit;if(!e)break;const x=$("#aim-txt");if(x)e.text=x.value;const i=e.tags.indexOf(v);if(i>=0)e.tags.splice(i,1);else e.tags.push(v);render();break;}
     case"aim-cancel":S.aimEdit=null;render();break;
     case"aim-save":{const p=mePlayer();const e=S.aimEdit;if(!p||!e)break;const x=$("#aim-txt");if(x)e.text=x.value;p.aims={tags:e.tags,text:e.text.trim().slice(0,140)};savePlayer(p);S.aimEdit=null;toast(t("Išsaugota"));render();break;}
-    case"lic-buy":licBuy(v);break;
+    case"lic-buy":if(payTest()){S.keyOpen=true;toast(t("Mokėjimo testas: vietoj apmokėjimo įveskite kodą planasFREE."));render();setTimeout(()=>{const i=$("#lic-in");i&&i.focus();},50);break;}licBuy(v);break;
+    case"paytest-off":lsSet("tdp-paytest",false);if(licCur()&&licCur().key===TEST_KEY){S.lic=null;lsSet("tdp-lic",null);applyPlan();}toast(t("Mokėjimo testas išjungtas."));render();break;
     case"cl-send":clSendCode();break;
     case"cl-verify":clVerify();break;
     case"cl-back":CL.step=null;CL.err="";render();break;

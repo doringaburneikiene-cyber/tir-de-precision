@@ -2,6 +2,13 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "(testas)": "(test)",
+  "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Payment test: Pro has to be “bought” – enter the code planasFREE instead of paying.",
+  "Išjungti": "Turn off",
+  "Šis kodas veikia tik mokėjimo testo režime.": "This code works only in payment test mode.",
+  "Pro (testas)": "Pro (test)",
+  "Mokėjimo testas: vietoj apmokėjimo įveskite kodą planasFREE.": "Payment test: enter the code planasFREE instead of paying.",
+  "Mokėjimo testas išjungtas.": "Payment test turned off.",
   "Ištrinti paskyrą {e}?": "Delete account {e}?",
   "Bus visam laikui ištrinti visi jūsų duomenys debesyje: žaidėjai, treniruotės, užrašai, pokalbiai su treneriu, draugai, iššūkiai ir pasveikinimai. Šiame įrenginyje duomenys taip pat bus ištrinti. Atšaukti negalėsite.": "All your data in the cloud will be deleted permanently: players, trainings, notes, coach conversations, friends, challenges and cheers. Data on this device will be deleted too. This can't be undone.",
   "Jei esate įsigiję Pro, licencija nedingsta – ją atkursite tuo pačiu el. paštu.": "If you bought Pro, your licence isn't lost – you can restore it with the same e-mail.",
@@ -1503,6 +1510,13 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "(testas)": "(test)",
+  "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Test de paiement : Pro doit être « acheté » – saisissez le code planasFREE au lieu de payer.",
+  "Išjungti": "Désactiver",
+  "Šis kodas veikia tik mokėjimo testo režime.": "Ce code ne fonctionne qu'en mode test de paiement.",
+  "Pro (testas)": "Pro (test)",
+  "Mokėjimo testas: vietoj apmokėjimo įveskite kodą planasFREE.": "Test de paiement : saisissez le code planasFREE au lieu de payer.",
+  "Mokėjimo testas išjungtas.": "Test de paiement désactivé.",
   "Ištrinti paskyrą {e}?": "Supprimer le compte {e} ?",
   "Bus visam laikui ištrinti visi jūsų duomenys debesyje: žaidėjai, treniruotės, užrašai, pokalbiai su treneriu, draugai, iššūkiai ir pasveikinimai. Šiame įrenginyje duomenys taip pat bus ištrinti. Atšaukti negalėsite.": "Toutes vos données dans le cloud seront supprimées définitivement : joueurs, entraînements, notes, conversations avec le coach, amis, défis et encouragements. Les données de cet appareil seront aussi supprimées. Action irréversible.",
   "Jei esate įsigiję Pro, licencija nedingsta – ją atkursite tuo pačiu el. paštu.": "Si vous avez acheté Pro, votre licence n'est pas perdue – vous pourrez la restaurer avec la même adresse e-mail.",
@@ -2994,6 +3008,13 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "(testas)": "(test)",
+  "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Test di pagamento: Pro va «acquistato» – inserisci il codice planasFREE invece di pagare.",
+  "Išjungti": "Disattiva",
+  "Šis kodas veikia tik mokėjimo testo režime.": "Questo codice funziona solo in modalità test di pagamento.",
+  "Pro (testas)": "Pro (test)",
+  "Mokėjimo testas: vietoj apmokėjimo įveskite kodą planasFREE.": "Test di pagamento: inserisci il codice planasFREE invece di pagare.",
+  "Mokėjimo testas išjungtas.": "Test di pagamento disattivato.",
   "Ištrinti paskyrą {e}?": "Eliminare l'account {e}?",
   "Bus visam laikui ištrinti visi jūsų duomenys debesyje: žaidėjai, treniruotės, užrašai, pokalbiai su treneriu, draugai, iššūkiai ir pasveikinimai. Šiame įrenginyje duomenys taip pat bus ištrinti. Atšaukti negalėsite.": "Tutti i tuoi dati nel cloud saranno eliminati definitivamente: giocatori, allenamenti, note, conversazioni con il coach, amici, sfide e incoraggiamenti. Anche i dati su questo dispositivo saranno eliminati. Non si può annullare.",
   "Jei esate įsigiję Pro, licencija nedingsta – ją atkursite tuo pačiu el. paštu.": "Se hai acquistato Pro, la licenza non va persa – potrai ripristinarla con la stessa e-mail.",
@@ -4377,6 +4398,13 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "(testas)": "(prueba)",
+  "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Prueba de pago: Pro hay que «comprarlo» – introduce el código planasFREE en lugar de pagar.",
+  "Išjungti": "Desactivar",
+  "Šis kodas veikia tik mokėjimo testo režime.": "Este código solo funciona en modo de prueba de pago.",
+  "Pro (testas)": "Pro (prueba)",
+  "Mokėjimo testas: vietoj apmokėjimo įveskite kodą planasFREE.": "Prueba de pago: introduce el código planasFREE en lugar de pagar.",
+  "Mokėjimo testas išjungtas.": "Prueba de pago desactivada.",
   "Ištrinti paskyrą {e}?": "¿Eliminar la cuenta {e}?",
   "Bus visam laikui ištrinti visi jūsų duomenys debesyje: žaidėjai, treniruotės, užrašai, pokalbiai su treneriu, draugai, iššūkiai ir pasveikinimai. Šiame įrenginyje duomenys taip pat bus ištrinti. Atšaukti negalėsite.": "Se eliminarán para siempre todos tus datos en la nube: jugadores, entrenamientos, notas, conversaciones con el entrenador, amigos, retos y ánimos. Los datos de este dispositivo también se eliminarán. No se puede deshacer.",
   "Jei esate įsigiję Pro, licencija nedingsta – ją atkursite tuo pačiu el. paštu.": "Si compraste Pro, la licencia no se pierde – podrás restaurarla con el mismo e-mail.",
@@ -5760,6 +5788,13 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "(testas)": "(Test)",
+  "Mokėjimo testas: Pro reikia „nupirkti“ – vietoj apmokėjimo įveskite kodą planasFREE.": "Zahlungstest: Pro muss „gekauft“ werden – gib statt zu bezahlen den Code planasFREE ein.",
+  "Išjungti": "Ausschalten",
+  "Šis kodas veikia tik mokėjimo testo režime.": "Dieser Code funktioniert nur im Zahlungstest.",
+  "Pro (testas)": "Pro (Test)",
+  "Mokėjimo testas: vietoj apmokėjimo įveskite kodą planasFREE.": "Zahlungstest: Gib statt zu bezahlen den Code planasFREE ein.",
+  "Mokėjimo testas išjungtas.": "Zahlungstest ausgeschaltet.",
   "Ištrinti paskyrą {e}?": "Konto {e} löschen?",
   "Bus visam laikui ištrinti visi jūsų duomenys debesyje: žaidėjai, treniruotės, užrašai, pokalbiai su treneriu, draugai, iššūkiai ir pasveikinimai. Šiame įrenginyje duomenys taip pat bus ištrinti. Atšaukti negalėsite.": "Alle deine Daten in der Cloud werden endgültig gelöscht: Spieler, Trainings, Notizen, Gespräche mit dem Trainer, Freunde, Challenges und Glückwünsche. Auch die Daten auf diesem Gerät werden gelöscht. Das lässt sich nicht rückgängig machen.",
   "Jei esate įsigiję Pro, licencija nedingsta – ją atkursite tuo pačiu el. paštu.": "Wenn du Pro gekauft hast, geht die Lizenz nicht verloren – du kannst sie mit derselben E-Mail wiederherstellen.",
