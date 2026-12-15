@@ -3537,9 +3537,10 @@ function challengesCard(){const cl=clOn();
   const acc=(CL.friends||[]).filter(f=>f.status==="accepted");const N=S.chNew;
   if(N){h+=`<div class="ch-new stack" style="gap:10px;margin-top:10px">
       <div class="field"><span class="label">${t("Kas laimi?")}</span>${pickHtml("ch-m","ch-m",[["sum",t("Daugiausia taškų (visų pilnų serijų suma)")],["avg",t("Geriausias pilnų serijų vidurkis")],["best",t("Geriausia viena serija")],["days",t("Daugiausia treniruočių dienų")]],N.m)}</div>
-      <div class="field"><span class="label">${t("Trukmė")}</span>${pickHtml("ch-d","ch-d",[["7",t("7 dienos")],["30",t("30 dienų")]],String(N.d))}</div>
+      <div class="row" style="gap:10px;align-items:flex-end;flex-wrap:nowrap"><div class="field" style="flex:1;min-width:0"><span class="label">${t("Trukmė")}</span>${pickHtml("ch-d","ch-d",[["7",t("7 dienos")],["30",t("30 dienų")]],String(N.d))}</div>
+       <div class="field" style="flex:1;min-width:0"><label class="label" for="ch-start">${t("Pradžia")}</label><input type="date" id="ch-start" value="${N.start||today()}" min="${today()}" max="${addDays(today(),60)}"></div></div>
       <div class="field"><span class="label">${t("Ką kviečiate?")}</span>${acc.length?`<div class="pick-list chk-list">${acc.map(f=>`<button data-act="ch-f" data-v="${f.uid}" role="checkbox" aria-checked="${N.ids.includes(f.uid)}" aria-pressed="${N.ids.includes(f.uid)}">${esc(f.display_name||"?")}</button>`).join("")}</div>`:`<p class="small ink2">${t("Pirmiausia pridėkite draugų (žemiau).")}</p>`}</div>
-      <p class="small ink2">${t("Iššūkis prasideda šiandien. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.")}</p>
+      <p class="small ink2">${t("Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.",{a:dateLt(N.start||today()),b:dateLt(addDays(N.start||today(),N.d-1))})}</p>
       ${N.err?`<p class="small" style="color:var(--bad)">${esc(N.err)}</p>`:""}
       <div class="row" style="gap:8px"><button class="btn" data-act="ch-create" ${N.busy?"disabled":""} style="flex:1">${t("Sukurti ir pakviesti")}</button><button class="btn ghost" data-act="ch-cancel">${t("Atšaukti")}</button></div></div>`;}
   const td=today(),L=CL.chal||[];
@@ -3550,7 +3551,8 @@ function challengesCard(){const cl=clOn();
     <p class="small ink2" style="margin:0 0 8px">${t("Dalyvaudami rodysite savo rezultatą šiame iššūkyje visiems dalyviams.")}</p>
     <div class="row" style="gap:8px"><button class="btn sm" data-act="ch-acc" data-v="${c.id}">${t("Dalyvauti")}</button><button class="btn sm ghost" data-act="ch-dec" data-v="${c.id}">${t("Ne, ačiū")}</button></div></div>`;});
   act.forEach(c=>{const left=Math.round((new Date(c.ends+"T12:00:00")-new Date(td+"T12:00:00"))/864e5);
-    h+=`<div class="ch-box"><div class="row between" style="align-items:baseline;flex-wrap:nowrap;gap:8px"><div>${head(c)}</div><span class="small" style="white-space:nowrap;font-weight:600">${left>0?t("liko {n} d.",{n:left}):t("paskutinė diena")}</span></div>${chTable(c)}
+    const soon=c.starts>td?Math.round((new Date(c.starts+"T12:00:00")-new Date(td+"T12:00:00"))/864e5):0;
+    h+=`<div class="ch-box"><div class="row between" style="align-items:baseline;flex-wrap:nowrap;gap:8px"><div>${head(c)}</div><span class="small" style="white-space:nowrap;font-weight:600">${soon?t("prasidės po {n} d.",{n:soon}):left>0?t("liko {n} d.",{n:left}):t("paskutinė diena")}</span></div>${chTable(c)}
       <div class="row" style="justify-content:flex-end;margin-top:6px">${c.owner===CL.s.uid?`<button class="btn sm ghost" data-act="ch-del" data-v="${c.id}">${t("Ištrinti iššūkį")}</button>`:`<button class="btn sm ghost" data-act="ch-leave" data-v="${c.id}">${t("Išeiti")}</button>`}</div></div>`;});
   fin.forEach(c=>{const mem=(c.members||[]).filter(m=>m.status==="accepted"&&m.score!=null).sort((a,b)=>+b.score-+a.score);const w=mem[0];
     h+=`<details class="ch-box ch-fin"><summary>🏆 ${w?t("<b>{n}</b> laimėjo: {m} – {v}",{n:esc(w.name||"?"),m:CH_M()[c.metric].toLowerCase(),v:chValTxt(c,w.score)}):t("Iššūkis baigėsi")} <span class="small ink2">· ${dateLt(c.ends)}</span></summary>${chTable(c)}
@@ -3559,7 +3561,8 @@ function challengesCard(){const cl=clOn();
   else if(act.length)h+=`<p class="small muted" style="margin-top:8px">${t("Draugų rezultatai atsinaujina, kai jie atsidaro programėlę.")}</p>`;
   return h+`</div>`;}
 async function chCreate(){const N=S.chNew;if(!N||N.busy)return;if(!N.ids.length){N.err=t("Pasirinkite bent vieną draugą.");render();return;}
-  N.busy=true;N.err="";render();const td=today(),id=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16)));
+  {const el=$("#ch-start");if(el&&el.value)N.start=el.value;}const st0=N.start&&N.start>=today()?N.start:today();
+  N.busy=true;N.err="";render();const td=st0,id=(crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16)));
   try{await sbRest("challenges","POST",[{id,owner:CL.s.uid,metric:N.m,days:N.d,starts:td,ends:addDays(td,N.d-1)}],"return=minimal");
     await sbRest("challenge_members","POST",[{challenge_id:id,uid:CL.s.uid,status:"accepted"}].concat(N.ids.map(u=>({challenge_id:id,uid:u,status:"pending"}))),"return=minimal");
     S.chNew=null;toast(t("Iššūkis sukurtas – draugai gaus kvietimą."));await chLoad();}
@@ -4253,6 +4256,7 @@ document.addEventListener("click",e=>{
 });
 function keepForm(){const n=$("#nf-note"),d=$("#nf-date");if(n)S.nf.note=n.value;if(d&&d.value)S.nf.date=d.value;}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.closePop){S.closePop=false;render();return;}if(e.key==="Escape"&&S.cellPop){S.cellPop=false;render();return;}if(e.key==="Escape"&&S.coachOpen){keepCoachDraft();S.coachOpen=false;S.coachMenu=false;renderCoach();return;}if(e.key==="Enter"&&e.target.id&&["pl-new","pl-new-rec","nf-newpl","sw-newpl"].includes(e.target.id)){e.preventDefault();addPlayer(e.target.id);}});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="ch-start"&&S.chNew){const v=e.target.value;S.chNew.start=v&&v>=today()?v:today();render();}});
 $("#impfile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(f)doImport(f);e.target.value="";});
 let rsT;window.addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(S.view==="stats"&&S.ed==="pro")drawCharts();},150);});
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.view==="stats")render();});}catch(e){}

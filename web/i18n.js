@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "The challenge runs {a} – {b}. Invited friends need to accept. Participants see each other's result in this challenge, even if they hide it otherwise.",
+  "prasidės po {n} d.": "starts in {n} d.",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "Name and avatar are stored only on this device.",
   "Šis el. paštas priklauso paskyrai „{n}“.": "This e-mail belongs to the account “{n}”.",
   "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Until now this device used the name “{l}”. Is it really {n} signing in?",
@@ -1531,6 +1533,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "Le défi aura lieu du {a} au {b}. Les amis invités doivent accepter. Les participants voient le résultat des autres dans ce défi, même s'ils le cachent par ailleurs.",
+  "prasidės po {n} d.": "commence dans {n} j",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "Le nom et l'avatar sont enregistrés uniquement sur cet appareil.",
   "Šis el. paštas priklauso paskyrai „{n}“.": "Cet e-mail appartient au compte « {n} ».",
   "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Jusqu'ici, cet appareil utilisait le nom « {l} ». Est-ce bien {n} qui se connecte ?",
@@ -3050,6 +3054,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "La sfida si svolge {a} – {b}. Gli amici invitati devono accettare. I partecipanti vedono il risultato degli altri in questa sfida, anche se altrimenti lo nascondono.",
+  "prasidės po {n} d.": "inizia tra {n} g",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "Nome e avatar sono salvati solo su questo dispositivo.",
   "Šis el. paštas priklauso paskyrai „{n}“.": "Questa e-mail appartiene all'account «{n}».",
   "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Finora su questo dispositivo si usava il nome «{l}». È davvero {n} ad accedere?",
@@ -4461,6 +4467,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "El reto se celebra del {a} al {b}. Los amigos invitados deben aceptar. Los participantes ven el resultado de los demás en este reto, aunque lo oculten en otros casos.",
+  "prasidės po {n} d.": "empieza en {n} d",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "El nombre y el avatar se guardan solo en este dispositivo.",
   "Šis el. paštas priklauso paskyrai „{n}“.": "Este e-mail pertenece a la cuenta «{n}».",
   "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Hasta ahora este dispositivo usaba el nombre «{l}». ¿Es realmente {n} quien inicia sesión?",
@@ -5872,6 +5880,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Iššūkis vyks {a} – {b}. Pakviesti draugai turės sutikti. Dalyviai mato vienas kito rezultatą šiame iššūkyje, net jei kitaip jo nerodo.": "Die Challenge läuft {a} – {b}. Eingeladene Freunde müssen zusagen. Teilnehmer sehen gegenseitig ihr Ergebnis in dieser Challenge, auch wenn sie es sonst verbergen.",
+  "prasidės po {n} d.": "beginnt in {n} T.",
   "Vardas ir avataras saugomi tik šiame įrenginyje.": "Name und Avatar werden nur auf diesem Gerät gespeichert.",
   "Šis el. paštas priklauso paskyrai „{n}“.": "Diese E-Mail gehört zum Konto „{n}“.",
   "Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?": "Bisher wurde auf diesem Gerät der Name „{l}“ verwendet. Meldet sich wirklich {n} an?",
