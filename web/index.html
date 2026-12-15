@@ -3440,7 +3440,9 @@ async function chCreate(){const N=S.chNew;if(!N||N.busy)return;if(!N.ids.length)
   try{await sbRest("challenges","POST",[{id,owner:CL.s.uid,metric:N.m,days:N.d,starts:td,ends:addDays(td,N.d-1)}],"return=minimal");
     await sbRest("challenge_members","POST",[{challenge_id:id,uid:CL.s.uid,status:"accepted"}].concat(N.ids.map(u=>({challenge_id:id,uid:u,status:"pending"}))),"return=minimal");
     S.chNew=null;toast(t("Iššūkis sukurtas – draugai gaus kvietimą."));await chLoad();}
-  catch(e){N.busy=false;N.err=t("Nepavyko sukurti. Patikrinkite interneto ryšį.");}
+  catch(e){N.busy=false;const m=String(e&&e.message||"");console.warn("ch-create",e&&e.status,m);
+    try{await sbRest("challenges?id=eq."+id,"DELETE");}catch(e2){}
+    N.err=!e||!e.status?t("Nepavyko sukurti. Patikrinkite interneto ryšį."):(e.status===404||/challenge|relation|schema cache/i.test(m))?t("Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql."):t("Nepavyko sukurti.")+" ("+e.status+(m?": "+m.slice(0,120):"")+")";}
   render();}
 async function chLoad(){try{CL.chal=await sbRest("rpc/my_challenges","POST",{});await chPush();}catch(e){CL.chal=CL.chal||[];}}
 function viewFriends(){return challengesCard()+friendsCard();}

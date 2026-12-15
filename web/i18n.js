@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "The database isn't updated yet – run the latest schema.sql in Supabase.",
+  "Nepavyko sukurti.": "Couldn't create it.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "“Friends” tab: invite a friend by e-mail. Once they accept, you can invite each other to challenges (7 or 30 days – most points, best average or most trainings), share a great series and cheer each other on 👏. You decide what friends can see.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite šios savaitės užduotis, o apačioje – treniruočių istoriją.": "Two ways: “Full series 5×4” – like in competition, or “Drill” – a chosen workshop and distances. You record every throw. Here you'll find this week's tasks, and your training history at the bottom.",
   "Jūsų vardas, avataras, paskyra, Pro, treniravimosi dažnumas, rekordai ir ženkliukai.": "Your name, avatar, account, Pro, training frequency, records and badges.",
@@ -1437,6 +1439,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "La base de données n'est pas encore à jour – exécutez le dernier schema.sql dans Supabase.",
+  "Nepavyko sukurti.": "Création impossible.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "Onglet « Amis » : invitez un ami par e-mail. Une fois accepté, vous pourrez vous lancer des défis (7 ou 30 jours – le plus de points, la meilleure moyenne ou le plus d'entraînements), partager une belle série et vous encourager 👏. Vous décidez de ce que voient vos amis.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite šios savaitės užduotis, o apačioje – treniruočių istoriją.": "Deux façons : « Série complète 5×4 » – comme en compétition, ou « Exercice » – un atelier et des distances au choix. Vous notez chaque tir. Vous y trouverez les tâches de la semaine et, en bas, l'historique des entraînements.",
   "Jūsų vardas, avataras, paskyra, Pro, treniravimosi dažnumas, rekordai ir ženkliukai.": "Votre nom, avatar, compte, Pro, fréquence d'entraînement, records et badges.",
@@ -2862,6 +2866,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "Il database non è ancora aggiornato – esegui l'ultimo schema.sql in Supabase.",
+  "Nepavyko sukurti.": "Impossibile creare.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "Scheda «Amici»: invita un amico via e-mail. Quando accetta, potrete sfidarvi (7 o 30 giorni – più punti, miglior media o più allenamenti), condividere una bella serie e incoraggiarvi 👏. Decidi tu cosa vedono gli amici.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite šios savaitės užduotis, o apačioje – treniruočių istoriją.": "Due modi: «Serie completa 5×4» – come in gara, oppure «Esercizio» – officina e distanze a scelta. Registri ogni tiro. Qui trovi i compiti della settimana e, in fondo, lo storico degli allenamenti.",
   "Jūsų vardas, avataras, paskyra, Pro, treniravimosi dažnumas, rekordai ir ženkliukai.": "Il tuo nome, avatar, account, Pro, frequenza di allenamento, record e badge.",
@@ -4179,6 +4185,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "La base de datos aún no está actualizada – ejecuta el último schema.sql en Supabase.",
+  "Nepavyko sukurti.": "No se pudo crear.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "Pestaña «Amigos»: invita a un amigo por e-mail. Cuando acepte, podréis retaros (7 o 30 días – más puntos, mejor media o más entrenamientos), compartir una buena serie y animaros 👏. Tú decides qué ven tus amigos.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite šios savaitės užduotis, o apačioje – treniruočių istoriją.": "Dos formas: «Serie completa 5×4» – como en competición, o «Ejercicio» – un taller y distancias a elegir. Registras cada tiro. Aquí encontrarás las tareas de la semana y, abajo, el historial de entrenamientos.",
   "Jūsų vardas, avataras, paskyra, Pro, treniravimosi dažnumas, rekordai ir ženkliukai.": "Tu nombre, avatar, cuenta, Pro, frecuencia de entrenamiento, récords e insignias.",
@@ -5496,6 +5504,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Duomenų bazė dar neatnaujinta – Supabase reikia paleisti naujausią schema.sql.": "Die Datenbank ist noch nicht aktualisiert – führe das neueste schema.sql in Supabase aus.",
+  "Nepavyko sukurti.": "Erstellen fehlgeschlagen.",
   "Skirtukas „Draugai“: pakvieskite draugą pagal el. paštą. Jam sutikus, galėsite kviesti vienas kitą į iššūkius (7 ar 30 dienų – daugiausia taškų, geriausias vidurkis ar daugiausia treniruočių), dalintis gera serija ir sveikinti vieni kitus 👏. Ką rodyti draugams, nusprendžiate patys.": "Tab „Freunde“: Lade einen Freund per E-Mail ein. Nach der Zusage könnt ihr euch zu Challenges einladen (7 oder 30 Tage – meiste Punkte, bester Durchschnitt oder meiste Trainings), eine gute Serie teilen und euch anfeuern 👏. Was Freunde sehen, entscheidest du.",
   "Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymite kiekvieną metimą. Čia rasite šios savaitės užduotis, o apačioje – treniruočių istoriją.": "Zwei Wege: „Komplette Serie 5×4“ – wie im Wettkampf, oder „Übung“ – gewählter Workshop und Distanzen. Du erfasst jeden Wurf. Hier findest du die Aufgaben der Woche und unten den Trainingsverlauf.",
   "Jūsų vardas, avataras, paskyra, Pro, treniravimosi dažnumas, rekordai ir ženkliukai.": "Dein Name, Avatar, Konto, Pro, Trainingshäufigkeit, Rekorde und Abzeichen.",
