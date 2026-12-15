@@ -2040,7 +2040,7 @@ function weekReport(pid,off){
   const cmp=(key,list)=>list.map(v=>{const x=sh.filter(y=>y[key]===v),y2=psh.filter(y=>y[key]===v);if(x.length<4||y2.length<4)return null;const c=avg(x.map(q=>q.p))*20,pv=avg(y2.map(q=>q.p))*20;return{v,c,d:c-pv};}).filter(Boolean);
   const ch=[...cmp("a",AT.map(x=>x.n)).map(x=>({...x,lab:t("{a} rungtis",{a:x.v})})),...cmp("d",DIST).map(x=>({...x,lab:x.v+" m"}))];
   const cells=[];AT.forEach(at=>DIST.forEach(d=>{const x=sh.filter(y=>y.a===at.n&&y.d===d);if(x.length>=3)cells.push({a:at.n,d,v:avg(x.map(y=>y.p)),n:x.length});}));cells.sort((x,y)=>x.v-y.v);
-  return{a,b,ss,sh,days:new Set(ss.map(s=>s.date)).size,ser,pser,up:ch.filter(x=>x.d>=5).sort((x,y)=>y.d-x.d).slice(0,3),down:ch.filter(x=>x.d<=-5).sort((x,y)=>x.d-y.d).slice(0,3),iss:sh.length?(dominantIssue(sh)||[]):[],cells,focus:cells.length?cells.slice(0,2):weekFocus(pid).cells};
+  return{a,b,ss,sh,psh,days:new Set(ss.map(s=>s.date)).size,ser,pser,up:ch.filter(x=>x.d>=5).sort((x,y)=>y.d-x.d).slice(0,3),down:ch.filter(x=>x.d<=-5).sort((x,y)=>x.d-y.d).slice(0,3),iss:sh.length?(dominantIssue(sh)||[]):[],cells,focus:cells.length?cells.slice(0,2):weekFocus(pid).cells};
 }
 function weekReportCard(p){
   if(!p)return"";const off=S.wrOff||0;const r=weekReport(p.id,off);
@@ -2056,6 +2056,14 @@ function weekReportCard(p){
   if(r.down.length)h+=`<div><h3>${t("Pablogėjo")}</h3><ul class="insight">${li(r.down,"down")}</ul></div>`;
   if(!r.up.length&&!r.down.length)h+=`<p class="small ink2">${r.pser.length||r.ss.length?t("Lyginant su ankstesne savaite didelių pokyčių nėra (arba per mažai metimų palyginimui)."):""}</p>`;
   if(r.iss.length){const i=r.iss[0];h+=`<div class="tipbox"><p class="small"><b>${t("Dažniausia klaida:")}</b> ${esc(t(TIP[i.k][0]))}.</p><p class="small"><b>${t("Pastebėjimas:")}</b> ${esc(t(TIP_DEEP[i.k]))}</p></div>`;}
+  /* savaitės rodikliai (kaip statistikos viršuje, bet tik šiai savaitei, palyginus su ankstesne) */
+  {const m=metrics(r.sh),pm=r.psh.length?metrics(r.psh):null;
+    const dl=(cur,prev,unit)=>{if(prev==null||cur==null)return`<span class="delta flat">${t("ankstesnę savaitę duomenų nėra")}</span>`;const d=cur-prev;const c=Math.abs(d)<0.5?"flat":d>0?"up":"down";return `<span class="delta ${c}">${c==="up"?"▲":c==="down"?"▼":""}${d>0?"+":""}${fmt1(d)}${unit} ${t("nuo ankstesnės sav.")}</span>`;};
+    h+=`<div class="kpis in wr-kpis">
+     <div class="kpi"><span class="label">${t("Vidurkis /100")}</span><span class="v num">${fmt1(m.score)}</span>${dl(m.score,pm&&pm.score,"")}</div>
+     <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span>${dl(m.hit,pm&&pm.hit,t(" p.p."))}</div>
+     <div class="kpi"><span class="label">${t("Karo (1–4 r.)")}</span><span class="v num">${m.car==null?"—":m.car}<small>${m.car==null?"":" %"}</small></span>${dl(m.car,pm&&pm.car,t(" p.p."))}</div>
+     <div class="kpi"><span class="label">${t("Geriausia serija")}</span><span class="v num">${r.ser.length?Math.max(...r.ser):"—"}</span><span class="delta flat">${t("{s} pilnos serijos, {n} metimai",{s:r.ser.length,n:r.sh.length})}</span></div></div>`;}
   if(r.focus.length&&isMe(p.id))h+=`<p class="small muted">${t("Užduotis kitai savaitei rasite skiltyje „Treniruotė“.")}</p>`;
   if(isMe(p.id))h+=`<button class="btn ghost sm" data-act="wr-coach" data-v="${p.id}" style="align-self:flex-start">${t("Aptarti su Karo")}</button>`;
   return h+`</div>`;
@@ -3804,7 +3812,7 @@ document.addEventListener("click",e=>{
     case"fz":lsSet("tdp-fz",+v);document.documentElement.style.setProperty("--fz",v);render();break;
     case"bdg-all":S.badgesAll=!S.badgesAll;render();break;
     case"wr-off":S.wrOff=+v;render();break;
-    case"wr-open":S.wrOff=+v;S.view="stats";lsSet("tdp-view","stats");if(b.dataset.p){S.f.player=b.dataset.p;lsSet("tdp-f",S.f);}lsSet("tdp-wr-seen",weekRange(+v)[0]);render();window.scrollTo(0,0);break;
+    case"wr-open":S.wrOff=+v;S.view="stats";lsSet("tdp-view","stats");if(b.dataset.p){S.f.player=b.dataset.p;lsSet("tdp-f",S.f);}lsSet("tdp-wr-seen",weekRange(+v)[0]);render();window.scrollTo(0,0);setTimeout(()=>{const c=$(".card.wr");if(c)c.scrollIntoView({block:"start",behavior:"smooth"});},60);break;
     case"wr-coach":S.coachOpen=true;S.coachMenu=false;S.coachP=v;S.coachDraft=t(S.wrOff?"Parašyk mano praėjusios savaitės ataskaitą: kas pagerėjo, kas pablogėjo ir 2–3 konkretūs pratimai kitai savaitei.":"Parašyk mano šios savaitės ataskaitą: kas pagerėjo, kas pablogėjo ir 2–3 konkretūs pratimai kitai savaitei.");renderCoach();break;
     case"g-edit":S.goalEdit=v;render();break;
     case"g-cancel":S.goalEdit=null;render();break;

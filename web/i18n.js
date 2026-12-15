@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "ankstesnę savaitę duomenų nėra": "no data for the previous week",
   "Grįžti": "Back",
   "Rezultatai dar neatsiųsti": "No results sent yet",
   "rekordas {v}": "record {v}",
@@ -1444,6 +1445,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "ankstesnę savaitę duomenų nėra": "pas de données pour la semaine précédente",
   "Grįžti": "Retour",
   "Rezultatai dar neatsiųsti": "Pas encore de résultats",
   "rekordas {v}": "record {v}",
@@ -2876,6 +2878,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "ankstesnę savaitę duomenų nėra": "nessun dato per la settimana precedente",
   "Grįžti": "Indietro",
   "Rezultatai dar neatsiųsti": "Nessun risultato ancora",
   "rekordas {v}": "record {v}",
@@ -4200,6 +4203,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "ankstesnę savaitę duomenų nėra": "sin datos de la semana anterior",
   "Grįžti": "Volver",
   "Rezultatai dar neatsiųsti": "Aún no hay resultados",
   "rekordas {v}": "récord {v}",
@@ -5524,6 +5528,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "ankstesnę savaitę duomenų nėra": "keine Daten für die Vorwoche",
   "Grįžti": "Zurück",
   "Rezultatai dar neatsiųsti": "Noch keine Ergebnisse",
   "rekordas {v}": "Rekord {v}",
