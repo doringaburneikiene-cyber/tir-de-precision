@@ -2935,8 +2935,9 @@ function insightsHtml(ss,f,shots){
   const M=missAgg(shots);
   if(M.miss.length>=4){
     const dm=M.short+M.long,lr=M.left+M.right;
-    if(dm>0)items.push(M.short>=M.long?t("Dauguma išilginių klaidų – <b>per trumpai</b> ({p} %): rutulys krenta prieš taikinį. Verta dirbti su metimo jėga ir aukščiu.",{p:pct(M.short,dm)}):t("Dauguma išilginių klaidų – <b>per toli</b> ({p} %): rutulys praskrenda virš taikinio.",{p:pct(M.long,dm)}));
-    if(lr>0&&Math.abs(M.left-M.right)/lr>=0.2)items.push(t(M.left>M.right?"Šoninės klaidos krypsta į <b>kairę</b> ({p} % šoninių klaidų). Patikrink pečių ir rankos liniją.":"Šoninės klaidos krypsta į <b>dešinę</b> ({p} % šoninių klaidų). Patikrink pečių ir rankos liniją.",{p:pct(Math.max(M.left,M.right),lr)}));
+    /* išvada tik kai klaidų pakanka (≥3) ir viena kryptis aiškiai vyrauja (≥20 % skirtumas) – lygiosios nėra „dauguma“ */
+    if(dm>=3&&Math.abs(M.short-M.long)/dm>=0.2)items.push(M.short>M.long?t("Dauguma išilginių klaidų – <b>per trumpai</b> ({p} %): rutulys krenta prieš taikinį. Verta dirbti su metimo jėga ir aukščiu.",{p:pct(M.short,dm)}):t("Dauguma išilginių klaidų – <b>per toli</b> ({p} %): rutulys praskrenda virš taikinio.",{p:pct(M.long,dm)}));
+    if(lr>=3&&Math.abs(M.left-M.right)/lr>=0.2)items.push(t(M.left>M.right?"Šoninės klaidos krypsta į <b>kairę</b> ({p} % šoninių klaidų). Patikrink pečių ir rankos liniją.":"Šoninės klaidos krypsta į <b>dešinę</b> ({p} % šoninių klaidų). Patikrink pečių ir rankos liniją.",{p:pct(Math.max(M.left,M.right),lr)}));
     if(M.close>=2&&pct(M.close,M.miss.length)>=30){
       let x=t("<b>{p} %</b> nepataikymų – arti (iki 10 cm): linija beveik gera, trūksta tikslumo. Verta dirbti su taikymo tašku ir pastoviu ritualu, o ne keisti techniką.",{p:pct(M.close,M.miss.length)});
       const cl=M.cLeft+M.cRight;if(cl>=3&&Math.max(M.cLeft,M.cRight)/cl>=0.7)x+=" "+t(M.cLeft>M.cRight?"Arti nukritę rutuliai dažniausiai būna <b>kairėje</b> ({p} %).":"Arti nukritę rutuliai dažniausiai būna <b>dešinėje</b> ({p} %).",{p:pct(Math.max(M.cLeft,M.cRight),cl)});
