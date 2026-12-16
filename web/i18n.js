@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "For a more detailed analysis, also choose how the boule was hit after entering the points.",
   "Klausti prieš baigiant neužpildytą lentelę": "Ask before finishing an incomplete scoresheet",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "The scoresheet isn't complete yet. Do you really want to finish?",
   "Daugiau neklausti": "Don't ask again",
@@ -1579,6 +1580,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "Pour une analyse plus détaillée, indiquez aussi le type de touche après avoir noté les points.",
   "Klausti prieš baigiant neužpildytą lentelę": "Demander avant de terminer une feuille incomplète",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La feuille n'est pas encore complète. Voulez-vous vraiment terminer ?",
   "Daugiau neklausti": "Ne plus demander",
@@ -3146,6 +3148,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "Per un'analisi più dettagliata, dopo i punti indica anche il tipo di colpo.",
   "Klausti prieš baigiant neužpildytą lentelę": "Chiedi prima di terminare una tabella incompleta",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La tabella non è ancora completa. Vuoi davvero terminare?",
   "Daugiau neklausti": "Non chiedere più",
@@ -4605,6 +4608,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "Para un análisis más detallado, indica también el tipo de impacto tras anotar los puntos.",
   "Klausti prieš baigiant neužpildytą lentelę": "Preguntar antes de terminar una tabla incompleta",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La tabla aún no está completa. ¿Seguro que quieres terminar?",
   "Daugiau neklausti": "No volver a preguntar",
@@ -6064,6 +6068,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "Für eine genauere Auswertung gib nach den Punkten auch die Trefferart an.",
   "Klausti prieš baigiant neužpildytą lentelę": "Vor dem Beenden einer unvollständigen Tabelle fragen",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "Die Tabelle ist noch nicht voll. Wirklich beenden?",
   "Daugiau neklausti": "Nicht mehr fragen",
