@@ -1993,7 +1993,7 @@ function viewOnb(){
   else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
      <li>${t("Žymi vieną varžybų seriją po 20 metimų.")}</li><li>${t("Pabaigoje matai statistiką: kur prarandi taškus ir kur dažniausiai daromos klaidos.")}</li><li>${t("Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.")}</li></ul>
      <p class="small ink2">${t("Apačioje rasi ir Statistiką, Užrašus bei Draugus – ten trumpai aprašyta, ką jie siūlo Pro versijoje. Profilyje gali įrašyti vardą ir pasirinkti avatarą. Versiją pakeisi paspaudus ženkliuką viršuje.")}</p></div>`;
-  else b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspausk „Pradėti varžybas“ ir žymėk pirmą metimą."):t("Sėkmės ruošiantis!")}</p></div>`;
+  else b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspausk „Pradėti“ ir žymėk pirmą metimą."):t("Sėkmės ruošiantis!")}</p></div>`;
   return `<div class="onb-dots" aria-label="${t("Žingsnis {n} iš {m}",{n:i+1,m:st.length})}">${st.map((_,j)=>`<i class="${j===i?"on":j<i?"done":""}"></i>`).join("")}</div>${b}
    <div class="row onb-nav">${i>0?`<button class="btn ghost" data-act="onb" data-v="${i-1}">← ${t("Atgal")}</button>`:k==="reg"?(lsGet("tdp-onb-done",false)&&S.edPrev!=="free"?"":`<button class="btn ghost" data-act="onb-ed">← ${t("Atgal")}</button>`):`<button class="btn ghost" data-act="onb-skip">${t("Praleisti")}</button>`}
    <button class="btn" data-act="${i<st.length-1?"onb":"onb-skip"}" data-v="${i+1}" style="flex:1" ${k==="reg"&&(!clOn()||S.whoAsk)?"disabled":""}>${i<st.length-1?t("Toliau")+" →":t("Pradėti")}</button></div>`;
@@ -2197,7 +2197,7 @@ function weekReportCard(p){
      <div class="kpi"><span class="label">${t("Vidurkis /100")}</span><span class="v num">${fmt1(m.score)}</span>${dl(m.score,pm&&pm.score,"")}</div>
      <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span>${dl(m.hit,pm&&pm.hit,t(" p.p."))}</div>
      <div class="kpi"><span class="label">${t("Karo (1–4 r.)")}</span><span class="v num">${m.car==null?"—":m.car}<small>${m.car==null?"":" %"}</small></span>${dl(m.car,pm&&pm.car,t(" p.p."))}</div>
-     <div class="kpi"><span class="label">${t("Geriausia serija")}</span><span class="v num">${r.ser.length?Math.max(...r.ser):"—"}</span><span class="delta flat">${t("{s} pilnos serijos, {n} metimai",{s:r.ser.length,n:r.sh.length})}</span></div></div>`;}
+     <div class="kpi"><span class="label">${t("Geriausia serija")}</span><span class="v num">${r.ser.length?Math.max(...r.ser):"—"}</span><span class="delta flat">${t("{s} pilnos serijos · iš viso savaitėje {n} metimai",{s:r.ser.length,n:r.sh.length})}</span></div></div>`;}
   if(r.focus.length&&isMe(p.id))h+=`<p class="small muted">${t("Užduotis kitai savaitei rasi skiltyje „Treniruotė“.")}</p>`;
   if(isMe(p.id))h+=`<button class="btn ghost sm" data-act="wr-coach" data-v="${p.id}" style="align-self:flex-start">${t("Aptarti su Karo")}</button>`;
   return h+`</div>`;
@@ -3184,7 +3184,7 @@ function themeCard(){
   return `<div class="card"><h2>${t("Spalvos")}</h2><div class="pals">${PALETTES.map(([k,l,c])=>`<button class="pal" data-act="pal" data-v="${k}" aria-pressed="${cur===k}"><span class="sw" aria-hidden="true">${c.map(x=>`<i style="background:${x}"></i>`).join("")}</span>${t(l)}</button>`).join("")}</div>
    <div class="field"><span class="label">${t("Šviesi ar tamsi")}</span><div class="chips">${[["auto",t("Pagal įrenginį")],["light",t("Šviesi")],["dark",t("Tamsi")]].map(([v,l])=>chip("theme",v,l,lsGet("tdp-theme","auto")===v)).join("")}</div></div>
    <div class="field"><span class="label">${t("Anonimiška naudojimo statistika")}</span><div class="chips">${chip("stats-opt","1",t("Siųsti"),lsGet("tdp-stats",true)!==false)}${chip("stats-opt","0",t("Nesiųsti"),lsGet("tdp-stats",true)===false)}</div><p class="small muted">${t("Padeda mums suprasti, kaip naudojama programėlė (pvz., kiek kartų atidaroma, kokia tema). Siunčiami tik skaičiai – be vardo, el. pašto ar tavo rezultatų.")}</p></div>
-   <div class="field"><span class="label">${t("Signalas baigus atstumą")}</span><div class="chips">${chip("sig","1",t("Įjungtas"),lsGet("tdp-sig",true)!==false)}${chip("sig","0",t("Išjungtas"),lsGet("tdp-sig",true)===false)}</div><p class="small muted">${t("Pratimo metu telefonas suvibruos ir praneš garsu, kai atliksi visus metimus tuo atstumu. iPhone tylos režime garso nebus.")}</p></div>
+   ${isFree()?"":`<div class="field"><span class="label">${t("Signalas baigus atstumą")}</span><div class="chips">${chip("sig","1",t("Įjungtas"),lsGet("tdp-sig",true)!==false)}${chip("sig","0",t("Išjungtas"),lsGet("tdp-sig",true)===false)}</div><p class="small muted">${t("Pratimo metu telefonas suvibruos ir praneš garsu, kai atliksi visus metimus tuo atstumu. iPhone tylos režime garso nebus.")}</p></div>`}
    <div class="field"><span class="label">${t("Teksto dydis")}</span><div class="chips">${[["1",t("Įprastas")],["1.12",t("Didesnis")],["1.25",t("Didžiausias")]].map(([v,l])=>chip("fz",v,l,String(lsGet("tdp-fz",1))===v)).join("")}</div></div></div>`;
 }
 function langCard(){

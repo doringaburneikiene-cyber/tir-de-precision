@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Tap “Start” and record your first throw.",
+  "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} full series · {n} throws this week in total",
   "Baigti pratimą": "Finish drill",
   "Visos trenerio užduotys atliktos. Ar nori atlikti likusias savaitės užduotis?": "All coach tasks are done. Would you like to do the remaining tasks of the week?",
   "Ką baigi?": "What are you finishing?",
@@ -1558,6 +1560,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Appuyez sur « Commencer » et notez votre premier tir.",
+  "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} séries complètes · {n} tirs au total cette semaine",
   "Baigti pratimą": "Terminer l'exercice",
   "Visos trenerio užduotys atliktos. Ar nori atlikti likusias savaitės užduotis?": "Toutes les tâches du coach sont faites. Voulez-vous faire les tâches restantes de la semaine ?",
   "Ką baigi?": "Que terminez-vous ?",
@@ -3104,6 +3108,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Tocca «Inizia» e registra il primo tiro.",
+  "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} serie complete · {n} tiri in totale questa settimana",
   "Baigti pratimą": "Termina esercizio",
   "Visos trenerio užduotys atliktos. Ar nori atlikti likusias savaitės užduotis?": "Tutti i compiti del coach sono fatti. Vuoi fare i compiti rimanenti della settimana?",
   "Ką baigi?": "Cosa stai terminando?",
@@ -4542,6 +4548,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Pulsa «Empezar» y anota tu primer tiro.",
+  "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} series completas · {n} tiros en total esta semana",
   "Baigti pratimą": "Terminar ejercicio",
   "Visos trenerio užduotys atliktos. Ar nori atlikti likusias savaitės užduotis?": "Todas las tareas del entrenador están hechas. ¿Quieres hacer las tareas restantes de la semana?",
   "Ką baigi?": "¿Qué terminas?",
@@ -5980,6 +5988,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Tippe auf „Starten“ und erfasse deinen ersten Wurf.",
+  "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} komplette Serien · insgesamt {n} Würfe diese Woche",
   "Baigti pratimą": "Übung beenden",
   "Visos trenerio užduotys atliktos. Ar nori atlikti likusias savaitės užduotis?": "Alle Trainer-Aufgaben sind erledigt. Möchtest du die restlichen Aufgaben der Woche machen?",
   "Ką baigi?": "Was beendest du?",
