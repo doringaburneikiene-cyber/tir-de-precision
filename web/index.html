@@ -1645,7 +1645,7 @@ function doneSignal(strong){if(lsGet("tdp-sig",true)===false)return;try{navigato
 /* kita neatlikta savaitės užduotis: pirmiausia trenerio, tada iš statistikos */
 function nextGoal(cur){const me=mePlayer();if(!me)return null;const G=cur&&cur.goalAD;const same=(a,d)=>G&&G.a===a&&G.d===d;
   for(const o of coachOpen(me.id)){if(!same(o.P.a,o.P.d))return{a:o.P.a,d:o.P.d,n:o.need-o.c,blk:o.need-o.c,task:o.i,label:fmtTask(o.x)};}
-  const r=weekReport(me.id,1);for(const x of r.focus){if(same(x.a,x.d))continue;const c=weekDrillCount(me.id,x.a,x.d);if(c<30)return{a:x.a,d:x.d,n:30-c,blk:Math.min(10,30-c),label:t("{a} rungtis, {d} m",{a:x.a,d:x.d})+" · "+t("3 × 10 metimų")};}
+  const r=weekReport(me.id,1);for(const x of r.focus){if(same(x.a,x.d))continue;const c=weekDrillCount(me.id,x.a,x.d);if(c<30)return{a:x.a,d:x.d,n:30-c,blk:30-c,label:t("{a} rungtis, {d} m",{a:x.a,d:x.d})+" · "+t("3 × 10 metimų")};}
   return null;}
 function goDrill(pid,a,d,n,taskIdx,blk){const nf=S.nf;const me=mePlayer();nf.pids=[pid];nf.mode="drill";nf.kind="train";nf.timed=false;nf.blk=blk||n||10;nf.preCur={a,d};
   nf.coach=isMe(pid)&&(me&&tasksOf(me.id)?true:lsGet("tdp-drill-coach",false));
@@ -4030,8 +4030,9 @@ document.addEventListener("click",e=>{
       {const tk=b.dataset.task,isT=tk!=null&&tk!=="";const a=+b.dataset.a,d=+b.dataset.d;
        /* užduoties tikslas – tik likę metimai (jei dalis jau atlikta) */
        let need,blk;if(isT){const o=coachOpen(v).find(x=>x.i===+tk);need=o?o.need-o.c:(+b.dataset.n||20);blk=need;}
-       else{need=Math.max(1,30-weekDrillCount(v,a,d));if(need===30&&S.tkRepeat)need=30;blk=Math.min(10,need);}
-       if(S.tkRepeat||S.tkExtra){if(isT)need=blk=+b.dataset.n||20;else if(need<10){need=30;blk=10;}}
+       else{need=Math.max(1,30-weekDrillCount(v,a,d));blk=need;}
+       /* metimų skaičius iškart lygus likusiam iki užduoties (pvz., 20 iš 30) */
+       if(S.tkRepeat||S.tkExtra){if(isT)need=blk=+b.dataset.n||20;else if(need<10){need=blk=30;}}
        goDrill(v,a,d,need,tk,blk);}break;}
     case"ed-login":S.loginOnly=true;S.ed="pro";lsSet("tdp-edition","pro");S.view="rec";lsSet("tdp-view","rec");S.onbSt=["reg"];S.onb=0;render();window.scrollTo(0,0);break;
     case"who-yes":{const uidv=CL.s&&CL.s.uid;S.whoAsk=null;
