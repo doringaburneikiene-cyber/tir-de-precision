@@ -1652,9 +1652,15 @@ function finishExercise(){const g=groupSessions();const cur=active();if(cur&&!g.
   const ch=lsGet("tdp-chain",null);lsSet("tdp-chain",{day:today(),ids:(ch&&ch.day===today()?ch.ids:[]).concat(ids)});
   [...new Set(g.filter(x=>x.shots.length).map(x=>x.playerId))].forEach(pid=>{checkWeek(pid);checkBadges(pid);});
   S.group.ids=[];saveGroup();S.curs={};S.adding=false;S.remind=null;S.goalDone=null;S.endAsk=null;setActive(null);S.view="rec";lsSet("tdp-view","rec");}
+function matchGoal(s,a,d){const pid=s.playerId;const inS=s.shots.filter(y=>y.a===a&&y.d===d).length;
+  for(const o of coachOpen(pid)){if(o.P.a===a&&o.P.d===d){const n=o.need-(o.c-inS);if(n>0)return{a,d,n,task:o.i,taskTxt:o.x};}}
+  const r=weekReport(pid,1);const x=(r.focus||[]).find(x=>x.a===a&&x.d===d);if(x){const n=30-(weekDrillCount(pid,a,d)-inS);if(n>0)return{a,d,n};}
+  return null;}
 function goalCount(s){const G=s.goalAD;return G?s.shots.filter(y=>y.a===G.a&&y.d===G.d).length:0;}
 function blockStep(s){
   const N=S.group.blk;const g=groupSessions();if(!g.length)return;
+  /* pratimas pradėtas ne per „Pradėti“ prie užduoties, bet rungtis ir atstumas sutampa su neatlikta savaitės užduotimi – ji irgi tampa tikslu */
+  if(g.length===1&&!s.goalAD&&s.goalOff!==S.cur.a+"|"+S.cur.d&&isMe(s.playerId)){const m=matchGoal(s,S.cur.a,S.cur.d);if(m){s.goalAD=m;if(m.task!=null&&!s.task){s.task=m.taskTxt;s.taskAD={a:m.a,d:m.d,n:m.n};}delete m.task;delete m.taskTxt;persistSession(s);}}
   /* užduoties pratimas: tas pats atstumas, kol surinktas reikiamas metimų skaičius */
   if(g.length===1&&s.goalAD&&S.cur.a===s.goalAD.a&&S.cur.d===s.goalAD.d){const c=blkCount(s);if(c<N)return;
     const tot=goalCount(s);doneSignal(tot>=s.goalAD.n);
@@ -4263,7 +4269,7 @@ document.addEventListener("click",e=>{
     case"end-no":S.endAsk=null;render();break;
     case"end-ex":finishExercise();toast(t("Pratimas baigtas. Pasirinkite kitą užduotį arba baikite treniruotę."));render();window.scrollTo(0,0);break;
     case"end-all":S.endAsk=null;S.goalDone=null;endSession();break;
-    case"goal-stay":{const s=active();S.goalDone=null;if(s&&s.goalAD){s.goalAD=null;persistSession(s);}S.group.blkStart=Date.now();saveGroup();render();break;}
+    case"goal-stay":{const s=active();S.goalDone=null;if(s&&s.goalAD){s.goalOff=s.goalAD.a+"|"+s.goalAD.d;s.goalAD=null;persistSession(s);}S.group.blkStart=Date.now();saveGroup();render();break;}
     case"goal-next":{const s=active();const nx=nextGoal(s);if(!nx)break;const pid=s?s.playerId:mePlayer().id;finishExercise();goDrill(pid,nx.a,nx.d,nx.n,nx.task,nx.blk);toast(t("Kita užduotis: {x}",{x:nx.label}));break;}
     case"series-new":{const g=groupSessions();const cur=active();const list=g.length?g:(cur?[cur]:[]);
       list.forEach(x=>{if(x.mode==="full"&&seriesShots(x,curSeries(x)).length>=20){x.series=(x.series||1)+1;persistSession(x);}});
