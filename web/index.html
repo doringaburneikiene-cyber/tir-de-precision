@@ -4068,7 +4068,7 @@ document.addEventListener("click",e=>{
     case"free-start":S.freePro=false;freeStart();break;
     case"free-new":S.freeConfirm=true;render();break;
     case"free-new-no":S.freeConfirm=false;render();break;
-    case"free-new-yes":freeReset();break;
+    case"free-new-yes":freeReset();S.freePro=false;freeStart();break;
     case"go-full":{keepForm();S.nf.mode="full";const FP=lsGet("tdp-full-prefs",null);
       if(FP){S.nf.kind=FP.kind||"train";S.nf.coach=!!FP.coach;S.nf.timed=!!FP.timed;if((S.nf.pids||[]).length>1&&FP.rot)S.group.rot=FP.rot;startSession();}
       else{S.nfStep="full";render();window.scrollTo(0,0);}break;}
