@@ -1995,7 +1995,7 @@ function viewOnb(){
      <p class="small ink2">${t("Apačioje rasite ir Statistiką, Užrašus bei Draugus – ten trumpai aprašyta, ką jie siūlo Pro versijoje. Profilyje galite įrašyti vardą ir pasirinkti avatarą. Versiją pakeisite paspaudę ženkliuką viršuje.")}</p></div>`;
   else b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspauskite „Pradėti varžybas“ ir žymėkite pirmą metimą."):t("Sėkmės ruošiantis!")}</p></div>`;
   return `<div class="onb-dots" aria-label="${t("Žingsnis {n} iš {m}",{n:i+1,m:st.length})}">${st.map((_,j)=>`<i class="${j===i?"on":j<i?"done":""}"></i>`).join("")}</div>${b}
-   <div class="row onb-nav">${i>0?`<button class="btn ghost" data-act="onb" data-v="${i-1}">← ${t("Atgal")}</button>`:k==="reg"?(lsGet("tdp-onb-done",false)?"":`<button class="btn ghost" data-act="onb-ed">← ${t("Atgal")}</button>`):`<button class="btn ghost" data-act="onb-skip">${t("Praleisti")}</button>`}
+   <div class="row onb-nav">${i>0?`<button class="btn ghost" data-act="onb" data-v="${i-1}">← ${t("Atgal")}</button>`:k==="reg"?(lsGet("tdp-onb-done",false)&&S.edPrev!=="free"?"":`<button class="btn ghost" data-act="onb-ed">← ${t("Atgal")}</button>`):`<button class="btn ghost" data-act="onb-skip">${t("Praleisti")}</button>`}
    <button class="btn" data-act="${i<st.length-1?"onb":"onb-skip"}" data-v="${i+1}" style="flex:1" ${k==="reg"&&(!clOn()||S.whoAsk)?"disabled":""}>${i<st.length-1?t("Toliau")+" →":t("Pradėti")}</button></div>`;
 }
 
@@ -2963,7 +2963,7 @@ function missHtml(shots,f){
 function contactHtml(shots){
   const hits=shots.filter(x=>x.p>0);if(!hits.length)return"";
   const row=(l,sh)=>{const n=sh.length;if(!n)return"";const a14=sh.filter(x=>x.a<5);return `<tr><td>${l}</td><td>${n}</td><td>${pct(n,hits.length)} %</td><td>${fmt1(avg(sh.map(x=>x.p)))}</td><td>${a14.length?pct(a14.filter(x=>x.o==="carreau").length,a14.length)+" %":"—"}</td></tr>`;};
-  const noC=hits.filter(x=>!x.c).length;
+  const noC=hits.filter(x=>!x.c&&!x.h).length;
   return `<div class="card"><h2>${t("Pataikymo būdas")}</h2><p class="small ink2">${t("Kaip ir kur pataikėte. Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.")}</p>
    <div class="scroll-x"><table class="tbl"><thead><tr><th>${t("Būdas")}</th><th>${t("Kartų")}</th><th>${t("Dalis")}</th><th>${t("Vid.")}</th><th>${t("Karo")}</th></tr></thead><tbody>
    ${row(t("Tiesiai į rutulį / taikinuką"),hits.filter(x=>x.c==="F"))}${row(t("Prieš rutulį / taikinuką"),hits.filter(x=>x.c==="B"))}
@@ -4049,7 +4049,7 @@ document.addEventListener("click",e=>{
       if(v==="pro"&&S.ed==="free"){S.view="rec";lsSet("tdp-view","rec");S.freeSet=false;
         /* pasveikinimas – tik tiems, kurie Pro dar nenaudojo (nėra Pro treniruočių ir Pro pristatymas nematytas) */
         lsSet("tdp-pro-hi",!lsGet("tdp-onb-pro",false)&&!S.sessions.some(x=>x.shots&&x.shots.length));}
-      S.ed=v;lsSet("tdp-edition",v);
+      S.edPrev=S.ed;S.ed=v;lsSet("tdp-edition",v);
       /* Pro pristatymas (paskyra, treneris, draugai, vardas) rodomas ir tiems, kurie anksčiau matė tik nemokamos versijos pristatymą */
       if(v==="pro"&&proOk()){if(!lsGet("tdp-onb-pro",false))onbStart();else if(!clOn()&&cloudable()){S.onbSt=["reg",...(meKnown()?[]:["me"])];S.onb=0;}}
       else if(v==="free"&&!lsGet("tdp-onb-done",false))onbStart();S.pending=null;S.editing=false;S.coachOpen=false;
@@ -4309,7 +4309,9 @@ document.addEventListener("click",e=>{
     case"pl-del-no":S.confirmPl=null;render();break;
     case"pl-del-yes":{const nm=playerName(v);S.confirmPl=null;deletePlayer(v).then(()=>{toast(t("Ištrinta: {n}",{n:nm}));render();});break;}
     case"onb":onbKeep();S.onb=+v;{const k=onbSteps()[S.onb];if(k)track("onb."+k);}render();window.scrollTo(0,0);break;
-    case"onb-ed":S.loginOnly=false;S.onb=null;S.onbSt=null;S.ed=null;lsSet("tdp-edition",null);render();break;
+    case"onb-ed":S.loginOnly=false;S.onb=null;S.onbSt=null;
+      /* atėjo iš nemokamos versijos („Išbandyti Pro“) – grąžinama į ją, kitaip – į versijos pasirinkimą */
+      if(S.edPrev==="free"){S.ed="free";lsSet("tdp-edition","free");lsSet("tdp-pro-hi",false);}else{S.ed=null;lsSet("tdp-edition",null);}S.edPrev=null;render();window.scrollTo(0,0);break;
     case"onb-skip":{const st=onbSteps();
       if(st[Math.min(S.onb||0,st.length-1)]==="me"){onbKeep();const o=S.onbNew;if(!o||!o.name.trim()){S.onbErr=t("Įveskite savo vardą – su juo bus susietas jūsų el. paštas.");render();const n=$("#onb-name");if(n){n.focus();n.scrollIntoView({block:"center"});}break;}}
       S.onbErr="";onbFinish();track("onb.finish");
