@@ -1361,7 +1361,9 @@ function viewActive(s){
         /* dar nieko nepažymėta – tik „Atgal“ į pradžią; pradėjus žymėti – „Atšaukti“ ir „Baigti“ */
         if(!any)return `<button class="btn sm ghost" data-act="sess-back">← ${t("Atgal")}</button>`;
         const two=!isFree()&&s.mode==="drill"&&groupSessions().length<=1;
-        return `<button class="btn sm ghost" data-act="undo">${t("Atšaukti")}</button>${two?"":`<button class="btn sm ghost" data-act="end">${t("Baigti")}</button>`}`;})()}</div></div>
+        /* pilna serija baigta – apačioje jau yra „Nauja serija“ / „Baigti treniruotę“, viršuje „Baigti“ nereikia */
+        const sumShown=s.mode==="full"&&seriesShots(s,k).length>=20&&S.pending==null&&!S.editing;
+        return `<button class="btn sm ghost" data-act="undo">${t("Atšaukti")}</button>${two||sumShown?"":`<button class="btn sm ghost" data-act="end">${t("Baigti")}</button>`}`;})()}</div></div>
      ${!isFree()&&s.mode==="drill"&&groupSessions().length<=1&&s.shots.length?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost" data-act="end-ex" style="flex:1">${t("Baigti pratimą")}</button><button class="btn sm ghost" data-act="end-all" style="flex:1">${t("Baigti treniruotę")}</button></div>`:""}${S.qn&&S.qn.where==="rec"?qnForm():""}`;
   if(s.mode==="full"&&S.sessSet&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
     h+=`<div class="stack sess-set" style="gap:10px;margin:10px 0;padding:12px;border:2px solid var(--accent);border-radius:12px">
