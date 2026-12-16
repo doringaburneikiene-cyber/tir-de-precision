@@ -2915,7 +2915,7 @@ function heatHtml(ss,f){
   h+=`<span class="rl"><b>${t("Visos")}</b></span>`;
   DIST.forEach(d=>{const tc=cell(0,d);h+=`<button class="hc tot ${!f.a&&f.d===d?"sel":""}" data-act="hm" data-a="0" data-d="${d}"><b>${fmt1(tc.v)}</b><span>${tc.n?tc.hit+" %":""}</span></button>`;});
   const T=cell(0,0);h+=`<button class="hc tot" data-act="hm" data-a="0" data-d="0"><b>${fmt1(T.v)}</b><span>${T.hit} %</span></button>`;
-  return h+`</div></div><p class="small muted">${t("Po skaičiumi: pataikymo procentas · metimų skaičius.")}</p></div>`;
+  return h+`</div></div><p class="small muted">${t("Didelis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Po juo – kiek % metimų davė taškų · kiek metimų buvo. „Visi“ – visi atstumai kartu.")}</p></div>`;
 }
 function missAgg(shots){
   const miss=shots.filter(x=>x.o==="miss");const c={};miss.forEach(x=>{const k=x.m||"?";c[k]=(c[k]||0)+1;});
