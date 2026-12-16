@@ -2115,7 +2115,7 @@ function freeResult(s){
   h+=contactHtml(shots);
   h+=`<div class="card"><div class="banner"><span>${t("Išsaugoti tik surinkti taškai – ši lentelė ir statistika dings pradėjus naujas varžybas. Pro versijoje viskas lieka istorijoje, o progresą matai grafikuose.")}</span></div>
    ${S.freeConfirm?`<p class="small"><b>${t("Pradėti naujas varžybas? Šių varžybų statistika bus ištrinta.")}</b></p><div class="row"><button class="btn warn" data-act="free-new-yes" style="flex:1">${t("Taip, naujos varžybos")}</button><button class="btn ghost" data-act="free-new-no" style="flex:1">${t("Ne")}</button></div>`
-   :`<div class="row"><button class="btn" data-act="free-new" style="flex:1">${t("Naujos varžybos")}</button><button class="btn ghost" data-act="ed-pick" data-v="pro" style="flex:1">${t("Išbandyti Pro")}</button></div>`}</div>`;
+   :`<div class="row"><button class="btn" data-act="free-new" style="flex:1">${t("Naujos varžybos")}</button><button class="btn ghost" data-act="free-done" style="flex:1">${t("Baigti")}</button></div><button class="btn ghost block" data-act="ed-pick" data-v="pro" style="margin-top:8px">${t("Išbandyti Pro")}</button>`}</div>`;
   return h;
 }
 
@@ -4083,6 +4083,7 @@ document.addEventListener("click",e=>{
     case"free-timer":{const f=S.fs;if(!f)break;f.timed=!f.timed;lsSet("tdp-free-timed",f.timed);lsSet("tdp-free-cur",f);render();break;}
     case"free-timed":lsSet("tdp-free-timed",v==="1");render();break;
     case"free-start":S.freePro=false;freeStart();break;
+    case"free-done":freeReset();break; /* rezultatas peržiūrėtas – grįžtama į pradžią (taškai jau išsaugoti istorijoje) */
     case"free-new":freeReset();S.freePro=false;freeStart();break;
     case"free-new-no":S.freeConfirm=false;render();break;
     case"free-new-yes":freeReset();S.freePro=false;freeStart();break;
