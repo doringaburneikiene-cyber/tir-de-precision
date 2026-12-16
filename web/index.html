@@ -230,6 +230,7 @@ details.card>summary{cursor:pointer;list-style:none;display:flex;align-items:cen
 .edl li::before{content:"";position:absolute;left:3px;top:4px;width:11px;height:6px;border-left:2.4px solid var(--accent-strong);border-bottom:2.4px solid var(--accent-strong);transform:rotate(-45deg)}
 .kpis.in{margin:0}
 .kpis.in .kpi{background:var(--surface-2);box-shadow:none}
+.brand-big{font-size:26px;margin-top:6px;letter-spacing:.01em}
 .kpi .kh{font-size:.78rem;color:var(--ink-2);line-height:1.25}
 body.no-nav .wrap{padding-block:14px 40px}
 body.no-nav .nav{display:none}
@@ -604,6 +605,7 @@ body.cp-lock{overflow:hidden}
 :root[data-palette="sailor"] body{background-image:repeating-linear-gradient(180deg,#2B3990 0 6px,transparent 6px 12px);background-size:100% 18px;background-repeat:no-repeat}
 :root[data-palette="sailor"] .score-head{flex-wrap:wrap;row-gap:8px} :root[data-palette="sailor"] .score-head .label{white-space:nowrap} :root[data-palette="sailor"] .meta{flex-wrap:nowrap} :root[data-palette="sailor"] .bigscore{white-space:nowrap}
 :root[data-palette="sailor"] .card{border:1.5px solid var(--edge)}
+:root[data-palette="sailor"] header.top{padding-top:10px}
 :root[data-palette="sailor"] .btn{border:1.5px solid var(--edge);box-shadow:2px 2px 0 var(--edge);font-weight:700}
 :root[data-palette="sailor"] .btn.ghost{background:var(--surface);border-width:1.5px;box-shadow:none}
 :root[data-palette="sailor"] .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--edge)}
@@ -1168,7 +1170,7 @@ function render(){
     let h="";
     if(!S.ed){h+=`<header class="top"><div class="brand"><span class="label">${t("Petankės precizinio išmušinėjimo programėlė")}</span><h1>Tir de précision</h1></div><div class="top-r"></div></header>`+viewEdition();}
     else{const ft=S.freeSet?"set":(S.freeTab||"rec");
-      h+=`<header class="top"><div class="brand"${ft==="rec"?' style="align-self:center"':""}><span class="label">Tir de précision</span>${ft==="rec"?"":`<h1>${{set:t("Nustatymai"),stats:t("Statistika"),note:t("Užrašai"),friends:t("Draugai"),players:t("Profilis")}[ft]}</h1>`}</div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${edBadge()}${gearBtn(S.freeSet)}</div></div></header>`
+      h+=`<header class="top"><div class="brand">${ft==="rec"?`<h1 class="brand-big">Tir de précision</h1>`:`<span class="label">Tir de précision</span>`}${ft==="rec"?"":`<h1>${{set:t("Nustatymai"),stats:t("Statistika"),note:t("Užrašai"),friends:t("Draugai"),players:t("Profilis")}[ft]}</h1>`}</div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${edBadge()}${gearBtn(S.freeSet)}</div></div></header>`
        +(S.freeSet?`<button class="btn ghost sm" data-act="settings" style="align-self:flex-start">← ${t("Atgal")}</button>`+viewSettings():ft==="rec"?viewFree():ft==="players"?viewFreeProfile():viewFreePromo(ft));}
     if(payTest())h=ptBanner()+h;app.innerHTML=h;
     /* nemokama versija: tas pats apatinis meniu; Statistika, Užrašai ir Draugai – Pro pristatymas */
