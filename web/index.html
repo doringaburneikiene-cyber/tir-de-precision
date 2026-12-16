@@ -1167,7 +1167,7 @@ function render(){
     let h="";
     if(!S.ed){h+=`<header class="top"><div class="brand"><span class="label">${t("Petankės precizinio išmušinėjimo programėlė")}</span><h1>Tir de précision</h1></div><div class="top-r"></div></header>`+viewEdition();}
     else{const ft=S.freeSet?"set":(S.freeTab||"rec");
-      h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{set:t("Nustatymai"),rec:t("Varžybos"),stats:t("Statistika"),note:t("Užrašai"),friends:t("Draugai"),players:t("Profilis")}[ft]}</h1></div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${edBadge()}${gearBtn(S.freeSet)}</div></div></header>`
+      h+=`<header class="top"><div class="brand"><span class="label">Tir de précision</span><h1>${{set:t("Nustatymai"),rec:t("Treniruotė"),stats:t("Statistika"),note:t("Užrašai"),friends:t("Draugai"),players:t("Profilis")}[ft]}</h1></div><div class="top-r"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${edBadge()}${gearBtn(S.freeSet)}</div></div></header>`
        +(S.freeSet?`<button class="btn ghost sm" data-act="settings" style="align-self:flex-start">← ${t("Atgal")}</button>`+viewSettings():ft==="rec"?viewFree():ft==="players"?viewFreeProfile():viewFreePromo(ft));}
     if(payTest())h=ptBanner()+h;app.innerHTML=h;
     /* nemokama versija: tas pats apatinis meniu; Statistika, Užrašai ir Draugai – Pro pristatymas */
