@@ -2971,7 +2971,7 @@ function contactHtml(shots){
    <div class="scroll-x"><table class="tbl"><thead><tr><th>${t("Būdas")}</th><th>${t("Kartų")}</th><th>${t("Dalis")}</th><th>${t("Vid.")}</th><th>${t("Karo")}</th></tr></thead><tbody>
    ${row(t("Tiesiai į rutulį / taikinuką"),hits.filter(x=>x.c==="F"))}${row(t("Prieš rutulį / taikinuką"),hits.filter(x=>x.c==="B"))}
    ${row(t("Į kairę pusę"),hits.filter(x=>x.h==="L"))}${row(t("Į centrą"),hits.filter(x=>x.h==="C"))}${row(t("Į dešinę pusę"),hits.filter(x=>x.h==="R"))}
-   </tbody></table></div>${noC?`<p class="small muted">${t("{n} pataikymai be nurodyto būdo neįtraukti.",{n:noC})}</p>`:""}</div>`;
+   </tbody></table></div>${noC?`<p class="small muted">${(()=>{const n=noC,a=n%10,b=n%100;return a===1&&b!==11?t("Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.",{n}):a>=2&&(b<10||b>=20)?t("Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.",{n}):t("Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.",{n});})()}</p>`:""}</div>`;
 }
 function changeHtml(ss,f){
   const all=flatShots(ss,{a:0,d:0});if(ss.length<2)return"";

@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "The hit type of {n} throw wasn't recorded, so it's not in the table.",
+  "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "The hit type of {n} throws wasn't recorded, so they're not in the table.",
+  "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "The hit type of {n} throws wasn't recorded, so they're not in the table.",
   "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "training days: {d} · full series: {s} · throws: {n}",
   "Vidutinė serija": "Average series",
   "vid. taškai už metimą × 20": "avg. points per throw × 20",
@@ -1569,6 +1572,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "Le type de touche de {n} tir n'a pas été indiqué, il n'est pas dans le tableau.",
+  "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "Le type de touche de {n} tirs n'a pas été indiqué, ils ne sont pas dans le tableau.",
+  "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "Le type de touche de {n} tirs n'a pas été indiqué, ils ne sont pas dans le tableau.",
   "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "jours d'entraînement : {d} · séries complètes : {s} · tirs : {n}",
   "Vidutinė serija": "Série moyenne",
   "vid. taškai už metimą × 20": "points moyens par tir × 20",
@@ -3126,6 +3132,9 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "Il tipo di colpo di {n} tiro non è indicato, quindi non è nella tabella.",
+  "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "Il tipo di colpo di {n} tiri non è indicato, quindi non sono nella tabella.",
+  "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "Il tipo di colpo di {n} tiri non è indicato, quindi non sono nella tabella.",
   "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "giorni di allenamento: {d} · serie complete: {s} · tiri: {n}",
   "Vidutinė serija": "Serie media",
   "vid. taškai už metimą × 20": "punti medi per tiro × 20",
@@ -4575,6 +4584,9 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "No se indicó el tipo de impacto de {n} tiro, por eso no está en la tabla.",
+  "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "No se indicó el tipo de impacto de {n} tiros, por eso no están en la tabla.",
+  "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "No se indicó el tipo de impacto de {n} tiros, por eso no están en la tabla.",
   "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "días de entrenamiento: {d} · series completas: {s} · tiros: {n}",
   "Vidutinė serija": "Serie media",
   "vid. taškai už metimą × 20": "puntos medios por tiro × 20",
@@ -6024,6 +6036,9 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "Bei {n} Wurf ist die Trefferart nicht angegeben, er fehlt in der Tabelle.",
+  "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "Bei {n} Würfen ist die Trefferart nicht angegeben, sie fehlen in der Tabelle.",
+  "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "Bei {n} Würfen ist die Trefferart nicht angegeben, sie fehlen in der Tabelle.",
   "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "Trainingstage: {d} · komplette Serien: {s} · Würfe: {n}",
   "Vidutinė serija": "Durchschnittliche Serie",
   "vid. taškai už metimą × 20": "Ø Punkte pro Wurf × 20",
