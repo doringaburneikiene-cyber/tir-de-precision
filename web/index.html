@@ -4066,7 +4066,7 @@ document.addEventListener("click",e=>{
     case"free-timer":{const f=S.fs;if(!f)break;f.timed=!f.timed;lsSet("tdp-free-timed",f.timed);lsSet("tdp-free-cur",f);render();break;}
     case"free-timed":lsSet("tdp-free-timed",v==="1");render();break;
     case"free-start":S.freePro=false;freeStart();break;
-    case"free-new":S.freeConfirm=true;render();break;
+    case"free-new":freeReset();S.freePro=false;freeStart();break;
     case"free-new-no":S.freeConfirm=false;render();break;
     case"free-new-yes":freeReset();S.freePro=false;freeStart();break;
     case"go-full":{keepForm();S.nf.mode="full";const FP=lsGet("tdp-full-prefs",null);
