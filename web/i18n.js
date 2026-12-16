@@ -2,6 +2,10 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Klausti prieš baigiant neužpildytą lentelę": "Ask before finishing an incomplete scoresheet",
+  "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "The scoresheet isn't complete yet. Do you really want to finish?",
+  "Daugiau neklausti": "Don't ask again",
+  "Taip, baigti": "Yes, finish",
   "Tavo vidurkis": "Your average",
   "visų pilnų serijų vidurkis · serijų: {n}": "average of all full series · series: {n}",
   "atsiras po pirmos pilnos serijos (20 metimų)": "appears after your first full series (20 throws)",
@@ -1575,6 +1579,10 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Klausti prieš baigiant neužpildytą lentelę": "Demander avant de terminer une feuille incomplète",
+  "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La feuille n'est pas encore complète. Voulez-vous vraiment terminer ?",
+  "Daugiau neklausti": "Ne plus demander",
+  "Taip, baigti": "Oui, terminer",
   "Tavo vidurkis": "Votre moyenne",
   "visų pilnų serijų vidurkis · serijų: {n}": "moyenne de toutes les séries complètes · séries : {n}",
   "atsiras po pirmos pilnos serijos (20 metimų)": "apparaîtra après votre première série complète (20 tirs)",
@@ -3138,6 +3146,10 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Klausti prieš baigiant neužpildytą lentelę": "Chiedi prima di terminare una tabella incompleta",
+  "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La tabella non è ancora completa. Vuoi davvero terminare?",
+  "Daugiau neklausti": "Non chiedere più",
+  "Taip, baigti": "Sì, termina",
   "Tavo vidurkis": "La tua media",
   "visų pilnų serijų vidurkis · serijų: {n}": "media di tutte le serie complete · serie: {n}",
   "atsiras po pirmos pilnos serijos (20 metimų)": "comparirà dopo la prima serie completa (20 tiri)",
@@ -4593,6 +4605,10 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Klausti prieš baigiant neužpildytą lentelę": "Preguntar antes de terminar una tabla incompleta",
+  "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La tabla aún no está completa. ¿Seguro que quieres terminar?",
+  "Daugiau neklausti": "No volver a preguntar",
+  "Taip, baigti": "Sí, terminar",
   "Tavo vidurkis": "Tu media",
   "visų pilnų serijų vidurkis · serijų: {n}": "media de todas las series completas · series: {n}",
   "atsiras po pirmos pilnos serijos (20 metimų)": "aparecerá tras tu primera serie completa (20 tiros)",
@@ -6048,6 +6064,10 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Klausti prieš baigiant neužpildytą lentelę": "Vor dem Beenden einer unvollständigen Tabelle fragen",
+  "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "Die Tabelle ist noch nicht voll. Wirklich beenden?",
+  "Daugiau neklausti": "Nicht mehr fragen",
+  "Taip, baigti": "Ja, beenden",
   "Tavo vidurkis": "Dein Durchschnitt",
   "visų pilnų serijų vidurkis · serijų: {n}": "Durchschnitt aller kompletten Serien · Serien: {n}",
   "atsiras po pirmos pilnos serijos (20 metimų)": "erscheint nach deiner ersten kompletten Serie (20 Würfe)",

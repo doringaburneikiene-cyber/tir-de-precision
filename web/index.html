@@ -1375,7 +1375,9 @@ function viewActive(s){
         /* pilna serija baigta – apačioje jau yra „Nauja serija“ / „Baigti treniruotę“, viršuje „Baigti“ nereikia */
         const sumShown=s.mode==="full"&&seriesShots(s,k).length>=20&&S.pending==null&&!S.editing;
         return `<button class="btn sm ghost" data-act="undo">${t("Atšaukti")}</button>${two||sumShown?"":`<button class="btn sm ghost" data-act="end">${t("Baigti")}</button>`}`;})()}</div></div>
-     ${!isFree()&&s.mode==="drill"&&groupSessions().length<=1&&s.shots.length?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost" data-act="end-ex" style="flex:1">${t("Baigti pratimą")}</button><button class="btn sm ghost" data-act="end-all" style="flex:1">${t("Baigti treniruotę")}</button></div>`:""}${S.qn&&S.qn.where==="rec"?qnForm():""}`;
+     ${!isFree()&&s.mode==="drill"&&groupSessions().length<=1&&s.shots.length?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost" data-act="end-ex" style="flex:1">${t("Baigti pratimą")}</button><button class="btn sm ghost" data-act="end-all" style="flex:1">${t("Baigti treniruotę")}</button></div>`:""}${S.endConfirm?`<div class="confirm" style="margin-top:10px"><span><b>${t("Lentelė dar neužpildyta. Ar tikrai nori baigti?")}</b></span>
+       <label class="row" style="gap:8px;align-items:center;cursor:pointer;margin:6px 0"><input type="checkbox" id="end-noask" style="width:20px;height:20px"><span class="small">${t("Daugiau neklausti")}</span></label>
+       <div class="row" style="gap:8px"><button class="btn sm" data-act="end-yes">${t("Taip, baigti")}</button><button class="btn sm ghost" data-act="end-cont">${t("Tęsti")}</button></div></div>`:""}${S.qn&&S.qn.where==="rec"?qnForm():""}`;
   if(s.mode==="full"&&S.sessSet&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
     h+=`<div class="stack sess-set" style="gap:10px;margin:10px 0;padding:12px;border:2px solid var(--accent);border-radius:12px">
       <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("ss-kind","train",t("Treniruotė"),s.kind!=="comp")}${chip("ss-kind","comp",t("Varžybos"),s.kind==="comp")}</div></div>
@@ -3201,6 +3203,7 @@ function themeCard(){
    <div class="field"><span class="label">${t("Šviesi ar tamsi")}</span><div class="chips">${[["auto",t("Pagal įrenginį")],["light",t("Šviesi")],["dark",t("Tamsi")]].map(([v,l])=>chip("theme",v,l,lsGet("tdp-theme","auto")===v)).join("")}</div></div>
    <div class="field"><span class="label">${t("Anonimiška naudojimo statistika")}</span><div class="chips">${chip("stats-opt","1",t("Siųsti"),lsGet("tdp-stats",true)!==false)}${chip("stats-opt","0",t("Nesiųsti"),lsGet("tdp-stats",true)===false)}</div><p class="small muted">${t("Padeda mums suprasti, kaip naudojama programėlė (pvz., kiek kartų atidaroma, kokia tema). Siunčiami tik skaičiai – be vardo, el. pašto ar tavo rezultatų.")}</p></div>
    ${isFree()?"":`<div class="field"><span class="label">${t("Signalas baigus atstumą")}</span><div class="chips">${chip("sig","1",t("Įjungtas"),lsGet("tdp-sig",true)!==false)}${chip("sig","0",t("Išjungtas"),lsGet("tdp-sig",true)===false)}</div><p class="small muted">${t("Pratimo metu telefonas suvibruos ir praneš garsu, kai atliksi visus metimus tuo atstumu. iPhone tylos režime garso nebus.")}</p></div>`}
+   <div class="field"><span class="label">${t("Klausti prieš baigiant neužpildytą lentelę")}</span><div class="chips">${chip("endask","1",t("Taip"),!lsGet("tdp-end-noask",false))}${chip("endask","0",t("Ne"),lsGet("tdp-end-noask",false))}</div></div>
    <div class="field"><span class="label">${t("Teksto dydis")}</span><div class="chips">${[["1",t("Įprastas")],["1.12",t("Didesnis")],["1.25",t("Didžiausias")]].map(([v,l])=>chip("fz",v,l,String(lsGet("tdp-fz",1))===v)).join("")}</div></div></div>`;
 }
 function langCard(){
@@ -4287,7 +4290,14 @@ document.addEventListener("click",e=>{
     case"dot-mv":{const s=active();const sh=s&&s.shots[S.dotEdit];if(sh){sh.d=+v;persistSession(s);toast(t("Metimas perkeltas į {d} m",{d:+v}));}S.dotEdit=null;render();break;}
     case"dot-del":{const s=active();if(s&&s.shots[S.dotEdit]){s.shots.splice(S.dotEdit,1);S.pending=null;persistSession(s);toast(t("Metimas ištrintas"));}S.dotEdit=null;render();break;}
     case"undo":undo();break;
-    case"end":S.endAsk=null;endSession();break;
+    case"end":{S.endAsk=null;
+      /* pilna serija dar neužpildyta – paklausiama (nebent pažymėta „Daugiau neklausti“) */
+      const s=isFree()?S.fs:active();const g=isFree()?(s?[s]:[]):groupSessions().concat(s&&!groupSessions().includes(s)?[s]:[]);
+      if(!S.endConfirm&&!lsGet("tdp-end-noask",false)&&s&&s.mode==="full"&&g.some(x=>x.shots.length&&seriesShots(x,curSeries(x)).length<20)){S.endConfirm=true;render();window.scrollTo(0,0);break;}
+      S.endConfirm=false;endSession();break;}
+    case"end-yes":{const c=$("#end-noask");if(c&&c.checked)lsSet("tdp-end-noask",true);S.endConfirm=false;endSession();break;}
+    case"endask":lsSet("tdp-end-noask",v==="0");render();break;
+    case"end-cont":S.endConfirm=false;render();break;
     case"sess-back":{if(isFree()){freeReset();break;}
       /* nieko nepažymėta – tuščias pratimas ištrinamas, grįžtama į pradžią; jau atlikti šios dienos pratimai lieka */
       const g=groupSessions();const cur=active();if(cur&&!g.includes(cur))g.push(cur);g.forEach(x=>{if(!x.shots.length)deleteSession(x.id);});
