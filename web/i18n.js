@@ -2,6 +2,15 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "training days: {d} · full series: {s} · throws: {n}",
+  "Vidutinė serija": "Average series",
+  "vid. taškai už metimą × 20": "avg. points per throw × 20",
+  "taškų davusių metimų dalis": "share of throws that scored",
+  "karo dalis 1–4 rungtyse": "carreau share in workshops 1–4",
+  "metimų: {n} iš 20": "throws: {n} of 20",
+  "tiek surinktum per 20 metimų tokiu tempu": "what you'd score over 20 throws at this pace",
+  "pilnų serijų: {s} · metimų per savaitę: {n}": "full series: {s} · throws this week: {n}",
+  "pilnų serijų: {s} · metimų: {n}": "full series: {s} · throws: {n}",
   "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Tap “Start” and record your first throw.",
   "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} full series · {n} throws this week in total",
   "Baigti pratimą": "Finish drill",
@@ -1560,6 +1569,15 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "jours d'entraînement : {d} · séries complètes : {s} · tirs : {n}",
+  "Vidutinė serija": "Série moyenne",
+  "vid. taškai už metimą × 20": "points moyens par tir × 20",
+  "taškų davusių metimų dalis": "part des tirs qui ont marqué",
+  "karo dalis 1–4 rungtyse": "part de carreaux aux ateliers 1–4",
+  "metimų: {n} iš 20": "tirs : {n} sur 20",
+  "tiek surinktum per 20 metimų tokiu tempu": "ce que vous marqueriez sur 20 tirs à ce rythme",
+  "pilnų serijų: {s} · metimų per savaitę: {n}": "séries complètes : {s} · tirs cette semaine : {n}",
+  "pilnų serijų: {s} · metimų: {n}": "séries complètes : {s} · tirs : {n}",
   "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Appuyez sur « Commencer » et notez votre premier tir.",
   "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} séries complètes · {n} tirs au total cette semaine",
   "Baigti pratimą": "Terminer l'exercice",
@@ -3108,6 +3126,15 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "giorni di allenamento: {d} · serie complete: {s} · tiri: {n}",
+  "Vidutinė serija": "Serie media",
+  "vid. taškai už metimą × 20": "punti medi per tiro × 20",
+  "taškų davusių metimų dalis": "quota di tiri andati a punto",
+  "karo dalis 1–4 rungtyse": "quota di carreau nelle prove 1–4",
+  "metimų: {n} iš 20": "tiri: {n} su 20",
+  "tiek surinktum per 20 metimų tokiu tempu": "quanto faresti in 20 tiri a questo ritmo",
+  "pilnų serijų: {s} · metimų per savaitę: {n}": "serie complete: {s} · tiri questa settimana: {n}",
+  "pilnų serijų: {s} · metimų: {n}": "serie complete: {s} · tiri: {n}",
   "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Tocca «Inizia» e registra il primo tiro.",
   "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} serie complete · {n} tiri in totale questa settimana",
   "Baigti pratimą": "Termina esercizio",
@@ -4548,6 +4575,15 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "días de entrenamiento: {d} · series completas: {s} · tiros: {n}",
+  "Vidutinė serija": "Serie media",
+  "vid. taškai už metimą × 20": "puntos medios por tiro × 20",
+  "taškų davusių metimų dalis": "parte de tiros que puntuaron",
+  "karo dalis 1–4 rungtyse": "parte de carreaux en los talleres 1–4",
+  "metimų: {n} iš 20": "tiros: {n} de 20",
+  "tiek surinktum per 20 metimų tokiu tempu": "lo que harías en 20 tiros a este ritmo",
+  "pilnų serijų: {s} · metimų per savaitę: {n}": "series completas: {s} · tiros esta semana: {n}",
+  "pilnų serijų: {s} · metimų: {n}": "series completas: {s} · tiros: {n}",
   "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Pulsa «Empezar» y anota tu primer tiro.",
   "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} series completas · {n} tiros en total esta semana",
   "Baigti pratimą": "Terminar ejercicio",
@@ -5988,6 +6024,15 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}": "Trainingstage: {d} · komplette Serien: {s} · Würfe: {n}",
+  "Vidutinė serija": "Durchschnittliche Serie",
+  "vid. taškai už metimą × 20": "Ø Punkte pro Wurf × 20",
+  "taškų davusių metimų dalis": "Anteil der Würfe mit Punkten",
+  "karo dalis 1–4 rungtyse": "Carreau-Anteil in Übungen 1–4",
+  "metimų: {n} iš 20": "Würfe: {n} von 20",
+  "tiek surinktum per 20 metimų tokiu tempu": "so viel hättest du bei 20 Würfen in diesem Tempo",
+  "pilnų serijų: {s} · metimų per savaitę: {n}": "komplette Serien: {s} · Würfe diese Woche: {n}",
+  "pilnų serijų: {s} · metimų: {n}": "komplette Serien: {s} · Würfe: {n}",
   "Paspausk „Pradėti“ ir žymėk pirmą metimą.": "Tippe auf „Starten“ und erfasse deinen ersten Wurf.",
   "{s} pilnos serijos · iš viso savaitėje {n} metimai": "{s} komplette Serien · insgesamt {n} Würfe diese Woche",
   "Baigti pratimą": "Übung beenden",
