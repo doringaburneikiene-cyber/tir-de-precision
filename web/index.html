@@ -1356,7 +1356,12 @@ function viewActive(s){
   let h=isFree()?"":switcherHtml(s);
   if(!isFree()&&S.remind)h+=remindHtml();
   h+=`<div class="card"><div class="row between"><div><span class="small muted">${dateLt(s.date)} · ${KIND[s.kind]||""}</span></div>
-     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<button class="btn sm ghost" data-act="sess-set" aria-pressed="${!!S.sessSet}">${t("Keisti")}</button>`:""}<button class="btn sm ghost" data-act="undo" ${groupSessions().some(x=>x.shots.length)?"":"disabled"}>${t("Atšaukti")}</button><button class="btn sm ghost" data-act="end">${t("Baigti")}</button></div></div>${S.qn&&S.qn.where==="rec"?qnForm():""}`;
+     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<button class="btn sm ghost" data-act="sess-set" aria-pressed="${!!S.sessSet}">${t("Keisti")}</button>`:""}${(()=>{const any=isFree()?s.shots.length>0:groupSessions().concat([s]).some(x=>x.shots.length);
+        /* dar nieko nepažymėta – tik „Atgal“ į pradžią; pradėjus žymėti – „Atšaukti“ ir „Baigti“ */
+        if(!any)return `<button class="btn sm ghost" data-act="sess-back">← ${t("Atgal")}</button>`;
+        const two=!isFree()&&s.mode==="drill"&&groupSessions().length<=1;
+        return `<button class="btn sm ghost" data-act="undo">${t("Atšaukti")}</button>${two?"":`<button class="btn sm ghost" data-act="end">${t("Baigti")}</button>`}`;})()}</div></div>
+     ${!isFree()&&s.mode==="drill"&&groupSessions().length<=1&&s.shots.length?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost" data-act="end-ex" style="flex:1">${t("Baigti pratimą")}</button><button class="btn sm ghost" data-act="end-all" style="flex:1">${t("Baigti treniruotę")}</button></div>`:""}${S.qn&&S.qn.where==="rec"?qnForm():""}`;
   if(s.mode==="full"&&S.sessSet&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
     h+=`<div class="stack sess-set" style="gap:10px;margin:10px 0;padding:12px;border:2px solid var(--accent);border-radius:12px">
       <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("ss-kind","train",t("Treniruotė"),s.kind!=="comp")}${chip("ss-kind","comp",t("Varžybos"),s.kind==="comp")}</div></div>
@@ -1649,7 +1654,7 @@ function goDrill(pid,a,d,n,taskIdx,blk){const nf=S.nf;const me=mePlayer();nf.pid
 /* baigiamas tik vienas pratimas – be klausimų apie savijautą; treniruotė tęsiasi */
 function finishExercise(){const g=groupSessions();const cur=active();if(cur&&!g.includes(cur))g.push(cur);
   const ids=[];g.forEach(x=>{if(!x.shots.length)deleteSession(x.id);else{x.done=true;persistSession(x);ids.push(x.id);}});
-  const ch=lsGet("tdp-chain",null);lsSet("tdp-chain",{day:today(),ids:(ch&&ch.day===today()?ch.ids:[]).concat(ids)});
+  const ch=lsGet("tdp-chain",null);if(ids.length)lsSet("tdp-chain",{day:today(),ids:(ch&&ch.day===today()?ch.ids:[]).concat(ids)});
   [...new Set(g.filter(x=>x.shots.length).map(x=>x.playerId))].forEach(pid=>{checkWeek(pid);checkBadges(pid);});
   S.group.ids=[];saveGroup();S.curs={};S.adding=false;S.remind=null;S.goalDone=null;S.endAsk=null;setActive(null);S.view="rec";lsSet("tdp-view","rec");}
 function matchGoal(s,a,d){const pid=s.playerId;const inS=s.shots.filter(y=>y.a===a&&y.d===d).length;
@@ -4265,7 +4270,11 @@ document.addEventListener("click",e=>{
     case"dot-mv":{const s=active();const sh=s&&s.shots[S.dotEdit];if(sh){sh.d=+v;persistSession(s);toast(t("Metimas perkeltas į {d} m",{d:+v}));}S.dotEdit=null;render();break;}
     case"dot-del":{const s=active();if(s&&s.shots[S.dotEdit]){s.shots.splice(S.dotEdit,1);S.pending=null;persistSession(s);toast(t("Metimas ištrintas"));}S.dotEdit=null;render();break;}
     case"undo":undo();break;
-    case"end":{const s=active();if(s&&!isFree()&&s.mode==="drill"&&s.goalAD&&groupSessions().length<=1&&!S.endAsk){S.endAsk=s.id;render();window.scrollTo(0,0);break;}S.endAsk=null;endSession();break;}
+    case"end":S.endAsk=null;endSession();break;
+    case"sess-back":{if(isFree()){freeReset();break;}
+      /* nieko nepažymėta – tuščias pratimas ištrinamas, grįžtama į pradžią; jau atlikti šios dienos pratimai lieka */
+      const g=groupSessions();const cur=active();if(cur&&!g.includes(cur))g.push(cur);g.forEach(x=>{if(!x.shots.length)deleteSession(x.id);});
+      S.group.ids=[];saveGroup();S.curs={};S.adding=false;S.remind=null;S.goalDone=null;S.endAsk=null;setActive(null);S.view="rec";lsSet("tdp-view","rec");render();window.scrollTo(0,0);break;}
     case"end-no":S.endAsk=null;render();break;
     case"end-ex":finishExercise();toast(t("Pratimas baigtas. Pasirinkite kitą užduotį arba baikite treniruotę."));render();window.scrollTo(0,0);break;
     case"end-all":S.endAsk=null;S.goalDone=null;endSession();break;

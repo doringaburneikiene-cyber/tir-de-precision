@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Baigti pratimą": "Finish drill",
   "Visos trenerio užduotys atliktos. Ar norite atlikti likusias savaitės užduotis?": "All coach tasks are done. Would you like to do the remaining tasks of the week?",
   "Ką baigiate?": "What are you finishing?",
   "Tik šį pratimą": "Just this drill",
@@ -1557,6 +1558,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Baigti pratimą": "Terminer l'exercice",
   "Visos trenerio užduotys atliktos. Ar norite atlikti likusias savaitės užduotis?": "Toutes les tâches du coach sont faites. Voulez-vous faire les tâches restantes de la semaine ?",
   "Ką baigiate?": "Que terminez-vous ?",
   "Tik šį pratimą": "Seulement cet exercice",
@@ -3102,6 +3104,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Baigti pratimą": "Termina esercizio",
   "Visos trenerio užduotys atliktos. Ar norite atlikti likusias savaitės užduotis?": "Tutti i compiti del coach sono fatti. Vuoi fare i compiti rimanenti della settimana?",
   "Ką baigiate?": "Cosa stai terminando?",
   "Tik šį pratimą": "Solo questo esercizio",
@@ -4539,6 +4542,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Baigti pratimą": "Terminar ejercicio",
   "Visos trenerio užduotys atliktos. Ar norite atlikti likusias savaitės užduotis?": "Todas las tareas del entrenador están hechas. ¿Quieres hacer las tareas restantes de la semana?",
   "Ką baigiate?": "¿Qué terminas?",
   "Tik šį pratimą": "Solo este ejercicio",
@@ -5976,6 +5980,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Baigti pratimą": "Übung beenden",
   "Visos trenerio užduotys atliktos. Ar norite atlikti likusias savaitės užduotis?": "Alle Trainer-Aufgaben sind erledigt. Möchtest du die restlichen Aufgaben der Woche machen?",
   "Ką baigiate?": "Was beendest du?",
   "Tik šį pratimą": "Nur diese Übung",
