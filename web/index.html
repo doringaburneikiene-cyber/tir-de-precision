@@ -2060,7 +2060,9 @@ function freeStart(){
 /* nemokamoje versijoje – jei įvestas vardas ar avataras, rodomas prie varžybų */
 /* nemokama istorija: tik data ir taškai (be lentelės ir statistikos) */
 function freeHistAdd(s){if(!s||!s.shots||!s.shots.length)return;const L=lsGet("tdp-free-hist",[]);const id=s.createdAt||Date.now();if(L.some(x=>x.id===id))return;
-  L.unshift({id,d:s.date,p:s.shots.reduce((a,x)=>a+x.p,0),n:s.shots.length});lsSet("tdp-free-hist",L.slice(0,100));}
+  L.unshift({id,d:s.date,p:s.shots.reduce((a,x)=>a+x.p,0),n:s.shots.length,ser:seriesTotals(s).filter(x=>x.n===20).map(x=>x.sum)});lsSet("tdp-free-hist",L.slice(0,100));}
+/* visų išsaugotų nemokamos versijos pilnų serijų (20 metimų) taškai */
+function freeSeriesAll(){return lsGet("tdp-free-hist",[]).flatMap(x=>x.ser?x.ser:(x.n===20?[x.p]:[]));}
 function freeHistHtml(){const L=lsGet("tdp-free-hist",[]);if(!L.length)return "";const best=Math.max(...L.filter(x=>x.n===20).map(x=>x.p),-1);
   return `<div class="card"><h2>${t("Ankstesnės varžybos")}</h2><div class="stack" style="gap:0">${L.slice(0,S.fhAll?100:5).map(x=>`<div class="erow"><span>${dateLt(x.d)}${x.n<20?` <span class="small ink2">(${t("{n} metimai",{n:x.n})})</span>`:""}</span><b class="num">${x.p}<small> / 100</small>${x.n===20&&x.p===best?" 🏆":""}</b></div>`).join("")}</div>
     ${L.length>5?`<button class="btn sm ghost" data-act="fh-all">${S.fhAll?t("Rodyti mažiau"):t("Rodyti visas ({n})",{n:L.length})}</button>`:""}
@@ -2098,7 +2100,7 @@ function freeResult(s){
   let h=`<div class="card">${freeWho()}<span class="label">${t("Varžybos baigtos")} · ${dateLt(s.date)}</span>
    <div class="kpis in">
     <div class="kpi"><span class="label">${full.length?t("Geriausia serija"):t("Taškai")}</span><span class="v num">${full.length?Math.max(...full.map(x=>x.sum)):all.reduce((a,b)=>a+b.p,0)}</span><span class="kh">${full.length?t("iš 100"):t("metimų: {n} iš 20",{n:all.length})}</span></div>
-    <div class="kpi"><span class="label">${t("Vidutinė serija")}</span><span class="v num">${fmt1(m.score)}<small> / 100</small></span><span class="kh">${all.length<20?t("tiek surinktum per 20 metimų tokiu tempu"):t("vid. taškai už metimą × 20")}</span></div>
+    ${(()=>{const A=freeSeriesAll();return `<div class="kpi"><span class="label">${t("Tavo vidurkis")}</span><span class="v num">${A.length?fmt1(avg(A)):"—"}${A.length?`<small> / 100</small>`:""}</span><span class="kh">${A.length?t("visų pilnų serijų vidurkis · serijų: {n}",{n:A.length}):t("atsiras po pirmos pilnos serijos (20 metimų)")}</span></div>`;})()}
     <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span><span class="kh">${t("taškų davusių metimų dalis")}</span></div>
     <div class="kpi"><span class="label">${t("Karo")}</span><span class="v num">${m.car==null?"—":m.car}<small>${m.car==null?"":" %"}</small></span><span class="kh">${t("karo dalis 1–4 rungtyse")}</span></div>
    </div>

@@ -2,6 +2,9 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Tavo vidurkis": "Your average",
+  "visų pilnų serijų vidurkis · serijų: {n}": "average of all full series · series: {n}",
+  "atsiras po pirmos pilnos serijos (20 metimų)": "appears after your first full series (20 throws)",
   "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "The hit type of {n} throw wasn't recorded, so it's not in the table.",
   "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "The hit type of {n} throws wasn't recorded, so they're not in the table.",
   "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "The hit type of {n} throws wasn't recorded, so they're not in the table.",
@@ -1572,6 +1575,9 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Tavo vidurkis": "Votre moyenne",
+  "visų pilnų serijų vidurkis · serijų: {n}": "moyenne de toutes les séries complètes · séries : {n}",
+  "atsiras po pirmos pilnos serijos (20 metimų)": "apparaîtra après votre première série complète (20 tirs)",
   "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "Le type de touche de {n} tir n'a pas été indiqué, il n'est pas dans le tableau.",
   "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "Le type de touche de {n} tirs n'a pas été indiqué, ils ne sont pas dans le tableau.",
   "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "Le type de touche de {n} tirs n'a pas été indiqué, ils ne sont pas dans le tableau.",
@@ -3132,6 +3138,9 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Tavo vidurkis": "La tua media",
+  "visų pilnų serijų vidurkis · serijų: {n}": "media di tutte le serie complete · serie: {n}",
+  "atsiras po pirmos pilnos serijos (20 metimų)": "comparirà dopo la prima serie completa (20 tiri)",
   "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "Il tipo di colpo di {n} tiro non è indicato, quindi non è nella tabella.",
   "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "Il tipo di colpo di {n} tiri non è indicato, quindi non sono nella tabella.",
   "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "Il tipo di colpo di {n} tiri non è indicato, quindi non sono nella tabella.",
@@ -4584,6 +4593,9 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Tavo vidurkis": "Tu media",
+  "visų pilnų serijų vidurkis · serijų: {n}": "media de todas las series completas · series: {n}",
+  "atsiras po pirmos pilnos serijos (20 metimų)": "aparecerá tras tu primera serie completa (20 tiros)",
   "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "No se indicó el tipo de impacto de {n} tiro, por eso no está en la tabla.",
   "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "No se indicó el tipo de impacto de {n} tiros, por eso no están en la tabla.",
   "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "No se indicó el tipo de impacto de {n} tiros, por eso no están en la tabla.",
@@ -6036,6 +6048,9 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Tavo vidurkis": "Dein Durchschnitt",
+  "visų pilnų serijų vidurkis · serijų: {n}": "Durchschnitt aller kompletten Serien · Serien: {n}",
+  "atsiras po pirmos pilnos serijos (20 metimų)": "erscheint nach deiner ersten kompletten Serie (20 Würfe)",
   "Nenurodytas {n} rutulio išmušimo būdas, jis neįtrauktas į lentelę.": "Bei {n} Wurf ist die Trefferart nicht angegeben, er fehlt in der Tabelle.",
   "Nenurodyti {n} rutulio išmušimo būdai, jie neįtraukti į lentelę.": "Bei {n} Würfen ist die Trefferart nicht angegeben, sie fehlen in der Tabelle.",
   "Nenurodyta {n} rutulio išmušimo būdų, jie neįtraukti į lentelę.": "Bei {n} Würfen ist die Trefferart nicht angegeben, sie fehlen in der Tabelle.",
