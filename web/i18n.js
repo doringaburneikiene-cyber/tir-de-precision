@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Išimti iš treniruotės": "Remove from training",
   "Kaip sekėsi – taisyti": "How did it go – edit",
   "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "Couldn't reach the coach. If a VPN or “Secure Wi-Fi” is on, try turning it off or use another network.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Enter your e-mail. If you already have an account, you'll sign in to it; if not, a new one will be created.",
@@ -1601,6 +1602,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Išimti iš treniruotės": "Retirer de l'entraînement",
   "Kaip sekėsi – taisyti": "Comment ça s'est passé – modifier",
   "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "Impossible de joindre le coach. Si un VPN ou « Secure Wi-Fi » est activé, désactivez-le ou essayez un autre réseau.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Saisissez votre e-mail. Si un compte existe déjà, vous vous y connecterez ; sinon, un nouveau sera créé.",
@@ -3190,6 +3192,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Išimti iš treniruotės": "Togli dall'allenamento",
   "Kaip sekėsi – taisyti": "Com'è andata – modifica",
   "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "Impossibile contattare il coach. Se è attiva una VPN o «Secure Wi-Fi», disattivala o prova un'altra rete.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Inserisci la tua e-mail. Se l'account esiste già, accederai; altrimenti ne verrà creato uno nuovo.",
@@ -4671,6 +4674,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Išimti iš treniruotės": "Quitar del entrenamiento",
   "Kaip sekėsi – taisyti": "Cómo fue – editar",
   "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "No se pudo contactar con el entrenador. Si tienes una VPN o «Secure Wi-Fi» activada, desactívala o prueba otra red.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Introduce tu correo. Si ya tienes cuenta, entrarás en ella; si no, se creará una nueva.",
@@ -6152,6 +6156,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Išimti iš treniruotės": "Aus dem Training entfernen",
   "Kaip sekėsi – taisyti": "Wie lief es – bearbeiten",
   "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "Coach nicht erreichbar. Wenn ein VPN oder „Secure Wi-Fi“ aktiv ist, schalte es aus oder nutze ein anderes Netz.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Gib deine E-Mail ein. Gibt es schon ein Konto, meldest du dich an; sonst wird ein neues erstellt.",
