@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Savijauta": "Feeling",
   "Kaip sekėsi ✓": "How did it go ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "The workshop and distance are shown at the top, the table shows the whole series. Throws go in order – empty cells are filled one by one.",
   "Paspaudus langelį, po ta eilute iškyla taškų langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Tapping a cell opens the points panel right below that row – no scrolling needed. It closes by itself once you've entered the result.",
@@ -1624,6 +1625,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Savijauta": "Ressenti",
   "Kaip sekėsi ✓": "Comment ça s'est passé ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "L'atelier et la distance sont affichés en haut, le tableau montre toute la série. On tire dans l'ordre – les cases vides se remplissent une à une.",
   "Paspaudus langelį, po ta eilute iškyla taškų langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Touchez une case : le panneau des points s'ouvre juste sous la ligne, sans défiler. Il se ferme tout seul une fois le résultat noté.",
@@ -3236,6 +3238,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Savijauta": "Sensazioni",
   "Kaip sekėsi ✓": "Com'è andata ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "Prova e distanza sono in alto, la tabella mostra tutta la serie. Si tira in ordine – le caselle vuote si riempiono una alla volta.",
   "Paspaudus langelį, po ta eilute iškyla taškų langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Toccando una casella, il pannello dei punti si apre sotto quella riga – niente scorrimento. Si chiude da solo dopo aver segnato.",
@@ -4740,6 +4743,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Savijauta": "Sensaciones",
   "Kaip sekėsi ✓": "Cómo fue ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "El taller y la distancia se muestran arriba; la tabla muestra toda la serie. Se tira en orden: las casillas vacías se rellenan una a una.",
   "Paspaudus langelį, po ta eilute iškyla taškų langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Al tocar una casilla, el panel de puntos se abre justo debajo de esa fila, sin desplazarte. Se cierra solo al anotar.",
@@ -6244,6 +6248,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Savijauta": "Befinden",
   "Kaip sekėsi ✓": "Wie lief es ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "Übung und Distanz stehen oben, die Tabelle zeigt die ganze Serie. Es wird der Reihe nach geworfen – leere Felder werden nacheinander gefüllt.",
   "Paspaudus langelį, po ta eilute iškyla taškų langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.": "Tippst du auf ein Feld, öffnet sich das Punkte-Fenster direkt unter der Zeile – kein Scrollen nötig. Es schließt sich nach der Eingabe.",
