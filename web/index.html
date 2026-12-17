@@ -2939,7 +2939,7 @@ function insightsHtml(ss,f,shots){
   if(M.miss.length>=4){
     const dm=M.short+M.long,lr=M.left+M.right;
     /* išvada tik kai klaidų pakanka (≥3) ir viena kryptis aiškiai vyrauja (≥20 % skirtumas) – lygiosios nėra „dauguma“ */
-    if(dm>=3&&Math.abs(M.short-M.long)/dm>=0.2)items.push(M.short>M.long?t("Rutulys dažniau nukrenta <b>per trumpai</b> ({p} %). Verta dirbti su metimo jėga ir aukščiu.",{p:pct(M.short,dm)}):t("Rutulys dažniau nukrenta <b>per toli</b> ({p} %).",{p:pct(M.long,dm)}));
+    if(dm>=3&&Math.abs(M.short-M.long)/dm>=0.2)items.push(M.short>M.long?t("Rutulys dažniau nukrenta <b>priešais taikinį</b> ({p} %). Verta dirbti su metimo jėga ir aukščiu.",{p:pct(M.short,dm)}):t("Rutulys dažniau nukrenta <b>per toli</b> ({p} %).",{p:pct(M.long,dm)}));
     if(lr>=3&&Math.abs(M.left-M.right)/lr>=0.2)items.push(t(M.left>M.right?"Rutulys dažniau nukrypsta <b>į kairę</b> ({p} %). Patikrink pečių ir rankos liniją.":"Rutulys dažniau nukrypsta <b>į dešinę</b> ({p} %). Patikrink pečių ir rankos liniją.",{p:pct(Math.max(M.left,M.right),lr)}));
     if(M.close>=2&&pct(M.close,M.miss.length)>=30){
       let x=t("<b>{p} %</b> nepataikymų – arti (iki 10 cm): linija beveik gera, trūksta tikslumo. Verta dirbti su taikymo tašku ir pastoviu ritualu, o ne keisti techniką.",{p:pct(M.close,M.miss.length)});
