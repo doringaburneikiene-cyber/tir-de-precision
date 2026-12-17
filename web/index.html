@@ -3472,8 +3472,8 @@ function clPaint(){const el=$("#cl-card");if(el)el.outerHTML=cloudCard();const s
 function clLogout(expired){
   if(CL.s&&CL.s.at&&!expired){const at=CL.s.at;
     /* atsijungiant atlaisviname šio įrenginio vietą paskyroje */
-    fetch(SB_URL+"/rest/v1/rpc/remove_device",{method:"POST",headers:{apikey:SB_KEY,authorization:"Bearer "+at,"content-type":"application/json","x-device":devId()},body:JSON.stringify({p_id:devId()})}).catch(()=>{})
-      .finally(()=>fetch(SB_URL+"/auth/v1/logout",{method:"POST",headers:{apikey:SB_KEY,authorization:"Bearer "+at}}).catch(()=>{}));}
+    fetch(SB_URL+"/rest/v1/rpc/remove_device",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,authorization:"Bearer "+at,"content-type":"application/json","x-device":devId()},body:JSON.stringify({p_id:devId()})}).catch(()=>{})
+      .finally(()=>fetch(SB_URL+"/auth/v1/logout",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,authorization:"Bearer "+at}}).catch(()=>{}));}
   CL.s=null;CL.ent=null;CL.st="idle";CL.devAt=0;CL.devs=null;CL.err=expired?t("Prisijungimas baigėsi – prisijunk iš naujo."):"";
   ["tdp-sb","tdp-sb-ent","tdp-sb-prof"].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
   render();}
@@ -4321,6 +4321,8 @@ document.addEventListener("click",e=>{
     case"cl-out-keep":case"cl-out-wipe":{const wipe=act==="cl-out-wipe";S.outBusy=true;S.outErr="";render();
       (async()=>{let ok=true;try{await clSyncNow();ok=CL.st!=="err";}catch(e){ok=false;}
         if(wipe&&!ok){S.outBusy=false;S.outErr=t("Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.");render();return;}
+        /* šio įrenginio vieta paskyroje atlaisvinama PRIEŠ perkraunant puslapį (kitaip užklausa nutrūksta ir įrenginys lieka „užimtas“) */
+        try{await Promise.race([sbRest("rpc/remove_device","POST",{p_id:devId()}),new Promise(r=>setTimeout(r,5000))]);}catch(e){}
         S.outBusy=false;S.outAsk=false;clLogout(false);
         /* atsijungus – pradinis ekranas (versijos pasirinkimas ir „Prisijungti“) */
         S.ed=null;lsSet("tdp-edition",null);S.view="rec";lsSet("tdp-view","rec");S.freeSet=false;
