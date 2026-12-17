@@ -2027,14 +2027,17 @@ function viewOnb(){
     <div class="card onb-prev"><span class="label">${t("Taip atrodys rezultatai")}</span><div class="row" style="gap:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</div><p class="small ink2">${t("Tekstas turi būti lengvai įskaitomas – jei reikia, padidink.")}</p></div>`;
   else if(k==="shot")b=`<h2>${t("Kaip žymėti metimą")}</h2>
     <div class="card"><ol class="onb-l">
-     <li><b>${t("Programėlė pati nurodo metimų eilę")}</b><br><span class="small ink2">${t("Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui. Paspaudus jau užpildytą langelį, jį galima pataisyti.")}</span></li>
-     <li><b>${t("Paspausk langelį lentelėje arba žymėk žemiau")}</b><br><span class="small ink2">${t("Paspaudus langelį iškyla žymėjimo langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.")}</span></li>
+     <li><b>${t("Programėlė pati nurodo metimų eilę")}</b><br><span class="small ink2">${t("Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.")}</span></li>
+     <li><b>${t("Paspausk langelį lentelėje arba žymėk žemiau")}</b><br><span class="small ink2">${t("Paspaudus langelį, po ta eilute iškyla taškų langas – nereikia slinkti žemyn. Pažymėjus jis užsidaro pats.")}</span></li>
      <li><b>${t("Paspausk rezultatą: 5, 3, 1 arba 0")}</b><br><span class="row" style="gap:6px;margin-top:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</span></li>
      <li><b>${t("Išmušus pažymėk, kur pataikei")}</b><br><span class="small ink2">${t("Tiesiai ar prieš rutulį, ir į kurią rutulio vietą.")}</span></li>
      <li><b>${t("Neišmušus pažymėk, kur nukrito rutulys")}</b><div class="row" style="gap:12px;align-items:center;margin-top:6px">${PAD_SVG}<span class="small ink2">${t("Viršus – per toli, apačia – per trumpai. Centras – „Arti“ (iki 10 cm).")}</span></div></li>
+     <li><b>${t("Suklydai? Paspausk tą langelį dar kartą")}</b><br><span class="small ink2">${t("Galėsi pasirinkti kitą rezultatą arba metimą ištrinti (🗑 Ištrinti šį metimą).")}</span></li>
+     <li><b>${t("„Atšaukti“ ir „Baigti“")}</b><br><span class="small ink2">${t("„Atšaukti“ – treniruotė neįrašoma ir ištrinama. „Baigti“ – įrašoma į istoriją, net jei serija nebaigta.")}</span></li>
+     ${S.ed==="pro"?`<li><b>${t("Taisyti galima ir vėliau")}</b><br><span class="small ink2">${t("Treniruotėje apačioje „Istorija“ → paspausk treniruotę → „Redaguoti“: pataisyk ar įvesk trūkstamus taškus ir spausk „Išsaugoti“.")}</span></li>`:""}
     </ol></div>${rulesBtn("block")}`;
   else if(k==="tour")b=`<h2>${t("Kas kur yra")}</h2><div class="card"><div class="onb-t">
-     ${[["rec",t("Treniruotė"),t("Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymi kiekvieną metimą. Čia rasi šios savaitės užduotis, o apačioje – treniruočių istoriją.")],
+     ${[["rec",t("Treniruotė"),t("Du keliai: „Pilna serija 5×4“ – kaip varžybose, arba „Pratimas“ – pasirinkta rungtis ir atstumai. Žymi kiekvieną metimą. Čia rasi šios savaitės užduotis, o apačioje – treniruočių istoriją: ten treniruotę gali peržiūrėti, pataisyti taškus ar ištrinti.")],
        ["stats",t("Statistika"),t("Progresas, silpniausios vietos, klaidų kryptys, tikslas ir savaitės ataskaita.")],
        ["note",t("Užrašai"),t("Raktiniai žodžiai, ritualas, planas „jei nesiseka“ ir įrašai po treniruočių.")],
        ["friends",t("Draugai"),t("Iššūkiai su draugais, draugų sąrašas ir žaidėjai, su kuriais treniruojiesi viename telefone.")],
@@ -3221,6 +3224,7 @@ function viewHist(){
   if(fp&&!pls.some(p=>p.id===fp))fp=S.histP="";
   if(fp)ss=ss.filter(s=>s.playerId===fp);
   let h=`<button class="btn ghost sm" data-act="nav" data-v="rec" style="align-self:flex-start">← ${t("Atgal")}</button>`;
+  if(!isDemo()&&ss.length)h+=`<p class="small ink2" style="margin:0">${t("Paspausk treniruotę – galėsi ją peržiūrėti, pataisyti taškus („Redaguoti“) ar ištrinti.")}</p>`;
   if(isDemo())h+=`<div class="banner"><span>${t("Rodomi <b>pavyzdiniai duomenys</b>.")}</span></div>`;
   if(pls.length>1)h+=`<div class="chips">${chip("h-player","",t("Visi"),!fp)}${pls.map(p=>chip("h-player",p.id,p.name,fp===p.id)).join("")}</div>`;
   if(fp&&!isDemo()&&!isMe(fp)&&mePlayer())h+=inviteHtml(S.players.find(x=>x.id===fp));
