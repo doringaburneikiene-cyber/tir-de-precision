@@ -764,7 +764,7 @@ const dateLt=s=>{if(!s)return"";const[y,m,d]=String(s).slice(0,10).split("-");re
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function lsGet(k,def){try{const v=localStorage.getItem(k);return v==null?def:JSON.parse(v)}catch(e){return def}}
 /* nustatymai, kurie keliauja su paskyra į kitus įrenginius (žr. prefsMerge) */
-const PREF_KEYS=["tdp-palette","tdp-theme","tdp-fz","tdp-lang","tdp-sig","tdp-stats","tdp-share","tdp-full-prefs","tdp-blk","tdp-drill-coach","tdp-reflect-off","tdp-remind","tdp-nf-coach"];
+const PREF_KEYS=["tdp-palette","tdp-theme","tdp-fz","tdp-lang","tdp-sig","tdp-stats","tdp-share","tdp-full-prefs","tdp-blk","tdp-drill-coach","tdp-reflect-off","tdp-remind","tdp-nf-coach","tdp-cel","tdp-reflect-day","tdp-full-coach"]; /* tdp-cel – jau parodyti sveikinimai (kad kitame įrenginyje nesikartotų) */
 let PREF_APPLY=false;
 function lsSet(k,v){try{const j=JSON.stringify(v);
   if(!PREF_APPLY&&PREF_KEYS.includes(k)&&localStorage.getItem(k)!==j){localStorage.setItem("tdp-prefs-at",String(Date.now()));if(typeof clSchedule==="function")setTimeout(()=>clSchedule(1500),0);}
@@ -3511,7 +3511,10 @@ async function onbAfterReg(){if(S.onb==null)return;S.loginOnly=false;CL.busy=tru
   if(i+1>=st.length){S.onb=null;S.onbSt=null;lsSet("tdp-onb-done",true);if(!isFree())lsSet("tdp-onb-pro",true);}else S.onb=i+1;window.scrollTo(0,0);}
 /* nustatymų sinchronizavimas per savininko žaidėjo įrašą: naujesni laimi; naujame įrenginyje pirmą kartą – debesies */
 function prefsCollect(){const v={};PREF_KEYS.forEach(k=>{const x=localStorage.getItem(k);if(x!=null)v[k]=x;});return v;}
-function prefsApply(v){PREF_APPLY=true;try{PREF_KEYS.forEach(k=>{if(v[k]!=null)localStorage.setItem(k,v[k]);});}catch(e){}PREF_APPLY=false;
+function prefsApply(v){PREF_APPLY=true;try{PREF_KEYS.forEach(k=>{if(v[k]==null)return;
+    /* sveikinimų sąrašai sujungiami, kad nė vienas įrenginys nepakartotų jau matyto */
+    if(k==="tdp-cel"){let a=[],b=[];try{a=JSON.parse(localStorage.getItem(k)||"[]");b=JSON.parse(v[k]||"[]");}catch(e){}localStorage.setItem(k,JSON.stringify([...new Set([...(Array.isArray(a)?a:[]),...(Array.isArray(b)?b:[])])].slice(-300)));return;}
+    localStorage.setItem(k,v[k]);});}catch(e){}PREF_APPLY=false;
   const de=document.documentElement,pal=lsGet("tdp-palette","steel"),th=lsGet("tdp-theme","auto"),fz=lsGet("tdp-fz",null),lg=lsGet("tdp-lang",null);
   if(pal&&pal!=="steel")de.setAttribute("data-palette",pal);else de.removeAttribute("data-palette");
   if(th==="light"||th==="dark")de.setAttribute("data-theme",th);else de.removeAttribute("data-theme");
