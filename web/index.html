@@ -2988,6 +2988,8 @@ function contactHtml(shots){
   const hc=hits.filter(x=>x.c),hh=hits.filter(x=>x.h);
   const row=(l,sh,tot)=>{const n=sh.length;if(!n)return"";const a14=sh.filter(x=>x.a<5);return `<tr><td>${l}</td><td>${n}</td><td>${pct(n,tot.length)} %</td><td>${fmt1(avg(sh.map(x=>x.p)))}</td><td>${a14.length?pct(a14.filter(x=>x.o==="carreau").length,a14.length)+" %":"—"}</td></tr>`;};
   const noC=hits.filter(x=>!x.c&&!x.h).length;
+  /* nė vienam pataikymui nenurodytas būdas – rodomas tik paaiškinimas, kaip jį nurodyti */
+  if(!hc.length&&!hh.length)return `<div class="card"><h2>${t("Pataikymo būdas")}</h2><p class="small ink2">${t("Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.")}</p></div>`;
   return `<div class="card"><h2>${t("Pataikymo būdas")}</h2><p class="small ink2">${t("Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.")}</p>
    ${hc.length?`<div class="scroll-x"><table class="tbl"><thead><tr><th>${t("Kaip pataikei")}</th><th>${t("Kartų")}</th><th>${t("Dalis")}</th><th>${t("Vid.")}</th><th>${t("Karo")}</th></tr></thead><tbody>
    ${row(t("Tiesiai į rutulį / taikinuką"),hits.filter(x=>x.c==="F"),hc)}${row(t("Prieš rutulį / taikinuką"),hits.filter(x=>x.c==="B"),hc)}

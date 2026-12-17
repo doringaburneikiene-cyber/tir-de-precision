@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Here you'd see how and where on the boule you hit. After entering the points, also choose how the boule was hit.",
   "Kryptis:": "Direction:",
   "Už apskritimo ribų: {n}.": "Outside the circle: {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Observations appear once you've thrown at least two series (40 throws).",
@@ -1590,6 +1591,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Ici vous verriez comment et à quel endroit de la boule vous avez touché. Après les points, indiquez aussi le type de touche.",
   "Kryptis:": "Direction :",
   "Už apskritimo ribų: {n}.": "Hors du cercle : {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Les observations apparaissent après au moins deux séries (40 tirs).",
@@ -3168,6 +3170,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Qui vedresti come e in quale punto della boccia hai colpito. Dopo i punti indica anche il tipo di colpo.",
   "Kryptis:": "Direzione:",
   "Už apskritimo ribų: {n}.": "Fuori dal cerchio: {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Le osservazioni compaiono dopo almeno due serie (40 tiri).",
@@ -4638,6 +4641,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Aquí verías cómo y en qué parte de la bola impactaste. Tras anotar los puntos, indica también el tipo de impacto.",
   "Kryptis:": "Dirección:",
   "Už apskritimo ribų: {n}.": "Fuera del círculo: {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Las observaciones aparecen tras al menos dos series (40 tiros).",
@@ -6108,6 +6112,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Hier siehst du, wie und wo an der Kugel du getroffen hast. Gib nach den Punkten auch die Trefferart an.",
   "Kryptis:": "Richtung:",
   "Už apskritimo ribų: {n}.": "Außerhalb des Kreises: {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Beobachtungen erscheinen nach mindestens zwei Serien (40 Würfe).",
