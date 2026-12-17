@@ -2067,13 +2067,16 @@ function freeHistAdd(s){if(!s||!s.shots||!s.shots.length)return;const L=lsGet("t
   L.unshift({id,d:s.date,p:s.shots.reduce((a,x)=>a+x.p,0),n:s.shots.length,ser:seriesTotals(s).filter(x=>x.n===20).map(x=>x.sum)});lsSet("tdp-free-hist",L.slice(0,100));}
 /* visų išsaugotų nemokamos versijos pilnų serijų (20 metimų) taškai */
 function freeSeriesAll(){return lsGet("tdp-free-hist",[]).flatMap(x=>x.ser?x.ser:(x.n===20?[x.p]:[]));}
-function freeHistHtml(){const L=lsGet("tdp-free-hist",[]);if(!L.length)return "";const best=Math.max(...L.filter(x=>x.n===20).map(x=>x.p),-1);
-  return `<div class="card"><h2>${t("Ankstesnės varžybos")}</h2><div class="stack" style="gap:0">${L.slice(0,S.fhAll?100:5).map(x=>`<div class="erow"><span>${dateLt(x.d)}${x.n<20?` <span class="small ink2">(${t("{n} metimai",{n:x.n})})</span>`:""}</span><b class="num">${x.p}<small> / 100</small>${x.n===20&&x.p===best?" 🏆":""}</b></div>`).join("")}</div>
+/* vienų varžybų serijos atskirai: pilnos (20 metimų) – „37 / 100“, nebaigta – „23 (12/20)“ */
+function fhSeries(x){const full=x.ser||(x.n===20?[x.p]:[]);const L=full.map(p=>({p,n:20}));const rn=x.n-20*full.length,rp=x.p-full.reduce((a,b)=>a+b,0);if(rn>0)L.push({p:rp,n:rn});return L;}
+function fhScore(x,best){return fhSeries(x).map(z=>z.n===20?`${z.p}<small> / 100</small>${z.p===best?" 🏆":""}`:`${z.p}<small> (${z.n}/20)</small>`).join(`<small class="ink2"> · </small>`);}
+function freeHistHtml(){const L=lsGet("tdp-free-hist",[]);if(!L.length)return "";const best=Math.max(...freeSeriesAll(),-1);
+  return `<div class="card"><h2>${t("Ankstesnės varžybos")}</h2><div class="stack" style="gap:0">${L.slice(0,S.fhAll?100:5).map(x=>`<div class="erow"><span>${dateLt(x.d)}</span><b class="num">${fhScore(x,best)}</b></div>`).join("")}</div>
     ${L.length>5?`<button class="btn sm ghost" data-act="fh-all">${S.fhAll?t("Rodyti mažiau"):t("Rodyti visas ({n})",{n:L.length})}</button>`:""}
     <p class="small ink2" style="margin:8px 0 0">${t("Nemokamoje versijoje išsaugomi tik taškai. Kiekvienos serijos lentelę, statistiką ir progresą matysi Pro versijoje.")}</p></div>`;}
 /* Pro istorijoje – nemokamos versijos varžybų taškai (lentelių jose nėra) */
 function freeHistPro(fp){const L=lsGet("tdp-free-hist",[]);if(!L.length||isDemo()||(fp&&!isMe(fp)))return "";
-  return `<details class="card fh-pro"${S.fhOpen?" open":""}><summary data-act="fh-open"><b>${t("Nemokamos versijos varžybos")}</b> <span class="small muted">· ${L.length}</span></summary><div class="stack" style="gap:0;margin-top:6px">${L.map(x=>`<div class="erow"><span>${dateLt(x.d)}${x.n<20?` <span class="small ink2">(${t("{n} metimai",{n:x.n})})</span>`:""}</span><b class="num">${x.p}<small> / 100</small></b></div>`).join("")}</div>
+  return `<details class="card fh-pro"${S.fhOpen?" open":""}><summary data-act="fh-open"><b>${t("Nemokamos versijos varžybos")}</b> <span class="small muted">· ${L.length}</span></summary><div class="stack" style="gap:0;margin-top:6px">${L.map(x=>`<div class="erow"><span>${dateLt(x.d)}</span><b class="num">${fhScore(x,-1)}</b></div>`).join("")}</div>
     <p class="small ink2" style="margin:8px 0 0">${t("Šias varžybas žymėjai nemokamoje versijoje – išsaugoti tik taškai, todėl jos neįtraukiamos į statistiką.")}</p></details>`;}
 /* nemokamos versijos pasisveikinimas: pagal vardą ir paskutinį apsilankymą (data saugoma tik šiame įrenginyje) */
 function freeGreet(){const fp=freeProf(),nm=fp.name?esc(vocLt(fp.name)):"",prev=S.freePrevSeen;
