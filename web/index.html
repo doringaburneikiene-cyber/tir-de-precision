@@ -895,7 +895,7 @@ function active(){if(isFree())return S.fs&&!S.fs.done?S.fs:null;return S.activeI
 function setActive(id){S.activeId=id;lsSet("tdp-active",id);S.pending=null;}
 const curSeries=s=>Math.max(0,(s.series||1)-1);
 /* treniruotė atidaryta taisyti iš istorijos */
-const isResumed=s=>!!s&&(S.resumedIds||[]).includes(s.id);
+const isResumed=s=>!!s&&(!!s.reEdit||(S.resumedIds||[]).includes(s.id));
 const fmtDur=ms=>{const sec=Math.max(0,Math.round(ms/1000));return Math.floor(sec/60)+":"+pad2(sec%60);};
 /* tuščia paskutinė serija (paspausta „Nauja serija“, bet nieko nepažymėta) pašalinama – kitaip redaguojant rodoma tuščia lentelė */
 function trimSeries(s){let ch=false;while(s&&s.mode==="full"&&(s.series||1)>1&&!seriesShots(s,(s.series||1)-1).length){s.series=(s.series||1)-1;ch=true;}return ch;}
@@ -1651,7 +1651,9 @@ function recordOutcome(key){
     /* nemokamoje versijoje laikas eina tik paspaudus „Paleisti laiką“ */
     /* laikas eina tik paspaudus „Paleisti laiką“ (kaip ir nemokamoje versijoje); pristabdytas – tęsiasi po metimo */
     if(s.timed&&s.mode==="full"&&!isFree()&&cdStart(s,k))cdToggle(s,true);
-    s.shots.push({a:a.n,d:S.cur.d,s:s.mode==="full"?k:0,o:o.k,p:o.p,t:Date.now()});
+    /* taisant seną treniruotę naujam metimui laikas – iškart po paskutinio tos serijos metimo (kad trukmė nepasidarytų kelios valandos) */
+    let tNow=Date.now();if(isResumed(s)){const ts=(s.mode==="full"?seriesShots(s,k):s.shots).map(x=>x.t||0).filter(Boolean);if(ts.length)tNow=Math.max(...ts)+1000;}
+    s.shots.push({a:a.n,d:S.cur.d,s:s.mode==="full"?k:0,o:o.k,p:o.p,t:tNow});
     S.pending=s.shots.length-1;S.fix=false;
     let run=0;for(let i=s.shots.length-1;i>=0&&s.shots[i].p===5;i--)run++;
     if(run===3||run===5||run===10)setTimeout(()=>toast(t("{n} kartus iš eilės po 5 taškus!",{n:run})),0);
@@ -1764,6 +1766,11 @@ function autoCloseStale(){
     if(Date.now()-last<=STALE_MS)return false;if(!f.shots.length){S.fs=null;lsSet("tdp-free-cur",null);return true;}
     f.done=true;freeHistAdd(f);S.pending=null;S.editing=false;lsSet("tdp-free-cur",f);return true;}
   if(!S.sessions||!S.sessions.length)return false;
+  /* taisymas iš istorijos paliktas neišsaugotas (uždaryta programa ar išeita kitur) – treniruotė vėl laikoma baigta; pakeitimai jau išsaugoti */
+  {const boot=!S.reEditChecked;S.reEditChecked=true;
+   const re=S.sessions.filter(x=>x.reEdit&&!x.done&&(boot||x.id!==S.activeId&&!groupSessions().some(y=>y.id===x.id)));
+   if(re.length){re.forEach(x=>{delete x.reEdit;trimSeries(x);x.done=true;persistSession(x);});
+     if(re.some(x=>x.id===S.activeId||(S.group.ids||[]).includes(x.id))){S.group.ids=[];saveGroup();S.curs={};setActive(null);}return true;}}
   const now=Date.now(),lastOf=x=>Math.max(x.updatedAt||0,x.createdAt||0,...(x.shots||[]).map(y=>y.t||0));
   const old=S.sessions.filter(x=>!x.done&&!x.ext&&now-lastOf(x)>STALE_MS);if(!old.length)return false;
   const g=new Set(groupSessions().map(x=>x.id));const closed=[];
@@ -1778,7 +1785,7 @@ function endSession(){
   if(isFree()){const s=S.fs;if(!s)return;if(!s.shots.length){freeReset();return;}trimSeries(s);s.done=true;freeHistAdd(s);S.pending=null;S.editing=false;S.ff={a:0,d:0};lsSet("tdp-free-cur",s);render();window.scrollTo(0,0);return;}
   const g=groupSessions();const cur=active();if(cur&&!g.includes(cur))g.push(cur);
   let focus=null;
-  g.forEach(s=>{if(!s.shots.length){deleteSession(s.id);}else{trimSeries(s);s.done=true;persistSession(s);if(!focus||s.id===S.activeId)focus=s;}});
+  g.forEach(s=>{if(!s.shots.length){deleteSession(s.id);}else{trimSeries(s);delete s.reEdit;s.done=true;persistSession(s);if(!focus||s.id===S.activeId)focus=s;}});
   S.group.ids=[];saveGroup();S.curs={};S.adding=false;S.remind=null;if(S.qn&&S.qn.where==="rec"){keepQn();if(S.qn.text.trim())addNote(S.qn.pid,S.qn.text,S.qn.remind,S.qn.sid);S.qn=null;}
   {const L=podiumList(g);if(L.length>=2){CEL.push({podium:L});if(!celOpen)nextCel();}}
   [...new Set(g.filter(x=>x.shots.length).map(x=>x.playerId))].forEach(pid=>{checkWeek(pid);checkBadges(pid);});
@@ -4407,7 +4414,7 @@ document.addEventListener("click",e=>{
     case"f-d":S.f.d=+v;lsSet("tdp-f",S.f);render();break;
     case"hm":{const F=isFree()?S.ff:S.f;const a=+b.dataset.a,d=+b.dataset.d;if(F.a===a&&F.d===d){F.a=0;F.d=0;}else{F.a=a;F.d=d;}if(!isFree())lsSet("tdp-f",S.f);render();break;}
     case"h-open":S.openHist=S.openHist===v?null:v;S.confirmDel=null;render();break;
-    case"h-resume":{const s=S.sessions.find(x=>x.id===v);if(!s)break;s.done=false;S.resumedIds=(S.resumedIds||[]).concat(v);if(trimSeries(s))persistSession(s);if(!S.group.ids.includes(v)){S.group.ids.push(v);saveGroup();}setActive(v);S.view="rec";lsSet("tdp-view","rec");
+    case"h-resume":{const s=S.sessions.find(x=>x.id===v);if(!s)break;s.done=false;s.reEdit=true;S.resumedIds=(S.resumedIds||[]).concat(v);if(trimSeries(s))persistSession(s);if(!S.group.ids.includes(v)){S.group.ids.push(v);saveGroup();}setActive(v);S.view="rec";lsSet("tdp-view","rec");
       if(s.mode==="full"){const k=curSeries(s);S.cur=nextEmpty(s,k,null)||{a:1,d:6};}else{const l=s.shots[s.shots.length-1];S.cur=l?{a:l.a,d:l.d}:{a:1,d:6};}
       S.editing=false;render();window.scrollTo(0,0);break;}
     case"h-del":S.confirmDel=v;S.openHist=v;render();break;
