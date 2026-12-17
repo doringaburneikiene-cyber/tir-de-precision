@@ -3,7 +3,7 @@
 window.TDP_I18N = {
 en: {
   "Kryptis:": "Direction:",
-  "Už apskritimo ribų: {n}. Šie metimai įskaičiuoti ir į „Per trumpai“ / „Per toli“.": "Outside the circle: {n}. These throws are also counted in “Short” / “Long”.",
+  "Už apskritimo ribų: {n}.": "Outside the circle: {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Observations appear once you've thrown at least two series (40 throws).",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "“Avg.” – average points when hitting this way, “Carreau” – how many of those hits in workshops 1–4 were carreaux.",
   "Kaip pataikei": "How you hit",
@@ -1591,7 +1591,7 @@ en: {
 },
 fr: {
   "Kryptis:": "Direction :",
-  "Už apskritimo ribų: {n}. Šie metimai įskaičiuoti ir į „Per trumpai“ / „Per toli“.": "Hors du cercle : {n}. Ces tirs sont aussi comptés dans « Court » / « Long ».",
+  "Už apskritimo ribų: {n}.": "Hors du cercle : {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Les observations apparaissent après au moins deux séries (40 tirs).",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "« Moy. » – points moyens pour ce type de touche, « Carreau » – part de carreaux parmi ces touches aux ateliers 1–4.",
   "Kaip pataikei": "Comment vous avez touché",
@@ -3169,7 +3169,7 @@ fr: {
 },
 it: {
   "Kryptis:": "Direzione:",
-  "Už apskritimo ribų: {n}. Šie metimai įskaičiuoti ir į „Per trumpai“ / „Per toli“.": "Fuori dal cerchio: {n}. Questi tiri sono contati anche in «Corto» / «Lungo».",
+  "Už apskritimo ribų: {n}.": "Fuori dal cerchio: {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Le osservazioni compaiono dopo almeno due serie (40 tiri).",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "«Media» – punti medi colpendo così, «Carreau» – quanti di quei colpi nelle prove 1–4 erano carreau.",
   "Kaip pataikei": "Come hai colpito",
@@ -4639,7 +4639,7 @@ it: {
 },
 es: {
   "Kryptis:": "Dirección:",
-  "Už apskritimo ribų: {n}. Šie metimai įskaičiuoti ir į „Per trumpai“ / „Per toli“.": "Fuera del círculo: {n}. Estos tiros también cuentan en «Corto» / «Largo».",
+  "Už apskritimo ribų: {n}.": "Fuera del círculo: {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Las observaciones aparecen tras al menos dos series (40 tiros).",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "«Media» – puntos medios al impactar así, «Carreau» – cuántos de esos impactos en los talleres 1–4 fueron carreau.",
   "Kaip pataikei": "Cómo impactaste",
@@ -6109,7 +6109,7 @@ es: {
 },
 de: {
   "Kryptis:": "Richtung:",
-  "Už apskritimo ribų: {n}. Šie metimai įskaičiuoti ir į „Per trumpai“ / „Per toli“.": "Außerhalb des Kreises: {n}. Diese Würfe zählen auch zu „Zu kurz“ / „Zu weit“.",
+  "Už apskritimo ribų: {n}.": "Außerhalb des Kreises: {n}.",
   "Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).": "Beobachtungen erscheinen nach mindestens zwei Serien (40 Würfe).",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "„Ø“ – durchschnittliche Punkte bei dieser Trefferart, „Carreau“ – wie viele dieser Treffer in Übungen 1–4 Carreaux waren.",
   "Kaip pataikei": "Wie getroffen",
