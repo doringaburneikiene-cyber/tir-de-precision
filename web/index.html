@@ -1174,11 +1174,13 @@ function ssCards(){if(!clOn())return "";const seen=lsGet("tdp-ss-seen",[]);const
   return nw.map(r=>`<div class="card keep-card"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:center"><div class="row" style="gap:10px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:(r.data||{}).name,av:(r.data||{}).av},36)}<span>${t("<b>{n}</b> pasidalino serija: <b>{p}</b> t.",{n:esc((r.data||{}).name||"?"),p:r.sum})}${(r.data||{}).record?" 🏆":""}</span></div><button class="btn sm" data-act="ss-view" data-v="${r.id}">${t("Peržiūrėti")}</button></div>${reactBar(r.id)}</div>`).join("");}
 /* žymėjimo langas atsiranda iškart po pažymėtu langeliu (ne ekrano apačioje), kad matytųsi ir eilutės taškai */
 function placeSheet(){const sh=document.querySelector(".card.sheet");document.body.style.paddingBottom=sh?Math.round(sh.offsetHeight+40)+"px":"";if(!sh)return;const c=document.querySelector(".cell.cur");if(!c)return;
-  sh.style.top="";sh.style.bottom="";sh.classList.remove("near");
-  const H=window.innerHeight,hs=sh.offsetHeight;let r=c.getBoundingClientRect();
-  if(r.bottom+8+hs>H-8){window.scrollBy(0,(r.bottom+8+hs)-(H-8));r=c.getBoundingClientRect();}
-  if(r.bottom<0||r.bottom+8+hs>H-4)return; /* netelpa – lieka apačioje */
-  sh.classList.add("near");sh.style.top=Math.round(r.bottom+8)+"px";sh.style.bottom="auto";}
+  sh.style.top="";sh.style.bottom="";sh.style.maxHeight="";sh.style.overflowY="";sh.classList.remove("near");
+  const H=window.innerHeight;let r=c.getBoundingClientRect();
+  /* puslapis nebeslenkamas žemyn: langas lieka po eilute, o jei netelpa – slenka jo vidus.
+     Tik jei eilutė jau per žemai (lango vietos < 260 px), ji pakeliama arčiau viršaus */
+  if(H-r.bottom-16<260){window.scrollBy(0,r.top-90);r=c.getBoundingClientRect();}
+  if(r.bottom<0||H-r.bottom-16<200)return; /* vis tiek netelpa – lieka apačioje */
+  sh.classList.add("near");sh.style.top=Math.round(r.bottom+8)+"px";sh.style.bottom="auto";sh.style.maxHeight=Math.round(H-r.bottom-16)+"px";sh.style.overflowY="auto";}
 function render(){
   requestAnimationFrame(()=>{placeSheet();const K=S.keepIn;S.keepIn=null;if(K)for(const id in K){const el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=K[id];}});
   if(Date.now()-lastAC>30000){lastAC=Date.now();try{autoCloseStale();}catch(e){}}
@@ -1410,6 +1412,7 @@ function viewActive(s){
     h+=`<div class="score-head"><div>${isFree()?freeWho():""}<span class="label">${isFree()?"":esc(playerName(s.playerId))+" · "}${t("serija {n}",{n:k+1})}</span><div class="bigscore num">${sum}<small> / 100</small></div></div>
        <div class="meta"><span>${t("Metimai")}<br><b>${sh.length}/20</b></span>${s.timed?"":`<span>${t("Laikas")}<br><b id="timer" data-t0="${sh.length?Math.min(...sh.map(x=>x.t)):""}">0:00</b></span>`}<span>${t("Maks. dar")}<br><b>${sum+ (20-sh.length)*5}</b></span></div></div>`;
     if(s.timed&&sh.length<20)h+=cdHtml(s,k,sh.length);
+    if(seriesShots(s,k).length<3&&!S.cellPop)h+=`<p class="small ink2" style="margin:6px 0 4px">${t("Spausk lentelės langelį arba pasirink taškus apačioje.")}</p>`;
     h+=gridHtml(s,k);
   }else{
     const sh=s.shots;const same=sh.filter(x=>x.a===S.cur.a&&x.d===S.cur.d);
