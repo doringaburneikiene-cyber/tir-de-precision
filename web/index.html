@@ -2336,7 +2336,7 @@ function playerShots(pid,days){
 }
 const TIP_DEEP={
   short:"Dažniausios priežastys – per žemas ar per trumpas mostas, per anksti paleistas rutulys arba nuovargis. Stebėk, kuriame aukštyje paleidi rutulį: paleisk maždaug akių lygyje ir užbaik mostą ranka, ištiesta į taikinį. Palygink pirmus ir paskutinius serijos metimus – jei pabaigoje trumpėja, priežastis gali būti nuovargis.",
-  long:"Dažniausiai kalta per didelė jėga arba vėlyvas paleidimas, kai ranka jau aukštai. Stebėk, ar mostas visada vienodo greičio, ir ar nepridedi jėgos paskutinę akimirką. Tikslumą duoda ramus, pastovus mostas, o ne stipresnis metimas. Žiūrėk į taikinį iki pat rutulio nusileidimo.",
+  long:"Dažniausiai kalta per didelė jėga arba vėlyvas rutulio paleidimas, kai ranka jau aukštai. Stebėk, ar mostas visada vienodo greičio, ir ar nepridedi jėgos paskutinę akimirką. Tikslumą duoda ramus, pastovus mostas, o ne stipresnis metimas. Žiūrėk į taikinį iki pat rutulio nusileidimo.",
   left:"Dešiniarankiui klaidos į kairę dažniausiai reiškia, kad ranka kerta kūną arba pečiai pasisuka paleidžiant. Patikrink, ar pėdos ir pečiai nukreipti tiesiai į taikinį, ir ar ranka juda kaip švytuoklė arti kūno. Stebėk riešą – paleidžiant jis neturi suktis. Paprašyk partnerio pastovėti už tavo ir pažiūrėti rankos liniją.",
   right:"Dešiniarankiui klaidos į dešinę dažnai reiškia, kad ranka nutolsta nuo kūno arba alkūnė išsikiša į šoną. Patikrink stovėseną – pėdos ir pečiai turi būti nukreipti į taikinį. Stebėk, ar ranka po paleidimo lieka nukreipta į taikinį, o ne nukrypsta į šoną. Nufilmuok iš nugaros – rankos linija geriausiai matosi įraše.",
   ob:"Pirma pataikai į kliūtį, kai trajektorija per žema arba rutulys krenta per anksti. Didink metimo aukštį, o ne jėgą – rutulys turi nusileisti ant taikinio ar už kliūties. Stebėk, kur nukrenta rutulys, ir pasirink aiškų tašką už kliūties, kur nori, kad jis kristų.",
@@ -2907,7 +2907,7 @@ function hex(s){s=(s||"").trim().replace("#","");if(s.length===3)s=s.split("").m
 function heatHtml(ss,f){
   const all=flatShots(ss,{a:0,d:0});
   const cell=(a,d)=>{const sh=all.filter(x=>(!a||x.a===a)&&(!d||x.d===d));return{n:sh.length,v:sh.length?avg(sh.map(x=>x.p)):null,hit:pct(sh.filter(x=>x.p>0).length,sh.length)};};
-  let h=`<div class="card"><h2>${t("Kur prarandami taškai")}</h2><p class="small ink2">${t("Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (didžiausias gali būti 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.")}</p><p class="small ink2">${t("Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką.")}</p>
+  let h=`<div class="card"><h2>${t("Kur prarandami taškai")}</h2><p class="small ink2">${t("Kuo šviesesnis langelis, tuo prastesnis pataikymas. Viršutinis skaičius – taškų vidurkis už vieną metimą (didžiausias gali būti 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.")}</p><p class="small ink2">${t("Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką.")}</p>
    <div class="scroll-x"><div class="heat"><span class="h l">${t("Rungtis")}</span>${DIST.map(d=>`<span class="h">${d} m</span>`).join("")}<span class="h">${t("Visi")}</span>`;
   AT.forEach(a=>{
     h+=`<span class="rl"><b>${a.n}</b>${esc(a.name)}</span>`;
