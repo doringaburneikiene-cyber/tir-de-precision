@@ -2786,18 +2786,22 @@ function coachReview(s){
     (prev?`PREVIOUS COMPARABLE SESSION (${prev.date}):\n${sessDigest(prev)}\n\n`+distCmp(s,prev):"No previous comparable session.\n\n")+
     extraInfo+`\nHOW TO REVIEW: do NOT just restate scores or averages – mention the total score at most once. Analyse the throws DISTANCE BY DISTANCE (6, 7, 8, 9 m, only those thrown): what went well there (carreaux, direct hits au fer, hits devant), what the misses show (short / long / sideways – and what that likely means technically), and what changed versus the previous session at that same distance (e.g. "at 9 m one carreau straight on, and only 1 short miss instead of 4"). Start with sincere, specific praise – find positives even where the percentage is low. Then give 1–2 concrete things to work on next time as exercises (each on its own "Pratimas:" line), chosen with the whole session, the trend and the player's goal in mind. 150–280 words. If something is worth keeping, add one note suggestion line.`;
   track("review");coachSend(t("Peržiūrėk mano treniruotę ({d}) ir pakomentuok.",{d:dateLt(s.date)}),ctx);}
-async function coachSend(text,extra){
+/* cont – nematomas tęsinys: kai atsakymas nutrūksta (serverio laiko riba), programa pati paprašo tęsti ir prijungia tekstą prie to paties atsakymo */
+async function coachSend(text,extra,cont){
   keepCoachDraft();const p=coachPlayer();if(!p)return;text=String(text||"").trim();if(!text||S.coachBusy)return;
   const ciEl=$("#co-in");if(ciEl)ciEl.value="";
   const ctxOn=$("#co-ctx")?$("#co-ctx").checked:lsGet("tdp-coach-ctx",true);lsSet("tdp-coach-ctx",ctxOn);
-  const chat=chatOf(p.id);chat.push({r:"u",c:text,t:Date.now()});saveChat(p.id,chat);if(!extra)track("coach_msg");
+  const chat=chatOf(p.id);
+  if(cont){const la=chat[chat.length-1];if(la&&la.r==="a"){la.c=la.c.replace(/\s*…$/,"");if(/[^\s.,;:!?)»“"]$/.test(la.c))la.c=la.c.replace(/\S+$/,"").trimEnd();saveChat(p.id,chat);
+    text="Your previous answer was cut off after: \""+la.c.slice(-60)+"\". Continue from exactly that point, without repeating anything and without a greeting.";}}
+  if(!cont){chat.push({r:"u",c:text,t:Date.now()});saveChat(p.id,chat);if(!extra)track("coach_msg");S.coachContN=0;}
   S.coachDraft="";S.coachErr="";S.coachBusy=p.id;
   try{document.activeElement&&document.activeElement.blur();}catch(e){}
   renderCoach();
   let errMsg="";
   try{
     if(!navigator.onLine)throw{k:"offline"};
-    const reqB={lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))};
+    const reqB={lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c})).concat(cont?[{role:"user",content:text}]:[])};
     /* kai kuriuose telefonuose (pvz., per VPN ar „Secure Wi-Fi“) srautinis atsakymas „užstringa“ – jei 25 s nieko neatkeliauja, nutraukiama ir klausiama įprastu būdu */
     const ctl=typeof AbortController!=="undefined"?new AbortController():null;let wd=null,stalled=false,txt="";
     const arm=ms=>{if(!ctl)return;clearTimeout(wd);wd=setTimeout(()=>{stalled=true;ctl.abort();},ms);};
@@ -2817,7 +2821,7 @@ async function coachSend(text,extra){
           if(done)break;}
         S.coachLive=null;
         /* ryšys nutrūko anksčiau laiko – išsaugome, kas spėjo atkeliauti, ir leidžiame paprašyti tęsti */
-        if(!d.text&&!d.error)d=txt.trim()?{text:txt.trim(),cut:true}:{error:"upstream",detail:"empty"};
+        if(!d.text&&(!d.error||txt.trim()))d=txt.trim()?{text:txt.trim(),cut:true}:{error:"upstream",detail:"empty"};
         /* tuščias srautinis atsakymas – vieną kartą bandome įprastu (ne srautiniu) būdu */
         if(!d.text&&!txt.trim()&&(d.error==="empty"||d.error==="upstream")){console.warn("coach stream empty → retry",d.detail);
           clearTimeout(wd);[r,d]=await plain();if(r.ok&&(!d.text||d.text==="…"))d={error:"empty",detail:"empty (retry)"};}
@@ -2828,7 +2832,11 @@ async function coachSend(text,extra){
       if(txt.trim()){r={ok:true};d={text:txt.trim(),cut:true};}else{[r,d]=await plain();if(r.ok&&(!d.text||d.text==="…"))d={error:"empty",detail:"empty (stalled)"};}}
     clearTimeout(wd);
     if(r.ok&&d.text){d.text=ltFix(d.text);{const tk=coachTasks(d.text);/* nauji pratimai priimami tik kai senieji atlikti; daugiausia 3 */
-        if(tk.length&&!coachOpen(p.id).length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk.slice(0,MAX_CTASKS)});}const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
+        if(tk.length&&!coachOpen(p.id).length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk.slice(0,MAX_CTASKS)});}const c2=chatOf(p.id);const lastA=c2[c2.length-1];
+      if(cont&&lastA&&lastA.r==="a"){lastA.c=lastA.c.replace(/\s*…$/,"")+(/^[,.;:!?)]/.test(d.text.trim())?"":(/\n\s*$/.test(lastA.c)?"":" "))+d.text.trim();if(d.cut)lastA.cut=1;else delete lastA.cut;}
+      else c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
+      /* nutrūko – automatiškai paprašome tęsti (daugiausia 2 kartus) */
+      if(d.cut&&(S.coachContN||0)<2){S.coachContN=(S.coachContN||0)+1;setTimeout(()=>{S.coachBusy=null;coachSend("cont",extra,true);},50);}
       if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
     else throw{k:(d&&d.error)||(r.status===404?"not_configured":"upstream"),det:(d&&d.detail)||(d&&d.error?"":"HTTP "+r.status)};
@@ -4141,7 +4149,7 @@ document.addEventListener("click",e=>{
     case"sa-never":{const p=S.players.find(x=>x.id===v);if(p){p.noAsk=true;savePlayer(p);}saDrop(v);render();break;}
     case"co-ok":{const yes=v==="1";setCoachOk(yes?1:0);renderCoach();
       const rid=S.pendingReview;S.pendingReview=null;if(rid&&yes){const ss=S.sessions.find(x=>x.id===rid);if(ss)coachReview(ss);}break;}
-    case"co-cont":coachSend(t("Tęsk, kur nutrūko."));break;
+    case"co-cont":S.coachContN=0;coachSend("cont",null,true);break;
     case"co-note":{const p=coachPlayer();if(!p)break;const [mi,j]=v.split("|").map(Number);const c=chatOf(p.id);const m=c[mi];if(!m)break;const txt=coachNotes(m.c)[j];if(!txt)break;
       if(addNote(p.id,txt,true)){m.ns=(m.ns||[]).concat(j);saveChat(p.id,c);toast(t("Įrašyta į užrašus"));}renderCoach();break;}
     case"nf-date-ed":S.nfDate=true;render();setTimeout(()=>{const e=$("#nf-date");if(e){e.focus();try{e.showPicker&&e.showPicker();}catch(x){}}},30);break;
