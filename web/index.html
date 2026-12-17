@@ -1801,7 +1801,7 @@ function endSession(){
   {const ed=S.resumedIds||[];const ask=doneIds.filter(id=>!ed.includes(id));
    const asked=lsGet("tdp-reflect-day","")===today()||S.sessions.some(x=>x.reflect&&x.reflect.at&&new Date(x.reflect.at).toDateString()===new Date().toDateString());
    if(ask.length&&!asked&&!lsGet("tdp-reflect-off",false)){lsSet("tdp-reflect-day",today());S.reflectBack="stats";openReflect(ask);}}
-  S.resumedIds=[];
+  S.resumedIds=[];S.openHist=null;S.confirmDel=null; /* istorijoje taisyta treniruotė vėl rodoma suskleista, kaip ir kitos */
   render();window.scrollTo(0,0);
 }
 
