@@ -2431,7 +2431,7 @@ function viewNote(){
   const p=notePlayer();
   if(!p)return `<div class="card"><p class="empty">${t("Pirmiausia pridėk žaidėją skiltyje „Treniruotė“.")}</p></div>`;
   const tab=S.noteTab||"plan";
-  let h=`<div class="seg" role="tablist">${[["plan",t("Mano planas")],["log",t("Pastabos")],["pre",t("Prieš varžybas")]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="nt-tab" data-v="${k}">${l}</button>`).join("")}</div>`;
+  let h=`<div class="seg" role="tablist">${[["plan",t("Mano planas")],["log",t("Įrašai")],["pre",t("Prieš varžybas")]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-act="nt-tab" data-v="${k}">${l}</button>`).join("")}</div>`;
   if(activePlayers().length>1&&!meSure())return h.replace(/<div class="seg"[\s\S]*$/,"")+meAsk();
   if(tab==="plan")h+=planView(p);
   else if(tab==="log")h+=logView(p);
@@ -2514,8 +2514,9 @@ function remindItems(p){if(!p)return[];
   if(last&&last.reflect.next&&!last.reflect.nextDone)it.unshift({k:"r",id:last.id,text:last.reflect.next,date:last.date});
   return it;}
 function qnForm(){const q=S.qn;return `<div class="qn"><textarea id="qn-t" maxlength="400" rows="3" placeholder="${t("pvz. 9 m dešinėje – per daug sukuosi, laikyti alkūnę prie kūno")}">${esc(q.text||"")}</textarea>
-  <div class="row between small" style="gap:8px"><span class="ink2">${t("Priminti kitos treniruotės pradžioje")}</span><div class="chips">${chip("qn-rem","1",t("Taip"),q.remind)}${chip("qn-rem","0",t("Ne"),!q.remind)}</div></div>
-  <div class="row"><button class="btn" data-act="qn-save" style="flex:2">${t("Išsaugoti pastabą")}</button><button class="btn ghost" data-act="qn-cancel" style="flex:1">${t("Atšaukti")}</button></div></div>`;}
+  <div class="chips">${chip("qn-rem","0",t("Pastaba"),!q.remind)}${chip("qn-rem","1",t("Priminimas kitai treniruotei"),q.remind)}</div>
+  <p class="small ink2" style="margin:0">${q.remind?t("Priminimas bus parodytas kitos treniruotės pradžioje."):t("Pastaba – tai, ką pastebėjai (pvz., triukšmas, daug žmonių). Ji lieka užrašuose ir nerodoma prieš treniruotę.")}</p>
+  <div class="row"><button class="btn" data-act="qn-save" style="flex:2">${q.remind?t("Išsaugoti priminimą"):t("Išsaugoti pastabą")}</button><button class="btn ghost" data-act="qn-cancel" style="flex:1">${t("Atšaukti")}</button></div></div>`;}
 function keepQn(){const el=$("#qn-t");if(el&&S.qn)S.qn.text=el.value;}
 /* panašūs priminimai apibendrinami (Karo, jei sutikta naudoti trenerį); rezultatas saugomas, kol priminimų sąrašas nepasikeičia */
 function rmKey(it){return LANG+"|"+it.map(x=>x.k+x.id+":"+x.text).join("|");}
@@ -2543,13 +2544,18 @@ function remindHtml(){
   return `<div class="card remind"><h2>${t("Prisimink")}</h2>${blocks}
    <button class="btn block" data-act="rm-hide">${t("Supratau, pradedam")}</button></div>`;
 }
-function notesCard(p){const ns=notesOf(p);const on=remindOn();const shown=S.notesAll?ns:ns.slice(0,5);
-  return `<div class="card"><div class="row between"><h2>${t("Pastabos")}</h2>${S.qn&&S.qn.where==="note"?"":`<button class="btn sm" data-act="qn-open" data-v="note">+ ${t("Nauja pastaba")}</button>`}</div>
-   <p class="small ink2">${t("Užsirašyk bet kada – per treniruotę (mygtukas „Pastaba“) ar tarp jų. Pažymėtas „Priminti“ parodysime kitos treniruotės pradžioje.")}</p>
+function notesCard(p){const ns=notesOf(p);const on=remindOn();const rem=ns.filter(n=>n.remind),obs=ns.filter(n=>!n.remind);const shown=S.notesAll?obs:obs.slice(0,5);
+  const row=n=>`<div class="nrow"><div class="stack" style="gap:2px;min-width:0"><span class="small muted">${dateLt(n.date)}${n.sid?" · "+t("per treniruotę"):""}</span><span class="ntx">${esc(n.text)}</span></div>
+     <div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm ghost" data-act="nt-rem" data-v="${n.id}" style="white-space:nowrap">${n.remind?t("Į pastabas"):t("Priminti")}</button><button class="btn sm ghost danger" data-act="nt-del" data-v="${n.id}" aria-label="${t("Ištrinti")}">✕</button></div></div>`;
+  /* priminimai (rodomi prieš treniruotę) ir pastabos (kas pastebėta) – atskirai */
+  return `<div class="card"><div class="row between"><h2>${t("Priminimai ir pastabos")}</h2>${S.qn&&S.qn.where==="note"?"":`<button class="btn sm" data-act="qn-open" data-v="note">+ ${t("Naujas įrašas")}</button>`}</div>
+   <p class="small ink2">${t("Užsirašyk bet kada – per treniruotę (mygtukas „Pastaba“) ar tarp jų. Priminimai rodomi kitos treniruotės pradžioje, pastabos lieka čia.")}</p>
    ${S.qn&&S.qn.where==="note"?qnForm():""}
-   ${shown.map(n=>`<div class="nrow"><div class="stack" style="gap:2px;min-width:0"><span class="small muted">${dateLt(n.date)}${n.sid?" · "+t("per treniruotę"):""}</span><span class="ntx">${esc(n.text)}</span></div>
-     <div class="row" style="gap:6px;flex-wrap:nowrap">${chip("nt-rem",n.id,t("Priminti"),n.remind)}<button class="btn sm ghost danger" data-act="nt-del" data-v="${n.id}" aria-label="${t("Ištrinti")}">✕</button></div></div>`).join("")}
-   ${ns.length>5?`<button class="btn ghost block sm" data-act="notes-all">${S.notesAll?t("Rodyti tik paskutines 5"):t("Rodyti visas pastabas ({n})",{n:ns.length})}</button>`:""}
+   <span class="label">${t("Priminimai")} · ${rem.length}</span>
+   ${rem.length?rem.map(row).join(""):`<p class="small muted" style="margin:0">${t("Priminimų nėra.")}</p>`}
+   <span class="label" style="margin-top:10px">${t("Pastabos")} · ${obs.length}</span>
+   ${obs.length?shown.map(row).join(""):`<p class="small muted" style="margin:0">${t("Pastabų nėra.")}</p>`}
+   ${obs.length>5?`<button class="btn ghost block sm" data-act="notes-all">${S.notesAll?t("Rodyti tik paskutines 5"):t("Rodyti visas pastabas ({n})",{n:obs.length})}</button>`:""}
    <div class="row between small" style="gap:8px;margin-top:6px"><span class="ink2">${t("Rodyti priminimus treniruotės pradžioje")}</span><div class="chips">${chip("rm-on","1",t("Taip"),on)}${chip("rm-on","0",t("Ne"),!on)}</div></div></div>`;
 }
 function openReflect(ids){S.reflectQ=ids.slice();S.reflectId=S.reflectQ.shift()||null;S.rd=null;S.view="note";lsSet("tdp-view","note");}
@@ -4087,7 +4093,7 @@ document.addEventListener("click",e=>{
     case"log-all":S.logAll=!S.logAll;render();break;
     case"log-empty":S.logEmpty=!S.logEmpty;render();break;
     case"qn-open":{if(S.qn&&S.qn.where===v){keepQn();if(!S.qn.text.trim()){S.qn=null;render();break;}}
-      if(v==="rec"){const m=mePlayer();if(!m)break;const ms=groupSessions().find(x=>x.playerId===m.id);S.qn={where:"rec",pid:m.id,sid:ms?ms.id:null,text:"",remind:true};}else{const p=notePlayer();if(!p)break;S.qn={where:"note",pid:p.id,sid:null,text:"",remind:true};}
+      if(v==="rec"){const m=mePlayer();if(!m)break;const ms=groupSessions().find(x=>x.playerId===m.id);S.qn={where:"rec",pid:m.id,sid:ms?ms.id:null,text:"",remind:false};}else{const p=notePlayer();if(!p)break;S.qn={where:"note",pid:p.id,sid:null,text:"",remind:false};}
       render();setTimeout(()=>{const el=$("#qn-t");if(el)el.focus();},30);break;}
     case"qn-rem":keepQn();if(S.qn)S.qn.remind=v==="1";render();break;
     case"qn-cancel":S.qn=null;render();break;
