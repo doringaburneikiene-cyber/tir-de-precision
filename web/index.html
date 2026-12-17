@@ -3494,7 +3494,7 @@ function clLogout(expired){
   if(CL.s&&CL.s.at&&!expired){const at=CL.s.at;
     /* atsijungiant atlaisviname šio įrenginio vietą paskyroje */
     fetch(SB_URL+"/rest/v1/rpc/remove_device",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,authorization:"Bearer "+at,"content-type":"application/json","x-device":devId()},body:JSON.stringify({p_id:devId()})}).catch(()=>{})
-      .finally(()=>fetch(SB_URL+"/auth/v1/logout",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,authorization:"Bearer "+at}}).catch(()=>{}));}
+      .finally(()=>fetch(SB_URL+"/auth/v1/logout?scope=local",{method:"POST",keepalive:true,headers:{apikey:SB_KEY,authorization:"Bearer "+at}}).catch(()=>{}));}
   CL.s=null;CL.ent=null;CL.st="idle";CL.devAt=0;CL.devs=null;CL.err=expired?t("Prisijungimas baigėsi – prisijunk iš naujo."):"";
   ["tdp-sb","tdp-sb-ent","tdp-sb-prof"].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
   render();}
