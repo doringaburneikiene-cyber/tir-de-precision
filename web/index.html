@@ -1908,7 +1908,7 @@ const AV_IMG={mec:"av/mec.webp",pana:"av/pana.webp",vyras:"av/vyras.svg",moteris
 const AV_PICK=Object.keys(AV_IMG).filter(k=>k!=="pastis");
 const AV_COL=["#12A6A1","#C2577F","#4F8A6B","#D49A12","#3B6FD8","#7A5AC8","#D2603A","#5B6773"];
 function avApply(o,b){const c=b.dataset.c,i=b.dataset.i;
-  if(c!=null&&c!==undefined&&c!==""){o.av=o.av&&!AV_IMG[o.av.i]?{i:o.av.i,c:+c}:{i:"boule",c:+c};return;}
+  if(c!=null&&c!==undefined&&c!==""){o.av={i:o.av&&!AV_IMG[o.av.i]?o.av.i||"":"",c:+c};return;} /* spalva – raidžių (ar piktogramos) fonui; paveikslėlio nepasirenka */
   if(i==="")o.av=null;else o.av={i,c:o.av&&o.av.c!=null?o.av.c:0};}
 function initials(n){return String(n||"?").trim().split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase()||"?";}
 function avatarHtml(p,sz){sz=sz||32;const a=p&&((p.link&&p.link.status==="ok"&&p.link.av)||p.av);
@@ -1916,9 +1916,9 @@ function avatarHtml(p,sz){sz=sz||32;const a=p&&((p.link&&p.link.status==="ok"&&p
   const inner=a&&a.i&&AV_IC[a.i]?`<svg viewBox="0 0 24 24" width="${Math.round(sz*(AV_BIG[a.i]||.62))}" height="${Math.round(sz*(AV_BIG[a.i]||.62))}" aria-hidden="true">${AV_IC[a.i]}</svg>`:`<span style="font-size:${Math.round(sz*.4)}px">${esc(initials(p&&p.name))}</span>`;
   return `<span class="av" style="width:${sz}px;height:${sz}px;background:${col};color:${a?"#fff":"var(--ink-2)"}" aria-hidden="true">${inner}</span>`;}
 function avPicker(cur,act,id){cur=cur||{};const c=cur.c==null?0:cur.c;
-  return `<div class="avp"><div class="avp-ic">${chipAv(act,id,{name:"",av:null},!cur.i,"")}${AV_PICK.map(k=>chipAv(act,id,{av:{i:k,c}},cur.i===k,k)).join("")}</div>
+  return `<div class="avp"><div class="avp-ic">${chipAv(act,id,{name:"",av:cur.c!=null&&!cur.i?{i:"",c}:null},!cur.i,"")}${AV_PICK.map(k=>chipAv(act,id,{av:{i:k,c}},cur.i===k,k)).join("")}</div>
    ${AV_IMG[cur.i]?"":`<div class="avp-col">${AV_COL.map((x,i)=>`<button class="avc" data-act="${act}" data-v="${id}" data-c="${i}" aria-pressed="${c===i}" aria-label="${t("Spalva")} ${i+1}" style="background:${x}"></button>`).join("")}</div>`}</div>`;}
-function chipAv(act,id,p,on,k){return `<button class="avb" data-act="${act}" data-v="${id}" data-i="${k}" aria-pressed="${on}" aria-label="${k||t("Raidės")}">${k?avatarHtml(p,40):`<span class="av" style="width:40px;height:40px;background:var(--av-0,var(--line-2));color:var(--ink-2)"><span style="font-size:14px">Aa</span></span>`}</button>`;}
+function chipAv(act,id,p,on,k){return `<button class="avb" data-act="${act}" data-v="${id}" data-i="${k}" aria-pressed="${on}" aria-label="${k||t("Raidės")}">${k?avatarHtml(p,40):`<span class="av" style="width:40px;height:40px;background:${p.av?AV_COL[p.av.c%AV_COL.length]:"var(--av-0,var(--line-2))"};color:${p.av?"#fff":"var(--ink-2)"}"><span style="font-size:14px">Aa</span></span>`}</button>`;}
 
 /* ----- Onboarding ----- */
 const PAD_SVG='<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">'+[["↖",0,0],["↑",1,0],["↗",2,0],["←",0,1],["",1,1],["→",2,1],["↙",0,2],["↓",1,2],["↘",2,2]].map(([a,x,y])=>`<rect x="${x*32+2}" y="${y*32+2}" width="28" height="28" rx="7" fill="${a?"var(--surface-2)":"var(--accent-soft)"}" stroke="var(--line-2)"/>${a?`<text x="${x*32+16}" y="${y*32+22}" text-anchor="middle" font-size="16" fill="var(--ink)">${a}</text>`:`<circle cx="48" cy="48" r="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>`}`).join("")+'</svg>';
@@ -2008,7 +2008,7 @@ function viewOnb(){
     <div class="card"><div class="field"><label class="label" for="fme-name">${t("Vardas")}</label><input type="text" id="fme-name" value="${esc(fp.name||"")}" placeholder="${t("pvz. Jonas")}" maxlength="40" autocomplete="given-name"></div>
      <span class="label">${t("Avataras")}</span>${avPicker(fp.av,"fp-av","free")}</div>`;}
   else if(k==="free")b=`<h2>${t("Nemokama versija")}</h2><div class="card"><ul class="insight">
-     <li>${t("Žymi vieną varžybų seriją po 20 metimų.")}</li><li>${t("Pabaigoje matai statistiką: kur prarandi taškus ir kur dažniausiai daromos klaidos.")}</li><li>${t("Išsaugomi tik taškai – lentelė ir statistika matomos tik varžybų pabaigoje.")}</li></ul>
+     <li>${t("Žymi vieną varžybų seriją po 20 metimų.")}</li><li>${t("Pabaigoje matai statistiką: kur prarandi taškus ir kur dažniausiai daromos klaidos.")}</li><li>${t("Išsaugomi tik taškai – lentelė ir statistika matomos varžybų pabaigoje, jų duomenys nemokamoje versijoje neišsaugomi.")}</li></ul>
      <p class="small ink2">${t("Apačioje rasi ir Statistiką, Užrašus bei Draugus – ten trumpai aprašyta, ką jie siūlo Pro versijoje. Profilyje gali įrašyti vardą ir pasirinkti avatarą. Versiją pakeisi paspaudus ženkliuką viršuje.")}</p></div>`;
   else b=`<div class="onb-done"><div class="cel-badge">${CEL_ICON.star}</div><h2>${t("Viskas paruošta!")}</h2><p class="ink2">${isFree()?t("Paspausk „Pradėti“ ir žymėk pirmą metimą."):t("Sėkmės ruošiantis!")}</p></div>`;
   return `<div class="onb-dots" aria-label="${t("Žingsnis {n} iš {m}",{n:i+1,m:st.length})}">${st.map((_,j)=>`<i class="${j===i?"on":j<i?"done":""}"></i>`).join("")}</div>${b}
