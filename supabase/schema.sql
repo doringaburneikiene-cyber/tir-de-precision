@@ -363,8 +363,8 @@ declare d text := req_device(); lim int; n int; r devices%rowtype;
 begin
   if auth.uid() is null then raise exception 'auth'; end if;
   if length(d) < 16 then raise exception 'device'; end if;
-  select coalesce((select e.devices from entitlements e where e.user_id = auth.uid()), 2) into lim;
-  if lim < 1 then lim := 2; end if;
+  -- bent 3 įrenginiai (pvz., du telefonai ir kompiuteris); administratorius gali leisti daugiau
+  select greatest(coalesce((select e.devices from entitlements e where e.user_id = auth.uid()), 3), 3) into lim;
   delete from devices where user_id = auth.uid() and revoked and last_seen < now() - interval '60 days';
   select * into r from devices where user_id = auth.uid() and device_id = d;
   if found and r.revoked and p_fresh then delete from devices where user_id = auth.uid() and device_id = d; found := false;

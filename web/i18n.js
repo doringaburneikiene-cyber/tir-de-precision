@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Šis įrenginys buvo atjungtas nuo paskyros kitame įrenginyje. Prisijunk iš naujo – visos treniruotės saugomos debesyje.": "This device was disconnected from the account on another device. Sign in again – all your training is saved in the cloud.",
   "Savijauta": "Feeling",
   "Kaip sekėsi ✓": "How did it go ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "The workshop and distance are shown at the top, the table shows the whole series. Throws go in order – empty cells are filled one by one.",
@@ -1625,6 +1626,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Šis įrenginys buvo atjungtas nuo paskyros kitame įrenginyje. Prisijunk iš naujo – visos treniruotės saugomos debesyje.": "Cet appareil a été déconnecté du compte depuis un autre appareil. Reconnectez-vous – tous vos entraînements sont dans le cloud.",
   "Savijauta": "Ressenti",
   "Kaip sekėsi ✓": "Comment ça s'est passé ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "L'atelier et la distance sont affichés en haut, le tableau montre toute la série. On tire dans l'ordre – les cases vides se remplissent une à une.",
@@ -3238,6 +3240,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Šis įrenginys buvo atjungtas nuo paskyros kitame įrenginyje. Prisijunk iš naujo – visos treniruotės saugomos debesyje.": "Questo dispositivo è stato scollegato dall'account da un altro dispositivo. Accedi di nuovo: tutti gli allenamenti sono nel cloud.",
   "Savijauta": "Sensazioni",
   "Kaip sekėsi ✓": "Com'è andata ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "Prova e distanza sono in alto, la tabella mostra tutta la serie. Si tira in ordine – le caselle vuote si riempiono una alla volta.",
@@ -4743,6 +4746,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Šis įrenginys buvo atjungtas nuo paskyros kitame įrenginyje. Prisijunk iš naujo – visos treniruotės saugomos debesyje.": "Este dispositivo se desconectó de la cuenta desde otro dispositivo. Vuelve a iniciar sesión: todos tus entrenamientos están en la nube.",
   "Savijauta": "Sensaciones",
   "Kaip sekėsi ✓": "Cómo fue ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "El taller y la distancia se muestran arriba; la tabla muestra toda la serie. Se tira en orden: las casillas vacías se rellenan una a una.",
@@ -6248,6 +6252,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Šis įrenginys buvo atjungtas nuo paskyros kitame įrenginyje. Prisijunk iš naujo – visos treniruotės saugomos debesyje.": "Dieses Gerät wurde auf einem anderen Gerät vom Konto getrennt. Melde dich erneut an – alle Trainings sind in der Cloud gespeichert.",
   "Savijauta": "Befinden",
   "Kaip sekėsi ✓": "Wie lief es ✓",
   "Rungtis ir atstumas parodyti viršuje, lentelėje matosi visa serija. Metama iš eilės – tušti langeliai pildomi paeiliui.": "Übung und Distanz stehen oben, die Tabelle zeigt die ganze Serie. Es wird der Reihe nach geworfen – leere Felder werden nacheinander gefüllt.",

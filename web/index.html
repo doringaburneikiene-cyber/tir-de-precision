@@ -3350,8 +3350,9 @@ async function clDevice(){
   if(CL.devAt&&Date.now()-CL.devAt<30*60e3&&!CL.fresh)return true;
   let r;try{r=await sbRest("rpc/register_device","POST",{p_name:devName(),p_fresh:!!CL.fresh});}
   catch(e){if(e.status===401||!e.status)throw e;return true;} /* duomenų bazė dar neatnaujinta – netrukdome */
-  if(r&&r.ok){CL.devAt=Date.now();CL.devLim=r.limit||2;CL.fresh=false;S.devFull=null;try{CL.devs=await sbRest("devices?select=device_id,name,last_seen&revoked=eq.false&order=last_seen.desc");}catch(e){}return true;}
-  if(r&&r.revoked){clLogout(false);CL.err=t("Šis įrenginys buvo atjungtas nuo paskyros kitame įrenginyje. Jei nori vėl naudotis debesimi, prisijunk iš naujo.");toast(CL.err);return false;}
+  if(r&&r.ok){CL.devAt=Date.now();CL.devLim=r.limit||3;CL.fresh=false;S.devFull=null;try{CL.devs=await sbRest("devices?select=device_id,name,last_seen&revoked=eq.false&order=last_seen.desc");}catch(e){}return true;}
+  /* įrenginys atjungtas kitame įrenginyje – kaip atsijungus: paskyros duomenys iš šio įrenginio pašalinami, rodomas prisijungimas */
+  if(r&&r.revoked){clLogout(false);localWipeUser();try{localStorage.removeItem("tdp-edition");sessionStorage.setItem("tdp-revoked","1");}catch(e){}location.reload();return false;}
   if(r&&r.full){S.devFull={limit:r.limit||2,list:r.devices||[]};render();return false;}
   return true;}
 function devAgo(ts){const d=Math.floor((Date.now()-Date.parse(ts))/864e5);return d<=0?t("šiandien"):d===1?t("vakar"):t("prieš {n} d.",{n:d});}
@@ -3564,6 +3565,7 @@ function clBoot(){
   if(clOn()){if(!lsGet("tdp-owner-uid",""))lsSet("tdp-owner-uid",CL.s.uid);clSchedule(1500);}
   /* Pro be prisijungimo (atsijungus ar pasibaigus prisijungimui) – pradinis ekranas su „Jau turi paskyrą? Prisijungti“ */
   else if(S.ed==="pro"&&S.onb==null&&lsGet("tdp-onb-done",false)&&cloudable()&&proOk()){S.ed=null;lsSet("tdp-edition",null);}
+  try{if(sessionStorage.getItem("tdp-revoked")){sessionStorage.removeItem("tdp-revoked");setTimeout(()=>toast(t("Šis įrenginys buvo atjungtas nuo paskyros kitame įrenginyje. Prisijunk iš naujo – visos treniruotės saugomos debesyje.")),600);}}catch(e){}
   try{if(sessionStorage.getItem("tdp-newuser")){sessionStorage.removeItem("tdp-newuser");setTimeout(()=>toast(t("Prisijungei kaip naujas naudotojas – ankstesnio žmogaus duomenų šiame įrenginyje nebėra.")),600);}}catch(e){}
   window.addEventListener("online",()=>clSchedule(1000));
   /* grįžus į langą ir kas 2 min., kol programėlė atidaryta – kad kitų pažymėti rezultatai atsirastų patys */
@@ -3582,7 +3584,7 @@ function cloudCard(){
       ${CL.err?`<p class="small" style="color:var(--bad)">${esc(CL.err)}</p>`:""}
       <p class="small muted">${t("Tavo žaidėjai ir treniruotės saugomi ir debesyje (ES serveriuose). Prisijungus kitame įrenginyje tuo pačiu el. paštu, matysi tuos pačius duomenis.")}</p>
       ${(CL.links||[]).filter(l=>l.status==="accepted").length?`<div class="stack" style="gap:6px"><span class="label">${t("Tavo rezultatus savo įrenginyje žymi")}</span>${CL.links.filter(l=>l.status==="accepted").map(l=>`<div class="row between" style="flex-wrap:wrap;gap:6px"><span>${esc(l.owner_name||l.owner_email)} <span class="small muted">${esc(l.owner_email)} · ${t("treniruočių: {n}, šiame įrenginyje: {m}",{n:l.sessions||0,m:S.sessions.filter(x=>x.ext&&x.ext.pid===l.player_id).length})}</span></span><button class="btn sm ghost" data-act="lk-unlink" data-v="${esc(l.player_id)}">${t("Atšaukti leidimą")}</button></div>`).join("")}</div>`:""}
-      ${(CL.devs||[]).length?`<div class="stack" style="gap:0"><span class="label">${t("Įrenginiai ({n} iš {l})",{n:CL.devs.length,l:CL.devLim||2})}</span>${CL.devs.map(d=>`<div class="frrow"><div class="stack" style="gap:0"><b>${esc(d.name||t("Įrenginys"))}${d.device_id===devId()?` <span class="small muted" style="font-weight:400">(${t("šis")})</span>`:""}</b><span class="small muted">${t("Naudotas")} ${devAgo(d.last_seen)}</span></div>${d.device_id===devId()?"":`<button class="btn sm ghost" data-act="dev-x" data-v="${esc(d.device_id)}">${t("Atjungti")}</button>`}</div>`).join("")}</div>`:""}
+      ${(CL.devs||[]).length?`<div class="stack" style="gap:0"><span class="label">${t("Įrenginiai ({n} iš {l})",{n:CL.devs.length,l:CL.devLim||3})}</span>${CL.devs.map(d=>`<div class="frrow"><div class="stack" style="gap:0"><b>${esc(d.name||t("Įrenginys"))}${d.device_id===devId()?` <span class="small muted" style="font-weight:400">(${t("šis")})</span>`:""}</b><span class="small muted">${t("Naudotas")} ${devAgo(d.last_seen)}</span></div>${d.device_id===devId()?"":`<button class="btn sm ghost" data-act="dev-x" data-v="${esc(d.device_id)}">${t("Atjungti")}</button>`}</div>`).join("")}</div>`:""}
       ${S.outAsk?`<div class="stack out-ask" style="gap:8px;border:2px solid var(--accent);border-radius:12px;padding:12px"><b>${t("Atsijungti nuo {e}?",{e:esc(CL.s.email||"")})}</b>
         <p class="small ink2">${t("Tavo duomenys saugomi debesyje – prisijungus vėl (čia ar kitame įrenginyje) juos matysi.")}</p>
         <button class="btn" data-act="cl-out-wipe" ${S.outBusy?"disabled":""}>${S.outBusy?t("Siunčiama į debesį…"):t("Atsijungti")}</button>
