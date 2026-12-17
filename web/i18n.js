@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "Couldn't reach the coach. If a VPN or “Secure Wi-Fi” is on, try turning it off or use another network.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Enter your e-mail. If you already have an account, you'll sign in to it; if not, a new one will be created.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "This e-mail is already registered – account “{n}”.",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "This device uses the name “{l}”. Continue as {n}, or register with another e-mail as {l}?",
@@ -1599,6 +1600,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "Impossible de joindre le coach. Si un VPN ou « Secure Wi-Fi » est activé, désactivez-le ou essayez un autre réseau.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Saisissez votre e-mail. Si un compte existe déjà, vous vous y connecterez ; sinon, un nouveau sera créé.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Cet e-mail est déjà enregistré – compte « {n} ».",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Cet appareil utilise le nom « {l} ». Continuer en tant que {n} ou s'inscrire avec un autre e-mail en tant que {l} ?",
@@ -3186,6 +3188,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "Impossibile contattare il coach. Se è attiva una VPN o «Secure Wi-Fi», disattivala o prova un'altra rete.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Inserisci la tua e-mail. Se l'account esiste già, accederai; altrimenti ne verrà creato uno nuovo.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Questa e-mail è già registrata – account «{n}».",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Questo dispositivo usa il nome «{l}». Continuare come {n} o registrarsi con un'altra e-mail come {l}?",
@@ -4665,6 +4668,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "No se pudo contactar con el entrenador. Si tienes una VPN o «Secure Wi-Fi» activada, desactívala o prueba otra red.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Introduce tu correo. Si ya tienes cuenta, entrarás en ella; si no, se creará una nueva.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Este correo ya está registrado – cuenta «{n}».",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Este dispositivo usa el nombre «{l}». ¿Continuar como {n} o registrarte con otro correo como {l}?",
@@ -6144,6 +6148,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą.": "Coach nicht erreichbar. Wenn ein VPN oder „Secure Wi-Fi“ aktiv ist, schalte es aus oder nutze ein anderes Netz.",
   "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Gib deine E-Mail ein. Gibt es schon ein Konto, meldest du dich an; sonst wird ein neues erstellt.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Diese E-Mail ist bereits registriert – Konto „{n}“.",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Auf diesem Gerät wird der Name „{l}“ verwendet. Als {n} fortfahren oder mit einer anderen E-Mail als {l} registrieren?",

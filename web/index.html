@@ -2798,36 +2798,48 @@ async function coachSend(text,extra){
   try{
     if(!navigator.onLine)throw{k:"offline"};
     const reqB={lang:LANG,code:lsGet("tdp-coach-code",""),dev:devId(),lic:licValid()?licCur().key:"",context:(extra?extra+"\n\n":"")+(ctxOn?buildCoachContext(p):""),messages:chat.slice(-14).map(m=>({role:m.r==="u"?"user":"assistant",content:m.c}))};
-    let r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({stream:true},reqB))});
-    let d={};
-    if(r.ok&&/ndjson/.test(r.headers.get("content-type")||"")&&r.body&&r.body.getReader){
-      /* atsakymas atkeliauja dalimis – rodome iškart, kaip rašomas */
-      const rd=r.body.getReader(),dc=new TextDecoder();let buf="",txt="";S.coachLive="";
-      for(;;){const rr=await rd.read();const done=rr.done,value=rr.value;if(done){if(buf.trim())buf+="\n";else break;}else buf+=dc.decode(value,{stream:true});let i;
-        while((i=buf.indexOf("\n"))>=0){const ln=buf.slice(0,i);buf=buf.slice(i+1);if(!ln.trim())continue;let o;try{o=JSON.parse(ln);}catch(e){continue;}
-          if(o.t){txt+=o.t;S.coachLive=txt;paintLive();}else if(o.error){d={error:o.error,detail:o.detail};}else if(o.done){d=Object.assign({text:txt.trim()},o);}}
-        if(done)break;}
-      S.coachLive=null;
-      /* ryšys nutrūko anksčiau laiko – išsaugome, kas spėjo atkeliauti, ir leidžiame paprašyti tęsti */
-      if(!d.text&&!d.error)d=txt.trim()?{text:txt.trim(),cut:true}:{error:"upstream",detail:"empty"};
-      /* tuščias srautinis atsakymas – vieną kartą bandome įprastu (ne srautiniu) būdu */
-      if(!d.text&&!txt.trim()&&(d.error==="empty"||d.error==="upstream")){console.warn("coach stream empty → retry",d.detail);
-        r=await fetch(api("/api/coach"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(reqB)});d={};try{d=await r.json();}catch(e){}
-        if(r.ok&&(!d.text||d.text==="…"))d={error:"empty",detail:"empty (retry)"};}
-    }else{try{d=await r.json();}catch(e){}}
+    /* kai kuriuose telefonuose (pvz., per VPN ar „Secure Wi-Fi“) srautinis atsakymas „užstringa“ – jei 25 s nieko neatkeliauja, nutraukiama ir klausiama įprastu būdu */
+    const ctl=typeof AbortController!=="undefined"?new AbortController():null;let wd=null,stalled=false,txt="";
+    const arm=ms=>{if(!ctl)return;clearTimeout(wd);wd=setTimeout(()=>{stalled=true;ctl.abort();},ms);};
+    const plain=async()=>{const c2=typeof AbortController!=="undefined"?new AbortController():null;const w2=c2?setTimeout(()=>c2.abort(),90000):null;
+      try{const r2=await fetch(api("/api/coach"),Object.assign({method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(reqB)},c2?{signal:c2.signal}:{}));let d2={};try{d2=await r2.json();}catch(e){}return [r2,d2];}
+      catch(e){throw{k:"upstream",det:"timeout"};}finally{if(w2)clearTimeout(w2);}};
+    let r,d={};
+    try{
+      arm(25000);
+      r=await fetch(api("/api/coach"),Object.assign({method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({stream:true},reqB))},ctl?{signal:ctl.signal}:{}));
+      if(r.ok&&/ndjson/.test(r.headers.get("content-type")||"")&&r.body&&r.body.getReader){
+        /* atsakymas atkeliauja dalimis – rodome iškart, kaip rašomas */
+        const rd=r.body.getReader(),dc=new TextDecoder();let buf="";S.coachLive="";
+        for(;;){arm(25000);const rr=await rd.read();const done=rr.done,value=rr.value;if(done){if(buf.trim())buf+="\n";else break;}else buf+=dc.decode(value,{stream:true});let i;
+          while((i=buf.indexOf("\n"))>=0){const ln=buf.slice(0,i);buf=buf.slice(i+1);if(!ln.trim())continue;let o;try{o=JSON.parse(ln);}catch(e){continue;}
+            if(o.t){txt+=o.t;S.coachLive=txt;paintLive();}else if(o.error){d={error:o.error,detail:o.detail};}else if(o.done){d=Object.assign({text:txt.trim()},o);}}
+          if(done)break;}
+        S.coachLive=null;
+        /* ryšys nutrūko anksčiau laiko – išsaugome, kas spėjo atkeliauti, ir leidžiame paprašyti tęsti */
+        if(!d.text&&!d.error)d=txt.trim()?{text:txt.trim(),cut:true}:{error:"upstream",detail:"empty"};
+        /* tuščias srautinis atsakymas – vieną kartą bandome įprastu (ne srautiniu) būdu */
+        if(!d.text&&!txt.trim()&&(d.error==="empty"||d.error==="upstream")){console.warn("coach stream empty → retry",d.detail);
+          clearTimeout(wd);[r,d]=await plain();if(r.ok&&(!d.text||d.text==="…"))d={error:"empty",detail:"empty (retry)"};}
+      }else{clearTimeout(wd);try{d=await r.json();}catch(e){}}
+    }catch(ex){clearTimeout(wd);S.coachLive=null;
+      if(!stalled)throw ex.k?ex:{k:"offline"};
+      console.warn("coach stream stalled → plain request");
+      if(txt.trim()){r={ok:true};d={text:txt.trim(),cut:true};}else{[r,d]=await plain();if(r.ok&&(!d.text||d.text==="…"))d={error:"empty",detail:"empty (stalled)"};}}
+    clearTimeout(wd);
     if(r.ok&&d.text){d.text=ltFix(d.text);{const tk=coachTasks(d.text);/* nauji pratimai priimami tik kai senieji atlikti; daugiausia 3 */
         if(tk.length&&!coachOpen(p.id).length)lsSet("tdp-coach-tasks-"+p.id,{t:Date.now(),date:today(),list:tk.slice(0,MAX_CTASKS)});}const c2=chatOf(p.id);c2.push(Object.assign({r:"a",c:d.text,t:Date.now()},d.cut?{cut:1}:{}));saveChat(p.id,c2);
       if(extra){if(!S.coachOpen){if(S.reflectId){S.coachUnread=true;toast(t("Karo peržiūrėjo treniruotę"));}else S.coachOpen=true;}}S.coachNeedCode=false;lsSet("tdp-coach-left",typeof d.left==="number"?{m:new Date().toISOString().slice(0,7),n:d.left,l:d.limit}:null);}
     else if(d&&d.error==="limit"){lsSet("tdp-coach-left",{m:new Date().toISOString().slice(0,7),n:0,l:d.limit});throw{k:"limit"};}
     else throw{k:(d&&d.error)||(r.status===404?"not_configured":"upstream"),det:(d&&d.detail)||(d&&d.error?"":"HTTP "+r.status)};
   }catch(e){
-    const k=e&&e.k||"offline";
-    errMsg={not_configured:t("Treneris dar neprijungtas. Programėlės savininkas turi įrašyti Claude API raktą Netlify nustatymuose."),code:t("Reikia prieigos kodo."),rate:t("Per daug klausimų per trumpą laiką. Pabandyk po kelių minučių."),offline:t("Nėra interneto ryšio. Treneriui reikia interneto."),upstream:t("Nepavyko gauti atsakymo. Pabandyk dar kartą."),limit:t("Šio mėnesio klausimų limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d."),pro:t("Treneris Karo – Pro funkcija. Planą gali įsigyti: Nustatymai → Planas."),total:t("Šį mėnesį treneris jau atsakė į labai daug klausimų – bendras limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d."),
+    let k=e&&e.k||"offline";if(k==="offline"&&navigator.onLine)k="noreach"; /* internetas yra, bet serverio nepasiekia (dažnai dėl VPN) */
+    errMsg={noreach:t("Nepavyko susisiekti su treneriu. Jei telefone įjungtas VPN ar „Secure Wi-Fi“, pabandyk jį išjungti arba prisijungti per kitą tinklą."),not_configured:t("Treneris dar neprijungtas. Programėlės savininkas turi įrašyti Claude API raktą Netlify nustatymuose."),code:t("Reikia prieigos kodo."),rate:t("Per daug klausimų per trumpą laiką. Pabandyk po kelių minučių."),offline:t("Nėra interneto ryšio. Treneriui reikia interneto."),upstream:t("Nepavyko gauti atsakymo. Pabandyk dar kartą."),limit:t("Šio mėnesio klausimų limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d."),pro:t("Treneris Karo – Pro funkcija. Planą gali įsigyti: Nustatymai → Planas."),total:t("Šį mėnesį treneris jau atsakė į labai daug klausimų – bendras limitas išnaudotas. Treneris vėl atsakys nuo kito mėnesio 1 d."),
       key:t("Claude API raktas netinka. Netlify nustatymuose patikrink ANTHROPIC_API_KEY – ar nukopijuotas visas, be tarpų – ir paleisk naują diegimą."),
       credit:t("Anthropic paskyroje baigėsi kreditas. Papildyk jį console.anthropic.com skiltyje „Billing“."),
       model:t("Netinka Claude modelio pavadinimas. Netlify nustatymuose ištrink arba pataisyk COACH_MODEL."),
       busy:t("Claude šiuo metu perkrautas. Pabandyk po minutės.")}[k]||t("Nepavyko gauti atsakymo. Pabandyk dar kartą.");
-    if(e&&e.det&&!["code","limit","total","pro","offline","not_configured"].includes(k))errMsg+=`<br><small class="err-det">${esc(t("Klaidos informacija:"))} ${esc(e.det)}</small>`;
+    if(e&&e.det&&!["code","limit","total","pro","offline","noreach","not_configured"].includes(k))errMsg+=`<br><small class="err-det">${esc(t("Klaidos informacija:"))} ${esc(e.det)}</small>`;
     if(k==="code")S.coachNeedCode=true;
     const c3=chatOf(p.id);if(c3.length&&c3[c3.length-1].r==="u"&&c3[c3.length-1].c===text){c3.pop();saveChat(p.id,c3);}
     S.coachDraft=text;const ce=$("#co-in");if(ce)ce.value=text;
