@@ -2,6 +2,11 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "This e-mail is already registered – account “{n}”.",
+  "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "This device uses the name “{l}”. Continue as {n}, or register with another e-mail as {l}?",
+  "Tęsti kaip {n}": "Continue as {n}",
+  "Registruotis kitu el. paštu kaip {l}": "Register with another e-mail as {l}",
+  "Įvesk kitą el. paštą.": "Enter another e-mail.",
   "varžybų serija ir statistika pabaigoje": "competition series and statistics at the end",
   "visa istorija, treniruotės, treneris Karo, draugai": "full history, training, coach Karo, friends",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Here you'd see how and where on the boule you hit. After entering the points, also choose how the boule was hit.",
@@ -1593,6 +1598,11 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Cet e-mail est déjà enregistré – compte « {n} ».",
+  "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Cet appareil utilise le nom « {l} ». Continuer en tant que {n} ou s'inscrire avec un autre e-mail en tant que {l} ?",
+  "Tęsti kaip {n}": "Continuer en tant que {n}",
+  "Registruotis kitu el. paštu kaip {l}": "S'inscrire avec un autre e-mail en tant que {l}",
+  "Įvesk kitą el. paštą.": "Saisissez un autre e-mail.",
   "varžybų serija ir statistika pabaigoje": "série de compétition et statistiques à la fin",
   "visa istorija, treniruotės, treneris Karo, draugai": "historique complet, entraînements, coach Karo, amis",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Ici vous verriez comment et à quel endroit de la boule vous avez touché. Après les points, indiquez aussi le type de touche.",
@@ -3174,6 +3184,11 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Questa e-mail è già registrata – account «{n}».",
+  "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Questo dispositivo usa il nome «{l}». Continuare come {n} o registrarsi con un'altra e-mail come {l}?",
+  "Tęsti kaip {n}": "Continua come {n}",
+  "Registruotis kitu el. paštu kaip {l}": "Registrati con un'altra e-mail come {l}",
+  "Įvesk kitą el. paštą.": "Inserisci un'altra e-mail.",
   "varžybų serija ir statistika pabaigoje": "serie di gara e statistiche alla fine",
   "visa istorija, treniruotės, treneris Karo, draugai": "storico completo, allenamenti, coach Karo, amici",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Qui vedresti come e in quale punto della boccia hai colpito. Dopo i punti indica anche il tipo di colpo.",
@@ -4647,6 +4662,11 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Este correo ya está registrado – cuenta «{n}».",
+  "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Este dispositivo usa el nombre «{l}». ¿Continuar como {n} o registrarte con otro correo como {l}?",
+  "Tęsti kaip {n}": "Continuar como {n}",
+  "Registruotis kitu el. paštu kaip {l}": "Registrarse con otro correo como {l}",
+  "Įvesk kitą el. paštą.": "Introduce otro correo.",
   "varžybų serija ir statistika pabaigoje": "serie de competición y estadísticas al final",
   "visa istorija, treniruotės, treneris Karo, draugai": "historial completo, entrenamientos, coach Karo, amigos",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Aquí verías cómo y en qué parte de la bola impactaste. Tras anotar los puntos, indica también el tipo de impacto.",
@@ -6120,6 +6140,11 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Diese E-Mail ist bereits registriert – Konto „{n}“.",
+  "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Auf diesem Gerät wird der Name „{l}“ verwendet. Als {n} fortfahren oder mit einer anderen E-Mail als {l} registrieren?",
+  "Tęsti kaip {n}": "Als {n} fortfahren",
+  "Registruotis kitu el. paštu kaip {l}": "Mit anderer E-Mail als {l} registrieren",
+  "Įvesk kitą el. paštą.": "Gib eine andere E-Mail ein.",
   "varžybų serija ir statistika pabaigoje": "Wettkampfserie und Statistik am Ende",
   "visa istorija, treniruotės, treneris Karo, draugai": "ganzer Verlauf, Training, Coach Karo, Freunde",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Hier siehst du, wie und wo an der Kugel du getroffen hast. Gib nach den Punkten auch die Trefferart an.",

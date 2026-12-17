@@ -3479,9 +3479,9 @@ async function clWho(){const uid=CL.s&&CL.s.uid;if(!uid)return "ok";const prev=l
     return "ok";}
   S.whoAsk={acc:acc.display_name,av:acc.avatar,local:ln,email:CL.s.email||""};return "ask";}
 function whoAskHtml(){const w=S.whoAsk;if(!w)return "";
-  return `<div class="card keep-card"><div class="row" style="gap:12px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:w.acc,av:w.av},48)}<div><b>${t("Šis el. paštas priklauso paskyrai „{n}“.",{n:esc(w.acc)})}</b><br><span class="small ink2">${esc(w.email)}</span></div></div>
-    <p class="ink2">${t("Šiame įrenginyje iki šiol buvo naudojamas vardas „{l}“. Ar tikrai jungiasi {n}?",{l:esc(w.local),n:esc(w.acc)})}</p>
-    <div class="stack" style="gap:8px"><button class="btn" data-act="who-yes">${t("Taip, tai aš – {n}",{n:esc(w.acc)})}</button><button class="btn ghost" data-act="who-no">${t("Ne, suklydau – atsijungti")}</button></div></div>`;}
+  return `<div class="card keep-card"><div class="row" style="gap:12px;align-items:center;flex-wrap:nowrap">${avatarHtml({name:w.acc,av:w.av},48)}<div><b>${t("Šis el. paštas jau užregistruotas – paskyra „{n}“.",{n:esc(w.acc)})}</b><br><span class="small ink2">${esc(w.email)}</span></div></div>
+    <p class="ink2">${t("Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?",{l:esc(w.local),n:esc(w.acc)})}</p>
+    <div class="stack" style="gap:8px"><button class="btn" data-act="who-yes">${t("Tęsti kaip {n}",{n:esc(w.acc)})}</button><button class="btn ghost" data-act="who-no">${t("Registruotis kitu el. paštu kaip {l}",{l:esc(w.local)})}</button></div></div>`;}
 async function clAfterLogin(){const w=await clWho();if(w!=="ok")return w;
   if(S.onb!=null){await onbAfterReg();render();}else clSyncNow();return "ok";}
 function clMeFromCloud(){const p=S.players.find(x=>x.isMe&&!x.archived);if(!p)return;coachOk();prefsMerge(p);chatMerge(p);
@@ -4078,7 +4078,7 @@ document.addEventListener("click",e=>{
       /* vietinis vardas be treniruočių (pvz., nemokamos versijos) – pakeičiamas paskyros žmogumi */
       const me=S.players.find(x=>x.isMe&&!x.archived);if(me&&!S.sessions.some(x=>x.playerId===me.id)){S.players=S.players.filter(x=>x!==me);saveLocalAll();lsSet("tdp-me","");lsSet("tdp-me-set",false);}
       lsSet("tdp-free-prof",null);if(uidv)lsSet("tdp-owner-uid",uidv);render();(async()=>{if(S.onb!=null){await onbAfterReg();}else await clSyncNow();render();toast(t("Prisijungei"));})();break;}
-    case"who-no":S.whoAsk=null;clLogout(false);CL.step=null;render();toast(t("Atsijungta. Įvesk savo el. paštą."));break;
+    case"who-no":S.whoAsk=null;clLogout(false);CL.step=null;render();toast(t("Įvesk kitą el. paštą."));break;
     case"free-tab":S.freeTab=v;S.freeSet=false;render();window.scrollTo(0,0);break;
     case"fp-save":{const i=$("#fp-name");const nm=i&&i.value.trim();if(!nm)break;const fp=lsGet("tdp-free-prof",null)||{};fp.name=nm.slice(0,40);lsSet("tdp-free-prof",fp);S.fpRen=false;S.fpDraft=null;render();break;}
     case"fp-ren":S.fpRen=true;render();setTimeout(()=>{const i=$("#fp-name");i&&i.focus();},0);break;
