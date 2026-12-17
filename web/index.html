@@ -2949,7 +2949,7 @@ function insightsHtml(ss,f,shots){
     }
     const ob=M.c.OB||0;if(ob>=2)items.push(t("Pirma pataikyta į kliūtį: <b>{n}</b> kartus ({p} % nepataikymų).",{n:ob,p:pct(ob,M.miss.length)}));
   }
-  const ts=shots.filter(x=>x.p>0&&x.h);if(ts.length>=6){const side=ts.filter(x=>x.h!=="C").length;if(pct(side,ts.length)>=40)items.push(t("{p} % pataikymų – į rutulio šoną, ne į centrą. Iš šono dažniau gaunamas 1 taškas vietoj karo.",{p:pct(side,ts.length)}));}
+  const ts=shots.filter(x=>x.p>0&&x.h);if(ts.length>=6){const side=ts.filter(x=>x.h!=="C").length;if(pct(side,ts.length)>=40)items.push(t("{p} % pataikymų – į rutulio šoną, ne į centrą. Pataikant į rutulio šoną dažniau gaunamas 1 taškas vietoj karo.",{p:pct(side,ts.length)}));}
   {const di=dominantIssue(shots);if(di&&di.length&&TIP_DEEP[di[0].k])items.push(`<b>${t("Ką stebėti:")}</b> ${esc(t(TIP_DEEP[di[0].k]))}`);}
   if(!items.length)return `<div class="card"><h2>${t("Pastebėjimai")}</h2><p class="small ink2">${t("Pastebėjimai rodomi, kai atliekamos bent dvi serijos (40 metimų).")}</p></div>`;
   const askP=(mePlayer()||{}).id||"";const askOk=!f.player||isMe(f.player);
