@@ -1292,7 +1292,7 @@ function viewNew(){
    ${S.nfDate?`<div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date||today())}" max="${today()}"></div>`:""}
    <div class="startbtns">
      <button class="btn bigb" data-act="go-full" ${nf.pids.length?"":"disabled"}><b>${t("Pilna serija 5×4")}</b><span>${t("20 metimų kaip varžybose")}</span></button>
-     <button class="btn bigb acc" data-act="go-drill" ${nf.pids.length?"":"disabled"}><b>${t("Pratimas: viena rungtis")}</b><span>${t("Treniruoji pasirinktą rungtį ir atstumus")}</span></button>
+     <button class="btn bigb acc acc-w" data-act="go-drill" ${nf.pids.length?"":"disabled"}><b>${t("Pratimas: viena rungtis")}</b><span>${t("Treniruoji pasirinktą rungtį ir atstumus")}</span></button>
    </div>
    ${weekTasksHtml(meP)}
   </div>
