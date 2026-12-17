@@ -1979,7 +1979,7 @@ function viewOnb(){
   if(k==="me")b=onbMe();
   else if(k==="reg")b=S.whoAsk?whoAskHtml():clOn()?`<h2>${t("Paskyra sukurta")}</h2><div class="card"><p>✓ ${t("Prisijungta kaip")} <b>${esc(CL.s.email||"")}</b></p><p class="small ink2">${t("Toliau – trumpa instrukcija, kaip naudotis programėle.")}</p></div>`
     :`<h2>${S.loginOnly?t("Prisijunk prie paskyros"):t("Susikurk paskyrą")}</h2><p class="ink2">${S.loginOnly?t("Įvesk el. paštą, kuriuo prisijungei anksčiau (arba prisijunk su Google)."):t("Pro versijoje rezultatai saugomi debesyje: nedings pakeitus ar pametus telefoną.")}</p>`+onbReg();
-  else if(k==="look")b=`<h2>${t("Pritaikyk programėlę sau")}</h2><p class="ink2">${t("Pasirink spalvas ir teksto dydį. Visa tai vėliau galėsi pakeisti nustatymuose (krumpliaratis viršuje).")}</p>${themeCard()}
+  else if(k==="look")b=`<h2>${t("Pritaikyk programėlę sau")}</h2><p class="ink2">${t("Pasirink spalvas ir teksto dydį. Visa tai vėliau galėsi pakeisti nustatymuose (krumpliaratis viršuje).")}</p>${themeCard(true)}
     <div class="card onb-prev"><span class="label">${t("Taip atrodys rezultatai")}</span><div class="row" style="gap:6px">${[5,3,1,0].map(p=>`<span class="rpts p${p}">${p}</span>`).join("")}</div><p class="small ink2">${t("Tekstas turi būti lengvai įskaitomas – jei reikia, padidink.")}</p></div>`;
   else if(k==="shot")b=`<h2>${t("Kaip žymėti metimą")}</h2>
     <div class="card"><ol class="onb-l">
@@ -3199,13 +3199,13 @@ function aboutCard(){return payTestCard()+`<div class="card about"><h2>${t("Apie
   <p class="small ink2">${t("Tir de précision – petankės precizinio išmušinėjimo treniruočių programėlė.")}</p>
   <div class="about-by"><span class="small muted">${t("Sukūrė")}</span><img class="maker-logo" src="av/burnart.png" alt="burnArt – simply beautiful" width="200" height="92"></div>
   <a class="small" href="privacy.html#${LANG}" target="_blank" rel="noopener">${t("Privatumo politika")}</a></div>`;}
-function themeCard(){
+function themeCard(inOnb){
   const cur=curPalette();
   return `<div class="card"><h2>${t("Spalvos")}</h2><div class="pals">${PALETTES.map(([k,l,c])=>`<button class="pal" data-act="pal" data-v="${k}" aria-pressed="${cur===k}"><span class="sw" aria-hidden="true">${c.map(x=>`<i style="background:${x}"></i>`).join("")}</span>${t(l)}</button>`).join("")}</div>
    <div class="field"><span class="label">${t("Šviesi ar tamsi")}</span><div class="chips">${[["auto",t("Pagal įrenginį")],["light",t("Šviesi")],["dark",t("Tamsi")]].map(([v,l])=>chip("theme",v,l,lsGet("tdp-theme","auto")===v)).join("")}</div></div>
    <div class="field"><span class="label">${t("Anonimiška naudojimo statistika")}</span><div class="chips">${chip("stats-opt","1",t("Siųsti"),lsGet("tdp-stats",true)!==false)}${chip("stats-opt","0",t("Nesiųsti"),lsGet("tdp-stats",true)===false)}</div><p class="small muted">${t("Padeda mums suprasti, kaip naudojama programėlė (pvz., kiek kartų atidaroma, kokia tema). Siunčiami tik skaičiai – be vardo, el. pašto ar tavo rezultatų.")}</p></div>
    ${isFree()?"":`<div class="field"><span class="label">${t("Signalas baigus atstumą")}</span><div class="chips">${chip("sig","1",t("Įjungtas"),lsGet("tdp-sig",true)!==false)}${chip("sig","0",t("Išjungtas"),lsGet("tdp-sig",true)===false)}</div><p class="small muted">${t("Pratimo metu telefonas suvibruos ir praneš garsu, kai atliksi visus metimus tuo atstumu. iPhone tylos režime garso nebus.")}</p></div>`}
-   <div class="field"><span class="label">${t("Klausti prieš baigiant neužpildytą lentelę")}</span><div class="chips">${chip("endask","1",t("Taip"),!lsGet("tdp-end-noask",false))}${chip("endask","0",t("Ne"),lsGet("tdp-end-noask",false))}</div></div>
+   ${inOnb?"":`<div class="field"><span class="label">${t("Klausti prieš baigiant neužpildytą lentelę")}</span><div class="chips">${chip("endask","1",t("Taip"),!lsGet("tdp-end-noask",false))}${chip("endask","0",t("Ne"),lsGet("tdp-end-noask",false))}</div></div>`}
    <div class="field"><span class="label">${t("Teksto dydis")}</span><div class="chips">${[["1",t("Įprastas")],["1.12",t("Didesnis")],["1.25",t("Didžiausias")]].map(([v,l])=>chip("fz",v,l,String(lsGet("tdp-fz",1))===v)).join("")}</div></div></div>`;
 }
 function langCard(){
