@@ -2977,7 +2977,7 @@ function missHtml(shots,f){
    <div class="compass">${grid}</div>
    ${bar(M.short,M.long,t("Per trumpai"),t("Per toli"))}
    ${bar(M.left,M.right,t("Kairėn"),t("Dešinėn"))}
-   ${M.close?`<div class="stack" style="gap:4px">${bar(M.close,tot-M.close,t("Arti (iki 10 cm)"),t("Toliau"))}${M.closeDir?`<p class="small ink2" style="margin:0">${t("Kryptis:")} ${[[M.cShort,"trumpai"],[M.cLong,"toli"],[M.cLeft,"kairėn"],[M.cRight,"dešinėn"]].filter(x=>x[0]).map(([n,k])=>t({trumpai:"trumpai {n}",toli:"toli {n}",kairėn:"kairėn {n}",dešinėn:"dešinėn {n}"}[k],{n:`<b>${n}</b>`})).join(" · ")}${M.close>M.closeDir?" · "+t("be krypties {n}",{n:M.close-M.closeDir}):""}</p>`:""}</div>`:""}
+   ${M.close?`<div class="stack" style="gap:4px">${bar(M.close,tot-M.close,t("Arti (iki 10 cm)"),t("Toliau"))}</div>`:""}
    ${(M.c.XS||M.c.XL)?`<div class="stack" style="gap:4px">${bar(M.c.XS||0,M.c.XL||0,t("Nepasiekė apskritimo"),t("Permetė apskritimą"))}<p class="small muted" style="margin:0">${t("Už apskritimo ribų: {n}. Šie metimai įskaičiuoti ir į „Per trumpai“ / „Per toli“.",{n:(M.c.XS||0)+(M.c.XL||0)})}</p></div>`:""}
    ${(M.c.OB||M.c.NM)?`<p class="small ink2">${M.c.OB?t("Pirma kliūtis: <b>{n}</b>. ",{n:M.c.OB}):""}${M.c.NM?t("Palietė taikinuką, bet nepajudino: <b>{n}</b>.",{n:M.c.NM}):""}</p>`:""}
   </div>`;
