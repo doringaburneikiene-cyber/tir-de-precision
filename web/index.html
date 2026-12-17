@@ -1285,7 +1285,7 @@ function viewNew(){
    <div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0">${t("Nauja treniruotė")}</h2>${S.nfDate?"":`<button class="btn sm ghost" data-act="nf-date-ed" aria-label="${t("Keisti datą")}">${dateLt(nf.date||today())} ✎</button>`}</div>
    ${S.nfDate?`<div class="field"><label class="label" for="nf-date">${t("Data")}</label><input type="date" id="nf-date" value="${esc(nf.date||today())}" max="${today()}"></div>`:""}
    <div class="startbtns">
-     <button class="btn bigb" data-act="go-full" ${nf.pids.length?"":"disabled"}><b>${t("Pilna serija 5×4")}</b><span>${fpTxt||t("20 metimų kaip varžybose")}</span></button>
+     <button class="btn bigb" data-act="go-full" ${nf.pids.length?"":"disabled"}><b>${t("Pilna serija 5×4")}</b><span>${t("20 metimų kaip varžybose")}</span></button>
      <button class="btn bigb acc" data-act="go-drill" ${nf.pids.length?"":"disabled"}><b>${t("Pratimas: viena rungtis")}</b><span>${t("Treniruoji pasirinktą rungtį ir atstumus")}</span></button>
    </div>
    ${weekTasksHtml(meP)}
@@ -1382,7 +1382,7 @@ function viewActive(s){
   let h=isFree()?"":switcherHtml(s);
   if(!isFree()&&S.remind)h+=remindHtml();
   h+=`<div class="card"><div class="row between"><div><span class="small muted">${dateLt(s.date)} · ${KIND[s.kind]||""}</span></div>
-     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<button class="btn sm ghost" data-act="sess-set" aria-pressed="${!!S.sessSet}">${t("Keisti")}</button>`:""}${(()=>{const any=isFree()?s.shots.length>0:groupSessions().concat([s]).some(x=>x.shots.length);
+     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${(()=>{const any=isFree()?s.shots.length>0:groupSessions().concat([s]).some(x=>x.shots.length);
         /* dar nieko nepažymėta – tik „Atgal“ į pradžią; pradėjus žymėti – „Atšaukti“ ir „Baigti“ */
         if(!any)return `<button class="btn sm ghost" data-act="sess-back">← ${t("Atgal")}</button>`;
         const two=!isFree()&&s.mode==="drill"&&groupSessions().length<=1;
@@ -1392,7 +1392,12 @@ function viewActive(s){
      ${!isFree()&&s.mode==="drill"&&groupSessions().length<=1&&s.shots.length?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost" data-act="end-ex" style="flex:1">${t("Baigti pratimą")}</button><button class="btn sm ghost" data-act="end-all" style="flex:1">${t("Baigti treniruotę")}</button></div>`:""}${S.endConfirm?`<div class="confirm" style="margin-top:10px"><span><b>${t("Lentelė dar neužpildyta. Ar tikrai nori baigti?")}</b></span>
        <label class="row" style="gap:8px;align-items:center;cursor:pointer;margin:6px 0"><input type="checkbox" id="end-noask" style="width:20px;height:20px"><span class="small">${t("Daugiau neklausti")}</span></label>
        <div class="row" style="gap:8px"><button class="btn sm" data-act="end-yes">${t("Taip, baigti")}</button><button class="btn sm ghost" data-act="end-cont">${t("Tęsti")}</button></div></div>`:""}${S.qn&&S.qn.where==="rec"?qnForm():""}`;
-  if(s.mode==="full"&&S.sessSet&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
+  /* pilnoje serijoje: tipas (Treniruotė / Varžybos) ir varnelė „Su treneriu“ – iškart matomi, be atskiro nustatymų lango */
+  if(s.mode==="full"&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));
+    h+=`<div class="row fset" style="gap:10px;align-items:center;margin:8px 0 2px;flex-wrap:wrap"><span class="edw"><button class="chip" data-act="kind-menu" aria-expanded="${!!S.kindMenu}">${s.kind==="comp"?t("Varžybos"):t("Treniruotė")} ▾</button>${S.kindMenu?`<div class="pick-list ed-menu" style="left:0;right:auto;min-width:200px">
+      <button data-act="ss-kind" data-v="train" aria-pressed="${s.kind!=="comp"}"><span class="po2"><span>${t("Treniruotė")}</span></span></button><button data-act="ss-kind" data-v="comp" aria-pressed="${s.kind==="comp"}"><span class="po2"><span>${t("Varžybos")}</span></span></button></div>`:""}</span>
+      ${meS?`<label class="row" style="gap:8px;align-items:center;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-act="ss-coachck" ${meS.coachRev?"checked":""} style="width:20px;height:20px"><span>${t("Su treneriu")}</span></label>`:""}</div>`;}
+  if(false){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
     h+=`<div class="stack sess-set" style="gap:10px;margin:10px 0;padding:12px;border:2px solid var(--accent);border-radius:12px">
       <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("ss-kind","train",t("Treniruotė"),s.kind!=="comp")}${chip("ss-kind","comp",t("Varžybos"),s.kind==="comp")}</div></div>
       ${meS?`<div class="field"><span class="label">${t("Treneris Karo")}</span><div class="chips">${chip("ss-coach","1",t("Su treneriu"),!!meS.coachRev)}${chip("ss-coach","0",t("Be trenerio"),!meS.coachRev)}</div></div>`:""}
@@ -1631,7 +1636,8 @@ function recordOutcome(key){
     S.pending=idx;
   }else{
     /* nemokamoje versijoje laikas eina tik paspaudus „Paleisti laiką“ */
-    if(s.timed&&s.mode==="full"&&!isFree()){setCdStart(s,k);cdToggle(s,true);}
+    /* laikas eina tik paspaudus „Paleisti laiką“ (kaip ir nemokamoje versijoje); pristabdytas – tęsiasi po metimo */
+    if(s.timed&&s.mode==="full"&&!isFree()&&cdStart(s,k))cdToggle(s,true);
     s.shots.push({a:a.n,d:S.cur.d,s:s.mode==="full"?k:0,o:o.k,p:o.p,t:Date.now()});
     S.pending=s.shots.length-1;S.fix=false;
     let run=0;for(let i=s.shots.length-1;i>=0&&s.shots[i].p===5;i--)run++;
@@ -4024,7 +4030,7 @@ document.addEventListener("click",e=>{
   const act=b.dataset.act,v=b.dataset.v;
   /* įvesti, bet dar neišsaugoti vardai neturi dingti, kai paspaudžiamas kitas mygtukas (pvz., „Keisti avatarą“) */
   {const K={};document.querySelectorAll('#fp-name,#fme-name,#onb-name,input[id^="rn-"]').forEach(i=>{K[i.id]=i.value;});S.keepIn=K;}
-  if(act!=="ed-change")S.edMenu=false;
+  if(act!=="ed-change")S.edMenu=false;if(act!=="kind-menu"&&act!=="ss-kind")S.kindMenu=false;
   if(S.qn)keepQn();
   if(act!=="pick-t"&&S.pickOpen)S.pickOpen=null;
   switch(act){
@@ -4139,9 +4145,8 @@ document.addEventListener("click",e=>{
     case"free-new":freeReset();S.freePro=false;freeStart();break;
     case"free-new-no":S.freeConfirm=false;render();break;
     case"free-new-yes":freeReset();S.freePro=false;freeStart();break;
-    case"go-full":{keepForm();S.nf.mode="full";const FP=lsGet("tdp-full-prefs",null);
-      if(FP){S.nf.kind=FP.kind||"train";S.nf.coach=!!FP.coach;S.nf.timed=!!FP.timed;if((S.nf.pids||[]).length>1&&FP.rot)S.group.rot=FP.rot;startSession();}
-      else{S.nfStep="full";render();window.scrollTo(0,0);}break;}
+    /* pilna serija prasideda iš karto: treniruotė, su laikmačiu (paleidžiamas mygtuku), treneris – kaip buvo pasirinkta paskutinį kartą (pagal nutylėjimą – su treneriu); visa tai keičiama pačioje treniruotėje */
+    case"go-full":{keepForm();S.nf.mode="full";S.nf.kind="train";S.nf.timed=true;S.nf.coach=lsGet("tdp-full-coach",true);startSession();break;}
     case"full-setup":{keepForm();S.nf.mode="full";const FP=lsGet("tdp-full-prefs",null);if(FP){S.nf.kind=FP.kind||"train";S.nf.coach=!!FP.coach;S.nf.timed=!!FP.timed;}S.nfStep="full";render();window.scrollTo(0,0);break;}
     case"full-back":keepForm();S.nfStep=null;render();break;
     case"full-start":{const sv=$("#full-save");if(sv&&sv.checked)lsSet("tdp-full-prefs",{kind:S.nf.kind,coach:!!S.nf.coach,timed:nfTimed(),rot:S.group.rot});else if(sv)try{localStorage.removeItem("tdp-full-prefs");}catch(e){}
@@ -4214,7 +4219,11 @@ document.addEventListener("click",e=>{
     case"hv-k":S.hView.k=+v;render();break;
     case"hv-close":S.hView=null;render();break;
     case"sess-set":S.sessSet=!S.sessSet;render();break;
+    case"kind-menu":S.kindMenu=!S.kindMenu;render();break;
+    case"ss-coachck":{const on=!!b.checked;const s0=S.sessions.find(x=>x.id===S.activeId);const G=groupSessions().length?groupSessions():(s0?[s0]:[]);
+      G.forEach(x=>{if(isMe(x.playerId)){x.coachRev=on;x.updatedAt=Date.now();}});saveLocalAll();lsSet("tdp-full-coach",on);render();break;}
     case"ss-kind":case"ss-timed":case"ss-coach":{const s0=S.sessions.find(x=>x.id===S.activeId);const G=groupSessions().length?groupSessions():(s0?[s0]:[]);
+      if(act==="ss-kind")S.kindMenu=false;
       G.forEach(x=>{if(act==="ss-kind")x.kind=v;else if(act==="ss-timed")x.timed=v==="1";else if(isMe(x.playerId))x.coachRev=v==="1";x.updatedAt=Date.now();});saveLocalAll();render();break;}
     case"ss-keep":S.sessSet=false;toast(t("Pakeista tik šiai treniruotei"));render();break;
     case"ss-save":{S.sessSet=false;const s0=S.sessions.find(x=>x.id===S.activeId);if(!s0)break;const G=groupSessions().length?groupSessions():[s0];const meS=G.find(x=>isMe(x.playerId));
