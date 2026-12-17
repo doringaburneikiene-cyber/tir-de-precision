@@ -2110,6 +2110,7 @@ function freeResult(s){
    </div>
    ${tots.length>1?`<p class="small ink2">${tots.map(x=>t("Serija {n}: <b>{p}</b>",{n:x.k+1,p:x.sum})+(x.n<20?` (${x.n}/20)`:"")).join(" · ")}</p>`:""}
   </div>`;
+  h+=insightsHtml(ss,f,shots); /* Pastebėjimai – visada virš „Kur prarandami taškai“ */
   h+=heatHtml(ss,f);
   if(f.a||f.d)h+=`<div class="banner"><span>${t("Rodoma tik: {x}.",{x:(f.a?t("rungtis {n}",{n:f.a}):t("visos rungtys"))+(f.d?`, ${f.d} m`:"")})}</span><button class="btn sm ghost" data-act="hm" data-a="0" data-d="0">${t("Rodyti viską")}</button></div>`;
   h+=missHtml(shots,f);
@@ -2929,7 +2930,7 @@ function missAgg(shots){
     close:close.length,closeDir:ccnt(Object.keys(DIR_ARROW)),cShort:ccnt(["S","SW","SE"]),cLong:ccnt(["N","NW","NE"]),cLeft:ccnt(["W","NW","SW"]),cRight:ccnt(["E","NE","SE"])};
 }
 function insightsHtml(ss,f,shots){
-  const all=flatShots(ss,{a:0,d:0});if(all.length<8)return"";
+  const all=flatShots(ss,{a:0,d:0});if(all.length<8)return `<div class="card"><h2>${t("Pastebėjimai")}</h2><p class="small ink2">${t("Kol kas per mažai metimų išvadoms. Pastebėjimai atsiras, kai bus daugiau duomenų – pvz., keli metimai toje pačioje rungtyje ir atstume arba bent 4 nepataikymai.")}</p></div>`;
   const cells=[];AT.forEach(a=>DIST.forEach(d=>{const sh=all.filter(x=>x.a===a.n&&x.d===d);if(sh.length>=3)cells.push({a:a.n,d,v:avg(sh.map(x=>x.p)),n:sh.length});}));
   cells.sort((x,y)=>x.v-y.v);const items=[];
   if(cells.length>=3){const w=cells.slice(0,2);items.push(t("Silpniausios vietos: {list}.",{list:w.map(c=>t("<b>{a} rungtis, {d} m</b> ({v} t./metimą)",{a:c.a,d:c.d,v:fmt1(c.v)})).join(t(" ir "))}));
@@ -2950,7 +2951,7 @@ function insightsHtml(ss,f,shots){
   }
   const ts=shots.filter(x=>x.p>0&&x.h);if(ts.length>=6){const side=ts.filter(x=>x.h!=="C").length;if(pct(side,ts.length)>=40)items.push(t("{p} % pataikymų – į rutulio šoną, ne į centrą. Iš šono dažniau gaunamas 1 taškas vietoj karo.",{p:pct(side,ts.length)}));}
   {const di=dominantIssue(shots);if(di&&di.length&&TIP_DEEP[di[0].k])items.push(`<b>${t("Ką stebėti:")}</b> ${esc(t(TIP_DEEP[di[0].k]))}`);}
-  if(!items.length)return"";
+  if(!items.length)return `<div class="card"><h2>${t("Pastebėjimai")}</h2><p class="small ink2">${t("Kol kas per mažai metimų išvadoms. Pastebėjimai atsiras, kai bus daugiau duomenų – pvz., keli metimai toje pačioje rungtyje ir atstume arba bent 4 nepataikymai.")}</p></div>`;
   const askP=(mePlayer()||{}).id||"";const askOk=!f.player||isMe(f.player);
   return `<div class="card"><h2>${t("Pastebėjimai")}</h2><ul class="insight">${items.map(i=>`<li>${i}</li>`).join("")}</ul>${isDemo()||S.ed!=="pro"||!askOk?"":`<div><button class="btn sm ghost" data-act="ask-coach" data-v="${esc(askP)}">${t("Klausti trenerio")}</button></div>`}</div>`;
 }

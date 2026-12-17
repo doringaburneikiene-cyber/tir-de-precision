@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Kol kas per mažai metimų išvadoms. Pastebėjimai atsiras, kai bus daugiau duomenų – pvz., keli metimai toje pačioje rungtyje ir atstume arba bent 4 nepataikymai.": "Not enough throws for conclusions yet. Observations will appear with more data – e.g. several throws in the same workshop and distance, or at least 4 misses.",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "“Avg.” – average points when hitting this way, “Carreau” – how many of those hits in workshops 1–4 were carreaux.",
   "Kaip pataikei": "How you hit",
   "Į kurią rutulio vietą": "Where on the boule",
@@ -1587,6 +1588,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Kol kas per mažai metimų išvadoms. Pastebėjimai atsiras, kai bus daugiau duomenų – pvz., keli metimai toje pačioje rungtyje ir atstume arba bent 4 nepataikymai.": "Pas encore assez de tirs pour conclure. Les observations apparaîtront avec plus de données – p. ex. plusieurs tirs au même atelier et à la même distance, ou au moins 4 tirs manqués.",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "« Moy. » – points moyens pour ce type de touche, « Carreau » – part de carreaux parmi ces touches aux ateliers 1–4.",
   "Kaip pataikei": "Comment vous avez touché",
   "Į kurią rutulio vietą": "À quel endroit de la boule",
@@ -3162,6 +3164,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Kol kas per mažai metimų išvadoms. Pastebėjimai atsiras, kai bus daugiau duomenų – pvz., keli metimai toje pačioje rungtyje ir atstume arba bent 4 nepataikymai.": "Ancora troppo pochi tiri per trarre conclusioni. Le osservazioni compariranno con più dati – ad es. più tiri nella stessa prova e distanza o almeno 4 errori.",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "«Media» – punti medi colpendo così, «Carreau» – quanti di quei colpi nelle prove 1–4 erano carreau.",
   "Kaip pataikei": "Come hai colpito",
   "Į kurią rutulio vietą": "In quale punto della boccia",
@@ -4629,6 +4632,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Kol kas per mažai metimų išvadoms. Pastebėjimai atsiras, kai bus daugiau duomenų – pvz., keli metimai toje pačioje rungtyje ir atstume arba bent 4 nepataikymai.": "Aún hay pocos tiros para sacar conclusiones. Las observaciones aparecerán con más datos, p. ej. varios tiros en el mismo taller y distancia o al menos 4 fallos.",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "«Media» – puntos medios al impactar así, «Carreau» – cuántos de esos impactos en los talleres 1–4 fueron carreau.",
   "Kaip pataikei": "Cómo impactaste",
   "Į kurią rutulio vietą": "En qué parte de la bola",
@@ -6096,6 +6100,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Kol kas per mažai metimų išvadoms. Pastebėjimai atsiras, kai bus daugiau duomenų – pvz., keli metimai toje pačioje rungtyje ir atstume arba bent 4 nepataikymai.": "Noch zu wenige Würfe für Schlüsse. Beobachtungen erscheinen mit mehr Daten – z. B. mehrere Würfe in derselben Übung und Distanz oder mindestens 4 Fehlwürfe.",
   "Stulpelis „Vid.“ – vidutiniai taškai tokiu būdu pataikius, „Karo“ – kiek iš tų pataikymų 1–4 rungtyse buvo karo.": "„Ø“ – durchschnittliche Punkte bei dieser Trefferart, „Carreau“ – wie viele dieser Treffer in Übungen 1–4 Carreaux waren.",
   "Kaip pataikei": "Wie getroffen",
   "Į kurią rutulio vietą": "Wo an der Kugel",
