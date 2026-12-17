@@ -3565,6 +3565,8 @@ function clBoot(){
   if(clOn()){if(!lsGet("tdp-owner-uid",""))lsSet("tdp-owner-uid",CL.s.uid);clSchedule(1500);}
   /* Pro be prisijungimo (atsijungus ar pasibaigus prisijungimui) – pradinis ekranas su „Jau turi paskyrą? Prisijungti“ */
   else if(S.ed==="pro"&&S.onb==null&&lsGet("tdp-onb-done",false)&&cloudable()&&proOk()){S.ed=null;lsSet("tdp-edition",null);}
+  /* perkrovus (pvz., atsijungus) – visada nuo puslapio viršaus, o ne ten, kur buvo slinkta */
+  try{history.scrollRestoration="manual";}catch(e){}setTimeout(()=>window.scrollTo(0,0),0);
   try{if(sessionStorage.getItem("tdp-revoked")){sessionStorage.removeItem("tdp-revoked");setTimeout(()=>toast(t("Šis įrenginys buvo atjungtas nuo paskyros kitame įrenginyje. Prisijunk iš naujo – visos treniruotės saugomos debesyje.")),600);}}catch(e){}
   try{if(sessionStorage.getItem("tdp-newuser")){sessionStorage.removeItem("tdp-newuser");setTimeout(()=>toast(t("Prisijungei kaip naujas naudotojas – ankstesnio žmogaus duomenų šiame įrenginyje nebėra.")),600);}}catch(e){}
   window.addEventListener("online",()=>clSchedule(1000));
