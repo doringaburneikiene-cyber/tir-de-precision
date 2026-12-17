@@ -891,6 +891,8 @@ const playerName=id=>{if(id===FREE_ID)return t("Tu");const p=S.players.find(x=>x
 function active(){if(isFree())return S.fs&&!S.fs.done?S.fs:null;return S.activeId?S.sessions.find(s=>s.id===S.activeId)||null:null;}
 function setActive(id){S.activeId=id;lsSet("tdp-active",id);S.pending=null;}
 const curSeries=s=>Math.max(0,(s.series||1)-1);
+/* tuščia paskutinė serija (paspausta „Nauja serija“, bet nieko nepažymėta) pašalinama – kitaip redaguojant rodoma tuščia lentelė */
+function trimSeries(s){let ch=false;while(s&&s.mode==="full"&&(s.series||1)>1&&!seriesShots(s,(s.series||1)-1).length){s.series=(s.series||1)-1;ch=true;}return ch;}
 function seriesShots(s,k){return s.shots.filter(x=>x.s===k);}
 function findShot(s,k,a,d){return s.shots.findIndex(x=>x.s===k&&x.a===a&&x.d===d);}
 function nextEmpty(s,k,from){
@@ -1723,7 +1725,8 @@ function blockStep(s){
 }
 function undo(){
   const g=groupSessions();let best=null;
-  g.forEach(x=>x.shots.forEach((sh,i)=>{if(!best||(sh.t||0)>=(best.sh.t||0))best={x,i,sh};}));
+  /* pilnoje serijoje atšaukiami tik rodomos (dabartinės) serijos metimai – ankstesnės serijos nepaliečiamos */
+  g.forEach(x=>x.shots.forEach((sh,i)=>{if(x.mode==="full"&&sh.s!==curSeries(x))return;if(!best||(sh.t||0)>=(best.sh.t||0))best={x,i,sh};}));
   if(!best)return;
   best.x.shots.splice(best.i,1);S.pending=null;S.editing=false;S.fix=false;
   if(best.x.id!==S.activeId)switchTo(best.x.id,true);
@@ -1749,10 +1752,10 @@ function autoCloseStale(){
   if(closed.length){const d=[...new Set(closed.map(x=>x.date))].sort();setTimeout(()=>toast(t("Nebaigta treniruotė ({d}) baigta automatiškai – ji nebuvo tęsiama ilgiau nei 2 val.",{d:d.map(dateLt).join(", ")})),300);}
   return true;}
 function endSession(){
-  if(isFree()){const s=S.fs;if(!s)return;if(!s.shots.length){freeReset();return;}s.done=true;freeHistAdd(s);S.pending=null;S.editing=false;S.ff={a:0,d:0};lsSet("tdp-free-cur",s);render();window.scrollTo(0,0);return;}
+  if(isFree()){const s=S.fs;if(!s)return;if(!s.shots.length){freeReset();return;}trimSeries(s);s.done=true;freeHistAdd(s);S.pending=null;S.editing=false;S.ff={a:0,d:0};lsSet("tdp-free-cur",s);render();window.scrollTo(0,0);return;}
   const g=groupSessions();const cur=active();if(cur&&!g.includes(cur))g.push(cur);
   let focus=null;
-  g.forEach(s=>{if(!s.shots.length){deleteSession(s.id);}else{s.done=true;persistSession(s);if(!focus||s.id===S.activeId)focus=s;}});
+  g.forEach(s=>{if(!s.shots.length){deleteSession(s.id);}else{trimSeries(s);s.done=true;persistSession(s);if(!focus||s.id===S.activeId)focus=s;}});
   S.group.ids=[];saveGroup();S.curs={};S.adding=false;S.remind=null;if(S.qn&&S.qn.where==="rec"){keepQn();if(S.qn.text.trim())addNote(S.qn.pid,S.qn.text,S.qn.remind,S.qn.sid);S.qn=null;}
   {const L=podiumList(g);if(L.length>=2){CEL.push({podium:L});if(!celOpen)nextCel();}}
   [...new Set(g.filter(x=>x.shots.length).map(x=>x.playerId))].forEach(pid=>{checkWeek(pid);checkBadges(pid);});
@@ -4360,7 +4363,7 @@ document.addEventListener("click",e=>{
     case"f-d":S.f.d=+v;lsSet("tdp-f",S.f);render();break;
     case"hm":{const F=isFree()?S.ff:S.f;const a=+b.dataset.a,d=+b.dataset.d;if(F.a===a&&F.d===d){F.a=0;F.d=0;}else{F.a=a;F.d=d;}if(!isFree())lsSet("tdp-f",S.f);render();break;}
     case"h-open":S.openHist=S.openHist===v?null:v;S.confirmDel=null;render();break;
-    case"h-resume":{const s=S.sessions.find(x=>x.id===v);if(!s)break;s.done=false;if(!S.group.ids.includes(v)){S.group.ids.push(v);saveGroup();}setActive(v);S.view="rec";lsSet("tdp-view","rec");
+    case"h-resume":{const s=S.sessions.find(x=>x.id===v);if(!s)break;s.done=false;if(trimSeries(s))persistSession(s);if(!S.group.ids.includes(v)){S.group.ids.push(v);saveGroup();}setActive(v);S.view="rec";lsSet("tdp-view","rec");
       if(s.mode==="full"){const k=curSeries(s);S.cur=nextEmpty(s,k,null)||{a:1,d:6};}else{const l=s.shots[s.shots.length-1];S.cur=l?{a:l.a,d:l.d}:{a:1,d:6};}
       S.editing=false;render();window.scrollTo(0,0);break;}
     case"h-del":S.confirmDel=v;S.openHist=v;render();break;
