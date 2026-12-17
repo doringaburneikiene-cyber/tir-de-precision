@@ -1393,7 +1393,10 @@ function viewActive(s){
         const two=!isFree()&&s.mode==="drill"&&groupSessions().length<=1;
         /* pilna serija baigta – apačioje jau yra „Nauja serija“ / „Baigti treniruotę“, viršuje „Baigti“ nereikia */
         const sumShown=s.mode==="full"&&seriesShots(s,k).length>=20&&S.pending==null&&!S.editing;
-        return `<button class="btn sm ghost" data-act="undo">${t("Atšaukti")}</button>${two||sumShown?"":`<button class="btn sm ghost" data-act="end">${t("Baigti")}</button>`}`;})()}</div>
+        /* „Atšaukti“ – visa treniruotė neįrašoma į istoriją; „Baigti“ – įrašoma (net jei nebaigta). Redaguojant seną treniruotę atšaukti negalima */
+        const resumed=groupSessions().concat([s]).some(x=>(S.resumedIds||[]).includes(x.id));
+        return `${resumed?"":`<button class="btn sm ghost" data-act="sess-cancel">${t("Atšaukti")}</button>`}${two||sumShown?"":`<button class="btn sm ghost" data-act="end">${t("Baigti")}</button>`}`;})()}</div>
+     ${S.cancelConfirm?`<div class="confirm" style="margin-top:10px"><span><b>${t("Atšaukti treniruotę?")}</b> ${t("Pažymėti metimai bus ištrinti ir į istoriją neįrašyti.")}</span><div class="row" style="gap:8px"><button class="btn sm ghost danger" data-act="cancel-yes">${t("Taip, atšaukti")}</button><button class="btn sm" data-act="cancel-no">${t("Ne, tęsti")}</button></div></div>`:""}
      ${!isFree()&&s.mode==="drill"&&groupSessions().length<=1&&s.shots.length?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost" data-act="end-ex" style="flex:1">${t("Baigti pratimą")}</button><button class="btn sm ghost" data-act="end-all" style="flex:1">${t("Baigti treniruotę")}</button></div>`:""}${S.endConfirm?`<div class="confirm" style="margin-top:10px"><span><b>${t("Lentelė dar neužpildyta. Ar tikrai nori baigti?")}</b></span>
        <label class="row" style="gap:8px;align-items:center;cursor:pointer;margin:6px 0"><input type="checkbox" id="end-noask" style="width:20px;height:20px"><span class="small">${t("Daugiau neklausti")}</span></label>
        <div class="row" style="gap:8px"><button class="btn sm" data-act="end-yes">${t("Taip, baigti")}</button><button class="btn sm ghost" data-act="end-cont">${t("Tęsti")}</button></div></div>`:""}${S.qn&&S.qn.where==="rec"?qnForm():""}`;
@@ -1473,7 +1476,10 @@ function shotPanel(s){
   /* paspaudus lentelės langelį – žymėjimas atsidaro iškylančiame lange (nereikia slinkti žemyn) */
   const sheet=!!S.cellPop;
   let h=`${sheet?`<div class="sheet-back" data-act="sheet-x"></div>`:""}<div class="card${sheet?" sheet":""}">${sheet?`<button class="sheet-x" data-act="sheet-x" aria-label="${t("Uždaryti")}">✕</button>`:""}<div class="shot-title"><div class="diag">${diagram(a.n,76)}</div><div class="stack" style="gap:2px">${isFree()||groupSessions().length<2?"":`<span class="thrower">${t("Meta:")} <b>${esc(playerName(s.playerId))}</b></span>`}<span class="label">${t("Rungtis")} ${a.n} · ${d} m</span><h2>${esc(a.name)}</h2><p class="small muted">${esc(a.desc)}</p></div></div>
-   <div class="outs">${a.outs.map(o=>`<button class="out o${o.p} ${o.wide?"wide":""}" data-act="out" data-v="${o.k}" aria-pressed="${shot&&shot.o===o.k?"true":"false"}"><span class="pts">${o.p}</span><span class="t"><b>${o.l}</b><span>${o.s}</span></span></button>`).join("")}</div>`;
+   ${S.editing&&shot&&S.pending==null?`<p class="small ink2" style="margin:0 0 6px">${t("Taisai jau pažymėtą metimą: pasirink kitą rezultatą arba ištrink jį.")}</p>`:""}
+   <div class="outs">${a.outs.map(o=>`<button class="out o${o.p} ${o.wide?"wide":""}" data-act="out" data-v="${o.k}" aria-pressed="${shot&&shot.o===o.k?"true":"false"}"><span class="pts">${o.p}</span><span class="t"><b>${o.l}</b><span>${o.s}</span></span></button>`).join("")}</div>
+   ${S.editing&&shot&&S.pending==null?`<button class="btn sm ghost" data-act="shot-del" data-v="${idx}" style="margin-top:8px">🗑 ${t("Ištrinti šį metimą")}</button>`:""}
+   ${s.mode!=="full"&&!sheet&&s.shots.length&&S.pending==null?`<button class="linkb" data-act="undo" style="margin-top:8px">↶ ${t("Ištrinti paskutinį metimą")}</button>`:""}`;
   if(shot){
     if(shot.o==="miss"){
       h+=`<div class="stack"><span class="label">${a.n===5?t("Kur nuėjo tavo rutulys?"):t("Kur nuėjo rutulys?")}</span>
@@ -4034,7 +4040,7 @@ document.addEventListener("click",e=>{
   const act=b.dataset.act,v=b.dataset.v;
   /* įvesti, bet dar neišsaugoti vardai neturi dingti, kai paspaudžiamas kitas mygtukas (pvz., „Keisti avatarą“) */
   {const K={};document.querySelectorAll('#fp-name,#fme-name,#onb-name,input[id^="rn-"]').forEach(i=>{K[i.id]=i.value;});S.keepIn=K;}
-  if(act!=="ed-change")S.edMenu=false;if(act!=="kind-menu"&&act!=="ss-kind")S.kindMenu=false;
+  if(act!=="ed-change")S.edMenu=false;if(act!=="sess-cancel"&&act!=="cancel-yes")S.cancelConfirm=false;if(act!=="kind-menu"&&act!=="ss-kind")S.kindMenu=false;
   if(S.qn)keepQn();
   if(act!=="pick-t"&&S.pickOpen)S.pickOpen=null;
   switch(act){
@@ -4349,6 +4355,14 @@ document.addEventListener("click",e=>{
     case"cell":{S.closePop=false;const s=active();
       if(s&&b.classList.contains("lock")){const n=nextEmpty(s,curSeries(s),null);if(n){toast(t("Metama iš eilės – dabar {a} rungtis, {d} m",{a:n.a,d:n.d}));S.cur=n;S.pending=null;S.editing=false;S.cellPop=true;render();}break;}
       S.cur={a:+b.dataset.a,d:+b.dataset.d};S.pending=null;S.editing=s?findShot(s,curSeries(s),S.cur.a,S.cur.d)>=0:false;S.cellPop=true;render();break;}
+    case"sess-cancel":{const s=active();const g=isFree()?(s?[s]:[]):groupSessions().concat(s&&!groupSessions().includes(s)?[s]:[]);
+      if(!g.some(x=>x.shots.length)){const bb=document.querySelector('[data-act="sess-back"]');if(bb)bb.click();break;}
+      S.cancelConfirm=true;render();window.scrollTo(0,0);break;}
+    case"cancel-no":S.cancelConfirm=false;render();break;
+    case"cancel-yes":{S.cancelConfirm=false;if(isFree()){freeReset();toast(t("Treniruotė atšaukta"));break;}
+      const s=active();const g=groupSessions().concat(s&&!groupSessions().includes(s)?[s]:[]);g.forEach(x=>deleteSession(x.id));
+      S.group.ids=[];saveGroup();S.curs={};S.adding=false;S.remind=null;S.goalDone=null;S.endAsk=null;S.cellPop=false;S.pending=null;setActive(null);S.view="rec";lsSet("tdp-view","rec");toast(t("Treniruotė atšaukta"));render();window.scrollTo(0,0);break;}
+    case"shot-del":{const s=active();const i=+v;const x=s&&s.shots[i];if(!x)break;s.shots.splice(i,1);S.cur={a:x.a,d:x.d};S.pending=null;S.editing=false;S.cellPop=false;persistSession(s);toast(t("Metimas ištrintas"));render();break;}
     case"sheet-x":S.cellPop=false;S.closePop=false;S.pending=null;render();break;
     case"dr-a":S.cur.a=+v;S.pending=null;S.group.blkStart=Date.now();saveGroup();render();break;
     case"dr-d":{const s=active();if(+v!==S.cur.d&&S.group.blk&&s&&blkCount(s)<S.group.blk){S.drConfirm=+v;render();break;}
