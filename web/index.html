@@ -16,7 +16,7 @@
 <title>Tir de précision dienynas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
   --bg:#E7EBEE; --surface:#FBFCFC; --surface-2:#F0F3F5; --ink:#13202C; --ink-2:#2E3A46; --muted:#2E3A46;
@@ -28,7 +28,7 @@
   --good:#006300; --bad:#B42F2F;
   --shadow:0 1px 2px rgba(19,32,44,.06),0 4px 14px rgba(19,32,44,.06);
   --r:14px;
-  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){
@@ -88,7 +88,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pick-btn::after{content:"▾";color:var(--muted);font-size:16px}
 .pick-btn[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent)}.pick-btn[aria-expanded="true"]::after{content:"▴"}
 .edw{position:relative;display:inline-block}
-.actrow{flex-wrap:nowrap!important}.actrow .btn{padding-left:9px!important;padding-right:9px!important;white-space:nowrap;flex:0 1 auto;min-width:0}
+.actrow{flex-wrap:wrap!important}.actrow .btn{padding-left:10px!important;padding-right:10px!important;white-space:nowrap}
 .ed-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:40;min-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 0 0 1px var(--line)}
 .pick-list{display:flex;flex-direction:column;margin-top:6px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;background:var(--surface)}
 .pick-list button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink);text-align:left}
@@ -1389,8 +1389,7 @@ function viewActive(s){
   if(!isFree()&&S.remind)h+=remindHtml();
   /* viršuje – data ir tipas, po jais visi mygtukai vienoje eilutėje */
   h+=`<div class="card"><div><span class="small muted">${dateLt(s.date)} · ${KIND[s.kind]||""}</span></div>
-     <div class="row actrow" style="gap:5px;margin-top:8px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<span class="edw"><button class="btn sm ghost" data-act="kind-menu" aria-expanded="${!!S.kindMenu}">${s.kind==="comp"?t("Varžybos"):t("Treniruotė")} ▾</button>${S.kindMenu?`<div class="pick-list ed-menu" style="left:0;right:auto;min-width:200px">
-      <button data-act="ss-kind" data-v="train" aria-pressed="${s.kind!=="comp"}"><span class="po2"><span>${t("Treniruotė")}</span></span></button><button data-act="ss-kind" data-v="comp" aria-pressed="${s.kind==="comp"}"><span class="po2"><span>${t("Varžybos")}</span></span></button></div>`:""}</span>`:""}${(()=>{const any=isFree()?s.shots.length>0:groupSessions().concat([s]).some(x=>x.shots.length);
+     <div class="row actrow" style="gap:5px;margin-top:8px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${(()=>{const any=isFree()?s.shots.length>0:groupSessions().concat([s]).some(x=>x.shots.length);
         /* dar nieko nepažymėta – tik „Atgal“ į pradžią; pradėjus žymėti – „Atšaukti“ ir „Baigti“ */
         if(!any)return `<button class="btn sm ghost" data-act="sess-back">← ${t("Atgal")}</button>`;
         const two=!isFree()&&s.mode==="drill"&&groupSessions().length<=1;
@@ -1405,7 +1404,8 @@ function viewActive(s){
        <div class="row" style="gap:8px"><button class="btn sm" data-act="end-yes">${t("Taip, baigti")}</button><button class="btn sm ghost" data-act="end-cont">${t("Tęsti")}</button></div></div>`:""}${S.qn&&S.qn.where==="rec"?qnForm():""}`;
   /* pilnoje serijoje: tipas (Treniruotė / Varžybos) ir varnelė „Su treneriu“ – iškart matomi, be atskiro nustatymų lango */
   if(s.mode==="full"&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));
-    if(meS)h+=`<div class="row fset" style="gap:8px;align-items:center;margin:8px 0 2px"><label class="row" style="gap:8px;align-items:center;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-act="ss-coachck" ${meS.coachRev?"checked":""} style="width:20px;height:20px"><span>${t("Su treneriu")}</span></label></div>`;}
+    h+=`<div class="row fset" style="gap:12px;align-items:center;margin:8px 0 2px"><span class="edw"><button class="btn sm ghost" data-act="kind-menu" aria-expanded="${!!S.kindMenu}">${s.kind==="comp"?t("Varžybos"):t("Treniruotė")} ▾</button>${S.kindMenu?`<div class="pick-list ed-menu" style="left:0;right:auto;min-width:200px">
+      <button data-act="ss-kind" data-v="train" aria-pressed="${s.kind!=="comp"}"><span class="po2"><span>${t("Treniruotė")}</span></span></button><button data-act="ss-kind" data-v="comp" aria-pressed="${s.kind==="comp"}"><span class="po2"><span>${t("Varžybos")}</span></span></button></div>`:""}</span>${meS?`<label class="row" style="gap:8px;align-items:center;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-act="ss-coachck" ${meS.coachRev?"checked":""} style="width:20px;height:20px"><span>${t("Su treneriu")}</span></label>`:""}</div>`;}
   if(false){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
     h+=`<div class="stack sess-set" style="gap:10px;margin:10px 0;padding:12px;border:2px solid var(--accent);border-radius:12px">
       <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("ss-kind","train",t("Treniruotė"),s.kind!=="comp")}${chip("ss-kind","comp",t("Varžybos"),s.kind==="comp")}</div></div>
