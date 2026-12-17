@@ -1132,7 +1132,7 @@ function ssModalHtml(){
       body=`<div class="row between" style="flex-wrap:nowrap;align-items:center"><div class="stack" style="gap:0"><b>${t("{n} · rekordas",{n:nm})}</b>${x.best_date?`<span class="small ink2">${dateLt(x.best_date)}</span>`:""}</div><div class="bigscore num">${x.best}<small> / 100</small></div></div><div class="ss-grid">${gridHtml(fs,0,true)}</div>`;}
     else if(x.stats90){const z=x.stats90;
       body=`<div class="stack" style="gap:0"><b>${t("{n}: paskutinės 90 dienų",{n:nm})}</b><span class="small ink2">${t("treniruočių dienų: {d} · pilnų serijų: {s} · metimų: {n}",{d:z.days,s:z.series,n:z.n})}</span></div>
-      <div class="kpis in"><div class="kpi"><span class="label">${t("Vidutinė serija")}</span><span class="v num">${fmt1(z.score)}<small> / 100</small></span><span class="kh">${t("vid. taškai už metimą × 20")}</span></div><div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${z.hit}<small> %</small></span><span class="kh">${t("taškų davusių metimų dalis")}</span></div>
+      <div class="kpis in"><div class="kpi"><span class="label">${t("Vidutinė serija")}</span><span class="v num">${fmt1(z.score)}<small> / 100</small></span><span class="kh">${t("vid. taškai už metimą × 20")}</span></div><div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${z.hit}<small> %</small></span><span class="kh">${t("metimų pataikė į taikinį")}</span></div>
        <div class="kpi"><span class="label">${t("Karo")}</span><span class="v num">${z.car==null?"—":z.car}<small>${z.car==null?"":" %"}</small></span><span class="kh">${t("karo dalis 1–4 rungtyse")}</span></div><div class="kpi"><span class="label">${t("Geriausia serija")}</span><span class="v num">${z.best==null?"—":z.best}</span></div></div>
       ${x.avg90!=null?`<p class="small ink2">${t("Pilnų serijų vidurkis: {v}.",{v:fmt1(x.avg90)})}</p>`:""}`;}
     return `<div class="modal-back" data-act="fv-close"></div><div class="card ss-modal" role="dialog" aria-modal="true">${body}<button class="btn block" data-act="fv-close">${t("Uždaryti")}</button></div>`;}
@@ -2104,7 +2104,7 @@ function freeResult(s){
    <div class="kpis in">
     <div class="kpi"><span class="label">${full.length?t("Geriausia serija"):t("Taškai")}</span><span class="v num">${full.length?Math.max(...full.map(x=>x.sum)):all.reduce((a,b)=>a+b.p,0)}</span><span class="kh">${full.length?t("iš 100"):t("metimų: {n} iš 20",{n:all.length})}</span></div>
     ${(()=>{const A=freeSeriesAll();return `<div class="kpi"><span class="label">${t("Tavo vidurkis")}</span><span class="v num">${A.length?fmt1(avg(A)):"—"}${A.length?`<small> / 100</small>`:""}</span><span class="kh">${A.length?t("visų pilnų serijų vidurkis · serijų: {n}",{n:A.length}):t("atsiras po pirmos pilnos serijos (20 metimų)")}</span></div>`;})()}
-    <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span><span class="kh">${t("taškų davusių metimų dalis")}</span></div>
+    <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span><span class="kh">${t("metimų pataikė į taikinį")}</span></div>
     <div class="kpi"><span class="label">${t("Karo")}</span><span class="v num">${m.car==null?"—":m.car}<small>${m.car==null?"":" %"}</small></span><span class="kh">${t("karo dalis 1–4 rungtyse")}</span></div>
    </div>
    ${tots.length>1?`<p class="small ink2">${tots.map(x=>t("Serija {n}: <b>{p}</b>",{n:x.k+1,p:x.sum})+(x.n<20?` (${x.n}/20)`:"")).join(" · ")}</p>`:""}
@@ -2214,7 +2214,7 @@ function weekReportCard(p){
     const dl=(cur,prev,unit)=>{if(prev==null||cur==null)return`<span class="delta flat">${t("ankstesnę savaitę duomenų nėra")}</span>`;const d=cur-prev;const c=Math.abs(d)<0.5?"flat":d>0?"up":"down";return `<span class="delta ${c}">${c==="up"?"▲":c==="down"?"▼":""}${d>0?"+":""}${fmt1(d)}${unit} ${t("nuo ankstesnės sav.")}</span>`;};
     h+=`<div class="kpis in wr-kpis">
      <div class="kpi"><span class="label">${t("Vidutinė serija")}</span><span class="v num">${fmt1(m.score)}<small> / 100</small></span><span class="kh">${t("vid. taškai už metimą × 20")}</span>${dl(m.score,pm&&pm.score,"")}</div>
-     <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span><span class="kh">${t("taškų davusių metimų dalis")}</span>${dl(m.hit,pm&&pm.hit,t(" p.p."))}</div>
+     <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span><span class="kh">${t("metimų pataikė į taikinį")}</span>${dl(m.hit,pm&&pm.hit,t(" p.p."))}</div>
      <div class="kpi"><span class="label">${t("Karo")}</span><span class="v num">${m.car==null?"—":m.car}<small>${m.car==null?"":" %"}</small></span><span class="kh">${t("karo dalis 1–4 rungtyse")}</span>${dl(m.car,pm&&pm.car,t(" p.p."))}</div>
      <div class="kpi"><span class="label">${t("Geriausia serija")}</span><span class="v num">${r.ser.length?Math.max(...r.ser):"—"}</span><span class="delta flat">${t("pilnų serijų: {s} · metimų per savaitę: {n}",{s:r.ser.length,n:r.sh.length})}</span></div></div>`;}
   if(r.focus.length&&isMe(p.id))h+=`<p class="small muted">${t("Užduotis kitai savaitei rasi skiltyje „Treniruotė“.")}</p>`;
@@ -2873,7 +2873,7 @@ function viewStats(){
   h+=`<p class="small muted range">${dates.length?(dates[0]===dates[dates.length-1]?dateLt(dates[0]):dateLt(dates[0])+" – "+dateLt(dates[dates.length-1])):""} · ${t("{n} treniruočių dienos",{n:nDays})}</p>`;
   h+=`<div class="kpis">
    <div class="kpi"><span class="label">${t("Vidutinė serija")}</span><span class="v num">${fmt1(m.score)}<small> / 100</small></span><span class="kh">${t("vid. taškai už metimą × 20")}</span>${dl(m.score,prevM&&prevM.score,"")}</div>
-   <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span><span class="kh">${t("taškų davusių metimų dalis")}</span>${dl(m.hit,prevM&&prevM.hit,t(" p.p."))}</div>
+   <div class="kpi"><span class="label">${t("Pataikymas")}</span><span class="v num">${m.hit}<small> %</small></span><span class="kh">${t("metimų pataikė į taikinį")}</span>${dl(m.hit,prevM&&prevM.hit,t(" p.p."))}</div>
    <div class="kpi"><span class="label">${t("Karo")}</span><span class="v num">${m.car==null?"—":m.car}<small>${m.car==null?"":" %"}</small></span><span class="kh">${t("karo dalis 1–4 rungtyse")}</span>${dl(m.car,prevM&&prevM.car,t(" p.p."))}</div>
    <div class="kpi"><span class="label">${!f.a&&!f.d&&series.length?t("Geriausia serija"):t("Metimų")}</span><span class="v num">${!f.a&&!f.d&&series.length?Math.max(...series):m.n}</span><span class="delta flat">${!f.a&&!f.d&&series.length?t("pilnų serijų: {s} · metimų: {n}",{s:series.length,n:m.n}):t("{n} treniruotės",{n:ss.length})}</span></div>
   </div>`;
