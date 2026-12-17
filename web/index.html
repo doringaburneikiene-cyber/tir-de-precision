@@ -418,6 +418,7 @@ body.no-nav .nav{display:none}
 .hc{padding:2px}
 .hc b{font-family:var(--f-cond);font-size:19px;line-height:1}
 .hc span{font-size:12px;opacity:.8}
+button.hc.tot{border:1.5px solid var(--accent);cursor:pointer}
 .hc.sel{box-shadow:0 0 0 3px var(--accent)}
 .hc.tot{background:var(--surface-2)!important;color:var(--ink)!important}
 .bars{display:flex;flex-direction:column;gap:9px}
@@ -2904,18 +2905,18 @@ function hex(s){s=(s||"").trim().replace("#","");if(s.length===3)s=s.split("").m
 function heatHtml(ss,f){
   const all=flatShots(ss,{a:0,d:0});
   const cell=(a,d)=>{const sh=all.filter(x=>(!a||x.a===a)&&(!d||x.d===d));return{n:sh.length,v:sh.length?avg(sh.map(x=>x.p)):null,hit:pct(sh.filter(x=>x.p>0).length,sh.length)};};
-  let h=`<div class="card"><h2>${t("Kur prarandami taškai")}</h2><p class="small ink2">${t("Vidutiniai taškai už metimą (iš 5) pagal rungtį ir atstumą. Kuo šviesesnis langelis, tuo silpnesnė vieta. Paspausk langelį – visa analizė žemiau persiskaičiuos tik jam.")}</p>
+  let h=`<div class="card"><h2>${t("Kur prarandami taškai")}</h2><p class="small ink2">${t("Kuo šviesesnis langelis, tuo silpnesnė vieta. Didelis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Po juo – kiek % metimų davė taškų · kiek metimų buvo.")}</p><p class="small ink2">${t("Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką ir analizę.")}</p>
    <div class="scroll-x"><div class="heat"><span class="h l">${t("Rungtis")}</span>${DIST.map(d=>`<span class="h">${d} m</span>`).join("")}<span class="h">${t("Visi")}</span>`;
   AT.forEach(a=>{
     h+=`<span class="rl"><b>${a.n}</b>${esc(a.name)}</span>`;
     DIST.forEach(d=>{const c=cell(a.n,d);const col=c.v==null?{bg:"var(--surface-2)",fg:"var(--muted)"}:heatColor(c.v);
-      h+=`<button class="hc ${f.a===a.n&&f.d===d?"sel":""}" style="background:${col.bg};color:${col.fg}" data-act="hm" data-a="${a.n}" data-d="${d}" title="${t("{n} metimai, pataikymas {h}",{n:c.n,h:c.hit==null?"—":c.hit+" %"})}"><b>${fmt1(c.v)}</b><span>${c.n?c.hit+" % · "+c.n:t("nėra")}</span></button>`;});
+      h+=`<span class="hc ${f.a===a.n&&f.d===d?"sel":""}" style="background:${col.bg};color:${col.fg}" title="${t("{n} metimai, pataikymas {h}",{n:c.n,h:c.hit==null?"—":c.hit+" %"})}"><b>${fmt1(c.v)}</b><span>${c.n?c.hit+" % · "+c.n:t("nėra")}</span></span>`;});
     const tc=cell(a.n,0);h+=`<button class="hc tot ${f.a===a.n&&!f.d?"sel":""}" data-act="hm" data-a="${a.n}" data-d="0"><b>${fmt1(tc.v)}</b><span>${tc.n?tc.hit+" %":""}</span></button>`;
   });
   h+=`<span class="rl"><b>${t("Visos")}</b></span>`;
   DIST.forEach(d=>{const tc=cell(0,d);h+=`<button class="hc tot ${!f.a&&f.d===d?"sel":""}" data-act="hm" data-a="0" data-d="${d}"><b>${fmt1(tc.v)}</b><span>${tc.n?tc.hit+" %":""}</span></button>`;});
   const T=cell(0,0);h+=`<button class="hc tot" data-act="hm" data-a="0" data-d="0"><b>${fmt1(T.v)}</b><span>${T.hit} %</span></button>`;
-  return h+`</div></div><p class="small muted">${t("Didelis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Po juo – kiek % metimų davė taškų · kiek metimų buvo. „Visi“ – visi atstumai kartu.")}</p></div>`;
+  return h+`</div></div></div>`;
 }
 function missAgg(shots){
   const miss=shots.filter(x=>x.o==="miss");const c={};miss.forEach(x=>{const k=x.m||"?";c[k]=(c[k]||0)+1;});
