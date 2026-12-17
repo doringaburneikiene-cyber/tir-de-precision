@@ -88,6 +88,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pick-btn::after{content:"▾";color:var(--muted);font-size:16px}
 .pick-btn[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent)}.pick-btn[aria-expanded="true"]::after{content:"▴"}
 .edw{position:relative;display:inline-block}
+.actrow{flex-wrap:nowrap!important}.actrow .btn{padding-left:9px!important;padding-right:9px!important;white-space:nowrap;flex:0 1 auto;min-width:0}
 .ed-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:40;min-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 0 0 1px var(--line)}
 .pick-list{display:flex;flex-direction:column;margin-top:6px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;background:var(--surface)}
 .pick-list button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink);text-align:left}
@@ -1381,22 +1382,22 @@ function viewActive(s){
   if(s.mode==="full"&&!S.editing&&S.pending==null&&findShot(s,k,S.cur.a,S.cur.d)>=0){const n=nextEmpty(s,k,S.cur);if(n)S.cur=n;}
   let h=isFree()?"":switcherHtml(s);
   if(!isFree()&&S.remind)h+=remindHtml();
-  h+=`<div class="card"><div class="row between"><div><span class="small muted">${dateLt(s.date)} · ${KIND[s.kind]||""}</span></div>
-     <div class="row" style="gap:6px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${(()=>{const any=isFree()?s.shots.length>0:groupSessions().concat([s]).some(x=>x.shots.length);
+  /* viršuje – data ir tipas, po jais visi mygtukai vienoje eilutėje */
+  h+=`<div class="card"><div><span class="small muted">${dateLt(s.date)} · ${KIND[s.kind]||""}</span></div>
+     <div class="row actrow" style="gap:5px;margin-top:8px">${isFree()||!groupSessions().concat([s]).some(x=>isMe(x.playerId))?"":`<button class="btn sm ghost" data-act="qn-open" data-v="rec" aria-pressed="${!!(S.qn&&S.qn.where==="rec")}">✎ ${t("Pastaba")}</button>`}${s.mode==="full"&&!isFree()?`<span class="edw"><button class="btn sm ghost" data-act="kind-menu" aria-expanded="${!!S.kindMenu}">${s.kind==="comp"?t("Varžybos"):t("Treniruotė")} ▾</button>${S.kindMenu?`<div class="pick-list ed-menu" style="left:0;right:auto;min-width:200px">
+      <button data-act="ss-kind" data-v="train" aria-pressed="${s.kind!=="comp"}"><span class="po2"><span>${t("Treniruotė")}</span></span></button><button data-act="ss-kind" data-v="comp" aria-pressed="${s.kind==="comp"}"><span class="po2"><span>${t("Varžybos")}</span></span></button></div>`:""}</span>`:""}${(()=>{const any=isFree()?s.shots.length>0:groupSessions().concat([s]).some(x=>x.shots.length);
         /* dar nieko nepažymėta – tik „Atgal“ į pradžią; pradėjus žymėti – „Atšaukti“ ir „Baigti“ */
         if(!any)return `<button class="btn sm ghost" data-act="sess-back">← ${t("Atgal")}</button>`;
         const two=!isFree()&&s.mode==="drill"&&groupSessions().length<=1;
         /* pilna serija baigta – apačioje jau yra „Nauja serija“ / „Baigti treniruotę“, viršuje „Baigti“ nereikia */
         const sumShown=s.mode==="full"&&seriesShots(s,k).length>=20&&S.pending==null&&!S.editing;
-        return `<button class="btn sm ghost" data-act="undo">${t("Atšaukti")}</button>${two||sumShown?"":`<button class="btn sm ghost" data-act="end">${t("Baigti")}</button>`}`;})()}</div></div>
+        return `<button class="btn sm ghost" data-act="undo">${t("Atšaukti")}</button>${two||sumShown?"":`<button class="btn sm ghost" data-act="end">${t("Baigti")}</button>`}`;})()}</div>
      ${!isFree()&&s.mode==="drill"&&groupSessions().length<=1&&s.shots.length?`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm ghost" data-act="end-ex" style="flex:1">${t("Baigti pratimą")}</button><button class="btn sm ghost" data-act="end-all" style="flex:1">${t("Baigti treniruotę")}</button></div>`:""}${S.endConfirm?`<div class="confirm" style="margin-top:10px"><span><b>${t("Lentelė dar neužpildyta. Ar tikrai nori baigti?")}</b></span>
        <label class="row" style="gap:8px;align-items:center;cursor:pointer;margin:6px 0"><input type="checkbox" id="end-noask" style="width:20px;height:20px"><span class="small">${t("Daugiau neklausti")}</span></label>
        <div class="row" style="gap:8px"><button class="btn sm" data-act="end-yes">${t("Taip, baigti")}</button><button class="btn sm ghost" data-act="end-cont">${t("Tęsti")}</button></div></div>`:""}${S.qn&&S.qn.where==="rec"?qnForm():""}`;
   /* pilnoje serijoje: tipas (Treniruotė / Varžybos) ir varnelė „Su treneriu“ – iškart matomi, be atskiro nustatymų lango */
   if(s.mode==="full"&&!isFree()){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));
-    h+=`<div class="row fset" style="gap:10px;align-items:center;margin:8px 0 2px;flex-wrap:wrap"><span class="edw"><button class="chip" data-act="kind-menu" aria-expanded="${!!S.kindMenu}">${s.kind==="comp"?t("Varžybos"):t("Treniruotė")} ▾</button>${S.kindMenu?`<div class="pick-list ed-menu" style="left:0;right:auto;min-width:200px">
-      <button data-act="ss-kind" data-v="train" aria-pressed="${s.kind!=="comp"}"><span class="po2"><span>${t("Treniruotė")}</span></span></button><button data-act="ss-kind" data-v="comp" aria-pressed="${s.kind==="comp"}"><span class="po2"><span>${t("Varžybos")}</span></span></button></div>`:""}</span>
-      ${meS?`<label class="row" style="gap:8px;align-items:center;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-act="ss-coachck" ${meS.coachRev?"checked":""} style="width:20px;height:20px"><span>${t("Su treneriu")}</span></label>`:""}</div>`;}
+    if(meS)h+=`<div class="row fset" style="gap:8px;align-items:center;margin:8px 0 2px"><label class="row" style="gap:8px;align-items:center;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-act="ss-coachck" ${meS.coachRev?"checked":""} style="width:20px;height:20px"><span>${t("Su treneriu")}</span></label></div>`;}
   if(false){const G=groupSessions().length?groupSessions():[s];const meS=G.find(x=>isMe(x.playerId));const FP=lsGet("tdp-full-prefs",null);
     h+=`<div class="stack sess-set" style="gap:10px;margin:10px 0;padding:12px;border:2px solid var(--accent);border-radius:12px">
       <div class="field"><span class="label">${t("Tipas")}</span><div class="chips">${chip("ss-kind","train",t("Treniruotė"),s.kind!=="comp")}${chip("ss-kind","comp",t("Varžybos"),s.kind==="comp")}</div></div>
