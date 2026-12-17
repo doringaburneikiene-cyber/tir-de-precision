@@ -2,6 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Enter your e-mail. If you already have an account, you'll sign in to it; if not, a new one will be created.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "This e-mail is already registered – account “{n}”.",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "This device uses the name “{l}”. Continue as {n}, or register with another e-mail as {l}?",
   "Tęsti kaip {n}": "Continue as {n}",
@@ -1598,6 +1599,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Saisissez votre e-mail. Si un compte existe déjà, vous vous y connecterez ; sinon, un nouveau sera créé.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Cet e-mail est déjà enregistré – compte « {n} ».",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Cet appareil utilise le nom « {l} ». Continuer en tant que {n} ou s'inscrire avec un autre e-mail en tant que {l} ?",
   "Tęsti kaip {n}": "Continuer en tant que {n}",
@@ -3184,6 +3186,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Inserisci la tua e-mail. Se l'account esiste già, accederai; altrimenti ne verrà creato uno nuovo.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Questa e-mail è già registrata – account «{n}».",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Questo dispositivo usa il nome «{l}». Continuare come {n} o registrarsi con un'altra e-mail come {l}?",
   "Tęsti kaip {n}": "Continua come {n}",
@@ -4662,6 +4665,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Introduce tu correo. Si ya tienes cuenta, entrarás en ella; si no, se creará una nueva.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Este correo ya está registrado – cuenta «{n}».",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Este dispositivo usa el nombre «{l}». ¿Continuar como {n} o registrarte con otro correo como {l}?",
   "Tęsti kaip {n}": "Continuar como {n}",
@@ -6140,6 +6144,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Įvesk savo el. paštą. Jei paskyra jau yra – prisijungsi prie jos, jei ne – bus sukurta nauja.": "Gib deine E-Mail ein. Gibt es schon ein Konto, meldest du dich an; sonst wird ein neues erstellt.",
   "Šis el. paštas jau užregistruotas – paskyra „{n}“.": "Diese E-Mail ist bereits registriert – Konto „{n}“.",
   "Šiame įrenginyje naudojamas vardas „{l}“. Ar nori tęsti kaip {n}, ar registruotis kitu el. paštu kaip {l}?": "Auf diesem Gerät wird der Name „{l}“ verwendet. Als {n} fortfahren oder mit einer anderen E-Mail als {l} registrieren?",
   "Tęsti kaip {n}": "Als {n} fortfahren",
