@@ -2905,7 +2905,7 @@ function hex(s){s=(s||"").trim().replace("#","");if(s.length===3)s=s.split("").m
 function heatHtml(ss,f){
   const all=flatShots(ss,{a:0,d:0});
   const cell=(a,d)=>{const sh=all.filter(x=>(!a||x.a===a)&&(!d||x.d===d));return{n:sh.length,v:sh.length?avg(sh.map(x=>x.p)):null,hit:pct(sh.filter(x=>x.p>0).length,sh.length)};};
-  let h=`<div class="card"><h2>${t("Kur prarandami taškai")}</h2><p class="small ink2">${t("Kuo šviesesnis langelis, tuo silpnesnė vieta. Didelis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Po juo – kiek % metimų davė taškų · kiek metimų buvo.")}</p><p class="small ink2">${t("Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką ir analizę.")}</p>
+  let h=`<div class="card"><h2>${t("Kur prarandami taškai")}</h2><p class="small ink2">${t("Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.")}</p><p class="small ink2">${t("Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką ir analizę.")}</p>
    <div class="scroll-x"><div class="heat"><span class="h l">${t("Rungtis")}</span>${DIST.map(d=>`<span class="h">${d} m</span>`).join("")}<span class="h">${t("Visi")}</span>`;
   AT.forEach(a=>{
     h+=`<span class="rl"><b>${a.n}</b>${esc(a.name)}</span>`;
