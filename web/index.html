@@ -1773,8 +1773,12 @@ function endSession(){
   const doneIds=g.filter(x=>x.shots.length&&isMe(x.playerId)).map(x=>x.id);
   S.goalDone=null;S.endAsk=null;
   if(!doneIds.length){const last=chS[chS.length-1];if(last&&isMe(last.playerId))doneIds.push(last.id);}
-  {const rv=g.find(x=>x.coachRev&&isMe(x.playerId)&&x.shots.length>=5)||chS.slice().reverse().find(x=>x.coachRev&&isMe(x.playerId)&&x.shots.length>=5);if(rv&&!isFree())setTimeout(()=>coachReview(rv),300);}
-  if(doneIds.length&&!lsGet("tdp-reflect-off",false)){S.reflectBack="stats";openReflect(doneIds);}
+  {const rv=g.find(x=>x.coachRev&&isMe(x.playerId)&&x.shots.length>=5&&!(S.resumedIds||[]).includes(x.id))||chS.slice().reverse().find(x=>x.coachRev&&isMe(x.playerId)&&x.shots.length>=5);if(rv&&!isFree())setTimeout(()=>coachReview(rv),300);}
+  /* „Kaip sekėsi?“ klausiama tik kartą per dieną ir ne redaguojant seną treniruotę; vėliau galima užpildyti istorijoje ar užrašuose */
+  {const ed=S.resumedIds||[];const ask=doneIds.filter(id=>!ed.includes(id));
+   const asked=lsGet("tdp-reflect-day","")===today()||S.sessions.some(x=>x.reflect&&x.reflect.at&&new Date(x.reflect.at).toDateString()===new Date().toDateString());
+   if(ask.length&&!asked&&!lsGet("tdp-reflect-off",false)){lsSet("tdp-reflect-day",today());S.reflectBack="stats";openReflect(ask);}}
+  S.resumedIds=[];
   render();window.scrollTo(0,0);
 }
 
@@ -3220,6 +3224,7 @@ function histItem(s){{
       else{const combos={};s.shots.forEach(x=>{const k=x.a+"|"+x.d;(combos[k]=combos[k]||[]).push(x.p);});body+=`<table class="tbl"><thead><tr><th>${t("Pratimas")}</th><th>${t("Metimai")}</th><th>${t("Vid.")}</th><th>${t("Pataik.")}</th></tr></thead><tbody>${Object.entries(combos).map(([k,v])=>{const[a,d]=k.split("|");return `<tr><td>${t("{a} rungtis, {d} m",{a,d})}</td><td>${v.length}</td><td>${fmt1(avg(v))}</td><td>${pct(v.filter(x=>x>0).length,v.length)} %</td></tr>`;}).join("")}</tbody></table>`;}
       if(!isDemo()&&!isMe(s.playerId)&&mePlayer()&&S.histP!==s.playerId)body+=inviteHtml(S.players.find(x=>x.id===s.playerId),true);
       if(!isDemo()){
+        if(isMe(s.playerId)&&S.confirmDel!==s.id)body+=`<button class="linkb" data-act="rf-open" data-v="${s.id}" data-b="hist" style="margin:2px 0 6px">${s.reflect?t("Kaip sekėsi – taisyti"):t("Kaip sekėsi?")}</button>`;
         if(S.confirmDel===s.id)body+=`<div class="confirm"><span>${t("Ištrinti šią treniruotę ({n} metimai)? To atšaukti negalima.",{n:s.shots.length})}</span><div class="row"><button class="btn warn sm" data-act="h-del-yes" data-v="${s.id}">${t("Taip, ištrinti")}</button><button class="btn ghost sm" data-act="h-del-no">${t("Ne")}</button></div></div>`;
         if(S.confirmDel!==s.id)body+=`<div class="row" style="gap:8px;flex-wrap:nowrap">${s.mode==="full"&&tots.length?`<button class="btn sm" data-act="hv-open" data-v="${s.id}" data-k="${tots[0].k}">${t("Peržiūrėti")}</button>`:""}<button class="btn sm ${s.mode==="full"&&tots.length?"ghost":""}" data-act="h-resume" data-v="${s.id}">${s.done?t("Redaguoti"):t("Tęsti")}</button><button class="btn sm ghost" data-act="h-del" data-v="${s.id}">${t("Ištrinti")}</button></div>`;
       }
@@ -4055,7 +4060,7 @@ document.addEventListener("click",e=>{
         if(k==="n"){const n=notesOf(p).find(x=>x.id===id);if(n){n.remind=false;pc=true;}}
         else{const s=S.sessions.find(x=>x.id===id);if(s&&s.reflect){s.reflect.nextDone=true;persistSession(s);}}});
       if(pc)savePlayer(p);render();break;}
-    case"rf-open":S.reflectBack="note";openReflect([v]);render();window.scrollTo(0,0);break;
+    case"rf-open":S.reflectBack=b.dataset.b||"note";openReflect([v]);render();window.scrollTo(0,0);break;
     case"rf-ask":lsSet("tdp-reflect-off",v==="0");render();break;
     case"pre-start":{const p=notePlayer();if(S.preFromStart||active()){S.preFromStart=false;S.view="rec";}else{S.nf.kind="comp";if(p)S.nf.pids=[p.id];S.view="rec";}lsSet("tdp-view",S.view);render();window.scrollTo(0,0);break;}
     case"breath":openBreath();break;
@@ -4363,7 +4368,7 @@ document.addEventListener("click",e=>{
     case"f-d":S.f.d=+v;lsSet("tdp-f",S.f);render();break;
     case"hm":{const F=isFree()?S.ff:S.f;const a=+b.dataset.a,d=+b.dataset.d;if(F.a===a&&F.d===d){F.a=0;F.d=0;}else{F.a=a;F.d=d;}if(!isFree())lsSet("tdp-f",S.f);render();break;}
     case"h-open":S.openHist=S.openHist===v?null:v;S.confirmDel=null;render();break;
-    case"h-resume":{const s=S.sessions.find(x=>x.id===v);if(!s)break;s.done=false;if(trimSeries(s))persistSession(s);if(!S.group.ids.includes(v)){S.group.ids.push(v);saveGroup();}setActive(v);S.view="rec";lsSet("tdp-view","rec");
+    case"h-resume":{const s=S.sessions.find(x=>x.id===v);if(!s)break;s.done=false;S.resumedIds=(S.resumedIds||[]).concat(v);if(trimSeries(s))persistSession(s);if(!S.group.ids.includes(v)){S.group.ids.push(v);saveGroup();}setActive(v);S.view="rec";lsSet("tdp-view","rec");
       if(s.mode==="full"){const k=curSeries(s);S.cur=nextEmpty(s,k,null)||{a:1,d:6};}else{const l=s.shots[s.shots.length-1];S.cur=l?{a:l.a,d:l.d}:{a:1,d:6};}
       S.editing=false;render();window.scrollTo(0,0);break;}
     case"h-del":S.confirmDel=v;S.openHist=v;render();break;
