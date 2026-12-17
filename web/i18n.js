@@ -2,7 +2,7 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
-  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "The lighter the cell, the weaker the spot. Top number – average points per throw (max 5). Bottom number – % of throws that scored · number of throws.",
+  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (didžiausias gali būti 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "The lighter the cell, the weaker the spot. Top number – average points per throw (max 5). Bottom number – % of throws that scored · number of throws.",
   "Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką ir analizę.": "Tap “All” next to a workshop or “All” under a distance to see only its statistics and analysis below.",
   "Siunčiama į debesį…": "Sending to the cloud…",
   "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "Couldn't send your latest changes to the cloud, so you're still signed in – otherwise they'd be lost. Check your connection and try again.",
@@ -1584,7 +1584,7 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
-  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "Plus la case est claire, plus le point est faible. Chiffre du haut – moyenne de points par tir (max 5). Chiffre du bas – % de tirs qui ont marqué · nombre de tirs.",
+  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (didžiausias gali būti 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "Plus la case est claire, plus le point est faible. Chiffre du haut – moyenne de points par tir (max 5). Chiffre du bas – % de tirs qui ont marqué · nombre de tirs.",
   "Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką ir analizę.": "Touchez « Tous » à côté d'un atelier ou « Toutes » sous une distance pour voir uniquement ses statistiques et son analyse ci-dessous.",
   "Siunčiama į debesį…": "Envoi vers le cloud…",
   "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "Impossible d'envoyer les dernières modifications vers le cloud, vous restez donc connecté – sinon elles seraient perdues. Vérifiez la connexion et réessayez.",
@@ -3156,7 +3156,7 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
-  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "Più chiara è la casella, più debole è il punto. Numero in alto – media punti per tiro (max 5). Numero in basso – % di tiri andati a punto · numero di tiri.",
+  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (didžiausias gali būti 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "Più chiara è la casella, più debole è il punto. Numero in alto – media punti per tiro (max 5). Numero in basso – % di tiri andati a punto · numero di tiri.",
   "Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką ir analizę.": "Tocca «Tutte» accanto a una prova o sotto una distanza per vedere qui sotto solo le sue statistiche e l'analisi.",
   "Siunčiama į debesį…": "Invio al cloud…",
   "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "Impossibile inviare le ultime modifiche al cloud, quindi resti connesso – altrimenti andrebbero perse. Controlla la connessione e riprova.",
@@ -4620,7 +4620,7 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
-  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "Cuanto más clara la casilla, más débil el punto. Número de arriba – media de puntos por tiro (máx. 5). Número de abajo – % de tiros que puntuaron · número de tiros.",
+  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (didžiausias gali būti 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "Cuanto más clara la casilla, más débil el punto. Número de arriba – media de puntos por tiro (máx. 5). Número de abajo – % de tiros que puntuaron · número de tiros.",
   "Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką ir analizę.": "Toca «Todos» junto a un taller o «Todas» bajo una distancia para ver abajo solo sus estadísticas y análisis.",
   "Siunčiama į debesį…": "Enviando a la nube…",
   "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "No se pudieron enviar los últimos cambios a la nube, así que sigues conectado; si no, se perderían. Revisa la conexión e inténtalo de nuevo.",
@@ -6084,7 +6084,7 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
-  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (daugiausia 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "Je heller das Feld, desto schwächer die Stelle. Obere Zahl – Ø Punkte pro Wurf (max. 5). Untere Zahl – % der Würfe mit Punkten · Anzahl Würfe.",
+  "Kuo šviesesnis langelis, tuo silpnesnė vieta. Viršutinis skaičius – taškų vidurkis už vieną metimą (didžiausias gali būti 5). Apatinis skaičius – kiek % metimų davė taškų · kiek metimų buvo.": "Je heller das Feld, desto schwächer die Stelle. Obere Zahl – Ø Punkte pro Wurf (max. 5). Untere Zahl – % der Würfe mit Punkten · Anzahl Würfe.",
   "Paspausk „Visi“ prie rungties arba „Visos“ prie atstumo – žemiau matysi tik jų statistiką ir analizę.": "Tippe auf „Alle“ neben einer Übung oder unter einer Distanz, um unten nur deren Statistik und Analyse zu sehen.",
   "Siunčiama į debesį…": "Wird in die Cloud gesendet…",
   "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "Die letzten Änderungen konnten nicht in die Cloud gesendet werden, daher bleibst du angemeldet – sonst gingen sie verloren. Prüfe die Verbindung und versuche es erneut.",
