@@ -87,6 +87,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pick-btn .ph{color:var(--muted);font-weight:500}
 .pick-btn::after{content:"▾";color:var(--muted);font-size:16px}
 .pick-btn[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--accent)}.pick-btn[aria-expanded="true"]::after{content:"▴"}
+.edw{position:relative;display:inline-block}
+.ed-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:40;min-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 0 0 1px var(--line)}
 .pick-list{display:flex;flex-direction:column;margin-top:6px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;background:var(--surface)}
 .pick-list button{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:10px 14px;border:0;border-top:1px solid var(--line);background:transparent;font-size:15px;color:var(--ink);text-align:left}
 .pick-list button:first-child{border-top:0}
@@ -1093,7 +1095,11 @@ function backupStatusText(){
   const d=new Date(b.last);const when=dateLt(ymd(d));
   return t("Paskutinė atsarginė kopija: <b>{when}</b> ({ago})",{when,ago:b.days===0?t("šiandien"):t("prieš {d} d.",{d:b.days})})+(b.changed?t(" – po jos yra naujų treniruočių."):t(" – visos treniruotės išsaugotos kopijoje."));
 }
-function edBadge(){return S.ed?`<button class="edb ${S.ed}" data-act="ed-change" aria-label="${t("Keisti versiją")}">${S.ed==="pro"?"Pro":t("Nemokama")}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:"";}
+/* versijos ženkliukas – paspaudus atsiveria pasirinkimas Nemokama / Pro (nieko neištrinant ir neperkraunant į pradžią) */
+function edBadge(){return S.ed?`<span class="edw">${edBadgeBtn()}${S.edMenu?`<div class="pick-list ed-menu" role="listbox">
+   <button role="option" data-act="${S.ed==="free"?"ed-menu-x":"ed-pick"}" data-v="free" aria-pressed="${S.ed==="free"}"><span class="po2"><span>${t("Nemokama")}</span><small>${t("varžybų serija ir statistika pabaigoje")}</small></span></button>
+   <button role="option" data-act="${S.ed==="pro"?"ed-menu-x":"ed-pick"}" data-v="pro" aria-pressed="${S.ed==="pro"}"><span class="po2"><span>Pro</span><small>${t("visa istorija, treniruotės, treneris Karo, draugai")}</small></span></button></div>`:""}</span>`:"";}
+function edBadgeBtn(){return `<button class="edb ${S.ed}" data-act="ed-change" aria-expanded="${!!S.edMenu}" aria-label="${t("Keisti versiją")}">${S.ed==="pro"?"Pro":t("Nemokama")}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;}
 function gearBtn(on){return `<button class="gear" data-act="settings" aria-pressed="${!!on}" aria-label="${t("Nustatymai")}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>`;}
 /* išskleidžiamas pasirinkimas: mygtukas su dabartine reikšme, paspaudus – variantai po vieną eilutėje */
 function pickHtml(id,act,opts,cur,ph){const open=S.pickOpen===id,c=opts.find(o=>o[0]===cur);
@@ -3986,6 +3992,7 @@ document.addEventListener("click",e=>{
   const act=b.dataset.act,v=b.dataset.v;
   /* įvesti, bet dar neišsaugoti vardai neturi dingti, kai paspaudžiamas kitas mygtukas (pvz., „Keisti avatarą“) */
   {const K={};document.querySelectorAll('#fp-name,#fme-name,#onb-name,input[id^="rn-"]').forEach(i=>{K[i.id]=i.value;});S.keepIn=K;}
+  if(act!=="ed-change")S.edMenu=false;
   if(S.qn)keepQn();
   if(act!=="pick-t"&&S.pickOpen)S.pickOpen=null;
   switch(act){
@@ -4088,7 +4095,8 @@ document.addEventListener("click",e=>{
       if(v==="pro"&&S.activeId){const a=S.sessions.find(x=>x.id===S.activeId);if(a&&a.mode==="full"){S.cur=nextEmpty(a,curSeries(a),null)||{a:1,d:6};}}
       if(v==="free"&&S.fs&&!S.fs.done){S.cur=nextEmpty(S.fs,curSeries(S.fs),null)||{a:1,d:6};}
       render();window.scrollTo(0,0);break;
-    case"ed-change":S.ed=null;lsSet("tdp-edition",null);S.coachOpen=false;render();window.scrollTo(0,0);break;
+    case"ed-change":S.edMenu=!S.edMenu;render();break;
+    case"ed-menu-x":S.edMenu=false;render();break;
     case"pro-hi":lsSet("tdp-pro-hi",false);if(v==="tour"){onbStart();render();window.scrollTo(0,0);break;}if(v==="friends"){S.view="friends";lsSet("tdp-view","friends");}render();window.scrollTo(0,0);break;
     case"fh-open":e&&e.preventDefault&&e.preventDefault();S.fhOpen=!S.fhOpen;render();break;
     case"fh-all":S.fhAll=!S.fhAll;render();break;

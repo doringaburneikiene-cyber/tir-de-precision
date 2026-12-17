@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "varžybų serija ir statistika pabaigoje": "competition series and statistics at the end",
+  "visa istorija, treniruotės, treneris Karo, draugai": "full history, training, coach Karo, friends",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Here you'd see how and where on the boule you hit. After entering the points, also choose how the boule was hit.",
   "Kryptis:": "Direction:",
   "Už apskritimo ribų: {n}.": "Outside the circle: {n}.",
@@ -1591,6 +1593,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "varžybų serija ir statistika pabaigoje": "série de compétition et statistiques à la fin",
+  "visa istorija, treniruotės, treneris Karo, draugai": "historique complet, entraînements, coach Karo, amis",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Ici vous verriez comment et à quel endroit de la boule vous avez touché. Après les points, indiquez aussi le type de touche.",
   "Kryptis:": "Direction :",
   "Už apskritimo ribų: {n}.": "Hors du cercle : {n}.",
@@ -3170,6 +3174,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "varžybų serija ir statistika pabaigoje": "serie di gara e statistiche alla fine",
+  "visa istorija, treniruotės, treneris Karo, draugai": "storico completo, allenamenti, coach Karo, amici",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Qui vedresti come e in quale punto della boccia hai colpito. Dopo i punti indica anche il tipo di colpo.",
   "Kryptis:": "Direzione:",
   "Už apskritimo ribų: {n}.": "Fuori dal cerchio: {n}.",
@@ -4641,6 +4647,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "varžybų serija ir statistika pabaigoje": "serie de competición y estadísticas al final",
+  "visa istorija, treniruotės, treneris Karo, draugai": "historial completo, entrenamientos, coach Karo, amigos",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Aquí verías cómo y en qué parte de la bola impactaste. Tras anotar los puntos, indica también el tipo de impacto.",
   "Kryptis:": "Dirección:",
   "Už apskritimo ribų: {n}.": "Fuera del círculo: {n}.",
@@ -6112,6 +6120,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "varžybų serija ir statistika pabaigoje": "Wettkampfserie und Statistik am Ende",
+  "visa istorija, treniruotės, treneris Karo, draugai": "ganzer Verlauf, Training, Coach Karo, Freunde",
   "Čia matytum, kaip ir į kurią rutulio vietą pataikei. Pažymėjus taškus nurodyk ir išmušimo būdą.": "Hier siehst du, wie und wo an der Kugel du getroffen hast. Gib nach den Punkten auch die Trefferart an.",
   "Kryptis:": "Richtung:",
   "Už apskritimo ribų: {n}.": "Außerhalb des Kreises: {n}.",
