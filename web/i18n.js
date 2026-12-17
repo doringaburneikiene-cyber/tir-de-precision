@@ -2,6 +2,8 @@
    {vardai} riestiniuose skliaustuose pakeičiami reikšmėmis. */
 window.TDP_I18N = {
 en: {
+  "Siunčiama į debesį…": "Sending to the cloud…",
+  "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "Couldn't send your latest changes to the cloud, so you're still signed in – otherwise they'd be lost. Check your connection and try again.",
   "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "For a more detailed analysis, also choose how the boule was hit after entering the points.",
   "Klausti prieš baigiant neužpildytą lentelę": "Ask before finishing an incomplete scoresheet",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "The scoresheet isn't complete yet. Do you really want to finish?",
@@ -1580,6 +1582,8 @@ en: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Could not read the file. Is it a JSON backup from this app?"
 },
 fr: {
+  "Siunčiama į debesį…": "Envoi vers le cloud…",
+  "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "Impossible d'envoyer les dernières modifications vers le cloud, vous restez donc connecté – sinon elles seraient perdues. Vérifiez la connexion et réessayez.",
   "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "Pour une analyse plus détaillée, indiquez aussi le type de touche après avoir noté les points.",
   "Klausti prieš baigiant neužpildytą lentelę": "Demander avant de terminer une feuille incomplète",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La feuille n'est pas encore complète. Voulez-vous vraiment terminer ?",
@@ -3148,6 +3152,8 @@ fr: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossible de lire le fichier. Est-ce bien une sauvegarde JSON de cette application ?"
 },
 it: {
+  "Siunčiama į debesį…": "Invio al cloud…",
+  "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "Impossibile inviare le ultime modifiche al cloud, quindi resti connesso – altrimenti andrebbero perse. Controlla la connessione e riprova.",
   "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "Per un'analisi più dettagliata, dopo i punti indica anche il tipo di colpo.",
   "Klausti prieš baigiant neužpildytą lentelę": "Chiedi prima di terminare una tabella incompleta",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La tabella non è ancora completa. Vuoi davvero terminare?",
@@ -4608,6 +4614,8 @@ it: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "Impossibile leggere il file. È un backup JSON di questa app?"
 },
 es: {
+  "Siunčiama į debesį…": "Enviando a la nube…",
+  "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "No se pudieron enviar los últimos cambios a la nube, así que sigues conectado; si no, se perderían. Revisa la conexión e inténtalo de nuevo.",
   "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "Para un análisis más detallado, indica también el tipo de impacto tras anotar los puntos.",
   "Klausti prieš baigiant neužpildytą lentelę": "Preguntar antes de terminar una tabla incompleta",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "La tabla aún no está completa. ¿Seguro que quieres terminar?",
@@ -6068,6 +6076,8 @@ es: {
   "Nepavyko perskaityti failo. Ar tai šios programėlės JSON kopija?": "No se pudo leer el archivo. ¿Es una copia JSON de esta app?"
 },
 de: {
+  "Siunčiama į debesį…": "Wird in die Cloud gesendet…",
+  "Nepavyko išsiųsti paskutinių pakeitimų į debesį, todėl dar neatsijungiau – kitaip jie būtų prarasti. Patikrink interneto ryšį ir bandyk dar kartą.": "Die letzten Änderungen konnten nicht in die Cloud gesendet werden, daher bleibst du angemeldet – sonst gingen sie verloren. Prüfe die Verbindung und versuche es erneut.",
   "Jei nori išsamesnės analizės, pažymėjus taškus nurodyk ir išmušimo būdą.": "Für eine genauere Auswertung gib nach den Punkten auch die Trefferart an.",
   "Klausti prieš baigiant neužpildytą lentelę": "Vor dem Beenden einer unvollständigen Tabelle fragen",
   "Lentelė dar neužpildyta. Ar tikrai nori baigti?": "Die Tabelle ist noch nicht voll. Wirklich beenden?",
